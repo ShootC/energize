@@ -197,7 +197,7 @@ function citePanel({ q, plan, rec, mine, onCite, onSkip }) {
         go();
       }
     });
-    const label = step === 'ch' ? `Which ${unit} of ${plan.name}?` : `And the exact section in ${unit} ${plan.ch}?`;
+    const label = step === 'ch' ? (unit === 'class' ? 'Which FM Approvals class?' : `Which ${unit} of ${plan.name}?`) : `And the exact section in ${unit === 'class' ? 'Class' : unit} ${plan.ch}?`;
     return h(
       'div',
       { class: 'cite-ask' },
@@ -235,10 +235,10 @@ function citePanel({ q, plan, rec, mine, onCite, onSkip }) {
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// "NFPA 72, chapter 14, Table 14.4.3.2", "NFPA 13, chapter 8, §8.3.2.3.1.2", "NFPA 20, chapter 14".
+// "NFPA 72, chapter 14, Table 14.4.3.2", "NFPA 13, chapter 8, §8.3.2.3.1.2", "NFPA 20, chapter 14", "FM Approvals, Class 3230, §4.4.2".
 const secLabel = (sec) => (/^(Table|Figure)\b/.test(sec) ? sec : `§${sec}`);
 function citationText(plan) {
-  return [plan.name, `${plan.unit} ${plan.ch}`, plan.sec ? secLabel(plan.sec) : null].filter(Boolean).join(', ');
+  return [plan.name, `${plan.unit === 'class' ? 'Class' : plan.unit} ${plan.ch}`, plan.sec ? secLabel(plan.sec) : null].filter(Boolean).join(', ');
 }
 
 // ---------- the screen ----------

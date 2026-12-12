@@ -299,6 +299,106 @@
   ]
  },
  {
+  "id": "ifc-106.2.2",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "106.2.2",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "106",
+   "106.2.2"
+  ],
+  "topic": "Fire protection system shop drawings",
+  "value": "Show compliance with the code and the construction documents; approved before installation; as complete as the installation standards require",
+  "find": "Chapter 1, administration: construction documents, the shop drawings provision",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "IFC-2024 §106.2.2",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ifc-106.2.3",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "106.2.3",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "106",
+   "106.2.3"
+  ],
+  "topic": "Who answers for complete fire protection documents",
+  "value": "The applicant: the construction documents carry every fire protection requirement, and the shop drawings are complete and compliant",
+  "find": "Chapter 1: construction documents, the applicant's responsibility",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "IFC-2024 §106.2.3",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ifc-106.2.4",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "106.2.4",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "106",
+   "106.2.4"
+  ],
+  "topic": "Effect of the official's approval of construction documents",
+  "value": "It does not relieve the applicant of compliance with the code",
+  "find": "Chapter 1: construction documents, right after the applicant's responsibility",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "IFC-2024 §106.2.4",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ifc-106.3",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "106.3",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "106",
+   "106.3"
+  ],
+  "topic": "Work that departs from the approved construction documents",
+  "value": "Resubmitted as amended construction documents",
+  "find": "Chapter 1: the construction documents section, after the information they must show",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "IFC-2024 §106.3",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ifc-106.4",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "106.4",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "106",
+   "106.4"
+  ],
+  "topic": "Keeping the approved construction documents",
+  "value": "Approved set kept on site while work is in progress; the official keeps a set at least 180 days after completion",
+  "find": "Chapter 1: the construction documents section, retention",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "IFC-2024 §106.4",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
   "id": "ifc-109.2.1",
   "book": "ifc",
   "ch": "1",
@@ -396,6 +496,24 @@
   "evidence": "IFC-2024 §110.3",
   "tasks": [
    "1.4"
+  ]
+ },
+ {
+  "id": "ifc-ch-2",
+  "book": "ifc",
+  "ch": "2",
+  "sec": null,
+  "path": [
+   "Chapter 2"
+  ],
+  "topic": "Definitions of approved, listed and labeled",
+  "value": "Approved: acceptable to the AHJ. Listed: in a list from an organization that evaluates products and inspects production. Labeled: carries that organization's mark",
+  "find": "Chapter 2, definitions: look up each term",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "IFC-2024 Ch. 2",
+  "tasks": [
+   "1.2"
   ]
  },
  {

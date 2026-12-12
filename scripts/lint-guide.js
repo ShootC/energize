@@ -5,7 +5,7 @@
 //   node scripts/lint-guide.js 02 05      only field-guide areas whose file names start with these
 //   node scripts/lint-guide.js bcxp       only the BCxP guide (bcxp/04 for one part)
 //
-// Field guide, per area file (content/field-guide/01…09-*.md):
+// Field guide, per area file (content/field-guide/01…10-*.md):
 //   - starts `## <Area>` and, as its first paragraph, its opening sentence from scripts/openings.js
 //   - its `###` headings are exactly the area's topics from content/topics.json, in order, then
 //     `### To verify: <Area>` last; anything finer is `####`
@@ -37,7 +37,7 @@ const BCXP_DIR = 'content/bcxp';
 const EVIDENCE_DIR = 'content/evidence';
 
 // File number → area letter.
-export const AREA_FILES = { '01': 'C', '02': 'A', '03': 'S', '04': 'P', '05': 'F', '06': 'E', '07': 'K', '08': 'G', '09': 'B' };
+export const AREA_FILES = { '01': 'C', '02': 'A', '03': 'S', '04': 'P', '05': 'F', '06': 'E', '07': 'K', '08': 'G', '09': 'B', '10': 'D' };
 
 const DESIGNATION = String.raw`(?:NFPA \d+[A-Z]?|NEC|IFC|IBC|IMC|IFGC|IECC|IEBC|IPC|IRC|ASHRAE\/IES 90\.1|ASHRAE (?:Guideline )?\d+(?:\.\d+)?|NIBS Guideline \d+|ASTM [A-Z]\d+|ASME A17\.1|ASME A17\.2|UL \d+[A-Z]?|IEEE \d+|NETA (?:ATS|MTS))`;
 // A designation, optionally with its edition: NFPA 72-2025, IFC-2024, UL 9540A-2025.
@@ -214,7 +214,7 @@ export function lintPart(spec, allHeadings) {
 function areaSpecs(quotes) {
   const topics = topicsByLetter();
   return readdirSync(join(ROOT, GUIDE_DIR))
-    .filter((f) => /^0[1-9]-.*\.md$/.test(f))
+    .filter((f) => /^(0[1-9]|1\d)-.*\.md$/.test(f))
     .sort()
     .map((file) => {
       const letter = AREA_FILES[basename(file).slice(0, 2)];

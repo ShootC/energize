@@ -744,6 +744,199 @@ How the insurer takes part in a project:
 - Are the red tag and hot work permit kits on site, and who is trained to use them?
 - Which open insurer recommendations is the owner tracking?
 
+### Design review and submittal review
+
+The engineer of record owns the design and its code compliance, the AHJ reviews it against the code before issuing a permit, and the insurer reviews it against its data sheets. The commissioning reviewer asks different questions: does the design meet the OPR and BOD, can every system be tested, operated and maintained as drawn, and do the systems agree with each other? A comment in a review log costs a line; the same problem found at functional testing costs a change order and a retest. (The general method is in the BCxP guide under *3C. Review project documents including feedback*; this topic is what to look for in fire and life safety.)
+
+**Key facts**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| Fire protection shop drawings | Submitted to show compliance with the code and the construction documents, approved before installation starts, and as complete as the installation standards require | IFC-2024 §106.2.2 |
+| Applicant's responsibility | The applicant makes sure the construction documents carry every fire protection requirement and the shop drawings are complete and compliant | IFC-2024 §106.2.3 |
+| Effect of the official's approval | It does not relieve the applicant of compliance with the code | IFC-2024 §106.2.4 |
+| Changes during construction | Work that departs from the approved documents is resubmitted as amended construction documents | IFC-2024 §106.3 |
+| Approved set | Kept on site while the work is in progress; the official keeps a set at least 180 days after completion | IFC-2024 §106.4 |
+| Deferred submittals | Items the design professional in responsible charge lists as deferred (often the fire protection shop drawings) go through that professional to the building official and are not installed until approved | IBC-2024 Ch. 1 ⚑ |
+| Sprinkler working plans and hydraulic calculations | Content list; submitted for approval before installation | NFPA 13-2025 Ch. 28 ⚑ |
+| Fire alarm documentation | A minimum set where the AHJ requires documentation; design documents, shop drawings and completion documents only where another law, code or standard, or the project specifications, require them | NFPA 72-2025 §7.2, §7.3, §7.4, §7.5 |
+| Notification circuit voltage drop | Calculations required for dc and ac appliance circuits | NFPA 72-2025 §18.3.7 |
+| Approved | Acceptable to the AHJ | IFC-2024 Ch. 2 ⚑; NFPA 72-2025 Ch. 3 ⚑ |
+| Listed | In a list published by an organization acceptable to the AHJ that evaluates products, inspects production periodically, and states that the product meets a standard or suits a stated purpose | IFC-2024 Ch. 2 ⚑; NFPA 72-2025 Ch. 3 ⚑ |
+| Labeled | Carries the mark of such an organization, which inspects production, showing the product meets the standard | IFC-2024 Ch. 2 ⚑; NFPA 72-2025 Ch. 3 ⚑ |
+| Compatibility | Devices powered from a control unit's circuits, and releasing devices, are listed for use with that control unit | NFPA 72-2025 Ch. 10 ⚑, Ch. 23 ⚑ |
+
+**Who reviews what**
+
+| Reviewer | Reviews against | Produces |
+| --- | --- | --- |
+| Engineer of record | Design intent, contract documents, codes | Submittal actions, RFI answers |
+| AHJ | The adopted codes and standards | Approved plans, permit conditions |
+| Insurer | Data sheets and its approval listings | A plan review letter with recommendations |
+| Commissioning reviewer | OPR, BOD, Cx plan; testability, maintainability, coordination | A comment log; never an approval |
+
+**What an FLS design review checks**
+
+- OPR and BOD: each FLS requirement in the OPR has a design response in the BOD, the drawings and the specifications, including the insurer's requirements.
+- Testability: inspector's test connections, at the far end of dry and pre-action systems; drains that can take full flow somewhere safe; a fire pump test header or flow meter loop and a way to forward-flow the backflow preventer; damper access doors; remote test stations for duct detectors; reachable aspirating detection test points; a doorway and adjoining space for the door-fan equipment; and a disconnect switch at each releasing panel, plus a way to prove each solenoid or actuator without discharging agent or filling pipe.
+- Maintainability: valves, gauges, compressors, panels and batteries reachable without a lift over live racks or entry to an energized electrical room.
+- Coordination: the cause-and-effect matrix and every discipline's sequences of operation agree (air handlers, dampers, EPO, elevators, doors, monitoring); one controlled matrix (see *OPR, BOD, Cx plan and Cx specifications*).
+- Interlock type: the pre-action type matches the OPR and the insurer, and the design carries any penalties that come with it (see *Double-interlock trade-offs and design penalties* in Pre-action and the data hall).
+- Water delivery and supervisory gas: system volume against the delivery time limits, air or nitrogen, and a supply that restores pressure in time (see *Trip test and water delivery time* and *Supervisory air or nitrogen: pressure, leakage and restoration*).
+- Hydraulic margin: the sprinkler standard sets none; check the OPR's and insurer's margin and the flow test's age (see *Hydraulic calculations and design basis* in Sprinklers, underground and standpipes).
+- Fire alarm calculations: secondary power, notification circuit voltage drop and circuit loading (see *Secondary power and battery calculations* in Fire alarm and communications).
+- Clean agent: concentration, hold time, pressure venting and an enclosure that can pass a door-fan test once ceilings and floors close (see *Clean agent design concentration and safety limits* and *Inert gas, aerosol and pressure venting* in Gaseous, mist and aspirating detection).
+- Detection against airflow: spacing reduced for the air change rate, detectors out of direct supply air, and listed for the air velocity (see *Smoke and heat detector selection, spacing and placement*).
+
+**Sequence**
+
+1. Schematic design: review the BOD's FLS narrative, code analysis and adopted editions against the OPR; confirm who the insurer is.
+2. Design development: review layouts, risers, the first matrix and sequences, and the testability items above; confirm the insurer's plan review has started.
+3. Construction documents (typically 90% and 100%): full review, including calculations and the commissioning sections of Divisions 01, 21 and 28; back-check earlier comments.
+4. Before issue for construction: final back-check; unresolved comments go to the owner for a decision.
+5. Log each comment: number, sheet or section, comment, basis (OPR item, code section and edition, or insurer document), priority, the designer's response and the back-check result. Close it only when the change is seen in the next issue.
+
+**Submittal review**
+
+- Product data: the exact model marked, with its listing or approval and that listing's limits (temperature, spacing, air velocity, voltage).
+- Shop drawings and working plans: device counts, locations, zones, pipe sizes and valve locations match the design and the calculations.
+- Calculations: hydraulic, battery, voltage drop, agent quantity and flow, venting and aspirating transport time.
+- Compatibility documents: detectors and the initiating circuits, solenoids and actuators against the releasing panel's list, notification power supplies and synchronization.
+- Listed is not approved: the AHJ approves, and a listing covers only its stated use. FM Approved is a certification by FM Approvals; where the insurer or the specification calls for it, a listing by another laboratory does not satisfy it, so check the Approval Guide for the exact model and arrangement (see *FM Global: approvals, data sheets, plan review and witness tests*).
+- Substitutions go through the contract's substitution procedure and the engineer of record; check listing, compatibility, approval, hydraulics and the OPR, and resubmit to the AHJ if permit documents change (IFC-2024 §106.3).
+
+**Review actions in common use** (wording varies by firm)
+
+| Action | Meaning | Proceed? |
+| --- | --- | --- |
+| No exceptions taken | Conforms with the design intent | Yes |
+| Make corrections noted | Minor corrections; no resubmittal unless requested | Yes, with the corrections |
+| Revise and resubmit | Significant problems | Not for the affected items |
+| Rejected | Does not meet the documents | No; a new submittal |
+| For information only | Recorded, not reviewed | Not an approval |
+
+The stamp is the engineer's contract action, not the AHJ's approval; its wording usually limits the review to general conformance and leaves the contractor responsible.
+
+**What goes wrong**
+
+- Installation starts before the AHJ approves the shop drawings, or the set on site is out of date.
+- The fire alarm submittal's matrix differs from the design matrix.
+- A substituted solenoid or detector is not on the panel's compatibility list.
+- A product is listed, but not for this use (air velocity, concealed space, coil voltage).
+- The specification required FM Approved; the submittal shows another listing only.
+- The inspector's test outlet would flood a data hall, so the full-flow test never happens.
+- The calculations rest on an old flow test, and the margin is gone.
+- "Will comply" responses are never back-checked.
+
+**Ask on site**
+
+- Which submittals does the Cx plan send to the commissioning reviewer, and with what turnaround?
+- Has the AHJ approved each set of shop drawings, and is that set on site?
+- Which products must be FM Approved?
+
+### Lockout/tagout and NFPA 70E electrical safety
+
+A data center puts the commissioning engineer beside switchgear, UPS modules and batteries fed from several directions at once. Two sets of rules apply: the OSHA regulations, which bind the employer, and NFPA 70E, the consensus standard most owners write into contracts and site programs. The Cx engineer usually witnesses rather than switches, but standing inside a boundary is exposure. This topic helps you spot an unsafe test; it qualifies nobody for electrical work.
+
+**Key facts: OSHA**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| Energy control program | Procedures, training and periodic inspections, so equipment is isolated and made inoperative before servicing | 29 CFR §1910.147(c)(1) |
+| Lock or tag | A lock wherever the device can take one, unless tagout is shown to give full protection; isolating devices on equipment installed or overhauled after January 2, 1990 must accept a lock | 29 CFR §1910.147(c)(2) |
+| Devices | Durable, standardized by color, shape or size, substantial (tag ties hold at least 50 lb), identify who applied them | 29 CFR §1910.147(c)(5)(ii) |
+| Periodic inspection | At least annually, by an authorized employee not using that procedure; certified | 29 CFR §1910.147(c)(6) |
+| Training | Authorized, affected and other employees trained to their roles; retrained after changes | 29 CFR §1910.147(c)(7) |
+| Someone else's lock | Only under a documented procedure: confirm they are off site, try to reach them, tell them before they resume | 29 CFR §1910.147(e)(3) |
+| Outside contractors | Host and contractor tell each other their procedures | 29 CFR §1910.147(f)(2) |
+| Group lockout | One authorized employee responsible; each worker adds a personal lock to the group device or lockbox | 29 CFR §1910.147(f)(3) |
+| Shift change | Orderly transfer keeps protection continuous | 29 CFR §1910.147(f)(4) |
+| Scope | Excludes construction, and electrical work on utilization equipment, which the electrical subpart covers | 29 CFR §1910.147(a)(1)(ii) |
+| De-energize first | Unless that adds hazards (deactivating emergency alarm systems is an example given) or is infeasible | 29 CFR §1910.333(a)(1) |
+| Electrical lockout | A 1910.147 procedure serves if it covers electrical hazards, adds a second measure wherever a tag is used without a lock, and tests the parts before work | 29 CFR §1910.333(b)(2) |
+| Control devices | Push buttons, selector switches and interlocks are never the only means of de-energizing | 29 CFR §1910.333(b)(2)(ii)(B) |
+| Verify dead | A qualified person confirms the equipment cannot restart and tests the parts, including for induced voltage and backfeed; over 600 V the tester is checked before and after | 29 CFR §1910.333(b)(2)(iv) |
+| Construction | De-energized circuits made inoperative and tagged wherever they can be energized | 29 CFR §1926.417 |
+
+Construction electrical work falls under Part 1926 Subpart K, whose work-practice sections are 1926.416 and 1926.417 (29 CFR §1926.400). Site programs usually apply one lockout standard to everyone.
+
+**Sequence** (29 CFR §1910.147(d))
+
+1. Prepare: know each energy type, its magnitude and how to control it.
+2. Shut the equipment down normally.
+3. Operate every energy isolating device.
+4. Apply locks and tags.
+5. Relieve or restrain stored energy; keep checking if it can reaccumulate.
+6. Verify isolation before work starts.
+
+To release (29 CFR §1910.147(e)), inspect the area, account for everyone, have each person remove their own device, and notify those affected. To test mid-job, clear the area, remove the devices, energize and test, then de-energize and relock (29 CFR §1910.147(f)(1)).
+
+**Key facts: NFPA 70E (2027 edition)**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| Electrically safe work condition (ESWC) | At 50 V or more, required before work inside the limited approach boundary or interaction that raises arc flash likelihood | NFPA 70E-2027 §110.2(B) |
+| Exceptions | Normal operation of sound, closed equipment; operating a disconnect; infeasibility; greater hazard; under 50 V | NFPA 70E-2027 §110.2(B) |
+| Energized work | Qualified persons, a permit, shock and arc flash risk assessments | NFPA 70E-2027 §130.2(A)(1) ⚑ |
+| Permit contents | Equipment, task, justification, work practices, both risk assessments, keeping unqualified people out, job briefing, approval | NFPA 70E-2027 §130.3(B) |
+| No permit | Testing, troubleshooting, voltage measuring; thermography and visual inspection outside the restricted approach boundary | NFPA 70E-2027 §130.3(C) |
+| Additional person | Where the permit calls for shock or arc flash PPE: one more person trained in emergency response, outside the limited approach or arc flash boundary, whichever is larger | NFPA 70E-2027 §130.2(A)(2) |
+| Complex lockout | Several sources, crews, employers, disconnects or work periods: written plan, person in charge | NFPA 70E-2027 §120.5(A)(5) |
+| Retest | When circuit conditions change or the job is left unattended | NFPA 70E-2027 §120.5(B)(6) |
+| Qualified person | Trained in the equipment, its hazards, approach distances and test instruments; qualified task by task; retrained at least every 3 years | NFPA 70E-2027 §110.4(A)(2), §110.4(A)(4) |
+| Unqualified persons | Inside the limited approach boundary only when advised and escorted; never inside the restricted one | NFPA 70E-2027 §130.4(F)(3) ⚑ |
+| Arc flash boundary | Where incident energy falls to 1.2 cal/cm²; arc-rated clothing wherever exposure can reach that level | NFPA 70E-2027 Art. 100, §130.7(C)(6) |
+| PPE selection | Incident energy analysis or the PPE category method, not both on one piece of equipment | NFPA 70E-2027 §130.5(F)(1), §130.5(F)(2) |
+| Incident energy analysis | Accounts for protective device clearing time; reviewed at least every 5 years | NFPA 70E-2027 §130.5(G) |
+| Equipment label | Nominal voltage, arc flash boundary, and either incident energy with working distance or PPE category (not both); owner responsible | NFPA 70E-2027 §130.5(H) |
+| PPE category minimum arc ratings | 1: 4 cal/cm²; 2: 8; 3: 25; 4: 40 | NFPA 70E-2027 Table 130.7(C)(15)(c) |
+| Battery hazard thresholds | 50 V and 5 mA ac; 100 V and 40 mA dc; 1000 W short-circuit power | NFPA 70E-2027 §360.3(A) |
+| Battery arc flash assessment | Battery systems at 150 V or more | NFPA 70E-2027 §360.3(B)(4)(a)(1) |
+
+**Establishing an ESWC** (NFPA 70E-2027 §120.6)
+
+1. Find every source from current drawings, diagrams and tags.
+2. Interrupt the load, then open the disconnect for each source.
+3. Where possible, see the blades open or the breaker racked out.
+4. Release stored electrical energy; block stored mechanical energy.
+5. Apply locks and tags under the documented procedure.
+6. Test each phase conductor at each point of work, phase to phase and phase to ground, with a rated tester checked on a known source before and after.
+7. Ground where induced voltage or stored energy is possible.
+
+**Shock approach boundaries** (fixed circuit parts)
+
+| Nominal voltage | Limited approach | Restricted approach | Citation |
+| --- | --- | --- | --- |
+| 50–150 V ac | 3 ft 6 in | Avoid contact | NFPA 70E-2027 Table 130.4(E)(a) |
+| 151–750 V ac | 3 ft 6 in | 1 ft 0 in | NFPA 70E-2027 Table 130.4(E)(a) |
+| 50–300 V dc | 3 ft 6 in | Avoid contact | NFPA 70E-2027 Table 130.4(E)(b) |
+| 301 V–1 kV dc | 3 ft 6 in | 1 ft 0 in | NFPA 70E-2027 Table 130.4(E)(b) |
+
+**In a data center**
+
+- Isolate every source: utility, generators, UPS output, batteries, static transfer switches and backfeed paths.
+- UPS capacitors and battery buses stay charged after isolation.
+- Follow the site lockout program and the approved method of procedure, add a personal lock to the group lockbox when exposed, and switch nothing without the site's authorization.
+- FLS work touching energized gear: fire pump controllers, transfer switch tests, shunt trip and EPO circuits, elevator shunt trip relays, fire alarm power supplies (see *EPO and IT equipment power-down* and *Fire alarm power and fire alarm circuits* in Emergency power and electrical interfaces).
+
+**What goes wrong**
+
+- The lock goes on a control switch, not the disconnect.
+- One source is locked out and the bus is fed back through a UPS bypass or tie breaker.
+- The tester was never proved on a known source, so a dead meter reads dead.
+- A fire alarm relay test fires a shunt trip while an electrician is in the panel.
+- Labels predate a change to the distribution system.
+
+**Judgment calls**
+
+- A fire alarm panel can nearly always be de-energized under an impairment with a fire watch (see *Impairments, fire watch and system shutdowns*), so losing the alarm rarely justifies live work on it.
+- If the method of procedure does not show every source, stop and ask.
+
+**Edition notes**
+
+- The 2027 edition moved the energized work permit from 130.2 to 130.3 and the battery article from 320 to 360; the ESWC process stays at 120.6 (NFPA 70E-2024 §130.2(B) ⚑, §120.6 ⚑, Art. 320 ⚑).
+- OSHA requires the before-and-after tester check over 600 V; NFPA 70E requires it at every voltage.
+
 ### To verify: Cx process and integrated testing
 
 - [ ] Scope and application statement, and where NFPA 3 says it applies only when required — NFPA 3-2027 Ch. 1 (section not confirmed; edition not seen)
@@ -771,3 +964,11 @@ How the insurer takes part in a project:
 - [ ] Red Tag Permit System purpose and steps (before, during, after), the precautions expected during an impairment, and where the impairment guidance sits — FM DS 2-81 (steps and section not confirmed)
 - [ ] Hot work fire watch and monitoring periods (1 h plus up to 3 h, varying by construction and occupancy) — FM DS 10-3 (value not confirmed)
 - [ ] Expectations for protection during construction — FM DS 1-0 (section not confirmed)
+- [ ] Deferred submittals: listed by the design professional in responsible charge, reviewed by them, and not installed until the building official approves — IBC-2024 Ch. 1 (section not confirmed)
+- [ ] Sprinkler working plans and hydraulic calculations: content and approval before installation — NFPA 13-2025 Ch. 28 (section not confirmed)
+- [ ] Definitions of approved, listed and labeled — IFC-2024 Ch. 2 and NFPA 72-2025 Ch. 3 (section not confirmed)
+- [ ] Compatibility listing of detectors, appliances and releasing devices with the control unit — NFPA 72-2025 Ch. 10 and Ch. 23 (section not confirmed)
+- [ ] Conditions for energized work: qualified persons, work permit, shock and arc flash risk assessments — NFPA 70E-2027 Art. 130 (section 130.2(A)(1) seen only in the first draft)
+- [ ] Unqualified persons inside the limited approach boundary only when advised and escorted — NFPA 70E-2027 Art. 130 (section 130.4(F)(3) seen only in the first draft)
+- [ ] 2024 numbering of the work permit (130.2), the ESWC process (120.6) and the battery article (320) — NFPA 70E-2024 Art. 120, Art. 130 and Art. 320 (seen only in first-draft revision headers; edition difference)
+- [ ] Every 2027 section and table number in the lockout topic, and that 2027 is the edition in force — NFPA 70E-2027 (checked against the second-draft ballot; the NFPA document page was unavailable)

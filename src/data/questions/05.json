@@ -3098,5 +3098,123 @@
   "from": [
    "F8-mat-01"
   ]
+ },
+ {
+  "id": "5.4-38",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Operations has moved the electric fire pump to monthly no-flow tests. How often is the circulation relief valve inspected now?",
+  "opts": [
+   "Weekly still, since the valve is inspected weekly whatever the pump's own test interval",
+   "Monthly, at each no-flow test, since its inspection goes with the no-flow test",
+   "Annually, at the flow test, since that is when the pump runs at rated and peak flow",
+   "Every 3 years, at the full discharge test through the hose header"
+  ],
+  "a": 1,
+  "ex": "The circulation relief valve is inspected at each no-flow test, at the same frequency as that test, so a monthly churn run means a monthly inspection. The valve flows at churn, which is why it is checked on the churn run and not left to the annual flow test.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts"
+ },
+ {
+  "id": "5.4-39",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "An approved automated test package runs the weekly churn test on an electric fire pump unattended. How does it start the pump, and how long does it run it?",
+  "opts": [
+   "A relay closes the motor contactor directly; it runs at least 10 min",
+   "A relay closes the motor contactor directly; it runs at least 30 min",
+   "A pressure drop at the sensing line starts it; it runs at least 10 min",
+   "A pressure drop at the sensing line starts it; it runs at least 30 min"
+  ],
+  "a": 2,
+  "ex": "The approval standard has the automated test start the pump from a pressure drop and run it at least 10 min on an electric pump (30 min on a diesel). Closing the contactor directly would skip the pressure switch and sensing line, the parts the weekly test exists to exercise.",
+  "ref": "FM Class 1330 (Feb 2024) §3.5.1.3",
+  "cite": {
+   "book": "fmclass",
+   "ch": "1330",
+   "sec": "3.5.1.3"
+  },
+  "source": "Fire pump inspection, testing and maintenance › FM Global"
+ },
+ {
+  "id": "5.4-40",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "An approved automated churn test must not start under some conditions. Select the ones that block it.",
+  "opts": [
+   "The pump room is flooding",
+   "The controller shows a trouble condition",
+   "The pump is already running",
+   "The pump room is at 100°F",
+   "The pump room is at 50°F"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "The automated test is blocked by room flooding, controller trouble and a pump that is already running, and also by a room temperature outside its allowed band. Both 100°F and 50°F sit inside that band, so neither blocks the test.",
+  "ref": "FM Class 1330 (Feb 2024) §3.5.1.1",
+  "cite": {
+   "book": "fmclass",
+   "ch": "1330",
+   "sec": "3.5.1.1"
+  },
+  "source": "Fire pump inspection, testing and maintenance › FM Global"
+ },
+ {
+  "id": "5.4-41",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "An electric fire pump started automatically on a pressure drop, and system pressure recovered within a minute or two. The controller is arranged for automatic stop. When may it stop the pump?",
+  "opts": [
+   "As soon as pressure is back above the stop setting, since the demand has ended",
+   "Once it has run at least 10 min from the automatic start, even with pressure back up",
+   "Once it has run at least 30 min from the automatic start, even with pressure back up",
+   "Only after someone confirms the cause at the controller and presses the stop button"
+  ],
+  "a": 1,
+  "ex": "After an automatic start the controller holds an electric pump on for at least 10 min (30 min for a diesel) before an automatic stop. The value matches the periodic no-flow run time, but it is a separate installation rule for the controller, so shortening one does not change the other.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts"
+ },
+ {
+  "id": "5.4-42",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The site's insurer has its own inspection, testing and maintenance data sheet. What does that data sheet do about fire pump testing?",
+  "opts": [
+   "It adopts the ITM standard's pump table and adds nothing",
+   "It covers impairment tagging only, not pump testing",
+   "It drops the annual flow test where churn runs are logged",
+   "It sets its own frequencies for pump starts and for flow tests"
+  ],
+  "a": 3,
+  "ex": "The insurer's ITM data sheet sets its own frequencies for pump starts and flow tests, and its engineers trend each annual curve against the acceptance curve, so confirm which schedule the site's insurer expects. Impairment tagging is in the same data sheet, but it is not all the sheet covers.",
+  "ref": "FM DS 2-81",
+  "cite": {
+   "book": "fmds",
+   "ch": "2-81",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › FM Global"
  }
 ]

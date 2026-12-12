@@ -17,7 +17,7 @@ export function editionText(entry) {
 }
 // What the section question asks: a book whose numbering doesn't name the unit (an FM data
 // sheet) is asked by its unit: "Which section of data sheet 5-28?".
-export const sectionAsk = (book, entry) => (book.unit === 'data sheet' ? `Which section of data sheet ${entry.ch}?` : `Which section of ${book.name}?`);
+export const sectionAsk = (book, entry) => (book.unit === 'data sheet' ? `Which section of data sheet ${entry.ch}?` : book.unit === 'class' ? `Which section of Class ${entry.ch}?` : `Which section of ${book.name}?`);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const modeLabel = (mode, unit = 'chapter') => (mode === 'sec' ? 'Exact section' : `Which ${unit}?`);
 
@@ -97,7 +97,7 @@ export function drillQuestionScreen({ book, mode, entry, k, n, answer, onCheck, 
     }
   });
   const flag = entry.status === 'flag';
-  const ask = mode === 'sec' ? sectionAsk(book, entry) : book.unit === 'data sheet' ? 'Which FM Global data sheet?' : `Which ${book.unit} of ${book.name}?`;
+  const ask = mode === 'sec' ? sectionAsk(book, entry) : book.unit === 'data sheet' ? 'Which FM Global data sheet?' : book.unit === 'class' ? 'Which FM Approvals class?' : `Which ${book.unit} of ${book.name}?`;
   const expected = mode === 'sec' ? entry.sec : entry.ch;
   return h(
     'main',

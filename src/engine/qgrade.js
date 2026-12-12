@@ -98,8 +98,8 @@ export function gradeAnswer(q, response = {}) {
 
 // A typed chapter or section, normalized: trimmed, lower case, "§" and the words section /
 // sec. / chapter / ch. / article / art. (and, for the data sheets and the CFR, data sheet /
-// DS / FM Global / FM / part) dropped from the front, spaces collapsed, no trailing full stop.
-const PREFIX_RE = /^(?:section|sec|chapter|ch|article|art|data\s*sheet|ds|fm\s+global|fm|part|no)(?![a-z])\.?\s*/;
+// DS / FM Global / FM, the FM Approvals class, and part) dropped from the front, spaces collapsed, no trailing full stop.
+const PREFIX_RE = /^(?:section|sec|chapter|ch|article|art|data\s*sheet|ds|fm\s+global|fm|approvals?|class|part|no)(?![a-z])\.?\s*/;
 export function normalizeCite(text) {
   let s = String(text ?? '')
     .toLowerCase()

@@ -4,9 +4,9 @@
 
 A question trainer for commissioning engineers on data-center projects, built on the job: every question is one you need to know the answer to, or know where to look it up, to do some part of commissioning. Fire and life safety goes deep (NFPA, ICC (IBC, IFC, IMC) and FM Global); the rest of the Cx process is at working level. It is also exam prep: the ASHRAE BCxP now, with the ACG CxA and BCA CCP to follow.
 
-- **The job, by domain.** Ten domains and 49 tasks, from the Cx process and test scripts to fire alarm, sprinklers, pre-action, fire pumps, special hazards, smoke control, energy storage and emergency power. Each task has its own question bank and mastery bar.
+- **The job, by domain.** Ten domains and 50 tasks, from the Cx process and test scripts to fire alarm, sprinklers, pre-action, fire pumps, special hazards, smoke control, energy storage and emergency power, plus the electrical, cooling and controls work around them. Each task has its own question bank and mastery bar.
 - **Graded by the app, every time.** Four question types: multiple choice, select-all, a number with its unit, and put-the-steps-in-order. Scenario chains carry one situation through two to four questions. No self-grading.
-- **Know it or look it up.** Look-it-up questions name the book to open. After answering, **Cite it**: type the chapter (or NEC article, or FM data sheet), then the exact section, for bonus XP.
+- **Know it or look it up.** Look-it-up questions name the book to open. After answering, **Cite it**: type the chapter (or NEC article, FM data sheet or FM Approvals class), then the exact section, for bonus XP.
 - **Lookup drills.** Per book: *Which chapter?* and *Exact section*, from tables that map each fact to where it lives in the standard.
 - **Review.** A miss comes back tomorrow; a right answer comes back after 2, 4, 8, 16 and 32 days.
 - **Levels and badges.** XP, levels from Trainee to Principal Cx Engineer, a study streak, and badges that never gate anything.
@@ -14,7 +14,7 @@ A question trainer for commissioning engineers on data-center projects, built on
 - Every fact comes from `content/study-guide.md` (the field guide) or `content/bcxp-guide.md`, and names its standard, edition and section. Items not yet confirmed from a public source carry ⚑ and are listed in [`VERIFY.md`](VERIFY.md).
 - One file, no server, no accounts, no network. Installs to a phone's home screen and runs offline.
 
-> **Version 3, in progress.** The trainer runs end to end with 1,507 graded questions (domains 1–9, converted from the version 2 cards) and the full lookup tables (807 entries in 19 books). Next: domain 10 and the few tasks still short of their targets. The live site still runs version 2.0 until version 3 ships. How it is being built: `PROGRESS.md`.
+> **Version 3, in progress.** The trainer runs end to end with 1,628 graded questions across all ten domains, every task at its target, and the full lookup tables (853 entries in 20 books, FM Approvals class standards included). Next: the audit, `VERIFY.md` and the ship pass. The live site still runs version 2.0 until version 3 ships. How it is being built: `PROGRESS.md`.
 
 ## Get it on your phone
 

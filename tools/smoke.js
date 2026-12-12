@@ -12,7 +12,7 @@
 //     XP, level-up and badge toasts; the set summary; persistence
 //   · task practice from the outline and Quit with a confirm; the next day, Review picking up
 //     the miss, then Review with nothing due
-//   · lookup drill rounds on the real tables: a chapter-only book, NFPA 72 exact sections, an FM data sheet
+//   · lookup drill rounds on the real tables: a chapter-only book, NFPA 72 exact sections, an FM data sheet, an FM Approvals class round
 //   · Exams: the tracks; the BCxP start and a submitted short exam; its deep link
 //   · Progress and badges; the Browse deep link from an explanation
 //   · Settings: Today size and sound, export → reset → import round trip (paste and file
@@ -571,10 +571,13 @@ async function main() {
   // FM data sheets: the section question names the data sheet.
   const fm = await round('fmds', 'sec', (e) => e.sec, { first: '17-drill-fm-section' });
   check('drill, FM data sheets: "Which section of data sheet 5-28?", right, the revision shown', fm.q && fm.q.ask === 'Which section of data sheet 5-28?' && fm.heads.every((x) => x === 'Right') && /October 2025 revision/.test(fm.res.edition || '') && !fm.missing, JSON.stringify({ q: fm.q, edition: fm.res && fm.res.edition, heads: fm.heads }));
+  // FM Approvals: the class first; typed as "FM Class 5600" it is right.
+  const fmc = await round('fmclass', 'ch', (e) => `FM Class ${e.ch}`, { first: '17-drill-fm-class' });
+  check('drill, FM Approvals: "Which FM Approvals class?", typed as "FM Class 5600", right, the class title and the standard\'s date shown', fmc.q && fmc.q.ask === 'Which FM Approvals class?' && fmc.heads.every((x) => x === 'Right') && /(January|February|March|April|May|June|July|August|September|October|November|December) \d{4} revision/.test(fmc.res.edition || '') && /^Where ?Class \d{4} [A-Z]/.test(fmc.res.path || '') && !fmc.missing, JSON.stringify({ q: fmc.q, res: fmc.res, heads: fmc.heads }));
   const dxp = await evaluate('({ xp: energize.state.xp, drills: energize.state.drills })');
   const keys = Object.keys(dxp.drills);
-  const want = 3 * n92 + 6 * 9 + 6 * fm.heads.length;
-  check('drills: recorded per entry and mode; XP 3 per chapter, 6 per section', dxp.xp - xp0 === want && keys.length === n92 + 10 + fm.heads.length && keys.filter((k) => k.startsWith('ch:nfpa92-')).length === n92 && keys.filter((k) => k.startsWith('sec:nfpa72-')).length === 10, `xp +${dxp.xp - xp0} (want ${want}) · ${keys.length} records`);
+  const want = 3 * n92 + 6 * 9 + 6 * fm.heads.length + 3 * fmc.heads.length;
+  check('drills: recorded per entry and mode; XP 3 per chapter, 6 per section', dxp.xp - xp0 === want && keys.length === n92 + 10 + fm.heads.length + fmc.heads.length && keys.filter((k) => k.startsWith('ch:nfpa92-')).length === n92 && keys.filter((k) => k.startsWith('sec:nfpa72-')).length === 10, `xp +${dxp.xp - xp0} (want ${want}) · ${keys.length} records`);
   await evaluate('energize.go("drills")');
   await settle();
   const cleared = await evaluate('[...document.querySelectorAll(".book-row.cleared")].map((b) => b.id)');
@@ -631,7 +634,7 @@ async function main() {
     tiles: document.querySelectorAll('#badges .badge-tile').length, domains: document.querySelectorAll('#mastery .m-domain').length, d1: document.querySelector('#mastery .m-domain .m-row')?.textContent,
   })`);
   console.log(`  progress: ${JSON.stringify({ ...pg, locked: pg.locked.length })}`);
-  await screenCheck('Progress: level, title, XP, streak (current and best), totals, badges earned and locked, mastery', /^Level 2 · Trainee$/.test(pg.level || '') && /XP · \d+ to level 3$/.test(pg.xp || '') && /^2day streak · best 2$/.test(pg.streak || '') && /^12answered · 92% right$/.test(pg.answered || '') && /^1exact section cited · 3 chapters$/.test(pg.cites || '') && pg.tiles === 14 && pg.earned.includes('first-answer') && pg.earned.includes('review-cleared') && pg.earned.includes('book-cleared') && pg.locked.some((t) => /Week on siteStudy 7 days in a row\./.test(t.replace('Not yet: ', ''))) && pg.domains === 10, JSON.stringify({ level: pg.level, streak: pg.streak, answered: pg.answered, cites: pg.cites, earned: pg.earned }), '22-progress');
+  await screenCheck('Progress: level, title, XP, streak (current and best), totals, badges earned and locked, mastery', /^Level 3 · Trainee$/.test(pg.level || '') && /XP · \d+ to level 4$/.test(pg.xp || '') && /^2day streak · best 2$/.test(pg.streak || '') && /^12answered · 92% right$/.test(pg.answered || '') && /^1exact section cited · 3 chapters$/.test(pg.cites || '') && pg.tiles === 14 && pg.earned.includes('first-answer') && pg.earned.includes('review-cleared') && pg.earned.includes('book-cleared') && pg.locked.some((t) => /Week on siteStudy 7 days in a row\./.test(t.replace('Not yet: ', ''))) && pg.domains === 10, JSON.stringify({ level: pg.level, streak: pg.streak, answered: pg.answered, cites: pg.cites, earned: pg.earned }), '22-progress');
   const earnedDate = await text('#badges .badge-tile.earned span');
   check('Progress: an earned badge shows its date', /^Earned Fri Dec 11$/.test(earnedDate || ''), earnedDate);
 

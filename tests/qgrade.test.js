@@ -103,6 +103,7 @@ test('Cite-it normalization: §, section, chapter, article and their short forms
   assert.equal(normalizeCite('700.12 (B)'), '700.12(b)');
   assert.equal(normalizeCite('Data Sheet 5-32'), '5-32');
   assert.equal(normalizeCite('FM DS 2-0'), '2-0');
+  for (const t of ['5600', 'Class 5600', 'class 5600', 'FM Class 5600', 'FM Approvals Class 5600', 'FM Approval 5600']) assert.equal(normalizeCite(t), '5600', t);
   assert.equal(normalizeCite(''), '');
 });
 

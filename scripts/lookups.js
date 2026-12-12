@@ -68,11 +68,14 @@ function evidenceRows(root) {
 
 // "NFPA 72-2025 Table 14.4.3.2" → { book: 'nfpa72', edition: '2025', sec: 'Table 14.4.3.2' };
 // "NEC-2023 §695.3(A)" → nfpa70, '2023', '695.3(A)'; "FM DS 5-28 (Oct 2025) §2.2.4" → fmds,
-// '2025-10', '2.2.4', ds '5-28'. Null when the row is not a single section citation.
+// '2025-10', '2.2.4', ds '5-28'; "FM Class 5600 (Jan 2023) §1.9" → fmclass, '2023-01', '1.9', ds '5600'.
+// Null when the row is not a single section citation.
 const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Sept: '09', Oct: '10', Nov: '11', Dec: '12' };
 export function parseCitation(citation) {
   let m = citation.match(/^FM DS (\d+-\d+) \(([A-Z][a-z]{2,4})\.? (\d{4})\) (§|Table )\s?([0-9][0-9A-Za-z.()]*)$/);
   if (m) return { book: 'fmds', ds: m[1], edition: `${m[3]}-${MONTHS[m[2]] || '01'}`, sec: m[4] === '§' ? m[5] : `Table ${m[5]}` };
+  m = citation.match(/^FM Class (\d{4}) \(([A-Z][a-z]{2,4})\.? (\d{4})\) (§|Table )\s?([0-9][0-9A-Za-z.()]*)$/);
+  if (m) return { book: 'fmclass', ds: m[1], edition: `${m[3]}-${MONTHS[m[2]] || '01'}`, sec: m[4] === '§' ? m[5] : `Table ${m[5]}` };
   m = citation.match(/^(NFPA \d+[A-Z]?|NEC|IFC|IBC)-(\d{4}) (§|Table )\s?([A-Z]?\d[0-9A-Za-z.()]*)$/);
   if (!m) return null;
   const name = m[1] === 'NEC' ? 'NFPA 70' : m[1];
@@ -121,7 +124,7 @@ export function guideOccurrences(root = ROOT) {
   const byTopic = topicTasks(root);
   const out = new Map();
   const files = [
-    ...readdirSync(join(root, 'content/field-guide')).filter((f) => /^0[1-9]-.*\.md$/.test(f)).map((f) => `content/field-guide/${f}`),
+    ...readdirSync(join(root, 'content/field-guide')).filter((f) => /^(0[1-9]|1\d)-.*\.md$/.test(f)).map((f) => `content/field-guide/${f}`),
     ...readdirSync(join(root, 'content/bcxp')).filter((f) => /^\d\d-.*\.md$/.test(f)).map((f) => `content/bcxp/${f}`),
   ].sort();
   for (const f of files) {
@@ -223,7 +226,7 @@ export function lookupFacts(root = ROOT) {
       skipped.push({ citation: row.citation, why: 'not printed in the guides' });
       continue;
     }
-    const ch = p.book === 'fmds' ? p.ds : b.chOf(p.sec);
+    const ch = p.ds != null ? p.ds : b.chOf(p.sec);
     const sec = p.sec;
     const id = lookupId(p.book, sec, ch);
     if (NOT_DRILLED[id]) {
@@ -303,8 +306,10 @@ export function checkEntries(entries, facts) {
     const prompt = `${e.topic || ''} ${e.value || ''}`;
     const bare = f.sec === null ? null : f.sec.replace(/^(Table|Figure) /, '');
     if (bare && prompt.includes(bare)) errors.push(`${e.id}: topic or value gives away the section (${bare})`);
-    const chRe = new RegExp(`\\b(chapter|ch\\.|article|art\\.|data sheet|DS)\\s*${f.ch.replace(/[-.]/g, (c) => `\\${c}`)}(?![\\d.])`, 'i');
+    const chRe = new RegExp(`\\b(chapter|ch\\.|article|art\\.|data sheet|DS|class)\\s*${f.ch.replace(/[-.]/g, (c) => `\\${c}`)}(?![\\d.])`, 'i');
     if (chRe.test(prompt)) errors.push(`${e.id}: topic or value gives away the ${BOOKS[f.book].unit} (${f.ch})`);
+    // An FM Approvals class number gives the class away on its own ("the 3230 standard").
+    if (f.book === 'fmclass' && new RegExp(`\\b${f.ch}\\b`).test(prompt)) errors.push(`${e.id}: topic or value gives away the class (${f.ch})`);
     if (String(e.topic || '').length > 80) warnings.push(`${e.id}: topic is ${e.topic.length} characters (80 at most)`);
     if (String(e.value || '').length > 200) warnings.push(`${e.id}: value is ${e.value.length} characters (200 at most)`);
     if (String(e.find || '').length > 140) warnings.push(`${e.id}: find is ${e.find.length} characters (140 at most)`);
@@ -372,7 +377,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       s.chapters.add(f.ch);
     }
     for (const [k, s] of Object.entries(by).sort((a, b) => b[1].confirmed + b[1].draft + b[1].flag - (a[1].confirmed + a[1].draft + a[1].flag))) {
-      console.log(`${BOOKS[k].name.padEnd(22)} ${String(s.confirmed + s.draft + s.flag).padStart(4)}  confirmed ${String(s.confirmed).padStart(3)} · draft ${String(s.draft).padStart(3)} · flag ${String(s.flag).padStart(3)} · ${BOOKS[k].unit}s ${[...s.chapters].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).join(', ')}`);
+      console.log(`${BOOKS[k].name.padEnd(22)} ${String(s.confirmed + s.draft + s.flag).padStart(4)}  confirmed ${String(s.confirmed).padStart(3)} · draft ${String(s.draft).padStart(3)} · flag ${String(s.flag).padStart(3)} · ${BOOKS[k].unit === 'class' ? 'classes' : `${BOOKS[k].unit}s`} ${[...s.chapters].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).join(', ')}`);
     }
     console.log(`${facts.size} entries; skipped ${skipped.length}`);
     for (const s of skipped) console.log(`  skipped ${s.citation}: ${s.why}`);

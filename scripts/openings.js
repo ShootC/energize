@@ -12,6 +12,7 @@ export const OPENINGS = [
   { guide: 'field', heading: 'Smoke control, HVAC and passive protection', text: 'Smoke control, HVAC and passive protection testing proves smoke and fire stay where the design says they will, and people can still get out.' },
   { guide: 'field', heading: 'Gaseous, mist and aspirating detection', text: 'Clean agent acceptance proves the system can reach and hold concentration without discharging it.' },
   { guide: 'field', heading: 'Energy storage and hazards', text: 'Battery fire protection commissioning proves a layered defense works in order.' },
+  { guide: 'field', heading: 'Data-center electrical, mechanical and controls', text: 'Electrical, mechanical and controls commissioning proves the IT load stays powered and cooled through every failure the design says it can ride through.' },
   { guide: 'field', heading: 'Fire alarm and communications', text: 'Fire alarm commissioning proves every input reaches the control unit and every output it commands actually happens, on normal and on standby power.' },
   { guide: 'bcxp', heading: 'About the exam', text: 'The BCxP exam tests the commissioning process across new construction, closeout, existing buildings and ongoing commissioning.' },
 ];

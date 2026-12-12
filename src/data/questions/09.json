@@ -3086,6 +3086,231 @@
   ]
  },
  {
+  "id": "9.3-41",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "You are planning the utility-failure acceptance test. Who must get advance notice so they can witness it?",
+  "opts": [
+   "The owner only, since the AHJ reviews the signed paperwork after the test and does not attend",
+   "The utility only, since it must know when the building will drop its load for the test",
+   "The supervising station only, since it receives every signal sent during the test",
+   "The AHJ, who is given advance notice so that they can be present to witness the test"
+  ],
+  "a": 3,
+  "ex": "The standard calls for advance notice to the AHJ so they can witness the acceptance test. The owner, the utility and the supervising station are told too, but none of them is the witness the standard names.",
+  "ref": "NFPA 110-2025 §7.13.3",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.3"
+  },
+  "source": "The utility-failure integrated test › Key facts"
+ },
+ {
+  "id": "9.3-42",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The building is already occupied. How does NFPA 110 let you create the acceptance outage?",
+  "opts": [
+   "At least one transfer switch test function, or opening normal supply to all switches under test",
+   "A generator run on a load bank, with every transfer switch left on its normal source",
+   "Opening the normal supply to the fire alarm panel only, so the IT load stays on utility",
+   "A simulated loss of power at the generator controller, with no transfer switch operated at all"
+  ],
+  "a": 0,
+  "ex": "In an existing occupied building, at least one transfer switch test function, or opening the normal supply to all the switches in the system under test, is enough. A load bank run or a loss simulated at the generator never makes a transfer switch see loss of normal power.",
+  "ref": "NFPA 110-2025 §7.13.4.3.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.3.2"
+  },
+  "source": "The utility-failure integrated test › Key facts"
+ },
+ {
+  "id": "9.3-43",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The generators run in parallel. Which controls does the acceptance test verify against the design documents because the sets are paralleled?",
+  "opts": [
+   "The block heater and battery charger on each set",
+   "The fuel transfer pumps and day tank level switches",
+   "The paralleling controls and the load shed controls",
+   "The remote annunciator and its alarm list"
+  ],
+  "a": 2,
+  "ex": "Paralleled sets add a check of the paralleling and load shed controls against the design documents. Heaters, chargers, fuel pumps and annunciators belong to every set, paralleled or not, so they are not what paralleling adds.",
+  "ref": "NFPA 110-2025 §7.13.4.3.3",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.3.3"
+  },
+  "source": "The utility-failure integrated test › Key facts"
+ },
+ {
+  "id": "9.3-44",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "During the acceptance outage you record times. Select the ones that are recorded.",
+  "opts": [
+   "Start delay",
+   "Cranking time",
+   "Time to operating speed",
+   "Fuel consumption per hour",
+   "Battery recharge time",
+   "Retransfer delay on return to normal"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   5
+  ],
+  "ex": "The record has start delay, cranking time, time to operating speed, the time to steady state with all switches on emergency, and the retransfer delay for each switch. Fuel consumption and battery recharge are not part of that list.",
+  "ref": "NFPA 110-2025 §7.13.4.3.4",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.3.4"
+  },
+  "source": "The utility-failure integrated test › Key facts"
+ },
+ {
+  "id": "9.3-45",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The retransfer delay on return to normal is recorded for each transfer switch. What is its minimum setting, in minutes?",
+  "a": 5,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The retransfer delay has a minimum setting of 5 min, and it is recorded for each switch when the utility is closed back in. A switch that retransfers sooner than that is a finding to log.",
+  "ref": "NFPA 110-2025 §7.13.4.3.4",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.3.4"
+  },
+  "source": "The utility-failure integrated test › Key facts"
+ },
+ {
+  "id": "9.3-46",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "At the acceptance test, where must the engine start function be confirmed from?",
+  "opts": [
+   "The first transfer switch only, since the others follow its start signal",
+   "The start-initiating circuit of every transfer switch, not just one of them",
+   "The start button on the generator panel, since the switch circuits are separate",
+   "The utility undervoltage relay at the main switchboard, which starts every set"
+  ],
+  "a": 1,
+  "ex": "The engine start is confirmed from the initiating circuit of every transfer switch, not from one switch or the generator panel. A transfer switch test button alone never proves the start circuit from every switch.",
+  "ref": "NFPA 110-2025 §7.13.4.3.4",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.3.4"
+  },
+  "source": "The utility-failure integrated test › Key facts"
+ },
+ {
+  "id": "9.3-47",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The site's insurer has its own guidance for emergency and standby power. What may its engineer ask for beyond the standby power standard?",
+  "opts": [
+   "A second generator on every transfer switch, whatever the loads on that switch",
+   "Nothing beyond the acceptance report, since the code already sets load test and fuel rules",
+   "Load test evidence, fuel arrangements, fuel quality management and generator room protection",
+   "Only the AHJ's signed acceptance of the generators, which settles the insurer's questions too"
+  ],
+  "a": 2,
+  "ex": "The insurer treats standby power as a property-loss matter and may ask for load test evidence, fuel arrangements, fuel quality management and generator room protection on top of the code minimum. The AHJ's acceptance answers the code, not the insurer.",
+  "ref": "FM DS 5-23",
+  "cite": {
+   "book": "fmds",
+   "ch": "5-23",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "The utility-failure integrated test › FM Global"
+ },
+ {
+  "id": "9.3-48",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The insurer's data center guidance covers interlocks such as power-down and air handling shutdown. What does it expect during the integrated test?",
+  "opts": [
+   "That each one is functionally tested, not just reviewed on the drawings or in the matrix",
+   "That they are reviewed on drawings, with one tested after the insurer has visited the site",
+   "That they are tested once at the supplier's works, with the results filed at turnover",
+   "That they are tested only when the AHJ asks, since the insurer defers to the code"
+  ],
+  "a": 0,
+  "ex": "The data center guidance expects interlocks like power-down, air handling shutdown and damper closure to be functionally tested, not just reviewed. Ask early which scenarios the insurer wants to witness.",
+  "ref": "FM DS 5-32",
+  "cite": {
+   "book": "fmds",
+   "ch": "5-32",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Integrated testing and the cause-and-effect matrix › FM Global"
+ },
+ {
+  "id": "9.3-49",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A new high-rise building will house data halls on several floors. Does the fire code require integrated testing to NFPA 4 before the certificate of occupancy?",
+  "opts": [
+   "No: the fire code mandates it only where fire alarm is integrated with smoke control",
+   "Yes, but only at the first repeat test, not before the certificate of occupancy",
+   "No: for a data center the OPR and the AHJ decide it, whatever the height of the building",
+   "Yes: a high-rise building is integrated-tested to NFPA 4 before the certificate of occupancy"
+  ],
+  "a": 3,
+  "ex": "The fire code mandates integrated testing to NFPA 4 before the certificate of occupancy for high-rise buildings, as well as for fire alarm integrated with smoke control. Knowing only the smoke control trigger is the trap; the OPR or AHJ can add NFPA 4 elsewhere, but here the mandate applies.",
+  "ref": "IFC-2024 §901.6.2.1",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "901.6.2.1"
+  },
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts"
+ },
+ {
+  "id": "9.3-50",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "After the outage, the generators carry the building for the acceptance run. What load must they carry during that run?",
+  "opts": [
+   "At least 30% of nameplate, made up with a load bank if the building load is lower",
+   "At least 50% of nameplate, so the engines reach full operating temperature",
+   "Full nameplate load, held for the whole run, so the sets are proved at their rating",
+   "Whatever the building load is; no minimum load is set for this part of the test"
+  ],
+  "a": 3,
+  "ex": "The acceptance run is on building load for not less than 1.5 h, with no minimum load for this part, so a light early load is not a failure. Making the load up to a share of nameplate with a load bank is not what this part asks for.",
+  "ref": "NFPA 110-2025 §7.13.4.3.4",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.3.4"
+  },
+  "source": "The utility-failure integrated test › Key facts"
+ },
+ {
   "id": "9.4-01",
   "task": "9.4",
   "kind": "know",

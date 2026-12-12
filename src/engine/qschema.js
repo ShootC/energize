@@ -57,7 +57,7 @@ export const BOOKS = {
   nfpa750: nfpa(750, 'Water Mist Fire Protection Systems', false),
   nfpa51b: { ...nfpa('51B', 'Fire Prevention During Welding, Cutting, and Other Hot Work', false) },
   imc: { name: 'IMC', title: 'International Mechanical Code', unit: 'chapter', drill: false, ref: /^IMC\b/, chOf: iccCh },
-  fmclass: { name: 'FM Approvals standards', title: 'FM Approvals examination standards', unit: 'class number', drill: false, ref: /^FM Class\b/, chOf: () => null },
+  fmclass: { name: 'FM Approvals', title: 'FM Approvals examination standards, by class number', unit: 'class', drill: true, ref: /^FM Class\b/, chOf: () => null },
   cfr1910: { name: '29 CFR 1910', title: 'OSHA general industry standards', unit: 'part', drill: false, ref: /^29 CFR\b/, chOf: (sec) => (/^1910\./.test(String(sec).replace(/^§\s*/, '')) ? '1910' : null) },
 };
 
@@ -315,7 +315,7 @@ export function validateQuestions(questions, { outline = null, headings = null, 
 export const LOOKUP_STATUS = ['confirmed', 'draft', 'flag'];
 const secSlug = (sec) => String(sec).replace(/§\s*/g, '').trim().replace(/\s+/g, '-');
 export const lookupId = (book, sec, ch = null) => (BOOKS[book] && ch != null && BOOKS[book].chOf(String(sec)) === null ? `${book}-${ch}-${secSlug(sec)}` : `${book}-${secSlug(sec)}`);
-const UNIT_SLUG = { chapter: 'ch', article: 'art', 'data sheet': 'ds' };
+const UNIT_SLUG = { chapter: 'ch', article: 'art', 'data sheet': 'ds', class: 'class' };
 export const chapterLookupId = (book, ch) => `${book}-${UNIT_SLUG[BOOKS[book] ? BOOKS[book].unit : 'chapter'] || 'ch'}-${ch}`;
 export const CHAPTER_CITATION_RE = /^((NFPA \d+[A-Z]?|NEC|IFC|IBC)-\d{4} (Ch\.|Art\.) \d+|FM DS \d+-\d+( \([A-Z][a-z]{2,8}\.? \d{4}\))?)$/;
 const L_KEYS = ['id', 'book', 'ch', 'sec', 'path', 'topic', 'value', 'find', 'edition', 'status', 'evidence', 'tasks'];

@@ -36,11 +36,12 @@ test('the outline: fire and life safety in depth, the Cx process, other discipli
   assert.equal(depth[10], 'working');
   assert.deepEqual(ref.outline.exams.map((x) => [x.id, x.status]), [['bcxp', 'ready'], ['cxa', 'planned'], ['ccp', 'planned']]);
   assert.deepEqual(ref.outline.exams[0].topics, ref.topics.filter((t) => /^X/.test(t.id)).map((t) => t.id));
-  // Tasks with no topic behind them say what new guide content they need; so does 1.2,
-  // which has the BCxP document-review topic but not yet submittal review and listings.
-  const fresh = [...tasks.values()].filter((t) => !t.topics.length).map((t) => t.id);
-  assert.deepEqual(fresh, ['10.1', '10.2', '10.3', '10.4']);
-  for (const id of [...fresh, '1.2']) assert.ok(tasks.get(id).adds, id);
+  // Every task has guide topics behind it: step 5 wrote the new content (C11 design and
+  // submittal review, C12 lockout/tagout and NFPA 70E, D1–D4 for domain 10).
+  assert.deepEqual([...tasks.values()].filter((t) => !t.topics.length).map((t) => t.id), []);
+  assert.deepEqual(tasks.get('1.2').topics, ['X5', 'C11']);
+  assert.deepEqual(tasks.get('1.7').topics, ['C8', 'C9', 'C12']);
+  assert.deepEqual(['10.1', '10.2', '10.3', '10.4'].map((id) => tasks.get(id).topics), [['D1'], ['D2'], ['D3'], ['D4']]);
   assert.deepEqual(tasks.get('1.8').topics, ['X9', 'X10', 'X11', 'X12']);
 });
 
@@ -153,7 +154,7 @@ test('schema catches the mistakes a question writer is likely to make', () => {
   for (const q of sampleQ()) assert.deepEqual(errs(q), [], q.id);
 });
 
-test('Cite-it units: NFPA chapters, NEC articles, IBC and IFC chapters from the section number, FM data sheets left to the writer', () => {
+test('Cite-it units: NFPA chapters, NEC articles, IBC and IFC chapters from the section number, FM data sheets and FM Approvals classes left to the writer', () => {
   assert.equal(BOOKS.nfpa72.chOf('Table 14.4.3.2'), '14');
   assert.equal(BOOKS.nfpa72.chOf('A.14.4.3'), '14');
   assert.equal(BOOKS.nfpa13.chOf('8.3.2.3.1.2'), '8');
@@ -161,9 +162,10 @@ test('Cite-it units: NFPA chapters, NEC articles, IBC and IFC chapters from the 
   assert.equal(BOOKS.ibc.chOf('907.2.1'), '9');
   assert.equal(BOOKS.ifc.chOf('1207.5'), '12');
   assert.equal(BOOKS.fmds.chOf('2.3.1'), null);
+  assert.equal(BOOKS.fmclass.chOf('4.4.2'), null);
   assert.ok(BOOKS.nfpa70.ref.test('NEC 695.6(A)') && BOOKS.nfpa70.ref.test('NFPA 70-2023 695.6(A)') && !BOOKS.nfpa70.ref.test('NFPA 70E-2024 130.2'));
   const drilled = Object.entries(BOOKS).filter(([, b]) => b.drill).map(([k]) => k);
-  assert.equal(drilled.length, 19);
+  assert.equal(drilled.length, 20);
 });
 
 test('chains run 1…n with 2–4 steps in one task; step 1 carries the situation', () => {

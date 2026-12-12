@@ -395,6 +395,89 @@
   ]
  },
  {
+  "id": "2.1-15",
+  "task": "2.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The fire alarm control unit sits on the building network, and the 2025 fire alarm code applies. What should the maintenance plan for that network-connectable equipment include?",
+  "opts": [
+   "A list of the installers' usernames, with the logs cleared at each service visit so the next review starts clean",
+   "Credentials held only by the contractor, with the contractor reviewing the logs at each semiannual service visit",
+   "Documented access credentials, access logs that are kept, and an annual review of those logs by the owner",
+   "A statement that the network is isolated, which replaces the logs because an isolated network needs no review"
+  ],
+  "a": 2,
+  "ex": "The plan documents the access credentials, keeps the access logs and has the owner review them each year. Leaving the review to the contractor, or clearing logs at each visit, removes the owner's oversight and the record that makes a review possible.",
+  "ref": "NFPA 72-2025 §7.6.7",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "7",
+   "sec": "7.6.7"
+  },
+  "source": "Control units, circuits, pathway classes and survivability › Key facts"
+ },
+ {
+  "id": "2.1-16",
+  "task": "2.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The 2025 fire alarm code adds enforceable cybersecurity rules for network-connectable equipment. Which of these do the rules include?",
+  "opts": [
+   "A notice given when network-connectable equipment reaches the end of its update support",
+   "A ban on joining the control unit to any network that the building shares with other systems",
+   "A rule that unused data ports stay enabled so a technician can always reach the unit",
+   "A rule that the control unit is replaced each time a new firmware release comes out"
+  ],
+  "a": 0,
+  "ex": "The new rules cover the development environment, security levels, shared pathways, unused data ports and an end-of-support notice. They bring equipment on shared pathways under the rules rather than banning it, and unused data ports are something they address, not a service door to leave open.",
+  "ref": "NFPA 72-2025 §11.9",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "11",
+   "sec": "11.9"
+  },
+  "source": "Control units, circuits, pathway classes and survivability › Key facts"
+ },
+ {
+  "id": "2.1-17",
+  "task": "2.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "You open a loop and see an end-of-line resistor sitting inside the control unit, not at the last device. What does that do to the circuit?",
+  "opts": [
+   "Nothing is lost, because the resistor only sets the current and its position on the circuit does not matter",
+   "The circuit shows a constant trouble, because the panel reads the missing field resistor as an open",
+   "The circuit becomes Class A, because the resistor now provides the return path for the devices",
+   "The circuit reads normal even with the field wiring disconnected, so a cut in the field goes unreported"
+  ],
+  "a": 3,
+  "ex": "With the resistor at the panel, the panel always sees its own resistor, so disconnected or cut field wiring still reads normal. The resistor belongs at the last device so the whole run is monitored.",
+  "ref": null,
+  "source": "Control units, circuits, pathway classes and survivability › What goes wrong"
+ },
+ {
+  "id": "2.1-18",
+  "task": "2.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A control unit is FM Approved and claims Class X circuits. What does the approval tell you?",
+  "opts": [
+   "Your project's field wiring is Class X, because the approved panel supplies the redundant path itself",
+   "It has been fault-tested for each class it claims, against the class performance the fire alarm code defines",
+   "The panel was fault-tested for each class it claims, against the maker's own definition of the class",
+   "Your fault-test sheet at acceptance can be skipped, because the approval already covered the circuits"
+  ],
+  "a": 1,
+  "ex": "The approval verifies the panel against the class performance the fire alarm code defines, for each class it claims. It says nothing about how your field wiring was installed, so the fault tests on site still have to be done.",
+  "ref": "FM Class 3010 (Sep 2021) §4.3",
+  "cite": {
+   "book": "fmclass",
+   "ch": "3010",
+   "sec": "4.3"
+  },
+  "source": "Control units, circuits, pathway classes and survivability › FM Global"
+ },
+ {
   "id": "2.2-01",
   "task": "2.2",
   "kind": "lookup",

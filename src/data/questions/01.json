@@ -3539,6 +3539,340 @@
   ]
  },
  {
+  "id": "1.7-32",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.7-c07",
+   "step": 1
+  },
+  "lead": "A UPS module that failed during a heat-load test is to be repaired. The method of procedure isolates the module's input, output, bypass and battery sources under a group lockout. Four electricians and a controls technician will do the work, and you will witness at the open cabinet.",
+  "q": "Who is responsible for the group lockout?",
+  "opts": [
+   "Every worker equally, with no single person named in charge of the group",
+   "The Cx engineer, as the person who witnesses the repair and signs off the record",
+   "The owner's security staff, who hold the keys to the lockbox and the site",
+   "One authorized employee, with each worker's personal lock on the group lockbox"
+  ],
+  "a": 3,
+  "ex": "In a group lockout one authorized employee is responsible, and each worker adds a personal lock to the group device or lockbox. Shared responsibility with nobody in charge is the tempting wrong answer, and the Cx engineer witnesses rather than running the lockout.",
+  "ref": "29 CFR §1910.147(f)(3)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: OSHA"
+ },
+ {
+  "id": "1.7-33",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.7-c07",
+   "step": 2
+  },
+  "q": "You will be exposed at the open cabinet. What protects you?",
+  "opts": [
+   "The electricians' locks, since they are the authorized employees doing the work",
+   "Your own personal lock on the group lockbox, put on before you step up to the cabinet",
+   "A tag with your name on the isolating breaker, since a tag protects as well as a lock",
+   "The lock of the employee in charge, since that person answers for the whole group"
+  ],
+  "a": 1,
+  "ex": "Anyone exposed adds a personal lock to the group lockbox, under the site program and the method of procedure. Relying on the crew's locks or the person in charge's lock leaves your safety in someone else's hands, and a tag is no substitute where the device can take a lock.",
+  "ref": "29 CFR §1910.147(f)(3)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › In a data center"
+ },
+ {
+  "id": "1.7-34",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.7-c07",
+   "step": 3
+  },
+  "q": "Every source to the module is open, locked and tagged. Why can parts inside still be live?",
+  "opts": [
+   "UPS capacitors and battery buses can stay charged after the sources are isolated",
+   "Nothing can stay live once every source is locked, so the voltage test is a formality",
+   "Only the battery string stays live; the capacitors drain as soon as the input opens",
+   "The locks stop the breakers closing but leave the circuits they feed still connected"
+  ],
+  "a": 0,
+  "ex": "UPS capacitors and battery buses stay charged after isolation, so stored electrical energy is released and every part is tested before anyone touches it. Assuming the capacitors drain the moment the input opens, or that locks alone make the module dead, is the trap.",
+  "ref": null,
+  "source": "Lockout/tagout and NFPA 70E electrical safety › In a data center"
+ },
+ {
+  "id": "1.7-35",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.7-c07",
+   "step": 4
+  },
+  "q": "The repair is done, but one electrician's personal lock is still on the group lockbox and that electrician has gone home. The module is wanted back tonight. What lets the lock come off?",
+  "opts": [
+   "The employee in charge may remove every lock once the area is inspected and everyone is clear of it",
+   "The Cx engineer may cut it, since the test schedule needs the module back in service tonight",
+   "Nothing: only the person who applied a lock may ever remove it, whatever the procedure says",
+   "A documented procedure: confirm they are off site, try to reach them, tell them before they resume"
+  ],
+  "a": 3,
+  "ex": "At release each person removes their own device; someone else's lock comes off only under a documented procedure that confirms they are off site, tries to reach them and tells them before they resume. The person in charge does not pull everyone's locks, and the Cx engineer removes none.",
+  "ref": "29 CFR §1910.147(e)(3)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: OSHA"
+ },
+ {
+  "id": "1.7-36",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.7-c08",
+   "step": 1
+  },
+  "lead": "The site program follows NFPA 70E. An electrician has opened, locked and tagged the breaker feeding a switchgear section and is about to test for absence of voltage before work starts inside it. You are there to witness.",
+  "q": "What must the electrician do with the tester for a dead reading to count?",
+  "opts": [
+   "Prove it works on a known live source, both before and after the test",
+   "Check that its calibration label shows a calibration within the past year",
+   "Set it to its highest voltage range so that a live part cannot overload it",
+   "Confirm the reading with a non-contact detector held against each cable"
+  ],
+  "a": 0,
+  "ex": "A tester never proved on a known source can read dead because it is broken, so NFPA 70E has it checked before and after the test at every voltage. The OSHA rule asks for that check only over 600 V, which is why a site on NFPA 70E does it below 600 V as well.",
+  "ref": "NFPA 70E-2027 §120.6",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Establishing an ESWC"
+ },
+ {
+  "id": "1.7-37",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.7-c08",
+   "step": 2
+  },
+  "q": "Where does the electrician test to prove the section dead?",
+  "opts": [
+   "At the breaker's load terminals only, phase to ground on each phase",
+   "At the control power terminals, since those show whether the breaker is open or closed",
+   "Each phase conductor at each point of work, phase to phase and phase to ground",
+   "On one phase only, because all three are switched by the same breaker"
+  ],
+  "a": 2,
+  "ex": "NFPA 70E has each phase conductor tested at each point of work, phase to phase and phase to ground. A reading at the breaker, on control power or on one phase can miss a conductor that is still live where the work is.",
+  "ref": "NFPA 70E-2027 §120.6",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Establishing an ESWC"
+ },
+ {
+  "id": "1.7-38",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.7-c08",
+   "step": 3
+  },
+  "q": "While the crew works in the section, the fire alarm contractor wants to run the relay tests, including a shunt trip on a breaker in the same switchgear lineup. What do you do?",
+  "opts": [
+   "Hold that relay test until the crew is out of the gear and the site authorizes the operation",
+   "Run it now: a shunt trip only opens a breaker, so it can only make the gear safer to work on",
+   "Run it, but warn the crew by radio just before the relay operates the shunt trip",
+   "Run it with the shunt trip wired out, and restore the wiring yourself afterwards"
+  ],
+  "a": 0,
+  "ex": "A fire alarm relay test that fires a shunt trip while an electrician is in the panel is a known failure, and nothing on that gear is operated without the site's authorization. \"It only opens a breaker\" ignores that the test operates gear people are working in, and rewiring it is not the Cx engineer's job.",
+  "ref": null,
+  "source": "Lockout/tagout and NFPA 70E electrical safety › What goes wrong"
+ },
+ {
+  "id": "1.7-39",
+  "task": "1.7",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps of the OSHA lockout procedure in the order that regulation lists them. Applying the locks and dealing with stored energy are shown as one step.",
+  "steps": [
+   "Prepare: know each energy type, its magnitude and how to control it",
+   "Shut the equipment down by its normal stopping method",
+   "Operate every energy isolating device",
+   "Secure the isolation: locks and tags on, stored energy relieved or restrained",
+   "Verify isolation before work starts"
+  ],
+  "ex": "The OSHA list runs from preparing and a normal shutdown, through operating every isolating device and securing it, to verifying isolation before work starts. OSHA and NFPA 70E order the locks and the stored-energy step differently, which is why they are one step here; follow the site program's procedure.",
+  "ref": "29 CFR §1910.147(d)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Sequence"
+ },
+ {
+  "id": "1.7-40",
+  "task": "1.7",
+  "kind": "know",
+  "type": "num",
+  "q": "Under NFPA 70E, the arc flash boundary is the distance at which incident energy falls to what level, in cal/cm²?",
+  "a": 1.2,
+  "unit": "cal/cm²",
+  "tol": 0,
+  "ex": "The arc flash boundary is where incident energy falls to 1.2 cal/cm², and arc-rated clothing is needed wherever exposure can reach that level. The tempting 4 cal/cm² is the minimum arc rating for PPE category 1, not the boundary.",
+  "ref": "NFPA 70E-2027 Art. 100",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: NFPA 70E (2027 edition)"
+ },
+ {
+  "id": "1.7-41",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "q": "The method of procedure for work on a switchboard lists the utility and generator sources to isolate, but not the UPS bypass or a tie breaker. What do you do?",
+  "opts": [
+   "Proceed, since utility and generator are the sources that matter for this switchboard",
+   "Add the bypass and the tie breaker to the lockout yourself and let the work go ahead",
+   "Stop and ask, because the procedure does not show every source that can feed the bus",
+   "Let the electrician decide on the spot, since the crew knows this room best"
+  ],
+  "a": 2,
+  "ex": "If the method of procedure does not show every source, stop and ask: a bus can be fed back through a UPS bypass or tie breaker while the other sources are locked out. The Cx engineer does not rewrite the procedure or add to the lockout on the spot.",
+  "ref": null,
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Judgment calls"
+ },
+ {
+  "id": "1.7-42",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "q": "An electrician plans to de-energize equipment for work by pressing its stop pushbutton and hanging a tag on the button. Is that enough?",
+  "opts": [
+   "Yes, if the button is clearly labeled and the tag names the person who hung it there",
+   "Yes, on equipment with an interlock that prevents a restart after the stop",
+   "No, but only on equipment that runs above 600 V on the line side",
+   "No: a control device is never the only means; the disconnect is opened and locked"
+  ],
+  "a": 3,
+  "ex": "Push buttons, selector switches and interlocks are never the only means of de-energizing, so the lock goes on the disconnect, not the control switch. A label, a tag or an interlock on the control does not change that.",
+  "ref": "29 CFR §1910.333(b)(2)(ii)(B)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: OSHA"
+ },
+ {
+  "id": "1.7-43",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "q": "You are a Cx engineer, not a qualified person, and want to look into an open switchgear section while it is live. What applies under NFPA 70E?",
+  "opts": [
+   "You may cross the limited approach boundary only if advised and escorted, never the restricted one",
+   "You may cross both boundaries as long as you wear arc-rated clothing and a face shield",
+   "You may cross the limited approach boundary on your own, once the energized work permit is signed",
+   "You may cross either boundary if a supervisor of any trade is standing close by"
+  ],
+  "a": 0,
+  "ex": "An unqualified person may cross the limited approach boundary only when advised and escorted, and never the restricted approach boundary. Arc-rated clothing or a signed permit does not make an unqualified person qualified.",
+  "ref": "NFPA 70E",
+  "confirmInEdition": true,
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: NFPA 70E (2027 edition)"
+ },
+ {
+  "id": "1.7-44",
+  "task": "1.7",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select what an arc flash label on equipment carries under NFPA 70E.",
+  "opts": [
+   "Nominal voltage",
+   "Arc flash boundary",
+   "Either the incident energy with its working distance, or the PPE category",
+   "Both the incident energy and the PPE category, so each checks the other",
+   "The date of the equipment's last maintenance"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "The label carries the nominal voltage, the arc flash boundary, and either the incident energy with its working distance or the PPE category, not both. A maintenance date is not on it, and the owner is responsible for the label.",
+  "ref": "NFPA 70E-2027 §130.5(H)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: NFPA 70E (2027 edition)"
+ },
+ {
+  "id": "1.7-45",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "q": "An electrician wants to replace a fire alarm power supply with the panel live, arguing that shutting it down would deactivate an emergency alarm system, which OSHA names as an added hazard. What is your view?",
+  "opts": [
+   "Agree: losing the alarm is the added hazard the rule names, so the live work is justified",
+   "De-energize it under an impairment with a fire watch; losing the alarm rarely justifies live work",
+   "Agree, as long as the supervising station is told to expect trouble signals during the work",
+   "Agree, as long as an energized work permit is written, since the permit makes the work acceptable"
+  ],
+  "a": 1,
+  "ex": "A fire alarm panel can nearly always be de-energized under an impairment with a fire watch, so losing the alarm rarely justifies energized work on it. The OSHA example covers cases where de-energizing truly adds a hazard, and a permit records the justification for live work; it does not supply one.",
+  "ref": "29 CFR §1910.333(a)(1)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Judgment calls"
+ },
+ {
+  "id": "1.7-46",
+  "task": "1.7",
+  "kind": "know",
+  "type": "num",
+  "q": "Under NFPA 70E, from what nominal voltage up must an electrically safe work condition be set up before work inside the limited approach boundary, in volts?",
+  "a": 50,
+  "unit": "V",
+  "tol": 0,
+  "ex": "An electrically safe work condition is required at 50 V or more before work inside the limited approach boundary, or before any interaction that raises the likelihood of an arc flash. The exceptions include infeasibility, a greater hazard, and normal operation of sound, closed equipment.",
+  "ref": "NFPA 70E-2027 §110.2(B)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: NFPA 70E (2027 edition)"
+ },
+ {
+  "id": "1.7-47",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "q": "During functional testing, an electrician needs to take voltage readings inside a live control panel. Under NFPA 70E, does this task need an energized electrical work permit?",
+  "opts": [
+   "Yes: every task inside the limited approach boundary of live parts needs a signed permit first",
+   "No: testing, troubleshooting and voltage measuring are among the tasks that need no permit",
+   "No, but only where the arc flash label on the panel shows PPE category 1 or a lower hazard",
+   "Yes, unless the owner's site program waives permits for work done during commissioning"
+  ],
+  "a": 1,
+  "ex": "Testing, troubleshooting and voltage measuring are on NFPA 70E's list of tasks that need no energized work permit, as are thermography and visual inspection outside the restricted approach boundary. Replacing a part in the live panel would be energized work, which needs one.",
+  "ref": "NFPA 70E-2027 §130.3(C)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: NFPA 70E (2027 edition)"
+ },
+ {
+  "id": "1.7-48",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "q": "For fixed live parts at a nominal voltage between 151 and 750 V ac, what are the shock approach boundaries under NFPA 70E?",
+  "opts": [
+   "Limited approach 3 ft 6 in; restricted approach: avoid contact",
+   "Limited approach 1 ft 0 in; restricted approach 3 ft 6 in",
+   "Limited approach 3 ft 6 in; restricted approach 1 ft 0 in",
+   "Limited approach: the arc flash boundary; restricted approach 1 ft 0 in"
+  ],
+  "a": 2,
+  "ex": "In the 151 to 750 V ac band, the limited approach boundary for fixed circuit parts is 3 ft 6 in and the restricted approach boundary is 1 ft 0 in. Avoid contact is the restricted boundary for 50 to 150 V ac, and the arc flash boundary is a separate distance set by incident energy.",
+  "ref": "NFPA 70E-2027 Table 130.4(E)(a)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Shock approach boundaries"
+ },
+ {
+  "id": "1.7-49",
+  "task": "1.7",
+  "kind": "know",
+  "type": "mc",
+  "q": "The energized work permit for a live task on a UPS output panel calls for arc flash PPE. Under NFPA 70E, who else must be there?",
+  "opts": [
+   "One more person trained in emergency response, outside the limited approach or arc flash boundary, whichever is larger",
+   "A second qualified electrician inside the restricted approach boundary, ready to take over the task",
+   "The Cx engineer as witness, at the edge of the arc flash boundary to record each step of the work",
+   "A safety officer from the owner, who signs the permit at the panel before the work begins"
+  ],
+  "a": 0,
+  "ex": "Where the permit calls for shock or arc flash PPE, NFPA 70E adds one more person trained in emergency response, kept outside the limited approach boundary or the arc flash boundary, whichever is larger. Someone inside the boundary is exposed too, so they cannot be the rescuer.",
+  "ref": "NFPA 70E-2027 §130.2(A)(2)",
+  "source": "Lockout/tagout and NFPA 70E electrical safety › Key facts: NFPA 70E (2027 edition)"
+ },
+ {
   "id": "1.1-33",
   "task": "1.1",
   "kind": "know",
@@ -4704,6 +5038,300 @@
   "from": [
    "X5-def-01"
   ]
+ },
+ {
+  "id": "1.2-16",
+  "task": "1.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.2-c03",
+   "step": 1
+  },
+  "lead": "A pre-action submittal substitutes a different releasing solenoid for the one specified. Its product data shows a listing from a laboratory other than FM Approvals, and the specification calls for FM Approved equipment. The contractor wants to order it.",
+  "q": "Does that listing satisfy the specification?",
+  "opts": [
+   "Yes: the AHJ and the insurer treat any recognized laboratory's listing as equal to FM Approved",
+   "No: FM Approved is FM Approvals' own certification; check the Approval Guide for this model",
+   "Yes, as long as the listing covers the solenoid's coil voltage and the pre-action service it is used in",
+   "No, but only because the AHJ has not yet accepted the laboratory that issued this listing"
+  ],
+  "a": 1,
+  "ex": "FM Approved is a certification by FM Approvals; where the specification or the insurer calls for it, a listing by another laboratory does not satisfy it. A listing that covers the right coil voltage and service is still not the certification the specification asked for.",
+  "ref": null,
+  "source": "Design review and submittal review › Submittal review"
+ },
+ {
+  "id": "1.2-17",
+  "task": "1.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.2-c03",
+   "step": 2
+  },
+  "q": "The contractor resubmits a solenoid that is FM Approved for this arrangement. Which document shows it may be used with the existing releasing panel?",
+  "opts": [
+   "The solenoid maker's catalog page showing its coil rating and its listing marks",
+   "The installer's wiring diagram showing the conductors to the solenoid and their sizes",
+   "The releasing panel's list, showing this solenoid is listed for use with that panel",
+   "A letter from the contractor stating the solenoid works with the existing panel unchanged"
+  ],
+  "a": 2,
+  "ex": "Releasing devices must be listed for use with the control unit that drives them, so the proof is the releasing panel's list. A catalog page or a contractor's letter says what the part is or what someone believes, not that the pair is listed together.",
+  "ref": "NFPA 72",
+  "confirmInEdition": true,
+  "source": "Design review and submittal review › Submittal review"
+ },
+ {
+  "id": "1.2-18",
+  "task": "1.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.2-c03",
+   "step": 3
+  },
+  "q": "The new solenoid passes your checks. Where does the substitution go next?",
+  "opts": [
+   "Straight to purchasing, since the commissioning reviewer's comment serves as the approval for ordering it",
+   "To the AHJ alone, since the engineer of record's role ends once the design is issued for construction",
+   "Into the record drawings at closeout, where changes like this are captured after the work is installed",
+   "Through the substitution procedure and engineer of record, and to the AHJ if permit documents change"
+  ],
+  "a": 3,
+  "ex": "Substitutions go through the contract's substitution procedure and the engineer of record, and are resubmitted to the AHJ if the permit documents change. The commissioning reviewer produces a comment log, never an approval, so ordering on the strength of a Cx comment is the mistake.",
+  "ref": null,
+  "source": "Design review and submittal review › Submittal review"
+ },
+ {
+  "id": "1.2-19",
+  "task": "1.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "On the plans, the only inspector's test connection for a data hall pre-action system discharges onto the hall floor. What is the reviewer's concern?",
+  "opts": [
+   "It sits at the far end of the system instead of beside the riser and its gauges",
+   "A full-flow test would flood the hall, so the test will never actually be done",
+   "Pre-action systems need no inspector's test connection, so it only adds a leak point",
+   "Water could reach the racks, so the connection should be capped and left unused"
+  ],
+  "a": 1,
+  "ex": "A design needs drains that can take full flow somewhere safe; an outlet that would flood the hall means the full-flow test never happens. The far end is the right place for the connection on dry and pre-action systems, and capping it off simply makes the system untestable.",
+  "ref": null,
+  "source": "Design review and submittal review › What goes wrong"
+ },
+ {
+  "id": "1.2-20",
+  "task": "1.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "A sprinkler submittal's hydraulic calculations meet the demand with little to spare, using a flow test several years old. What do you check?",
+  "opts": [
+   "The margin the OPR and the insurer require, and whether the flow test is still current",
+   "Nothing more: the sprinkler standard sets a safety margin, and the calculations meet it",
+   "Only that the friction loss coefficients suit each pipe material and system type",
+   "Only whether the AHJ will accept the flow test, since the AHJ alone sets any margin"
+  ],
+  "a": 0,
+  "ex": "The sprinkler standard sets no hydraulic margin, so the margin to check is the one the OPR and the insurer set, and an old flow test can quietly erase it. Reading \"meets the demand\" as \"has the margin\" is the trap.",
+  "ref": null,
+  "source": "Design review and submittal review › What an FLS design review checks"
+ },
+ {
+  "id": "1.2-21",
+  "task": "1.2",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which review actions let the contractor proceed with the affected items?",
+  "opts": [
+   "No exceptions taken",
+   "Make corrections noted",
+   "Revise and resubmit",
+   "Rejected",
+   "For information only"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "ex": "No exceptions taken and make corrections noted both let the work go ahead, the second with the corrections made. Revise and resubmit and rejected hold the affected items, and for information only is recorded but not reviewed, so it is never an approval.",
+  "ref": null,
+  "source": "Design review and submittal review › Review actions in common use"
+ },
+ {
+  "id": "1.2-22",
+  "task": "1.2",
+  "kind": "know",
+  "type": "order",
+  "q": "Put these fire and life safety design review tasks in the order they fall as the design develops.",
+  "steps": [
+   "Review the BOD's FLS narrative, code analysis and adopted editions against the OPR, and confirm who the insurer is",
+   "Review the layouts, risers, the first matrix and the testability items, and confirm the insurer's plan review has started",
+   "Review the full set, including calculations and the Cx sections of Divisions 01, 21 and 28, and back-check earlier comments",
+   "Do a final back-check and send unresolved comments to the owner for a decision"
+  ],
+  "ex": "Schematic design sets the FLS narrative and code basis, design development brings the layouts and the first matrix, the construction documents (typically 90% and 100%) get the full review with calculations, and the final back-check comes before issue for construction. Unresolved comments go to the owner at the end rather than being left for the designer to settle.",
+  "ref": null,
+  "source": "Design review and submittal review › Sequence"
+ },
+ {
+  "id": "1.2-23",
+  "task": "1.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The AHJ approved a contractor's fire protection shop drawings, and the Cx engineer now finds a missing requirement on them. The contractor says approval means it is no longer their problem. What does the fire code say?",
+  "opts": [
+   "Approval transfers responsibility for code compliance to the fire code official",
+   "Approval clears the drawings except for any items the official later calls out in writing",
+   "The applicant must still comply with the code; the approval does not relieve them of it",
+   "Approval moves responsibility to the engineer of record once the permit issues"
+  ],
+  "a": 2,
+  "ex": "The fire code says the official's approval does not relieve the applicant of compliance, and the applicant answers for complete, compliant shop drawings. The AHJ's review does not take that responsibility over, so the missing requirement is still the contractor's to fix.",
+  "ref": "IFC-2024 §106.2.4",
+  "cite": {
+   "book": "ifc",
+   "ch": "1",
+   "sec": "106.2.4"
+  },
+  "source": "Design review and submittal review › Key facts"
+ },
+ {
+  "id": "1.2-24",
+  "task": "1.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Per the fire alarm code itself, when are fire alarm shop drawings required?",
+  "opts": [
+   "On every fire alarm system, whatever the project specifications say or leave out",
+   "Only on systems above a device count the AHJ sets in the permit conditions",
+   "Only after the system is installed, as part of the completion and record drawing package",
+   "Only where another law, code, standard, or the project specifications require them"
+  ],
+  "a": 3,
+  "ex": "The fire alarm code makes shop drawings a requirement only where another law, code or standard, or the project specifications, call for them. That is why the specification must ask for them; the code alone will not.",
+  "ref": "NFPA 72-2025 §7.4",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "7",
+   "sec": "7.4"
+  },
+  "source": "Design review and submittal review › Key facts"
+ },
+ {
+  "id": "1.2-25",
+  "task": "1.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A notification circuit submittal arrives with device counts and battery calculations but nothing on the voltage at the far appliance. Is the fire alarm code satisfied?",
+  "opts": [
+   "Yes, battery calculations cover the circuit's power needs at the far end",
+   "No, voltage drop calculations are required for these circuits, dc and ac",
+   "Yes, voltage drop is checked only at the final acceptance test on site",
+   "No, but only for circuits that run through more than one building or area"
+  ],
+  "a": 1,
+  "ex": "The fire alarm code requires voltage drop calculations for notification appliance circuits, both dc and ac. Battery calculations size the secondary supply; they say nothing about whether the farthest appliance still gets enough voltage.",
+  "ref": "NFPA 72-2025 §18.3.7",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "18",
+   "sec": "18.3.7"
+  },
+  "source": "Design review and submittal review › Key facts"
+ },
+ {
+  "id": "1.2-26",
+  "task": "1.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Fire protection shop drawings are a deferred submittal on a data center project. How do they reach the building official?",
+  "opts": [
+   "Through the design professional in responsible charge, who submits them to the official",
+   "The contractor sends them straight to the building official once they are complete",
+   "Through the insurer, which forwards its accepted set on to the building official afterwards",
+   "Through the commissioning reviewer, who stamps them before the official sees them"
+  ],
+  "a": 0,
+  "ex": "Deferred submittals go through the design professional in responsible charge to the building official, and the items are not installed until approved. The commissioning reviewer never approves anything, and the insurer's plan review is a separate review against its own data sheets.",
+  "ref": "IBC",
+  "cite": {
+   "book": "ibc",
+   "ch": "1",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Design review and submittal review › Key facts"
+ },
+ {
+  "id": "1.2-27",
+  "task": "1.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A detector submittal's cover sheet says \"listed, therefore approved.\" In the fire code's terms, who makes equipment approved?",
+  "opts": [
+   "The laboratory that listed it, because it evaluated the product against the standard",
+   "The manufacturer, whose label on the product shows that it meets the standard",
+   "The AHJ, because approved means acceptable to the authority having jurisdiction",
+   "The engineer of record, whose no-exceptions-taken stamp approves the product"
+  ],
+  "a": 2,
+  "ex": "Approved means acceptable to the AHJ. A listing shows a laboratory evaluated the product, and a label carries that organization's mark, but neither makes it approved; the engineer's stamp is a contract action, not the AHJ's approval.",
+  "ref": "IFC",
+  "cite": {
+   "book": "ifc",
+   "ch": "2",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Design review and submittal review › Key facts"
+ },
+ {
+  "id": "1.2-28",
+  "task": "1.2",
+  "kind": "know",
+  "type": "multi",
+  "q": "You are reviewing the construction documents for a new data hall. Select the findings that belong in the comment log.",
+  "opts": [
+   "The pre-action valves and their gauges can be reached only by a lift over live racks",
+   "The inspector's test connection is at the far end of the pre-action system, not at the riser",
+   "The fire alarm matrix and the air handler sequences shut down different units on alarm",
+   "Smoke detector spacing is reduced below the listed spacing for the hall's air change rate",
+   "The releasing panels show no disconnect switch and no way to prove a solenoid without a discharge",
+   "The specified smoke detector is listed for a lower air velocity than the hall is designed for"
+  ],
+  "a": [
+   0,
+   2,
+   4,
+   5
+  ],
+  "ex": "Valves reached only over live racks fail maintainability, a matrix that disagrees with the air handler sequences fails coordination, releasing panels with no disconnect fail testability, and a detector used beyond its listed air velocity is outside its listing. A far-end test connection and spacing reduced for the air change rate are what the design should show, so logging them as faults is the mistake.",
+  "ref": null,
+  "source": "Design review and submittal review › What an FLS design review checks"
+ },
+ {
+  "id": "1.2-29",
+  "task": "1.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The sprinkler contractor wants to start running pipe in the data hall while the fire protection shop drawings are still with the fire code official. What does the fire code say?",
+  "opts": [
+   "Work may start at the contractor's own risk, if the drawings match the design",
+   "Work may start once the engineer of record stamps them no exceptions taken",
+   "Work may start once the commissioning reviewer has closed every comment on them",
+   "Work waits until the fire code official has approved the shop drawings"
+  ],
+  "a": 3,
+  "ex": "Fire protection shop drawings are approved before installation starts. The engineer's stamp is a contract action, not the AHJ's approval, and the commissioning reviewer never approves anything, so neither lets the pipe go in.",
+  "ref": "IFC-2024 §106.2.2",
+  "cite": {
+   "book": "ifc",
+   "ch": "1",
+   "sec": "106.2.2"
+  },
+  "source": "Design review and submittal review › Key facts"
  },
  {
   "id": "1.3-17",

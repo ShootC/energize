@@ -1,5 +1,23 @@
 [
  {
+  "id": "ibc-ch-1",
+  "book": "ibc",
+  "ch": "1",
+  "sec": null,
+  "path": [
+   "Chapter 1 Scope and Administration"
+  ],
+  "topic": "Deferred submittals",
+  "value": "Items the design professional lists as deferred go through that professional to the building official, and are not installed until approved",
+  "find": "Chapter 1, administration: the construction documents section, deferred submittals",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "IBC-2024 Ch. 1",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
   "id": "ibc-110.3.8",
   "book": "ibc",
   "ch": "1",

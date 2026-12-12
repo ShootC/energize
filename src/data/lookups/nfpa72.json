@@ -1,5 +1,23 @@
 [
  {
+  "id": "nfpa72-ch-3",
+  "book": "nfpa72",
+  "ch": "3",
+  "sec": null,
+  "path": [
+   "Chapter 3"
+  ],
+  "topic": "Definitions of approved, listed and labeled",
+  "value": "Approved: acceptable to the AHJ. Listed: in a list from an organization that evaluates products and inspects production. Labeled: carries that organization's mark",
+  "find": "Chapter 3, definitions: look up each term",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 3",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
   "id": "nfpa72-ch-7",
   "book": "nfpa72",
   "ch": "7",
@@ -16,6 +34,82 @@
   "tasks": [
    "1.4",
    "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-7.2",
+  "book": "nfpa72",
+  "ch": "7",
+  "sec": "7.2",
+  "path": [
+   "Chapter 7 Documentation",
+   "7.2"
+  ],
+  "topic": "Minimum fire alarm documentation",
+  "value": "A minimum set applies where the AHJ requires documentation",
+  "find": "Chapter 7, documentation: the minimum documentation section",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §7.2",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "nfpa72-7.3",
+  "book": "nfpa72",
+  "ch": "7",
+  "sec": "7.3",
+  "path": [
+   "Chapter 7 Documentation",
+   "7.3"
+  ],
+  "topic": "When fire alarm design documents are required",
+  "value": "Only where another law, code or standard, or the project specifications, require them",
+  "find": "Chapter 7, documentation: design (layout) documentation",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §7.3",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "nfpa72-7.4",
+  "book": "nfpa72",
+  "ch": "7",
+  "sec": "7.4",
+  "path": [
+   "Chapter 7 Documentation",
+   "7.4"
+  ],
+  "topic": "When fire alarm shop drawings are required",
+  "value": "Only where another law, code or standard, or the project specifications, require them",
+  "find": "Chapter 7, documentation: shop drawings (installation documentation)",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §7.4",
+  "tasks": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "nfpa72-7.5",
+  "book": "nfpa72",
+  "ch": "7",
+  "sec": "7.5",
+  "path": [
+   "Chapter 7 Documentation",
+   "7.5"
+  ],
+  "topic": "When fire alarm completion documents are required",
+  "value": "Only where another law, code or standard, or the project specifications, require them",
+  "find": "Chapter 7, documentation: completion documentation",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §7.5",
+  "tasks": [
+   "1.2"
   ]
  },
  {
@@ -73,6 +167,7 @@
   "status": "flag",
   "evidence": "NFPA 72-2025 Ch. 10",
   "tasks": [
+   "1.2",
    "1.7",
    "2.1",
    "2.3",
@@ -898,6 +993,7 @@
   "status": "confirmed",
   "evidence": "NFPA 72-2025 §18.3.7",
   "tasks": [
+   "1.2",
    "2.3"
   ]
  },

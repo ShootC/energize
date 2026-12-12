@@ -1,0 +1,682 @@
+[
+ {
+  "id": "fmclass-1020-1.9",
+  "book": "fmclass",
+  "ch": "1020",
+  "sec": "1.9",
+  "path": [
+   "Class 1020 Automatic Water Control Valves for Dry Pipe, Deluge and Preaction Sprinkler Systems",
+   "1.9"
+  ],
+  "topic": "Differential ratio of a differential-type dry-pipe valve",
+  "value": "Typically 5.0 to 6.5: psi of water held back per psi of air",
+  "find": "Class 1020 (water control valves): the introduction, terms and definitions",
+  "edition": "2025-12",
+  "status": "confirmed",
+  "evidence": "FM Class 1020 (Dec 2025) §1.9",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "fmclass-1042-3.2.3",
+  "book": "fmclass",
+  "ch": "1042",
+  "sec": "3.2.3",
+  "path": [
+   "Class 1042 Vane-Type Waterflow Alarm Indicators",
+   "3.2",
+   "3.2.3"
+  ],
+  "topic": "Retard on a vane-type waterflow switch",
+  "value": "Adjustable from instant up to 120 s at most",
+  "find": "Class 1042 (vane-type waterflow indicators): general requirements, physical features",
+  "edition": "2024-05",
+  "status": "confirmed",
+  "evidence": "FM Class 1042 (May 2024) §3.2.3",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "fmclass-1042-4.5",
+  "book": "fmclass",
+  "ch": "1042",
+  "sec": "4.5",
+  "path": [
+   "Class 1042 Vane-Type Waterflow Alarm Indicators",
+   "4.5"
+  ],
+  "topic": "Flow a vane-type waterflow switch must detect",
+  "value": "Operates at a flow between 4 and 20 gpm",
+  "find": "Class 1042: performance requirements, sensitivity",
+  "edition": "2024-05",
+  "status": "confirmed",
+  "evidence": "FM Class 1042 (May 2024) §4.5",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "fmclass-1046-4.1",
+  "book": "fmclass",
+  "ch": "1046",
+  "sec": "4.1",
+  "path": [
+   "Class 1046 Flow Test Equipment for Fire Protection Systems",
+   "4.1"
+  ],
+  "topic": "Accuracy of approved flow test equipment",
+  "value": "Within ±2% of full scale",
+  "find": "Class 1046 (flow test equipment): performance requirements, operation and accuracy",
+  "edition": "2024-11",
+  "status": "confirmed",
+  "evidence": "FM Class 1046 (Nov 2024) §4.1",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "fmclass-1311-2.1.2",
+  "book": "fmclass",
+  "ch": "1311",
+  "sec": "2.1.2",
+  "path": [
+   "Class 1311 Centrifugal Fire Pumps, Split-Case Type (Axial or Radial)",
+   "2.1",
+   "2.1.2"
+  ],
+  "topic": "Lowest rated pressure for an approved split-case fire pump",
+  "value": "40 psi",
+  "find": "Class 1311 (split-case fire pumps): general information, product information",
+  "edition": "2023-08",
+  "status": "confirmed",
+  "evidence": "FM Class 1311 (Aug 2023) §2.1.2",
+  "tasks": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "fmclass-1311-3.2.11",
+  "book": "fmclass",
+  "ch": "1311",
+  "sec": "3.2.11",
+  "path": [
+   "Class 1311 Centrifugal Fire Pumps, Split-Case Type (Axial or Radial)",
+   "3.2",
+   "3.2.11"
+  ],
+  "topic": "Circulation relief valve size on a split-case fire pump",
+  "value": "3/4 in. up to 2,500 gpm, 1 in. for 3,000 to 5,000 gpm, piped to drain; not needed where the engine is cooled from pump discharge",
+  "find": "Class 1311: general requirements, physical or structural features",
+  "edition": "2023-08",
+  "status": "confirmed",
+  "evidence": "FM Class 1311 (Aug 2023) §3.2.11",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "fmclass-1311-4.2.1",
+  "book": "fmclass",
+  "ch": "1311",
+  "sec": "4.2.1",
+  "path": [
+   "Class 1311 Centrifugal Fire Pumps, Split-Case Type (Axial or Radial)",
+   "4.2",
+   "4.2.1"
+  ],
+  "topic": "Pump curve limits proven at approval",
+  "value": "100% flow at 100% pressure; at least 65% pressure at 150% flow; never over 140% of rated pressure; shutoff head at least 99% of the maximum",
+  "find": "Class 1311: performance requirements, pump performance and testing",
+  "edition": "2023-08",
+  "status": "confirmed",
+  "evidence": "FM Class 1311 (Aug 2023) §4.2.1",
+  "tasks": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "fmclass-1330-3.5.1.1",
+  "book": "fmclass",
+  "ch": "1330",
+  "sec": "3.5.1.1",
+  "path": [
+   "Class 1330 Fire Pump Monitoring and Automated Testing",
+   "3.5",
+   "3.5.1.1"
+  ],
+  "topic": "Conditions that block an automated fire pump test",
+  "value": "Room flooding, room below 39°F or above 120°F, guard off, controller trouble, or the pump already running",
+  "find": "Class 1330 (pump monitoring and automated testing): general requirements, automated testing features",
+  "edition": "2024-02",
+  "status": "confirmed",
+  "evidence": "FM Class 1330 (Feb 2024) §3.5.1.1",
+  "tasks": [
+   "5.2",
+   "5.4"
+  ]
+ },
+ {
+  "id": "fmclass-1330-3.5.1.3",
+  "book": "fmclass",
+  "ch": "1330",
+  "sec": "3.5.1.3",
+  "path": [
+   "Class 1330 Fire Pump Monitoring and Automated Testing",
+   "3.5",
+   "3.5.1.3"
+  ],
+  "topic": "How an automated churn test starts and how long it runs",
+  "value": "Started by a pressure drop; runs at least 10 min (electric) or 30 min (diesel)",
+  "find": "Class 1330: general requirements, automated testing features",
+  "edition": "2024-02",
+  "status": "confirmed",
+  "evidence": "FM Class 1330 (Feb 2024) §3.5.1.3",
+  "tasks": [
+   "5.2",
+   "5.4"
+  ]
+ },
+ {
+  "id": "fmclass-1333-3.3.2",
+  "book": "fmclass",
+  "ch": "1333",
+  "sec": "3.3.2",
+  "path": [
+   "Class 1333 Diesel Engine Fire Pump Drivers",
+   "3.3",
+   "3.3.2"
+  ],
+  "topic": "Power reserve in an approved diesel driver rating",
+  "value": "10% over the power the pump needs",
+  "find": "Class 1333 (diesel drivers): general requirements, physical or structural features",
+  "edition": "2022-04",
+  "status": "confirmed",
+  "evidence": "FM Class 1333 (Apr 2022) §3.3.2",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "fmclass-1333-3.4.2",
+  "book": "fmclass",
+  "ch": "1333",
+  "sec": "3.4.2",
+  "path": [
+   "Class 1333 Diesel Engine Fire Pump Drivers",
+   "3.4",
+   "3.4.2"
+  ],
+  "topic": "Diesel governor speed regulation",
+  "value": "Holds speed within 10% between shutoff and maximum load",
+  "find": "Class 1333: general requirements, instrumentation and controls",
+  "edition": "2022-04",
+  "status": "confirmed",
+  "evidence": "FM Class 1333 (Apr 2022) §3.4.2",
+  "tasks": [
+   "5.1",
+   "5.3"
+  ]
+ },
+ {
+  "id": "fmclass-1333-3.4.3",
+  "book": "fmclass",
+  "ch": "1333",
+  "sec": "3.4.3",
+  "path": [
+   "Class 1333 Diesel Engine Fire Pump Drivers",
+   "3.4",
+   "3.4.3"
+  ],
+  "topic": "Overspeed shutdown on an approved diesel driver",
+  "value": "Shuts down at 110% to 120% of rated speed, manual reset; may be alarm-only where local codes require the engine to keep running",
+  "find": "Class 1333: general requirements, instrumentation and controls",
+  "edition": "2022-04",
+  "status": "confirmed",
+  "evidence": "FM Class 1333 (Apr 2022) §3.4.3",
+  "tasks": [
+   "5.2",
+   "5.3"
+  ]
+ },
+ {
+  "id": "fmclass-1333-3.5.1",
+  "book": "fmclass",
+  "ch": "1333",
+  "sec": "3.5.1",
+  "path": [
+   "Class 1333 Diesel Engine Fire Pump Drivers",
+   "3.5",
+   "3.5.1"
+  ],
+  "topic": "Cranking capacity proven at approval",
+  "value": "12 cycles of 15 s crank and 15 s rest (6 min) at 40°F",
+  "find": "Class 1333: general requirements, starting system",
+  "edition": "2022-04",
+  "status": "confirmed",
+  "evidence": "FM Class 1333 (Apr 2022) §3.5.1",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "fmclass-1333-3.5.2",
+  "book": "fmclass",
+  "ch": "1333",
+  "sec": "3.5.2",
+  "path": [
+   "Class 1333 Diesel Engine Fire Pump Drivers",
+   "3.5",
+   "3.5.2"
+  ],
+  "topic": "Starting batteries on an approved diesel driver",
+  "value": "Two identical units, each able to give 6 of the 12 cranking cycles on its own",
+  "find": "Class 1333: general requirements, starting system",
+  "edition": "2022-04",
+  "status": "confirmed",
+  "evidence": "FM Class 1333 (Apr 2022) §3.5.2",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "fmclass-1333-3.7.1",
+  "book": "fmclass",
+  "ch": "1333",
+  "sec": "3.7.1",
+  "path": [
+   "Class 1333 Diesel Engine Fire Pump Drivers",
+   "3.7",
+   "3.7.1"
+  ],
+  "topic": "Jacket water heater setting",
+  "value": "Keeps engine coolant at 120°F",
+  "find": "Class 1333: general requirements, cooling system",
+  "edition": "2022-04",
+  "status": "confirmed",
+  "evidence": "FM Class 1333 (Apr 2022) §3.7.1",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "fmclass-3010-4.3",
+  "book": "fmclass",
+  "ch": "3010",
+  "sec": "4.3",
+  "path": [
+   "Class 3010 Fire Alarm Signaling Systems",
+   "4.3"
+  ],
+  "topic": "Circuit and pathway performance on an approved panel",
+  "value": "Verified against the class performance the fire alarm code defines",
+  "find": "Class 3010 (fire alarm signaling): performance requirements, circuits and pathways",
+  "edition": "2021-09",
+  "status": "confirmed",
+  "evidence": "FM Class 3010 (Sep 2021) §4.3",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "fmclass-3010-4.13",
+  "book": "fmclass",
+  "ch": "3010",
+  "sec": "4.13",
+  "path": [
+   "Class 3010 Fire Alarm Signaling Systems",
+   "4.13"
+  ],
+  "topic": "Battery discharge test on an approved panel",
+  "value": "24 h standby, then 5 min alarm (15 min for voice), then full recharge within 48 h",
+  "find": "Class 3010: performance requirements, battery charge and discharge",
+  "edition": "2021-09",
+  "status": "confirmed",
+  "evidence": "FM Class 3010 (Sep 2021) §4.13",
+  "tasks": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "fmclass-3010-4.32",
+  "book": "fmclass",
+  "ch": "3010",
+  "sec": "4.32",
+  "path": [
+   "Class 3010 Fire Alarm Signaling Systems",
+   "4.32"
+  ],
+  "topic": "Releasing circuits on an approved panel",
+  "value": "Supervised for opens, grounds and device presence; 20.4 V to 26.4 V dc at the device; Class A initiating circuits and 90 h standby for pre-action and deluge",
+  "find": "Class 3010: performance requirements, releasing circuits",
+  "edition": "2021-09",
+  "status": "confirmed",
+  "evidence": "FM Class 3010 (Sep 2021) §4.32",
+  "tasks": [
+   "2.4",
+   "2.6"
+  ]
+ },
+ {
+  "id": "fmclass-3010-4.33",
+  "book": "fmclass",
+  "ch": "3010",
+  "sec": "4.33",
+  "path": [
+   "Class 3010 Fire Alarm Signaling Systems",
+   "4.33"
+  ],
+  "topic": "Cross-zoning conditions",
+  "value": "First detector gives a normal alarm; no alarm verification; at least 2 detectors in each protected space",
+  "find": "Class 3010: performance requirements, cross zoning",
+  "edition": "2021-09",
+  "status": "confirmed",
+  "evidence": "FM Class 3010 (Sep 2021) §4.33",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "fmclass-3010-4.34",
+  "book": "fmclass",
+  "ch": "3010",
+  "sec": "4.34",
+  "path": [
+   "Class 3010 Fire Alarm Signaling Systems",
+   "4.34"
+  ],
+  "topic": "Alarm verification limits",
+  "value": "Delay no more than 60 s; a second device overrides it",
+  "find": "Class 3010: performance requirements, confirmation and alarm verification",
+  "edition": "2021-09",
+  "status": "confirmed",
+  "evidence": "FM Class 3010 (Sep 2021) §4.34",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "fmclass-3230-4.2",
+  "book": "fmclass",
+  "ch": "3230",
+  "sec": "4.2",
+  "path": [
+   "Class 3230 Smoke Actuated Detectors for Automatic Alarm Signaling",
+   "4.2"
+  ],
+  "topic": "Product standard behind an open-area smoke detector approval",
+  "value": "Must comply with UL 268",
+  "find": "Class 3230 (smoke detectors): performance requirements, open-area detectors",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 3230 (Jan 2023) §4.2",
+  "tasks": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "fmclass-3230-4.4.1",
+  "book": "fmclass",
+  "ch": "3230",
+  "sec": "4.4.1",
+  "path": [
+   "Class 3230 Smoke Actuated Detectors for Automatic Alarm Signaling",
+   "4.4",
+   "4.4.1"
+  ],
+  "topic": "Airflow supervision on an aspirating detector",
+  "value": "A 20% change gives a trouble within 200 s: a fall is an obstruction, a rise is a break",
+  "find": "Class 3230: performance requirements, aspirating detectors, airflow",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 3230 (Jan 2023) §4.4.1",
+  "tasks": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "fmclass-3230-4.4.2",
+  "book": "fmclass",
+  "ch": "3230",
+  "sec": "4.4.2",
+  "path": [
+   "Class 3230 Smoke Actuated Detectors for Automatic Alarm Signaling",
+   "4.4",
+   "4.4.2"
+  ],
+  "topic": "Aspirating detector transport time limit",
+  "value": "Smoke at the port with the longest transport time detected in 120 s or less",
+  "find": "Class 3230: performance requirements, aspirating detectors, transport time",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 3230 (Jan 2023) §4.4.2",
+  "tasks": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "fmclass-3230-4.4.3",
+  "book": "fmclass",
+  "ch": "3230",
+  "sec": "4.4.3",
+  "path": [
+   "Class 3230 Smoke Actuated Detectors for Automatic Alarm Signaling",
+   "4.4",
+   "4.4.3"
+  ],
+  "topic": "Sensitivity of one aspirating port used as a spot detector",
+  "value": "Alarms between 0.5%/ft and 4%/ft obscuration at the port",
+  "find": "Class 3230: performance requirements, aspirating detectors",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 3230 (Jan 2023) §4.4.3",
+  "tasks": [
+   "2.2",
+   "6.4"
+  ]
+ },
+ {
+  "id": "fmclass-5560-1.2.3",
+  "book": "fmclass",
+  "ch": "5560",
+  "sec": "1.2.3",
+  "path": [
+   "Class 5560 Water Mist Systems",
+   "1.2",
+   "1.2.3"
+  ],
+  "topic": "What a water mist approval covers",
+  "value": "Only the applications it was fire tested for, installed within that listing",
+  "find": "Class 5560 (water mist): the introduction, scope",
+  "edition": "2021-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5560 (Jan 2021) §1.2.3",
+  "tasks": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "fmclass-5560-1.2.3.13",
+  "book": "fmclass",
+  "ch": "5560",
+  "sec": "1.2.3.13",
+  "path": [
+   "Class 5560 Water Mist Systems",
+   "1.2",
+   "1.2.3.13"
+  ],
+  "topic": "Water mist listing for data processing rooms",
+  "value": "Single-interlock pre-action, 30 s delivery delay at most, 60 min supply; airflow up to 3.3 ft/s up and 4 ft/s across; cables with propagation index 26 or less",
+  "find": "Class 5560: the introduction, scope, the list of tested applications",
+  "edition": "2021-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5560 (Jan 2021) §1.2.3.13",
+  "tasks": [
+   "4.1",
+   "4.4",
+   "6.3"
+  ]
+ },
+ {
+  "id": "fmclass-5560-1.9",
+  "book": "fmclass",
+  "ch": "5560",
+  "sec": "1.9",
+  "path": [
+   "Class 5560 Water Mist Systems",
+   "1.9"
+  ],
+  "topic": "Droplet size that defines water mist",
+  "value": "99% of the spray volume in drops under 1,000 microns at minimum design pressure",
+  "find": "Class 5560: the introduction, terms and definitions",
+  "edition": "2021-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5560 (Jan 2021) §1.9",
+  "tasks": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "fmclass-5580-1.2.4.3",
+  "book": "fmclass",
+  "ch": "5580",
+  "sec": "1.2.4.3",
+  "path": [
+   "Class 5580 Hybrid (Water and Inert Gas) Fire Extinguishing Systems",
+   "1.2",
+   "1.2.4.3"
+  ],
+  "topic": "Hybrid (water and inert gas) listing for data processing rooms",
+  "value": "Discharge at least 3 min, 10 min protection time, safety factors 1.2 on nitrogen and 1.25 on water",
+  "find": "Class 5580 (hybrid systems): the introduction, scope",
+  "edition": "2023-09",
+  "status": "confirmed",
+  "evidence": "FM Class 5580 (Sep 2023) §1.2.4.3",
+  "tasks": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "fmclass-5600-1.2.1",
+  "book": "fmclass",
+  "ch": "5600",
+  "sec": "1.2.1",
+  "path": [
+   "Class 5600 Clean Agent Extinguishing Systems",
+   "1.2",
+   "1.2.1"
+  ],
+  "topic": "Product categories a clean agent approval covers",
+  "value": "Inert gas systems, liquefied gas systems and the agents themselves, each under its own sub-class",
+  "find": "Class 5600 (clean agent systems): the introduction, scope",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5600 (Jan 2023) §1.2.1",
+  "tasks": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "fmclass-5600-1.9",
+  "book": "fmclass",
+  "ch": "5600",
+  "sec": "1.9",
+  "path": [
+   "Class 5600 Clean Agent Extinguishing Systems",
+   "1.9"
+  ],
+  "topic": "Maximum discharge times for approved clean agent systems",
+  "value": "Halocarbon 10 s; inert gas 120 s for Class A or C hazards, 60 s for Class B",
+  "find": "Class 5600: the introduction, definitions",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5600 (Jan 2023) §1.9",
+  "tasks": [
+   "6.1",
+   "6.5"
+  ]
+ },
+ {
+  "id": "fmclass-5600-3.2.16.3",
+  "book": "fmclass",
+  "ch": "5600",
+  "sec": "3.2.16.3",
+  "path": [
+   "Class 5600 Clean Agent Extinguishing Systems",
+   "3.2",
+   "3.2.16.3"
+  ],
+  "topic": "Lockout valves in an approved clean agent system",
+  "value": "Must allow remote supervision of valve position",
+  "find": "Class 5600: general requirements, physical or structural construction features",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5600 (Jan 2023) §3.2.16.3",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "fmclass-5600-4.6.2",
+  "book": "fmclass",
+  "ch": "5600",
+  "sec": "4.6.2",
+  "path": [
+   "Class 5600 Clean Agent Extinguishing Systems",
+   "4.6",
+   "4.6.2"
+  ],
+  "topic": "Flow calculation accuracy behind a clean agent approval",
+  "value": "Predicted discharge time within 1 s (halocarbon) or 10 s (inert gas) of measured; nozzle pressure within 10%",
+  "find": "Class 5600: performance requirements, verification of the flow calculation method",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5600 (Jan 2023) §4.6.2",
+  "tasks": [
+   "6.2",
+   "6.5"
+  ]
+ },
+ {
+  "id": "fmclass-5600-5.6.2",
+  "book": "fmclass",
+  "ch": "5600",
+  "sec": "5.6.2",
+  "path": [
+   "Class 5600 Clean Agent Extinguishing Systems",
+   "5.6",
+   "5.6.2"
+  ],
+  "topic": "What the approved design manual must include",
+  "value": "Among its contents: enclosure venting requirements and an acceptance test form",
+  "find": "Class 5600: operations requirements, the design, installation, operating and maintenance manual",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5600 (Jan 2023) §5.6.2",
+  "tasks": [
+   "6.2",
+   "6.5"
+  ]
+ },
+ {
+  "id": "fmclass-5600-5.6.3",
+  "book": "fmclass",
+  "ch": "5600",
+  "sec": "5.6.3",
+  "path": [
+   "Class 5600 Clean Agent Extinguishing Systems",
+   "5.6",
+   "5.6.3"
+  ],
+  "topic": "Inert gas pressure calculation for enclosure venting",
+  "value": "Uses a discharge time 10 s shorter than design, at maximum fill and maximum temperature",
+  "find": "Class 5600: operations requirements, the manual, enclosure pressure guidance",
+  "edition": "2023-01",
+  "status": "confirmed",
+  "evidence": "FM Class 5600 (Jan 2023) §5.6.3",
+  "tasks": [
+   "6.1"
+  ]
+ }
+]

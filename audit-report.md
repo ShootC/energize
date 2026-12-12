@@ -92,6 +92,8 @@ _none_
 | C8 Impairments, fire watch and system shutdowns | Core | 8 | 2 / 2 / 0 / 3 / 1 / 0 | 3 (6) | what-if 3 · own-it 1 · why-not 1 · drill 1 | 1 | — |
 | C9 Construction-phase fire safety and hot work | Support | 6 | 2 / 1 / 0 / 2 / 1 / 0 | 2 (4) | what-if 2 · why-not 1 · drill 1 | — | — |
 | C10 FM Global: approvals, data sheets, plan review and witness tests | Core | 7 | 0 / 2 / 1 / 3 / 1 / 0 | 3 (6) | what-if 3 · why-not 1 · drill 2 | 1 | — |
+| C11 Design review and submittal review | Core | 0 | 0 / 0 / 0 / 0 / 0 / 0 | 0 (0) | — | — | — |
+| C12 Lockout/tagout and NFPA 70E electrical safety | Core | 0 | 0 / 0 / 0 / 0 / 0 / 0 | 0 (0) | — | — | — |
 | A1 Control units, circuits, pathway classes and survivability | Core | 9 | 4 / 1 / 1 / 2 / 1 / 0 | 2 (4) | why-not 1 · what-if 2 · drill 1 | 5 | — |
 | A2 Smoke and heat detector selection, spacing and placement | Core | 7 | 3 / 1 / 0 / 2 / 1 / 0 | 2 (4) | why-not 2 · what-if 1 · find-out 1 | 5 | — |
 | A3 Notification: audibility, intelligibility and visible signaling | Core | 7 | 3 / 1 / 0 / 2 / 1 / 0 | 2 (4) | why-not 1 · find-out 1 · what-if 1 · drill 1 | 4 | — |
@@ -165,6 +167,10 @@ _none_
 | B6 Refrigerant detection and machinery rooms | Support | 5 | 2 / 0 / 0 / 2 / 1 / 0 | 2 (3) | what-if 1 · own-it 1 · number 1 | — | — |
 | B7 Generator fuel storage and day tanks | Support | 5 | 2 / 0 / 1 / 1 / 1 / 0 | 1 (2) | why-not 1 · what-if 1 | — | — |
 | B8 Lithium-ion protection under FM Global | Support | 4 | 2 / 0 / 0 / 2 / 0 / 0 | 2 (3) | what-if 1 · own-it 1 · find-out 1 | 2 | — |
+| D1 Electrical distribution: switchgear, UPS, redundancy and load banks | Support | 0 | 0 / 0 / 0 / 0 / 0 / 0 | 0 (0) | — | — | — |
+| D2 Cooling: CRAH, CRAC, chillers, economizers and liquid cooling | Support | 0 | 0 / 0 / 0 / 0 / 0 / 0 | 0 (0) | — | — | — |
+| D3 Controls and monitoring: BMS, EPMS, point-to-point checks and trends | Support | 0 | 0 / 0 / 0 / 0 / 0 / 0 | 0 (0) | — | — | — |
+| D4 Electrical and mechanical Cx levels, load-bank and integrated test scripts | Support | 0 | 0 / 0 / 0 / 0 / 0 / 0 | 0 (0) | — | — | — |
 | X1 Managing commissioning projects | Core | 9 | 1 / 1 / 1 / 4 / 2 / 0 | 4 (8) | why-not 4 · what-if 3 · drill 1 | — | — |
 | X2 Commissioning specifications and the commissioning plan | Core | 7 | 1 / 2 / 1 / 2 / 1 / 0 | 2 (4) | why-not 2 · what-if 1 · drill 1 | — | — |
 | X3 Checklists, test procedures and the issues log | Core | 7 | 0 / 2 / 1 / 2 / 2 / 0 | 2 (4) | what-if 2 · why-not 2 | — | — |

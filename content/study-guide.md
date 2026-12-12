@@ -766,6 +766,199 @@ How the insurer takes part in a project:
 - Are the red tag and hot work permit kits on site, and who is trained to use them?
 - Which open insurer recommendations is the owner tracking?
 
+### Design review and submittal review
+
+The engineer of record owns the design and its code compliance, the AHJ reviews it against the code before issuing a permit, and the insurer reviews it against its data sheets. The commissioning reviewer asks different questions: does the design meet the OPR and BOD, can every system be tested, operated and maintained as drawn, and do the systems agree with each other? A comment in a review log costs a line; the same problem found at functional testing costs a change order and a retest. (The general method is in the BCxP guide under *3C. Review project documents including feedback*; this topic is what to look for in fire and life safety.)
+
+**Key facts**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| Fire protection shop drawings | Submitted to show compliance with the code and the construction documents, approved before installation starts, and as complete as the installation standards require | IFC-2024 §106.2.2 |
+| Applicant's responsibility | The applicant makes sure the construction documents carry every fire protection requirement and the shop drawings are complete and compliant | IFC-2024 §106.2.3 |
+| Effect of the official's approval | It does not relieve the applicant of compliance with the code | IFC-2024 §106.2.4 |
+| Changes during construction | Work that departs from the approved documents is resubmitted as amended construction documents | IFC-2024 §106.3 |
+| Approved set | Kept on site while the work is in progress; the official keeps a set at least 180 days after completion | IFC-2024 §106.4 |
+| Deferred submittals | Items the design professional in responsible charge lists as deferred (often the fire protection shop drawings) go through that professional to the building official and are not installed until approved | IBC-2024 Ch. 1 ⚑ |
+| Sprinkler working plans and hydraulic calculations | Content list; submitted for approval before installation | NFPA 13-2025 Ch. 28 ⚑ |
+| Fire alarm documentation | A minimum set where the AHJ requires documentation; design documents, shop drawings and completion documents only where another law, code or standard, or the project specifications, require them | NFPA 72-2025 §7.2, §7.3, §7.4, §7.5 |
+| Notification circuit voltage drop | Calculations required for dc and ac appliance circuits | NFPA 72-2025 §18.3.7 |
+| Approved | Acceptable to the AHJ | IFC-2024 Ch. 2 ⚑; NFPA 72-2025 Ch. 3 ⚑ |
+| Listed | In a list published by an organization acceptable to the AHJ that evaluates products, inspects production periodically, and states that the product meets a standard or suits a stated purpose | IFC-2024 Ch. 2 ⚑; NFPA 72-2025 Ch. 3 ⚑ |
+| Labeled | Carries the mark of such an organization, which inspects production, showing the product meets the standard | IFC-2024 Ch. 2 ⚑; NFPA 72-2025 Ch. 3 ⚑ |
+| Compatibility | Devices powered from a control unit's circuits, and releasing devices, are listed for use with that control unit | NFPA 72-2025 Ch. 10 ⚑, Ch. 23 ⚑ |
+
+**Who reviews what**
+
+| Reviewer | Reviews against | Produces |
+| --- | --- | --- |
+| Engineer of record | Design intent, contract documents, codes | Submittal actions, RFI answers |
+| AHJ | The adopted codes and standards | Approved plans, permit conditions |
+| Insurer | Data sheets and its approval listings | A plan review letter with recommendations |
+| Commissioning reviewer | OPR, BOD, Cx plan; testability, maintainability, coordination | A comment log; never an approval |
+
+**What an FLS design review checks**
+
+- OPR and BOD: each FLS requirement in the OPR has a design response in the BOD, the drawings and the specifications, including the insurer's requirements.
+- Testability: inspector's test connections, at the far end of dry and pre-action systems; drains that can take full flow somewhere safe; a fire pump test header or flow meter loop and a way to forward-flow the backflow preventer; damper access doors; remote test stations for duct detectors; reachable aspirating detection test points; a doorway and adjoining space for the door-fan equipment; and a disconnect switch at each releasing panel, plus a way to prove each solenoid or actuator without discharging agent or filling pipe.
+- Maintainability: valves, gauges, compressors, panels and batteries reachable without a lift over live racks or entry to an energized electrical room.
+- Coordination: the cause-and-effect matrix and every discipline's sequences of operation agree (air handlers, dampers, EPO, elevators, doors, monitoring); one controlled matrix (see *OPR, BOD, Cx plan and Cx specifications*).
+- Interlock type: the pre-action type matches the OPR and the insurer, and the design carries any penalties that come with it (see *Double-interlock trade-offs and design penalties* in Pre-action and the data hall).
+- Water delivery and supervisory gas: system volume against the delivery time limits, air or nitrogen, and a supply that restores pressure in time (see *Trip test and water delivery time* and *Supervisory air or nitrogen: pressure, leakage and restoration*).
+- Hydraulic margin: the sprinkler standard sets none; check the OPR's and insurer's margin and the flow test's age (see *Hydraulic calculations and design basis* in Sprinklers, underground and standpipes).
+- Fire alarm calculations: secondary power, notification circuit voltage drop and circuit loading (see *Secondary power and battery calculations* in Fire alarm and communications).
+- Clean agent: concentration, hold time, pressure venting and an enclosure that can pass a door-fan test once ceilings and floors close (see *Clean agent design concentration and safety limits* and *Inert gas, aerosol and pressure venting* in Gaseous, mist and aspirating detection).
+- Detection against airflow: spacing reduced for the air change rate, detectors out of direct supply air, and listed for the air velocity (see *Smoke and heat detector selection, spacing and placement*).
+
+**Sequence**
+
+1. Schematic design: review the BOD's FLS narrative, code analysis and adopted editions against the OPR; confirm who the insurer is.
+2. Design development: review layouts, risers, the first matrix and sequences, and the testability items above; confirm the insurer's plan review has started.
+3. Construction documents (typically 90% and 100%): full review, including calculations and the commissioning sections of Divisions 01, 21 and 28; back-check earlier comments.
+4. Before issue for construction: final back-check; unresolved comments go to the owner for a decision.
+5. Log each comment: number, sheet or section, comment, basis (OPR item, code section and edition, or insurer document), priority, the designer's response and the back-check result. Close it only when the change is seen in the next issue.
+
+**Submittal review**
+
+- Product data: the exact model marked, with its listing or approval and that listing's limits (temperature, spacing, air velocity, voltage).
+- Shop drawings and working plans: device counts, locations, zones, pipe sizes and valve locations match the design and the calculations.
+- Calculations: hydraulic, battery, voltage drop, agent quantity and flow, venting and aspirating transport time.
+- Compatibility documents: detectors and the initiating circuits, solenoids and actuators against the releasing panel's list, notification power supplies and synchronization.
+- Listed is not approved: the AHJ approves, and a listing covers only its stated use. FM Approved is a certification by FM Approvals; where the insurer or the specification calls for it, a listing by another laboratory does not satisfy it, so check the Approval Guide for the exact model and arrangement (see *FM Global: approvals, data sheets, plan review and witness tests*).
+- Substitutions go through the contract's substitution procedure and the engineer of record; check listing, compatibility, approval, hydraulics and the OPR, and resubmit to the AHJ if permit documents change (IFC-2024 §106.3).
+
+**Review actions in common use** (wording varies by firm)
+
+| Action | Meaning | Proceed? |
+| --- | --- | --- |
+| No exceptions taken | Conforms with the design intent | Yes |
+| Make corrections noted | Minor corrections; no resubmittal unless requested | Yes, with the corrections |
+| Revise and resubmit | Significant problems | Not for the affected items |
+| Rejected | Does not meet the documents | No; a new submittal |
+| For information only | Recorded, not reviewed | Not an approval |
+
+The stamp is the engineer's contract action, not the AHJ's approval; its wording usually limits the review to general conformance and leaves the contractor responsible.
+
+**What goes wrong**
+
+- Installation starts before the AHJ approves the shop drawings, or the set on site is out of date.
+- The fire alarm submittal's matrix differs from the design matrix.
+- A substituted solenoid or detector is not on the panel's compatibility list.
+- A product is listed, but not for this use (air velocity, concealed space, coil voltage).
+- The specification required FM Approved; the submittal shows another listing only.
+- The inspector's test outlet would flood a data hall, so the full-flow test never happens.
+- The calculations rest on an old flow test, and the margin is gone.
+- "Will comply" responses are never back-checked.
+
+**Ask on site**
+
+- Which submittals does the Cx plan send to the commissioning reviewer, and with what turnaround?
+- Has the AHJ approved each set of shop drawings, and is that set on site?
+- Which products must be FM Approved?
+
+### Lockout/tagout and NFPA 70E electrical safety
+
+A data center puts the commissioning engineer beside switchgear, UPS modules and batteries fed from several directions at once. Two sets of rules apply: the OSHA regulations, which bind the employer, and NFPA 70E, the consensus standard most owners write into contracts and site programs. The Cx engineer usually witnesses rather than switches, but standing inside a boundary is exposure. This topic helps you spot an unsafe test; it qualifies nobody for electrical work.
+
+**Key facts: OSHA**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| Energy control program | Procedures, training and periodic inspections, so equipment is isolated and made inoperative before servicing | 29 CFR §1910.147(c)(1) |
+| Lock or tag | A lock wherever the device can take one, unless tagout is shown to give full protection; isolating devices on equipment installed or overhauled after January 2, 1990 must accept a lock | 29 CFR §1910.147(c)(2) |
+| Devices | Durable, standardized by color, shape or size, substantial (tag ties hold at least 50 lb), identify who applied them | 29 CFR §1910.147(c)(5)(ii) |
+| Periodic inspection | At least annually, by an authorized employee not using that procedure; certified | 29 CFR §1910.147(c)(6) |
+| Training | Authorized, affected and other employees trained to their roles; retrained after changes | 29 CFR §1910.147(c)(7) |
+| Someone else's lock | Only under a documented procedure: confirm they are off site, try to reach them, tell them before they resume | 29 CFR §1910.147(e)(3) |
+| Outside contractors | Host and contractor tell each other their procedures | 29 CFR §1910.147(f)(2) |
+| Group lockout | One authorized employee responsible; each worker adds a personal lock to the group device or lockbox | 29 CFR §1910.147(f)(3) |
+| Shift change | Orderly transfer keeps protection continuous | 29 CFR §1910.147(f)(4) |
+| Scope | Excludes construction, and electrical work on utilization equipment, which the electrical subpart covers | 29 CFR §1910.147(a)(1)(ii) |
+| De-energize first | Unless that adds hazards (deactivating emergency alarm systems is an example given) or is infeasible | 29 CFR §1910.333(a)(1) |
+| Electrical lockout | A 1910.147 procedure serves if it covers electrical hazards, adds a second measure wherever a tag is used without a lock, and tests the parts before work | 29 CFR §1910.333(b)(2) |
+| Control devices | Push buttons, selector switches and interlocks are never the only means of de-energizing | 29 CFR §1910.333(b)(2)(ii)(B) |
+| Verify dead | A qualified person confirms the equipment cannot restart and tests the parts, including for induced voltage and backfeed; over 600 V the tester is checked before and after | 29 CFR §1910.333(b)(2)(iv) |
+| Construction | De-energized circuits made inoperative and tagged wherever they can be energized | 29 CFR §1926.417 |
+
+Construction electrical work falls under Part 1926 Subpart K, whose work-practice sections are 1926.416 and 1926.417 (29 CFR §1926.400). Site programs usually apply one lockout standard to everyone.
+
+**Sequence** (29 CFR §1910.147(d))
+
+1. Prepare: know each energy type, its magnitude and how to control it.
+2. Shut the equipment down normally.
+3. Operate every energy isolating device.
+4. Apply locks and tags.
+5. Relieve or restrain stored energy; keep checking if it can reaccumulate.
+6. Verify isolation before work starts.
+
+To release (29 CFR §1910.147(e)), inspect the area, account for everyone, have each person remove their own device, and notify those affected. To test mid-job, clear the area, remove the devices, energize and test, then de-energize and relock (29 CFR §1910.147(f)(1)).
+
+**Key facts: NFPA 70E (2027 edition)**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| Electrically safe work condition (ESWC) | At 50 V or more, required before work inside the limited approach boundary or interaction that raises arc flash likelihood | NFPA 70E-2027 §110.2(B) |
+| Exceptions | Normal operation of sound, closed equipment; operating a disconnect; infeasibility; greater hazard; under 50 V | NFPA 70E-2027 §110.2(B) |
+| Energized work | Qualified persons, a permit, shock and arc flash risk assessments | NFPA 70E-2027 §130.2(A)(1) ⚑ |
+| Permit contents | Equipment, task, justification, work practices, both risk assessments, keeping unqualified people out, job briefing, approval | NFPA 70E-2027 §130.3(B) |
+| No permit | Testing, troubleshooting, voltage measuring; thermography and visual inspection outside the restricted approach boundary | NFPA 70E-2027 §130.3(C) |
+| Additional person | Where the permit calls for shock or arc flash PPE: one more person trained in emergency response, outside the limited approach or arc flash boundary, whichever is larger | NFPA 70E-2027 §130.2(A)(2) |
+| Complex lockout | Several sources, crews, employers, disconnects or work periods: written plan, person in charge | NFPA 70E-2027 §120.5(A)(5) |
+| Retest | When circuit conditions change or the job is left unattended | NFPA 70E-2027 §120.5(B)(6) |
+| Qualified person | Trained in the equipment, its hazards, approach distances and test instruments; qualified task by task; retrained at least every 3 years | NFPA 70E-2027 §110.4(A)(2), §110.4(A)(4) |
+| Unqualified persons | Inside the limited approach boundary only when advised and escorted; never inside the restricted one | NFPA 70E-2027 §130.4(F)(3) ⚑ |
+| Arc flash boundary | Where incident energy falls to 1.2 cal/cm²; arc-rated clothing wherever exposure can reach that level | NFPA 70E-2027 Art. 100, §130.7(C)(6) |
+| PPE selection | Incident energy analysis or the PPE category method, not both on one piece of equipment | NFPA 70E-2027 §130.5(F)(1), §130.5(F)(2) |
+| Incident energy analysis | Accounts for protective device clearing time; reviewed at least every 5 years | NFPA 70E-2027 §130.5(G) |
+| Equipment label | Nominal voltage, arc flash boundary, and either incident energy with working distance or PPE category (not both); owner responsible | NFPA 70E-2027 §130.5(H) |
+| PPE category minimum arc ratings | 1: 4 cal/cm²; 2: 8; 3: 25; 4: 40 | NFPA 70E-2027 Table 130.7(C)(15)(c) |
+| Battery hazard thresholds | 50 V and 5 mA ac; 100 V and 40 mA dc; 1000 W short-circuit power | NFPA 70E-2027 §360.3(A) |
+| Battery arc flash assessment | Battery systems at 150 V or more | NFPA 70E-2027 §360.3(B)(4)(a)(1) |
+
+**Establishing an ESWC** (NFPA 70E-2027 §120.6)
+
+1. Find every source from current drawings, diagrams and tags.
+2. Interrupt the load, then open the disconnect for each source.
+3. Where possible, see the blades open or the breaker racked out.
+4. Release stored electrical energy; block stored mechanical energy.
+5. Apply locks and tags under the documented procedure.
+6. Test each phase conductor at each point of work, phase to phase and phase to ground, with a rated tester checked on a known source before and after.
+7. Ground where induced voltage or stored energy is possible.
+
+**Shock approach boundaries** (fixed circuit parts)
+
+| Nominal voltage | Limited approach | Restricted approach | Citation |
+| --- | --- | --- | --- |
+| 50–150 V ac | 3 ft 6 in | Avoid contact | NFPA 70E-2027 Table 130.4(E)(a) |
+| 151–750 V ac | 3 ft 6 in | 1 ft 0 in | NFPA 70E-2027 Table 130.4(E)(a) |
+| 50–300 V dc | 3 ft 6 in | Avoid contact | NFPA 70E-2027 Table 130.4(E)(b) |
+| 301 V–1 kV dc | 3 ft 6 in | 1 ft 0 in | NFPA 70E-2027 Table 130.4(E)(b) |
+
+**In a data center**
+
+- Isolate every source: utility, generators, UPS output, batteries, static transfer switches and backfeed paths.
+- UPS capacitors and battery buses stay charged after isolation.
+- Follow the site lockout program and the approved method of procedure, add a personal lock to the group lockbox when exposed, and switch nothing without the site's authorization.
+- FLS work touching energized gear: fire pump controllers, transfer switch tests, shunt trip and EPO circuits, elevator shunt trip relays, fire alarm power supplies (see *EPO and IT equipment power-down* and *Fire alarm power and fire alarm circuits* in Emergency power and electrical interfaces).
+
+**What goes wrong**
+
+- The lock goes on a control switch, not the disconnect.
+- One source is locked out and the bus is fed back through a UPS bypass or tie breaker.
+- The tester was never proved on a known source, so a dead meter reads dead.
+- A fire alarm relay test fires a shunt trip while an electrician is in the panel.
+- Labels predate a change to the distribution system.
+
+**Judgment calls**
+
+- A fire alarm panel can nearly always be de-energized under an impairment with a fire watch (see *Impairments, fire watch and system shutdowns*), so losing the alarm rarely justifies live work on it.
+- If the method of procedure does not show every source, stop and ask.
+
+**Edition notes**
+
+- The 2027 edition moved the energized work permit from 130.2 to 130.3 and the battery article from 320 to 360; the ESWC process stays at 120.6 (NFPA 70E-2024 §130.2(B) ⚑, §120.6 ⚑, Art. 320 ⚑).
+- OSHA requires the before-and-after tester check over 600 V; NFPA 70E requires it at every voltage.
+
 ### To verify: Cx process and integrated testing
 
 - [ ] Scope and application statement, and where NFPA 3 says it applies only when required — NFPA 3-2027 Ch. 1 (section not confirmed; edition not seen)
@@ -793,6 +986,14 @@ How the insurer takes part in a project:
 - [ ] Red Tag Permit System purpose and steps (before, during, after), the precautions expected during an impairment, and where the impairment guidance sits — FM DS 2-81 (steps and section not confirmed)
 - [ ] Hot work fire watch and monitoring periods (1 h plus up to 3 h, varying by construction and occupancy) — FM DS 10-3 (value not confirmed)
 - [ ] Expectations for protection during construction — FM DS 1-0 (section not confirmed)
+- [ ] Deferred submittals: listed by the design professional in responsible charge, reviewed by them, and not installed until the building official approves — IBC-2024 Ch. 1 (section not confirmed)
+- [ ] Sprinkler working plans and hydraulic calculations: content and approval before installation — NFPA 13-2025 Ch. 28 (section not confirmed)
+- [ ] Definitions of approved, listed and labeled — IFC-2024 Ch. 2 and NFPA 72-2025 Ch. 3 (section not confirmed)
+- [ ] Compatibility listing of detectors, appliances and releasing devices with the control unit — NFPA 72-2025 Ch. 10 and Ch. 23 (section not confirmed)
+- [ ] Conditions for energized work: qualified persons, work permit, shock and arc flash risk assessments — NFPA 70E-2027 Art. 130 (section 130.2(A)(1) seen only in the first draft)
+- [ ] Unqualified persons inside the limited approach boundary only when advised and escorted — NFPA 70E-2027 Art. 130 (section 130.4(F)(3) seen only in the first draft)
+- [ ] 2024 numbering of the work permit (130.2), the ESWC process (120.6) and the battery article (320) — NFPA 70E-2024 Art. 120, Art. 130 and Art. 320 (seen only in first-draft revision headers; edition difference)
+- [ ] Every 2027 section and table number in the lockout topic, and that 2027 is the edition in force — NFPA 70E-2027 (checked against the second-draft ballot; the NFPA document page was unavailable)
 
 ## Fire alarm and communications
 
@@ -6345,3 +6546,273 @@ See *FM Global: approvals, data sheets, plan review and witness tests* in Cx pro
 - [ ] Current revision date, and every value in the FM table: location preference, 20 ft enclosure separation, 0.3 gpm/ft² over 2,500 ft², rack spacing by chemistry, gaseous agent position, detection, explosion protection, post-fire monitoring — FM DS 5-33 (no section or revision confirmed; only the April 2020 interim revision is publicly confirmed). The same open points sit behind the lines that say FM wants more separation than the fire code, a rated cut-off room with limits on quantity, and no clean-agent-only protection
 - [ ] Off-gas detection as early warning that does not replace sprinklers or explosion protection — FM DS 5-33 (section not confirmed)
 - [ ] Scope for UPS and battery rooms, and the reported 2026 advice against relying on clean agent for larger rack-mounted lithium-ion units — FM DS 5-32 (2026 revision month and section not confirmed)
+
+## Data-center electrical, mechanical and controls
+
+Electrical, mechanical and controls commissioning proves the IT load stays powered and cooled through every failure the design says it can ride through.
+
+On a data center project the fire and life safety (FLS) commissioning engineer works inside a much larger electrical and mechanical commissioning program: the same halls, the same schedule and the same integrated tests. You will not commission switchgear or chillers, but you must read their scripts, speak their vocabulary (N+1, static bypass, CRAH, point-to-point, IST) and see where their tests touch yours. The interfaces are few, and they matter: fire alarm and EPO actions on power and cooling; UPS, battery and generator rooms; air handling that a fire signal must stop or must leave running; the monitoring systems that display fire alarm signals; and the load-bank and integrated tests that heat, dust and power-cycle halls whose detection and suppression must already work. The code-driven electrical interfaces (emergency and standby power, transfer switches, the utility-failure test, EPO, UPS and battery rooms) are in Emergency power and electrical interfaces; duct detectors and dampers in Smoke control, HVAC and passive protection; containment and raised floors in Pre-action and the data hall; the commissioning levels and integrated testing in Cx process and integrated testing. Most numbers in this area are typical design values, not requirements: the project's BOD and sequences of operation govern.
+
+### Electrical distribution: switchgear, UPS, redundancy and load banks
+
+Data center power design has one aim: no single failure, and no planned maintenance, interrupts the IT load. Know where fire alarm power, EPO and the life safety branches sit in the path (see *Emergency, legally required and optional standby systems* and *EPO and IT equipment power-down*).
+
+**Key facts**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| Double conversion (online) UPS | Rectifier and inverter carry the load continuously; on utility failure the battery feeds the DC bus and the output never transfers; class VFI | IEC 62040-3 classes |
+| Line-interactive UPS | The utility feeds the load through voltage correction; the inverter takes over on failure; class VI | IEC 62040-3 classes |
+| Standby (offline) UPS | The utility feeds the load; switches to the inverter on failure; class VFD; rare for data center load | IEC 62040-3 classes |
+| IT power supply tolerance | Rides through a complete loss of voltage lasting up to 20 ms | ITI (CBEMA) curve, written for 120 V, 60 Hz |
+| STS transfer time | Usually under 4 ms | Typical; the maker's data governs |
+| ATS mechanism transfer time | Roughly 50 to 200 ms once the other source is available | Typical; the maker's data governs |
+| Battery autonomy | A design choice, commonly 5 to 15 min at full load | Typical, not a code requirement |
+| Flywheel ride-through | Commonly about 15 s at full load: enough for a generator start, no margin for a failed one | Typical; designs vary |
+| Concurrently maintainable | Any component or path can be removed for planned work without shutting down the IT load | Uptime Institute Tier III |
+| Fault tolerant | An unplanned failure of any one component or path does not affect the IT load; systems physically separated; continuous cooling | Uptime Institute Tier IV |
+
+**The power path, utility to rack**
+
+1. The utility feeds a substation that steps down to medium voltage (MV); MV switchgear distributes to the buildings or blocks.
+2. MV/LV transformers feed low-voltage switchgear (commonly 480 V in North America), often main-tie-main so either source can feed both buses.
+3. Generators connect through paralleling switchgear (sets synchronized onto one bus) or one set per block through a breaker or transfer switch (see *Transfer switches, transfer times and load shed*).
+4. The UPS feeds a UPS output switchboard, the critical bus.
+5. PDUs carry it into the hall; a transformer-type PDU steps 480 V down to 208Y/120 V, while 415Y/240 V designs skip that step.
+6. Remote power panels (RPPs), or overhead busway with plug-in tap-off units, feed rack power strips, and dual-corded IT equipment takes an A and a B source.
+
+**UPS paths and stored energy**
+
+- **Static bypass** is the UPS's internal, automatic solid-state switch: on an inverter fault or overload it moves the load to the bypass source without a break (when in sync), leaving it on raw, unprotected power.
+- **Maintenance bypass** is an external, manual breaker path around the whole UPS so it can be isolated for work; key interlocks normally let it close only with the UPS already on static bypass.
+- Many double conversion UPSs offer a high-efficiency mode that runs the load on bypass and transfers on a disturbance; the design says whether it may be used.
+- Batteries are valve-regulated lead-acid or lithium-ion (which brings the rules in *BESS fire, explosion and deflagration protection*); flywheels store energy in a spinning rotor.
+
+**Redundancy, worked for a 1,000 kW IT load on 500 kW UPS modules**
+
+| Scheme | Modules | Installed | Normal load per module | Survives |
+| --- | --- | --- | --- | --- |
+| N | 2 | 1,000 kW | 500 kW (100%) | Nothing |
+| N+1 | 3 in one parallel system | 1,500 kW | 333 kW (67%) | One module failed or out for maintenance |
+| 2N | 4: systems A and B of 2 each | 2,000 kW | 250 kW (50%), load shared by dual cords | A whole system or path |
+| 2(N+1) | 6: systems A and B of 3 each | 3,000 kW | 167 kW (33%) | A whole system plus a module |
+| Distributed redundant, three to make two | 3 systems of one module each | 1,500 kW | 333 kW (67%) | Any one system; the other two then run at 100% |
+
+- 2N+1 means 2N plus one spare module (5 here) to some and 2(N+1) to others; block redundant means distributed redundant to some and an unloaded reserve system that catches a failed block to others. Ask which the BOD means.
+- Concurrently maintainable is not fault tolerant: a failure during planned maintenance can still drop load.
+
+**ATS versus STS**
+
+| | ATS | STS |
+| --- | --- | --- |
+| What switches | Contacts moved by a motor or solenoid | Thyristors, no moving contacts |
+| Between | Utility and generator, upstream of the UPS | Two live sources, usually two UPS outputs, downstream of the UPS, for single-corded loads |
+| Speed | 50 to 200 ms once the alternate is ready; on a utility failure the load first waits for the generator | Under 4 ms, inside IT ride-through |
+
+Open, closed and delayed transition are explained in *Transfer switches, transfer times and load shed*. The UPS hides open-transition bumps from the IT load; mechanical loads and FLS panels see every one.
+
+**Load banks**
+
+- A resistive load bank draws only real power (unity power factor). It fully loads a generator's engine but not its alternator: a set rated at 0.8 power factor reaches its kW rating at about 80% of rated current.
+- A resistive-reactive load bank adds inductive load, typically to 0.8 lagging (0.75 kvar per kW), so the alternator and breakers see full rated kVA (for what NFPA 110 accepts on site, see *Generator acceptance and periodic testing*).
+- In halls, rack-mounted load banks (shaped like servers, blowing front to back) or floor-standing heat-load units load the power path and heat the room for the cooling tests.
+
+**What goes wrong**
+
+- Maintenance bypass operated out of sequence drops the load; every bypass operation runs from a step-by-step MOP.
+- An N+1 system loaded beyond N modules has no redundancy left; check load against the redundant rating, not the installed one.
+- Fire alarm power, EPO control power or a pre-action compressor sits on a board that a maintenance scenario opens (see *The utility-failure integrated test*).
+
+### Cooling: CRAH, CRAC, chillers, economizers and liquid cooling
+
+A hall at full load heats up quickly once its cooling stops, so the matrix must say exactly which units stop on which signal and which keep running.
+
+**Key facts**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| Recommended IT inlet air, classes A1 to A4 | 18 to 27°C (64.4 to 80.6°F) dry bulb | ASHRAE TC 9.9 thermal guidelines, 5th edition (2021), Table 2.1 |
+| Recommended humidity | Dew point −9 to 15°C (15.8 to 59°F) and not over 70% RH, or 50% RH unless silver and copper corrosion coupons stay under set limits | Thermal guidelines, Table 2.1 |
+| Allowable dry bulb | A1 15 to 32°C (59 to 89.6°F); A2 10 to 35°C (50 to 95°F); A3 5 to 40°C (41 to 104°F); A4 5 to 45°C (41 to 113°F) | Thermal guidelines, Table 2.1 |
+| What allowable means | IT makers test that equipment works there: function, not reliability; facilities are designed and run for the recommended range | Thermal guidelines reference card |
+| High-density class H1 | Recommended 18 to 22°C (64.4 to 71.6°F); allowable 15 to 25°C (59 to 77°F) | Thermal guidelines, Table 2.2 |
+| Temperature change limit, IT other than tape | Not over 20°C (36°F) in an hour, nor 5°C (9°F) in any 15 min | Thermal guidelines, notes to Table 2.1 |
+| Liquid-cooling classes | W17, W27, W32, W40 and W45, named for the maximum facility supply water temperature in °C; W+ above 45°C (113°F); 2°C (35.6°F) minimum for all | Thermal guidelines, Table 3.1 |
+| Temperature rise across a server | About 10°F to more than 40°F, by type and loading | Typical |
+| Contained hot-aisle return air | Often 85°F or higher; can exceed 100°F | Typical |
+| Chiller restart after power returns | A conventional restart can take 10 min or more to reach setpoint; rapid-restart features cut it to under about 3 min | Typical |
+
+These values are from the 5th edition ⚑; the 4th (2015) capped recommended humidity at 60% RH and had no class H1.
+
+**Units and plant**
+
+- A CRAH (computer room air handler) is a chilled-water coil with fans, no compressor. A CRAC (computer room air conditioner) has its own compressor and refrigerant circuit (direct expansion, DX) and an air-, water- or glycol-cooled condenser; its refrigerant brings the rules in *Refrigerant detection and machinery rooms*.
+- Fan walls are fan and coil arrays in a gallery beside the hall; in-row units sit between racks.
+- Air-cooled chillers reject heat through their own coils and fans; water-cooled chillers through condenser water and cooling towers. Chillers, pumps and towers are typically N+1.
+- Chillers stop on a power interruption. Pumps and CRAH fans on UPS, often with a chilled water storage tank, bridge the restart; the utility-failure test proves the hall holds temperature.
+
+**Economizers**
+
+- Airside: outdoor air enters the hall when cool and dry enough, with filtration and a dew point lockout; indirect units exchange heat with outdoor air without letting it in.
+- Waterside: a heat exchanger lets cooling tower water cool the chilled water ahead of the chillers, which can be bypassed in cool weather.
+- Airside economizers can draw wildfire smoke or generator exhaust into the hall, where aspirating detection sees it; ask what closes the outdoor air dampers, and whether they bound a clean agent enclosure (see *Enclosure integrity (door fan) testing*).
+
+**Containment and delta-T**
+
+- Hot aisle containment encloses the rack exhaust, cold aisle containment the supply; both stop mixing and raise return temperature and delta-T. A low delta-T usually means bypass air through gaps and missing blanking panels.
+- Containment is a sprinkler obstruction and moves smoke to the return path (see *Hot and cold aisle containment, obstructions and cable trays*).
+
+**Liquid cooling**
+
+- A coolant distribution unit (CDU), a pump and heat-exchanger set, separates the facility water system (FWS) from the technology cooling system (TCS): the closed loop from the CDU to the IT equipment.
+- Direct-to-chip cold plates replace processor heat sinks; most installations are hybrid, the rest of the heat going to air. Rear-door heat exchangers are passive (server fans move the air) or active.
+- Immersion puts electronics in a dielectric fluid, single-phase (pumped) or two-phase (boiling and condensing). Ask whether the fire protection design accounted for the fluid.
+- Leak detection (sensing cable or spot sensors under CDUs, manifolds and joints; drip pans with sensors and piped drains where piping crosses equipment) alarms to the BMS. It is not fire protection and must not be wired into a pre-action release (see *Preventing false trips and accidental water delivery*).
+
+**What fire and life safety shuts down or keeps running, and why**
+
+| Input | Cooling response (typical; the approved matrix governs) | Where the rule is |
+| --- | --- | --- |
+| Duct smoke detector on a unit serving more than its own room | That unit stops or goes to smoke control mode; its smoke dampers close | *Duct smoke detectors and HVAC shutdown* |
+| Area detection in a hall whose units recirculate only within it | Often designed to keep running, or to stop by zone on a confirmed alarm | The exceptions in *Duct smoke detectors and HVAC shutdown*; the BOD |
+| Clean agent pre-discharge | Units serving the room stop and dampers close to hold concentration, unless the design counted them running | *Clean agent acceptance testing* |
+| EPO operated | Dedicated HVAC stops; dampers close | *EPO and IT equipment power-down* |
+| Alarm in a UPS or battery room | As designed; stopping cooling can overheat the UPS | *UPS and battery interfaces with fire protection* |
+
+- Units recirculating only within the hall do not carry smoke elsewhere, and stopping them turns a small fire into a thermal shutdown of the IT load; the price is smoke mixed through the IT equipment, which the insurer may not accept. The designer, owner, insurer and AHJ decide; the BOD and matrix record it.
+- Test both halves: units that must stop do so at the final device; units that must keep running are not stopped by a general alarm or shared relay.
+
+**What goes wrong**
+
+- The matrix says "HVAC shutdown" without naming units, and one detector stops every CRAH in the hall.
+
+### Controls and monitoring: BMS, EPMS, point-to-point checks and trends
+
+Two monitoring systems watch a data center: the building management system (BMS) for mechanical plant and the room environment, and the electrical power monitoring system (EPMS) for the power path. They are how operators see the building, how commissioning records test data, and often where people first see a fire alarm signal. Neither is a life safety system.
+
+**Key facts**
+
+| Fact | Value | Citation |
+| --- | --- | --- |
+| BMS (also building automation system) | Monitors and controls CRAHs, chillers, pumps, valves, air handlers, temperature, humidity and leak detection; sequences run in controllers at the equipment | General industry usage |
+| EPMS | Monitors switchgear, breakers, meters, UPS, generators, transfer switches, PDUs and batteries; power quality, waveform capture and sequence-of-events records; little or no control | General industry usage |
+| BACnet | Open building automation protocol, published as ASHRAE Standard 135; runs over IP or serial links | ASHRAE 135 |
+| Modbus | Simple register-based protocol, serial or TCP; common on meters, UPS, generators and gateways | General industry usage |
+| SNMP | Network management protocol; common on UPS network cards, rack power strips and CDUs | General industry usage |
+| BACnet command priority | 16 levels: 1 manual life safety, 2 automatic life safety, 16 lowest; with every level empty, the point takes its relinquish default | ASHRAE 135, command prioritization |
+| Analog scaling | A 4 to 20 mA transmitter ranged 0 to 100 psi reads 50 psi at 12 mA | Arithmetic |
+| Sequence-of-events time stamps | Millisecond resolution from a GPS-referenced clock | Typical for an EPMS |
+
+**Point-to-point checkout**
+
+1. Start from the approved point list: tag, description, type, range, units, alarm limits, priority and trend.
+2. At the field device, confirm the right device is in the right place, labelled to match the drawings.
+3. Create the condition at the device, not at the controller: warm or cool a sensor, open a contact, inject a calibrated signal.
+4. At the controller, check the value, the engineering units and the scaling against a calibrated reference, and the sense of each binary point (what open and closed mean).
+5. For outputs, command from the graphic and watch the device move: the valve strokes, the damper drives, the fan starts and its status returns.
+6. At the graphic, check the equipment, label and units, and that the value updates.
+7. Trip each alarm limit: the alarm arrives with the right text, priority, delay and routing, and clears.
+8. Confirm the trend is set up and the time stamp is right.
+9. For the EPMS, add breaker open, closed and tripped status, current and voltage transformer ratios, and meter readings against a handheld meter.
+10. Record each point as passed, failed or deferred.
+
+**Trends and alarms**
+
+- Set trends before each functional test at intervals that catch the event, seconds rather than the 15-minute logging typical in operation, and confirm there is storage for the whole test.
+- Synchronize the clocks of the BMS, EPMS, fire alarm and generator controls to one source before an IST; reconciling event logs (see *The utility-failure integrated test*) fails when clocks differ by minutes.
+- Alarm management: priorities that mean something, routing to whoever must act, delays that suppress nuisance alarms, and a plan for the alarm flood an IST produces.
+
+**How the BMS and EPMS see the fire alarm system**
+
+- Monitor points: fire alarm relay contacts (common alarm, supervisory, trouble) wired to BMS inputs. Simple and robust, but coarse.
+- Gateways: an interface at the fire alarm control unit publishes point status to the BMS over BACnet or Modbus. Set it up read-only, so nothing in the BMS can acknowledge, silence, reset or disable fire alarm points.
+- Either way, the fire alarm control unit, its annunciators and the supervising station path remain the required displays and signal paths (see *Signals, supervising stations and transmission*); the BMS screen is a convenience.
+
+**Life safety must not depend on the BMS**
+
+- Required fire safety functions should run from the fire alarm system's own interface relays to the final device (see *Fire safety functions: elevator recall, shunt trip, door release*).
+- Smoke control run through a building automation platform needs equipment listed for smoke control (see *Smoke control systems and acceptance testing*).
+- The fire alarm code lets a fire alarm system share equipment with non-fire systems only where they cannot interfere with its operation; confirm the rule and its section in the adopted NFPA 72. ⚑
+- A BMS writing at BACnet's life safety priorities is still not a listed fire alarm or smoke control system.
+- Where a design routes a required output through the BMS, ask the engineer of record for the basis, and test it with the BMS in its worst state.
+
+**What the FLS engineer checks at the interfaces**
+
+- Every fire alarm point shown on the BMS or EPMS: right label, right state, read-only.
+- Every fire alarm output to mechanical or electrical equipment works with the BMS server off, a controller offline and the unit in hand.
+- After reset, the BMS does not restart a unit the fire alarm is holding off, and what restarts automatically matches the sequence.
+- Fire pump, generator and pre-action compressor signals that must reach the fire alarm panel do, not only the BMS (see *Electric and diesel controllers and their signals*).
+- Leak, temperature and power alarms are not routed to the fire alarm as fire signals.
+
+**What goes wrong**
+
+- A gateway mapped from an old program: BMS labels name rooms that were renumbered.
+- Points checked only at the graphic, so a transmitter scaled 0 to 50 psi on a 0 to 100 psi loop reads half the true value.
+- Trends at 15-minute intervals during an IST: the event is invisible.
+
+### Electrical and mechanical Cx levels, load-bank and integrated test scripts
+
+Electrical and mechanical teams use the same five levels as FLS (see *Commissioning levels L1–L5 and who does what*), with more equipment, more load and more risk at each step. The FLS engineer's job at these levels is to know what is coming into the halls, have fire protection ready for it, and witness the interfaces.
+
+**What each level means for electrical and mechanical**
+
+| Level | Electrical | Mechanical and controls | FLS engineer's interest |
+| --- | --- | --- | --- |
+| L1 | Factory witness tests: switchgear, UPS on load bank, generators, transformers | Chiller performance runs in a test cell; CRAH, CDU and fan wall run tests; control panels | Releasing panel and aspirating detector factory tests run in parallel |
+| L2 | Delivery inspection, storage (batteries kept charged), installation against submittals | Equipment set and piped, sensors where drawn, maintenance clearances | Clearances to sprinklers and detectors; cable tray and busway as obstructions |
+| L3 | Manufacturer start-up; acceptance testing to ANSI/NETA ATS; energization | Flushing, pressure testing, water treatment, start-up, test and balance, point-to-point | Protection in service in energized rooms; fire alarm points mapped to the BMS |
+| L4 | UPS on load bank, battery discharge, bypass transfers; generator block load; switchgear transfer schemes | Staging, failover and restart sequences; CRAH and CDU failures; alarms and trends | EPO, fan shutdowns, dampers, power to FLS equipment |
+| L5 | Integrated systems test (IST) | Integrated systems test (IST) | FLS fully in service; fire scenarios run under real heat load |
+
+- ANSI/NETA ATS (current edition 2025) lists the field tests and inspections that show electrical equipment is ready for first energization. Typical tests are insulation resistance, contact resistance, primary injection of breaker trip units, protective relay tests, transformer turns ratio, cable tests and infrared scans under load. An independent testing firm performs them; energization then changes who may enter the room.
+
+**Heat-load test sequence**
+
+1. Prerequisites: L3 and L4 signed for the power path and cooling; the FLS entry criteria below met; the hall cleaned; load banks inspected and run outside the hall first.
+2. Place load banks to the design layout: kW per rack, airflow front to back, containment closed, blanking panels in.
+3. Route temporary cables clear of exits, egress paths and fire doors.
+4. Notify operations, the fire alarm contractor, and the supervising station where detection is affected.
+5. Step the load (for example 25, 50, 75 and 100% of design), holding each step until temperatures settle.
+6. Record UPS and PDU loading, infrared scans, cooling unit outputs and rack inlet temperatures against the project criterion.
+7. Run the failure and maintenance scenarios at load; then ramp down, restore every impairment and remove the load banks.
+
+New load-bank elements give off smoke and odour when first heated, and their fans lift construction dust; aspirating and spot detectors will see both. Plan this with the fire alarm contractor under the impairment procedure, never by quietly disabling detection: pre-run the banks outside, clean the hall, decide zone by zone whether detection stays live (with operators ready to investigate) or is impaired with a fire watch, and decide explicitly what happens to releasing circuits, because a detector that counts toward a clean agent or pre-action release can discharge agent. Keep load-bank exhaust away from sprinklers and heat detectors.
+
+**Failure-mode and maintenance-mode tests**
+
+| Test | How | Passes when |
+| --- | --- | --- |
+| Pull a UPS module | Switch it off at load | N+1: the rest carry the load without going to bypass |
+| Open a breaker | Open the A-side breaker under a MOP | B side carries dual-corded load; STS transfers single-corded load |
+| Fail a CRAH | Open its disconnect | Others ramp up; inlet temperatures stay in range and within the change limit |
+| Fail a chiller or pump | Trip it | The standby starts; supply temperature recovers |
+| Utility failure | Open the utility breakers at design load | UPS carries, generators transfer, cooling restarts, temperatures hold |
+| Lose a controller or the BMS server | Disconnect it | Equipment keeps running or goes to its fail-safe position |
+
+During each, the FLS observer confirms no false alarm or release, no loss of FLS power, and no damper or door changing state unexpectedly.
+
+**MOPs, SOPs and EOPs**
+
+| Document | What it is | Example |
+| --- | --- | --- |
+| MOP (method of procedure) | Step-by-step script for one planned change to live equipment, with prerequisites, hold points, checks and back-out steps, approved before work | Placing a UPS in maintenance bypass |
+| SOP (standard operating procedure) | A routine operation done the same way every time | Monthly generator run |
+| EOP (emergency operating procedure) | The response to a failure or alarm | Utility failure with one generator failing to start |
+
+On a live site every test step that touches operating equipment runs under an approved MOP, including FLS tests that stop fans or remove power.
+
+**FLS before heat load and IST**
+
+- Fire alarm accepted and monitored; hall detection commissioned, with aspirating transport times proven; sprinklers or pre-action in service and supervised; clean agent armed; exits, exit signs and emergency lighting complete.
+- Anything not complete is covered by an impairment the coordinator has approved, with compensating measures, before the test starts (see *Impairments, fire watch and system shutdowns*). Make this an entry criterion in the Cx plan.
+
+**What goes wrong**
+
+- Burn-off smoke on the first heat-load morning puts a hall into alarm; nobody had told the supervising station.
+- Detection is left disabled for a week of heat-load tests with no impairment record.
+- A CRAH failure test pushes hot-aisle temperatures toward heat detector and sprinkler ratings (see *Hot and cold aisle containment, obstructions and cable trays*).
+
+### To verify: Data-center electrical, mechanical and controls
+
+- [ ] That the 5th edition (2021) is still the current edition of the ASHRAE thermal guidelines and that its recommended and allowable ranges, class H1 and the liquid-cooling W classes are unchanged — ASHRAE TC 9.9, Thermal Guidelines for Data Processing Environments, Tables 2.1, 2.2 and 3.1 (checked against ASHRAE's 2021 reference card; a later edition not checked)
+- [ ] The fire alarm code's rule on sharing equipment with non-fire systems (combination systems and ancillary functions) and its section number — NFPA 72, 2025, Ch. 23 (section not confirmed)

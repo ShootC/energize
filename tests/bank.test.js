@@ -10,7 +10,9 @@ import { cardFiles, cardFileProblems, areaLetters } from '../tools/bank.js';
 import { CARD_MINIMUMS, MIN_TYPES_CORE } from '../src/engine/schema.js';
 import { gradeCard, codeRefMatches, textMatches, DEFAULT_STORY_TIMING, beatKind } from '../src/engine/grader.js';
 
-const topics = shippedTopics();
+// Topics added in ENERGIZE 3 have graded questions, written straight from the guide, and no v2 cards.
+const V3_TOPICS = new Set(['C11', 'C12', 'D1', 'D2', 'D3', 'D4']);
+const topics = shippedTopics().filter((t) => !V3_TOPICS.has(t.id));
 const files = cardFiles(ROOT, topics);
 const bank = files.flatMap((f) => f.cards);
 const every = [...bank, ...sampleCards()];
@@ -68,7 +70,7 @@ test('every area that has a card file covers all its topics: the range for the w
 });
 
 const missing = areaLetters(topics).filter((l) => !files.some((f) => f.letter === l));
-test('all ten areas have a card file', { todo: missing.length ? `step 4 writes the cards; missing: ${missing.join(' ')}` : false }, () => {
+test('every v2 area has a card file', { todo: missing.length ? `step 4 writes the cards; missing: ${missing.join(' ')}` : false }, () => {
   assert.deepEqual(missing, []);
 });
 

@@ -1708,7 +1708,7 @@
  {
   "id": "6.2-21",
   "task": "6.2",
-  "kind": "know",
+  "kind": "lookup",
   "type": "num",
   "chain": {
    "id": "6.2-c03",
@@ -1720,6 +1720,11 @@
   "tol": 0,
   "ex": "The approved flow calculation predicts nozzle pressure within 10% of measured. The 1 s and 10 s figures are the discharge time accuracies for halocarbon and inert gas, a different measure.",
   "ref": "FM Class 5600 (Jan 2023) §4.6.2",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5600",
+   "sec": "4.6.2"
+  },
   "source": "Clean agent acceptance testing › Key facts",
   "from": [
    "G2-scn-03-f2"
@@ -1749,7 +1754,7 @@
  {
   "id": "6.2-23",
   "task": "6.2",
-  "kind": "know",
+  "kind": "lookup",
   "type": "mc",
   "q": "What predicted hold do you look for in the door fan report, and at what height?",
   "opts": [
@@ -1760,7 +1765,12 @@
   ],
   "a": 0,
   "ex": "The prediction is at the height of the highest protected equipment, for at least 10 min or long enough for trained people to respond. A floor or ceiling height says nothing about the top of the racks.",
-  "ref": null,
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
   "confirmInEdition": true,
   "source": "Clean agent acceptance testing › Walk me through it",
   "from": [
@@ -2081,6 +2091,104 @@
   ]
  },
  {
+  "id": "6.2-37",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A clean agent cylinder has to be moved to a new rack. What does the standard require before it is moved?",
+  "opts": [
+   "Shipping caps removed so the valve outlet can vent, with the actuator left on for supervision",
+   "The releasing disconnect switch operated, with the caps and actuator left as installed",
+   "The agent weighed and the tag signed, with the actuator left on so the panel stays normal",
+   "Anti-recoil devices and caps fitted on the outlet, and each actuator disabled or removed"
+  ],
+  "a": 3,
+  "ex": "The standard requires anti-recoil devices and caps on the outlet, and the actuators disabled or removed, before a cylinder is moved. A disconnect switch is only one layer; leaving the actuator on the valve is the mistake.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › What goes wrong"
+ },
+ {
+  "id": "6.2-38",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select everything the inspection tag on a clean agent container records.",
+  "opts": [
+   "The date and the person and organization that inspected it",
+   "The agent type",
+   "Gross and net weight, for a halocarbon container",
+   "Pressure and temperature",
+   "The design concentration of the room it protects",
+   "The releasing panel address for its actuator"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "The tag records the date, who inspected, the agent type, the gross and net weight for a halocarbon, and the pressure and temperature. The room's design concentration and the panel address belong in the design and programming records, not on the cylinder.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "11",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Key facts"
+ },
+ {
+  "id": "6.2-39",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "You ask for the listed design manual before acceptance. What must it include besides the design limits?",
+  "opts": [
+   "A signed record of a full discharge test at the job site, with concentration readings",
+   "The enclosure venting requirements and an acceptance test form to complete",
+   "The insurer's plan review letter and the site's impairment procedure",
+   "The container fill weights recorded by the supplier, counter-signed by the installer"
+  ],
+  "a": 1,
+  "ex": "The approved design manual must include enclosure venting requirements and an acceptance test form. A discharge test record is not part of it, since the listed calculation is already validated by discharge tests at the laboratory.",
+  "ref": "FM Class 5600 (Jan 2023) §5.6.2",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5600",
+   "sec": "5.6.2"
+  },
+  "source": "Clean agent acceptance testing › FM Global"
+ },
+ {
+  "id": "6.2-40",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The contractor has set the pre-discharge time delay at 30 s and says the clean agent standard requires exactly 30 s. What is right?",
+  "opts": [
+   "30 s is fixed for halocarbon systems, while inert gas systems need a longer fixed delay of their own",
+   "A delay is optional, but where one is fitted 30 s is the longest the standard allows for any agent",
+   "The delay is fixed by the pipe volume, so the contractor must show the flow calculation behind 30 s",
+   "A pre-discharge alarm is required; 30 s is typical, and the egress study and sequence set the value"
+  ],
+  "a": 3,
+  "ex": "The standard requires a pre-discharge alarm and delay with both halocarbon and inert gas systems, but 30 s is only typical. The design value is whatever the egress study and the sequence of operation set, and you time the delay against that.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Key facts"
+ },
+ {
   "id": "6.3-01",
   "task": "6.3",
   "kind": "lookup",
@@ -2135,7 +2243,7 @@
  {
   "id": "6.3-03",
   "task": "6.3",
-  "kind": "know",
+  "kind": "lookup",
   "type": "num",
   "q": "Data hall water mist listing: what is the longest water delivery delay allowed, in seconds?",
   "a": 30,
@@ -2143,6 +2251,11 @@
   "tol": 0,
   "ex": "The listing covers single interlock pre-action only, with water delivery delay of 30 s at most; the trip test at acceptance confirms the delay.",
   "ref": "FM Class 5560 (Jan 2021) §1.2.3.13",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5560",
+   "sec": "1.2.3.13"
+  },
   "source": "Water mist systems › Key facts",
   "from": [
    "G6-num-02"
@@ -2151,7 +2264,7 @@
  {
   "id": "6.3-04",
   "task": "6.3",
-  "kind": "know",
+  "kind": "lookup",
   "type": "num",
   "q": "Data hall water mist listing: for how many minutes must the water supply last to the hydraulically most remote nozzles?",
   "a": 60,
@@ -2159,6 +2272,11 @@
   "tol": 0,
   "ex": "The listing needs 60 min of water to the hydraulically most remote nozzles. A shorter supply departs from the tested arrangement and the listing then stops applying.",
   "ref": "FM Class 5560 (Jan 2021) §1.2.3.13",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5560",
+   "sec": "1.2.3.13"
+  },
   "source": "Water mist systems › Key facts",
   "from": [
    "G6-num-02"
@@ -2167,7 +2285,7 @@
  {
   "id": "6.3-05",
   "task": "6.3",
-  "kind": "know",
+  "kind": "lookup",
   "type": "num",
   "q": "Hybrid (water and inert gas) data hall listing: what is the minimum discharge time, in minutes?",
   "a": 3,
@@ -2175,6 +2293,11 @@
   "tol": 0,
   "ex": "The hybrid listing needs discharge of at least 3 min, a 10 min overall protection time and safety factors of 1.2 on nitrogen and 1.25 on water. It is a separate approval from water mist.",
   "ref": "FM Class 5580 (Sep 2023) §1.2.4.3",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5580",
+   "sec": "1.2.4.3"
+  },
   "source": "Water mist systems › Key facts",
   "from": [
    "G6-num-03"
@@ -2183,7 +2306,7 @@
  {
   "id": "6.3-06",
   "task": "6.3",
-  "kind": "know",
+  "kind": "lookup",
   "type": "num",
   "q": "Hybrid data hall listing: what is the safety factor applied to the water?",
   "a": 1.25,
@@ -2191,6 +2314,11 @@
   "tol": 0,
   "ex": "The factor is 1.25 on water and 1.2 on nitrogen. The tempting 1.2 is the nitrogen factor; checking a hybrid system against the water mist listing is the larger mistake.",
   "ref": "FM Class 5580 (Sep 2023) §1.2.4.3",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5580",
+   "sec": "1.2.4.3"
+  },
   "source": "Water mist systems › Key facts",
   "from": [
    "G6-num-03"
@@ -2220,7 +2348,7 @@
  {
   "id": "6.3-08",
   "task": "6.3",
-  "kind": "know",
+  "kind": "lookup",
   "type": "mc",
   "q": "One line in this summary of a data hall water mist listing is wrong. Which one?",
   "opts": [
@@ -2235,6 +2363,11 @@
   "a": 2,
   "ex": "The data hall listing covers single interlock pre-action only. Double-interlock pre-action where only single interlock was tested means the listing does not cover the hazard as built; people assume the double interlock common elsewhere carries over.",
   "ref": "FM Class 5560 (Jan 2021) §1.2.3.13",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5560",
+   "sec": "1.2.3.13"
+  },
   "source": "Water mist systems › Key facts",
   "from": [
    "G6-def-01",
@@ -2291,6 +2424,63 @@
   ]
  },
  {
+  "id": "6.3-11",
+  "task": "6.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Water mist is defined by its spray. At minimum design pressure, 99% of the spray volume must be in droplets smaller than how many microns?",
+  "a": 1000,
+  "unit": "microns",
+  "tol": 0,
+  "ex": "Water mist is defined by 99% of the spray volume in droplets under 1,000 microns at minimum design pressure. A spray coarser than that does not meet the definition the approval standard uses.",
+  "ref": "FM Class 5560 (Jan 2021) §1.9",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5560",
+   "sec": "1.9"
+  },
+  "source": "Water mist systems › Key facts"
+ },
+ {
+  "id": "6.3-12",
+  "task": "6.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "After a cooling retrofit, the horizontal airflow coming off the cabinets in a mist-protected data hall measures 5 ft/s. Is the room still inside the data hall listing?",
+  "opts": [
+   "Yes: horizontal airflow was tested up to 6 ft/s, so there is still some margin",
+   "No: horizontal airflow was tested only up to 4 ft/s, so it goes to the manufacturer",
+   "Yes: the listing limits only the airflow up through floor tiles, not across the room",
+   "No: the listing allows 3.3 ft/s in any direction, so the floor tiles must change too"
+  ],
+  "a": 1,
+  "ex": "The data hall listing was tested up to 4 ft/s of horizontal airflow from cabinets and 3.3 ft/s upward through perforated tiles. At 5 ft/s across the room it departs from the tested arrangement, so the listing stops applying and the change goes back to the manufacturer in writing.",
+  "ref": "FM Class 5560 (Jan 2021) §1.2.3.13",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5560",
+   "sec": "1.2.3.13"
+  },
+  "source": "Water mist systems › What goes wrong"
+ },
+ {
+  "id": "6.3-13",
+  "task": "6.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "Walking a new mist system, you find a length of carbon steel pipe upstream of the stainless steel run. Why does it matter?",
+  "opts": [
+   "It does not, because the strainers ahead of the nozzles catch anything the pipe sheds",
+   "It matters only at high pressure; a low pressure mist system can use ordinary sprinkler pipe",
+   "Corrosion from it can clog the strainers and block the small nozzle orifices downstream",
+   "It matters only for the hydrostatic test, which carbon steel cannot pass at mist pressures"
+  ],
+  "a": 2,
+  "ex": "Mist systems call for corrosion-resistant pipe and tube, stainless steel or copper, because carbon steel upstream is a known cause of clogged strainers and blocked nozzles. Strainers protect the orifices but can clog themselves, and the material rule is not limited to one pressure class.",
+  "ref": null,
+  "source": "Water mist systems › What goes wrong"
+ },
+ {
   "id": "6.4-01",
   "task": "6.4",
   "kind": "lookup",
@@ -2315,7 +2505,7 @@
  {
   "id": "6.4-02",
   "task": "6.4",
-  "kind": "know",
+  "kind": "lookup",
   "type": "mc",
   "q": "A single sampling port acting as a spot detector must alarm between which obscuration values?",
   "opts": [
@@ -2327,6 +2517,11 @@
   "a": 3,
   "ex": "Each port alarms between 0.5 %/ft and 4 %/ft when it acts as a spot detector. That is the sensitivity at the port; the detector setting is far lower because of dilution, and reading one as the other is the mistake.",
   "ref": "FM Class 3230 (Jan 2023) §4.4.3",
+  "cite": {
+   "book": "fmclass",
+   "ch": "3230",
+   "sec": "4.4.3"
+  },
   "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts",
   "from": [
    "G7-num-02"
@@ -2404,7 +2599,7 @@
  {
   "id": "6.4-06",
   "task": "6.4",
-  "kind": "know",
+  "kind": "lookup",
   "type": "mc",
   "q": "One line in this aspirating detection design checklist is wrong. Which one?",
   "opts": [
@@ -2419,6 +2614,11 @@
   "a": 4,
   "ex": "It is the other way round: a fall in airflow is an obstruction and a rise is a break. A blocked pipe passes less air, and a broken pipe lets extra air in; people swap them when reading a fault at the detector display.",
   "ref": "FM Class 3230 (Jan 2023) §4.4.1",
+  "cite": {
+   "book": "fmclass",
+   "ch": "3230",
+   "sec": "4.4.1"
+  },
   "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts",
   "from": [
    "G7-def-01"
@@ -2427,7 +2627,7 @@
  {
   "id": "6.4-07",
   "task": "6.4",
-  "kind": "know",
+  "kind": "lookup",
   "type": "mc",
   "chain": {
    "id": "6.4-c01",
@@ -2444,6 +2644,11 @@
   "a": 1,
   "ex": "The approval requirement is a response in 120 s or less from the port with the longest transport time, so 125 s fails. Rounding a measured failure into a pass is the mistake; the fix is physical.",
   "ref": "FM Class 3230 (Jan 2023) §4.4.2",
+  "cite": {
+   "book": "fmclass",
+   "ch": "3230",
+   "sec": "4.4.2"
+  },
   "source": "Aspirating smoke detection: classes, sensitivity and transport time › Judgment calls",
   "from": [
    "G7-scn-01"
@@ -2452,7 +2657,7 @@
  {
   "id": "6.4-08",
   "task": "6.4",
-  "kind": "know",
+  "kind": "lookup",
   "type": "mc",
   "chain": {
    "id": "6.4-c01",
@@ -2467,7 +2672,13 @@
   ],
   "a": 2,
   "ex": "A network built differently from the calculation has unknown transport time and balance, so the calculation is re-run on the as-built pipe. Extra elbows and longer runs change the time even if the hole count does not.",
-  "ref": null,
+  "ref": "NFPA 72",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "17",
+   "sec": null
+  },
+  "confirmInEdition": true,
   "source": "Aspirating smoke detection: classes, sensitivity and transport time › What goes wrong",
   "from": [
    "G7-scn-01-f1"
@@ -2677,7 +2888,7 @@
  {
   "id": "6.4-17",
   "task": "6.4",
-  "kind": "know",
+  "kind": "lookup",
   "type": "num",
   "q": "Aspirating detector airflow supervision: what percentage change in airflow must give a trouble signal?",
   "a": 20,
@@ -2685,6 +2896,11 @@
   "tol": 0,
   "ex": "A 20% change gives a trouble signal: a fall is an obstruction and a rise is a break. Widening the fault band in the program until the faults stop hides real blockages.",
   "ref": "FM Class 3230 (Jan 2023) §4.4.1",
+  "cite": {
+   "book": "fmclass",
+   "ch": "3230",
+   "sec": "4.4.1"
+  },
   "source": "Aspirating smoke detection acceptance testing › Key facts",
   "from": [
    "G8-num-01"
@@ -2693,7 +2909,7 @@
  {
   "id": "6.4-18",
   "task": "6.4",
-  "kind": "know",
+  "kind": "lookup",
   "type": "num",
   "q": "An aspirating detector airflow change must be reported as trouble within how many seconds?",
   "a": 200,
@@ -2701,6 +2917,11 @@
   "tol": 0,
   "ex": "The change must be reported within 200 s. At acceptance you prove both directions, blocking the pipe for the low-flow fault and opening it for the high-flow fault.",
   "ref": "FM Class 3230 (Jan 2023) §4.4.1",
+  "cite": {
+   "book": "fmclass",
+   "ch": "3230",
+   "sec": "4.4.1"
+  },
   "source": "Aspirating smoke detection acceptance testing › Key facts",
   "from": [
    "G8-num-01"
@@ -3047,9 +3268,93 @@
   ]
  },
  {
+  "id": "6.4-33",
+  "task": "6.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The jurisdiction has adopted the 2022 edition of the fire alarm code. Where do you expect to find its air sampling detector provisions?",
+  "opts": [
+   "Under the same section number that the 2025 edition uses for them",
+   "One chapter lower, since the 2025 cybersecurity chapter renumbered the rest",
+   "Under the older number that the 2019 and earlier editions used",
+   "Nowhere, since air sampling detectors entered the code only in 2025"
+  ],
+  "a": 0,
+  "ex": "The 2022 edition numbers the air sampling provisions the same as 2025: Chapter 11 was kept reserved, so the new cybersecurity chapter did not renumber the chapters after it. Editions up to 2019 number them differently, so match the section to the adopted edition.",
+  "ref": "NFPA 72",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "17",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Edition notes"
+ },
+ {
+  "id": "6.4-34",
+  "task": "6.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A telecom or data hall is designed for early warning, not very early warning. At acceptance the far hole on one pipe measures 100 s transport time. What do you say?",
+  "opts": [
+   "A pass: 100 s is inside the 120 s limit, which applies to every aspirating design",
+   "A pass, provided the calculation also predicted about 100 s for that pipe",
+   "Not a pass: early warning design allows 90 s, so the 120 s general limit does not help",
+   "A pass: early warning is judged on its 1.5 %/ft port sensitivity, not on transport time"
+  ],
+  "a": 2,
+  "ex": "Early warning design allows 90 s from the most remote port (very early warning allows 60 s); the 120 s figure is the general limit. A pipe designed to the tighter target fails at 100 s, whatever the general limit or the calculation says.",
+  "ref": "NFPA 76",
+  "cite": {
+   "book": "nfpa76",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection acceptance testing › Key facts"
+ },
+ {
+  "id": "6.4-35",
+  "task": "6.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A telecom or data space is designed for early warning, not very early warning. How many square feet may one sampling port cover?",
+  "a": 400,
+  "unit": "ft²",
+  "tol": 0,
+  "ex": "Early warning design lets a port cover 400 ft², against 200 ft² per port for very early warning. The two designs also differ in transport time and port sensitivity.",
+  "ref": "NFPA 76",
+  "cite": {
+   "book": "nfpa76",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts"
+ },
+ {
+  "id": "6.4-36",
+  "task": "6.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Aspirating detector pipe must be marked as smoke detector sampling tube. At least every how many feet along its length?",
+  "a": 20,
+  "unit": "ft",
+  "tol": 0,
+  "ex": "The marking goes at every change of direction, on each side of wall and floor penetrations, and at least every 20 ft along the run. Pipe marked only at the detector or only at the penetrations does not meet the rule.",
+  "ref": "NFPA 72",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "17",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts"
+ },
+ {
   "id": "6.5-01",
   "task": "6.5",
-  "kind": "know",
+  "kind": "lookup",
   "type": "mc",
   "q": "Behind an FM approval, how close must the flow calculation predict the discharge time to the measured time?",
   "opts": [
@@ -3061,6 +3366,11 @@
   "a": 2,
   "ex": "The approved flow calculation predicts halocarbon discharge time within 1 s and inert gas within 10 s. That laboratory validation is why acceptance needs no discharge, provided the installed pipe and nozzles match the calculation.",
   "ref": "FM Class 5600 (Jan 2023) §4.6.2",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5600",
+   "sec": "4.6.2"
+  },
   "source": "Gaseous systems under FM Global › Key facts",
   "from": [
    "G9-num-01"
@@ -3248,11 +3558,11 @@
   "opts": [
    "Yes, if the clean agent system is FM Approved and has a connected reserve supply on the site",
    "Yes, if the sprinklers are replaced by water mist",
-   "Yes, if the building contents are not combustible",
+   "Yes, if very early warning aspirating detection covers the whole hall",
    "No: sprinklers stay primary, and clean agent is added to cut equipment and smoke damage"
   ],
   "a": 3,
-  "ex": "FM does not accept a gaseous system in place of sprinklers where the building or its contents are combustible, so sprinklers stay primary. The reserve and the approval do not change the role of the gas.",
+  "ex": "FM does not accept a gaseous system in place of sprinklers where the building or its contents are combustible, as a data hall's are, so sprinklers stay primary. Approval, a reserve supply or early detection does not change the role of the gas.",
   "ref": "FM DS 5-32",
   "cite": {
    "book": "fmds",
@@ -3289,5 +3599,71 @@
   "from": [
    "G9-scn-02-f1"
   ]
+ },
+ {
+  "id": "6.5-11",
+  "task": "6.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which statement about the maximum discharge times of approved clean agent systems is right?",
+  "opts": [
+   "Halocarbon 10 s; inert gas 120 s for a Class A or C hazard and 60 s for a Class B hazard",
+   "Halocarbon 120 s; inert gas 10 s for a Class A or C hazard and 60 s for a Class B hazard",
+   "Halocarbon 10 s; inert gas 60 s for a Class A or C hazard and 120 s for a Class B hazard",
+   "Halocarbon 60 s; inert gas 120 s for every hazard class, since the approval does not vary by class"
+  ],
+  "a": 0,
+  "ex": "A halocarbon discharges in 10 s at most; an inert gas takes up to 120 s for Class A or C hazards but only 60 s for Class B. The swapped versions mix up which agent is slow and which hazard is stricter.",
+  "ref": "FM Class 5600 (Jan 2023) §1.9",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5600",
+   "sec": "1.9"
+  },
+  "source": "Gaseous systems under FM Global › Key facts"
+ },
+ {
+  "id": "6.5-12",
+  "task": "6.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which product categories does a clean agent approval cover?",
+  "opts": [
+   "Complete systems only, with the agent approved as part of a system and never on its own",
+   "Containers and valves only, with the agents left to the supplier's chemical safety rules",
+   "Inert gas systems, liquefied gas systems and the agents themselves, each under its own sub-class",
+   "Inert gas systems only, with halocarbon systems left outside the clean agent approval"
+  ],
+  "a": 2,
+  "ex": "The approval standard covers inert gas systems, liquefied gas systems and the agents, each under its own sub-class. It is not limited to complete systems or to containers and valves, and halocarbon (liquefied gas) systems are inside it.",
+  "ref": "FM Class 5600 (Jan 2023) §1.2.1",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5600",
+   "sec": "1.2.1"
+  },
+  "source": "Gaseous systems under FM Global › Key facts"
+ },
+ {
+  "id": "6.5-13",
+  "task": "6.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The room you are testing is larger than the limits in the system's design manual, though the code design looks sound. Is it an approved installation?",
+  "opts": [
+   "Yes: the equipment is approved, and the manual's limits are only advice for designers",
+   "No: an approval covers the system only inside the limits set in its design manual",
+   "Yes, if the insurer's field engineer waives the limit at the acceptance test",
+   "Yes, as long as the flow calculation from the listed software runs without errors"
+  ],
+  "a": 1,
+  "ex": "Outside the limits in its design manual the system is not an approved installation, however good the equipment or the calculation. The field engineer cannot approve it on the day; raise the gap in writing with the owner and the insurer.",
+  "ref": "FM Class 5600 (Jan 2023) §5.6.2",
+  "cite": {
+   "book": "fmclass",
+   "ch": "5600",
+   "sec": "5.6.2"
+  },
+  "source": "Gaseous systems under FM Global › How FM's view differs"
  }
 ]

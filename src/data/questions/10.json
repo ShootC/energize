@@ -1,0 +1,1029 @@
+[
+ {
+  "id": "10.1-01",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A UPS has to be isolated for service while the IT load stays up. Which path carries the load while the UPS is out?",
+  "opts": [
+   "The maintenance bypass, an external manual breaker path around the whole UPS",
+   "The static bypass, the UPS's internal switch that moves the load without a break",
+   "The battery string, feeding the output while the rectifier and inverter are isolated",
+   "The generator, started and transferred through the ATS before the work begins"
+  ],
+  "a": 0,
+  "ex": "The maintenance bypass is the external, manual path around the whole UPS; key interlocks normally let it close only with the UPS already on static bypass. The static bypass is the tempting answer, but it is inside the UPS, so the UPS cannot be isolated on it, and it leaves the load on raw, unprotected power.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › UPS paths and stored energy"
+ },
+ {
+  "id": "10.1-02",
+  "task": "10.1",
+  "kind": "know",
+  "type": "num",
+  "q": "A hall has a 1,000 kW IT load on an N+1 UPS system built from 500 kW modules, with all modules online and sharing equally. What percent of its rating does each module carry in normal operation?",
+  "a": 67,
+  "unit": "%",
+  "tol": 1,
+  "ex": "N+1 here means three modules sharing the load, so each carries about 333 kW, or 67% of its 500 kW rating. Using 100% is the N figure, where there is no spare module.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › Redundancy, worked for a 1,000 kW IT load on 500 kW UPS modules"
+ },
+ {
+  "id": "10.1-03",
+  "task": "10.1",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which statements about ATSs and STSs are right? Select all that apply.",
+  "opts": [
+   "An STS switches with thyristors and has no moving contacts",
+   "An ATS usually sits between utility and generator, upstream of the UPS",
+   "An ATS transfers in under 4 ms, inside the IT power supply's ride-through",
+   "On an open-transition ATS transfer, FLS panels and mechanical loads see the bump",
+   "An STS has to wait for the generator to be ready before it can transfer"
+  ],
+  "a": [
+   0,
+   1,
+   3
+  ],
+  "ex": "An STS is solid-state and switches between two live sources downstream of the UPS, so it never waits for a generator. An ATS moves contacts and takes 50 to 200 ms once the alternate is ready; the UPS hides that bump from the IT load, but mechanical loads and FLS panels see every one.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › ATS versus STS"
+ },
+ {
+  "id": "10.1-04",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A single-corded rack must stay up when one UPS output is lost. Which device does that rely on, and why is it fast enough?",
+  "opts": [
+   "An ATS, transferring in 50 to 200 ms between the two UPS outputs",
+   "A maintenance bypass, closed by hand as soon as the output is lost",
+   "An STS, transferring in under 4 ms, inside the 20 ms IT ride-through",
+   "A flywheel, carrying the rack for about 15 s until the UPS output returns"
+  ],
+  "a": 2,
+  "ex": "An STS switches between two live UPS outputs, usually in under 4 ms, well inside the 20 ms an IT power supply rides through. An ATS takes 50 to 200 ms, longer than that ride-through, and sits upstream of the UPS; a bypass closed by hand is far slower still.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › ATS versus STS"
+ },
+ {
+  "id": "10.1-05",
+  "task": "10.1",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the power path in order, from the utility to the rack.",
+  "steps": [
+   "Substation steps the utility down to medium voltage",
+   "MV switchgear distributes to the buildings or blocks",
+   "MV/LV transformers feed low-voltage switchgear",
+   "UPS carries the load",
+   "UPS output switchboard forms the critical bus",
+   "PDUs carry power into the hall",
+   "RPPs or busway with tap-off units feed the rows",
+   "Rack power strips feed the dual-corded IT equipment"
+  ],
+  "ex": "Power steps down at the substation, is distributed at medium voltage, steps down again to low voltage, passes through the UPS and its output board, and then reaches the rack through PDUs and RPPs or busway. The FLS interest is where fire alarm power and EPO sit along that path.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › The power path, utility to rack"
+ },
+ {
+  "id": "10.1-06",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A generator rated at 0.8 power factor is load-tested on a resistive load bank only. What does that test leave unproven?",
+  "opts": [
+   "The engine at full kW, since a resistive bank reaches only about 80% of the engine's rating",
+   "Nothing: at unity power factor the set reaches full kW and full rated current together",
+   "The alternator and breakers at full kVA; full kW draws only about 80% of rated current",
+   "The radiator and fans, since resistive load never brings the engine up to full heat"
+  ],
+  "a": 2,
+  "ex": "A resistive bank draws real power only, so it loads the engine fully, but the alternator reaches its kW rating at about 80% of rated current. A resistive-reactive bank, typically to 0.8 lagging, puts full rated kVA through the alternator and breakers.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › Load banks"
+ },
+ {
+  "id": "10.1-07",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.1-c01",
+   "step": 1
+  },
+  "lead": "You are witnessing the heat-load test of a 1,000 kW hall fed by an N+1 UPS system of three 500 kW modules. The load is at 100% when module 2 trips off on a fault.",
+  "q": "If the system works as designed, what happens to the IT load?",
+  "opts": [
+   "It transfers to static bypass, since the system has lost its redundant module",
+   "It stays on the UPS, with the two remaining modules carrying it all",
+   "Part of it is shed, since two 500 kW modules cannot carry the hall at 100%",
+   "It rides on the batteries until module 2 is reset and back online"
+  ],
+  "a": 1,
+  "ex": "Two 500 kW modules carry the 1,000 kW load, so the test passes when the remaining modules hold it without going to bypass. A transfer to static bypass would be a failed result: it puts the load on raw, unprotected power.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › Failure-mode and maintenance-mode tests"
+ },
+ {
+  "id": "10.1-08",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.1-c01",
+   "step": 2
+  },
+  "q": "The vendor wants to run the remaining failure scenarios at 100% load before module 2 is repaired. What is your concern?",
+  "opts": [
+   "None: three modules are still installed, so the system is still rated N+1",
+   "None: the batteries stand in for module 2 until it is repaired",
+   "None, as long as the static bypass is available to catch the load",
+   "No redundancy is left: one more module failure drops or bypasses the load"
+  ],
+  "a": 3,
+  "ex": "With module 2 out, the two remaining modules carry the full load at N, so no redundancy is left until it returns. Counting the installed modules is the trap: check the load against the redundant rating, not the installed one. Falling back on static bypass means raw, unprotected power.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › What goes wrong"
+ },
+ {
+  "id": "10.1-09",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A maintenance scenario will open one switchboard in the power path with the hall live. What should the FLS engineer confirm before its MOP is approved?",
+  "opts": [
+   "That the hall detection is disabled while the board is open, to avoid a nuisance alarm",
+   "That the EPO is bypassed, so opening the board cannot trigger a shutdown",
+   "That no fire alarm, EPO control or pre-action compressor power comes from that board",
+   "That the BMS graphic shows each breaker on that board as open or closed"
+  ],
+  "a": 2,
+  "ex": "A known failure is fire alarm power, EPO control power or a pre-action compressor sitting on a board that a maintenance scenario opens, so that is checked before the work. Disabling detection or bypassing the EPO removes protection instead of finding the dependency.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › What goes wrong"
+ },
+ {
+  "id": "10.1-10",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A technician wants to put a UPS into maintenance bypass from memory, because it is a routine job. What do you require?",
+  "opts": [
+   "Nothing more, since the technician is factory-trained on this UPS model",
+   "A second technician reading out each breaker step from the maker's manual",
+   "An SOP, since bypass is a routine operation done the same way each time",
+   "The approved MOP, since bypass operated out of sequence drops the load"
+  ],
+  "a": 3,
+  "ex": "Every bypass operation runs from an approved, step-by-step MOP with prerequisites, hold points and back-out steps, because an out-of-sequence step drops the load. An SOP is for routine operations such as a monthly generator run, not a planned change to live equipment.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › What goes wrong"
+ },
+ {
+  "id": "10.1-11",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "On a utility failure, which kind of UPS carries the load with no transfer at all at its output?",
+  "opts": [
+   "Line-interactive, where the utility feeds the load through voltage correction",
+   "Standby (offline), where the utility feeds the load until it fails",
+   "Double conversion: the rectifier and inverter carry the load all the time",
+   "Any UPS in high-efficiency mode, since the load is already running on bypass"
+  ],
+  "a": 2,
+  "ex": "In a double conversion (online) UPS the rectifier and inverter carry the load continuously, so on a utility failure the battery feeds the DC bus and the output never transfers. Line-interactive and standby units switch to the inverter on a failure, and high-efficiency mode transfers off bypass on a disturbance.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › Key facts"
+ },
+ {
+  "id": "10.1-12",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A drawing note says the UPS system is \"2N+1\". What do you do before failure tests are written around it?",
+  "opts": [
+   "Read it as 2(N+1): two systems, each with its own spare module",
+   "Read it as 2N with one extra spare module shared by both systems",
+   "Read it as block redundant: a reserve system that catches a failed block",
+   "Ask which scheme the BOD means, since the term is used for more than one"
+  ],
+  "a": 3,
+  "ex": "Some use 2N+1 for 2N plus one spare module and others for 2(N+1); the two differ in module count and in what they survive. Picking either reading is the trap; ask what the BOD means before a test is written around it.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › Redundancy, worked for a 1,000 kW IT load on 500 kW UPS modules"
+ },
+ {
+  "id": "10.1-13",
+  "task": "10.1",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which statements about UPS stored energy are right? Select all that apply.",
+  "opts": [
+   "Battery autonomy is a design choice, commonly 5 to 15 min at full load",
+   "A 15 min battery autonomy at full IT load is a code minimum",
+   "A flywheel commonly rides through about 15 s: enough for a generator start, with no margin for a failed one",
+   "A flywheel stores its energy in a battery string that the spinning rotor keeps charged",
+   "Lithium-ion UPS batteries bring in the BESS fire and explosion protection rules"
+  ],
+  "a": [
+   0,
+   2,
+   4
+  ],
+  "ex": "Battery autonomy is a design choice, commonly 5 to 15 min, not a code requirement. A flywheel stores its energy in the spinning rotor itself and commonly rides through about 15 s, enough for a generator start but not a failed one; lithium-ion batteries bring the BESS protection rules.",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › Key facts"
+ },
+ {
+  "id": "10.1-14",
+  "task": "10.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "The BOD calls the power system concurrently maintainable. During planned work on one path, a component on the remaining path fails. What should you expect?",
+  "opts": [
+   "The load can drop: concurrently maintainable covers planned work, not a failure during it",
+   "The load rides through, since concurrently maintainable means no single failure can affect it",
+   "The load rides through, since such a design keeps its systems physically separated",
+   "The load transfers to the generators, which carry it until the planned work is done"
+  ],
+  "a": 0,
+  "ex": "Concurrently maintainable (Tier III) means any component or path can be removed for planned work without shutting down the IT load; it does not promise to survive a failure during that work. Riding through any single failure, with physically separated systems, is fault tolerant (Tier IV).",
+  "ref": null,
+  "source": "Electrical distribution: switchgear, UPS, redundancy and load banks › Key facts"
+ },
+ {
+  "id": "10.2-01",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "Which description fits a CRAC rather than a CRAH?",
+  "opts": [
+   "A chilled-water coil with fans and no compressor, served from the central chiller plant",
+   "A fan and coil array set in a gallery beside the hall, not on the hall floor",
+   "A direct expansion unit with its own compressor, refrigerant circuit and condenser",
+   "A pump and heat-exchanger set that separates the facility and IT water loops"
+  ],
+  "a": 2,
+  "ex": "A CRAC has its own compressor and refrigerant circuit (direct expansion) with an air-, water- or glycol-cooled condenser, which brings in the refrigerant detection rules. The chilled-water coil with fans and no compressor is the CRAH, the usual mix-up.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › Units and plant"
+ },
+ {
+  "id": "10.2-02",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "A clean agent room with IT equipment goes into pre-discharge. Unless the design counted them running, what should the cooling units serving the room do?",
+  "opts": [
+   "Stop, with their dampers closed, so the agent concentration is held",
+   "Run at full speed, to mix the agent evenly through the enclosure",
+   "Keep running, so the room does not heat up while the agent is held",
+   "Stop, with their dampers left open to relieve the discharge pressure"
+  ],
+  "a": 0,
+  "ex": "On pre-discharge the units serving the room stop and their dampers close to hold the concentration, unless the design counted them running. Leaving the dampers open is the trap: an open path lets agent out of the enclosure.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › What fire and life safety shuts down or keeps running, and why"
+ },
+ {
+  "id": "10.2-03",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.2-c01",
+   "step": 1
+  },
+  "lead": "During an integrated test, one smoke detector in a data hall goes into alarm. Every CRAH in the hall stops, and rack inlet temperatures start to climb. The CRAHs recirculate air only within the hall.",
+  "q": "What is the most likely reason every CRAH stopped?",
+  "opts": [
+   "The BMS server dropped offline, and the CRAHs went to their fail-safe state",
+   "The matrix says only \"HVAC shutdown\" for the hall, without naming units",
+   "The chilled water pumps stopped in the alarm sequence, tripping the CRAHs",
+   "A leak alarm under a CDU was mapped into the fire alarm as a fire signal"
+  ],
+  "a": 1,
+  "ex": "A matrix that says \"HVAC shutdown\" without naming units lets one detector stop every CRAH in the hall. The matrix has to say exactly which units stop on which signal and which keep running; the other causes would not follow from one smoke detector.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › What goes wrong"
+ },
+ {
+  "id": "10.2-04",
+  "task": "10.2",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "10.2-c01",
+   "step": 2
+  },
+  "q": "The owner asks whether these CRAHs should stop at all on an area alarm. Which statements are right? Select all that apply.",
+  "opts": [
+   "Stopping them can turn a small fire into a thermal shutdown of the IT load",
+   "Keeping them running mixes smoke through the IT equipment, which the insurer may not accept",
+   "They must stop, or they will carry the smoke into other rooms",
+   "The designer, owner, insurer and AHJ decide, and the BOD and matrix record it",
+   "The fire alarm contractor decides, since it is a setting in the panel program"
+  ],
+  "a": [
+   0,
+   1,
+   3
+  ],
+  "ex": "Units that recirculate only within the hall do not carry smoke elsewhere, and stopping them risks a thermal shutdown; the price of running is smoke mixed through the IT equipment. That is a decision for the designer, owner, insurer and AHJ, recorded in the BOD and matrix, not a panel setting.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › What fire and life safety shuts down or keeps running, and why"
+ },
+ {
+  "id": "10.2-05",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.2-c01",
+   "step": 3
+  },
+  "q": "The matrix is rewritten to name the units. How do you prove it?",
+  "opts": [
+   "Run one alarm and confirm on the BMS graphic that the named units show stopped",
+   "Trigger a general alarm and confirm at the units that every CRAH in the hall stops",
+   "Prove the named units stop at the unit, and the rest keep running on a general alarm",
+   "Confirm at the fire alarm panel that each named unit's output relay changes state"
+  ],
+  "a": 2,
+  "ex": "Test both halves: units that must stop do so at the final device, and units that must keep running are not stopped by a general alarm or a shared relay. A BMS graphic or a relay changing state is not proof that the unit itself stopped.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › What fire and life safety shuts down or keeps running, and why"
+ },
+ {
+  "id": "10.2-06",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "A duct smoke detector sits on an air handler serving more than its own room. What is the usual response when it alarms?",
+  "opts": [
+   "The unit keeps running, so the spaces it serves do not overheat",
+   "The unit stops only when a second detector confirms the alarm",
+   "Only the supply fan stops; the return fan keeps running to exhaust the smoke",
+   "The unit stops or goes to smoke control mode, and its smoke dampers close"
+  ],
+  "a": 3,
+  "ex": "A unit serving more than its own room can carry smoke to other spaces, so it typically stops or goes to smoke control mode and its smoke dampers close, as the approved matrix says. Running on is a design choice only for hall units that recirculate within the hall.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › What fire and life safety shuts down or keeps running, and why"
+ },
+ {
+  "id": "10.2-07",
+  "task": "10.2",
+  "kind": "know",
+  "type": "num",
+  "q": "What is the upper limit, in °C, of the ASHRAE recommended dry bulb inlet range for classes A1 to A4?",
+  "a": 27,
+  "unit": "°C",
+  "tol": 0,
+  "ex": "The recommended range is 18 to 27°C, and facilities are designed and run for it. The A1 allowable upper limit of 32°C is the tempting number, but allowable only means IT makers have tested that the equipment works there: function, not reliability.",
+  "ref": "ASHRAE TC 9.9 thermal guidelines, 5th edition (2021)",
+  "confirmInEdition": true,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › Key facts"
+ },
+ {
+  "id": "10.2-08",
+  "task": "10.2",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which statements about liquid cooling are right? Select all that apply.",
+  "opts": [
+   "A CDU separates the facility water system from the technology cooling system",
+   "Leak detection alarms to the BMS and is not fire protection",
+   "Leak detection can serve as one of the detection inputs to a pre-action release",
+   "Immersion cooling can be single-phase (pumped) or two-phase (boiling and condensing)",
+   "Direct-to-chip cold plates carry all of the heat, so the hall needs no air cooling"
+  ],
+  "a": [
+   0,
+   1,
+   3
+  ],
+  "ex": "The CDU is the boundary between the facility water and the closed loop to the IT equipment, and leak detection reports to the BMS. It is not fire protection and must not be wired into a pre-action release, and most direct-to-chip installations are hybrid, with the rest of the heat going to air.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › Liquid cooling"
+ },
+ {
+  "id": "10.2-09",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "A hall has an airside economizer. What is the FLS question to ask about it?",
+  "opts": [
+   "Whether the aspirating detection should be set less sensitive while outdoor air is drawn in",
+   "What closes its outdoor air dampers, and whether they form part of a clean agent enclosure",
+   "Whether its filters are rated to stop wildfire smoke before it reaches the hall",
+   "Whether it can run on the generators, so the hall keeps free cooling in an outage"
+  ],
+  "a": 1,
+  "ex": "An airside economizer can draw wildfire smoke or generator exhaust into the hall, where aspirating detection will see it. Ask what closes the outdoor air dampers and whether they bound a clean agent enclosure, which brings in the door fan test; turning the detection down is not the answer.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › Economizers"
+ },
+ {
+  "id": "10.2-10",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "Chillers stop on a power interruption. What carries the hall's cooling until they are back at setpoint?",
+  "opts": [
+   "Nothing extra: thermal mass carries the hall through the few seconds a restart takes",
+   "The generators, which pick the chillers up with no break in cooling",
+   "Pumps and CRAH fans on UPS, often with a chilled water storage tank",
+   "Rapid-restart chillers, which keep running through the outage on their own controls"
+  ],
+  "a": 2,
+  "ex": "A conventional chiller restart can take 10 min or more to reach setpoint, and rapid-restart features only cut that to under about 3 min. Pumps and CRAH fans on UPS, often with a chilled water tank, bridge the gap, and the utility-failure test proves the hall holds temperature.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › Units and plant"
+ },
+ {
+  "id": "10.2-11",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "A fire alarm comes in from a UPS and battery room. What should happen to the cooling there?",
+  "opts": [
+   "It does what the approved matrix says; stopping it can overheat the UPS",
+   "It stops, as in any room with a fire alarm, so smoke is not spread",
+   "It keeps running, since UPS and battery rooms are exempt from HVAC shutdown",
+   "It stops at once, and the BMS restarts it when the alarm clears"
+  ],
+  "a": 0,
+  "ex": "In a UPS or battery room the cooling response is as designed, and stopping it can overheat the UPS, so the approved matrix governs rather than a blanket stop. A blanket exemption is just as wrong: the design decides.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › What fire and life safety shuts down or keeps running, and why"
+ },
+ {
+  "id": "10.2-12",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "Cooling units in a hall show a low delta-T. What is the usual cause to look for?",
+  "opts": [
+   "Too much containment, holding the hot air in the aisle away from the units",
+   "CRAH fans running too slowly for the heat load in the hall",
+   "Servers at high load, pushing their exhaust temperatures up",
+   "Bypass air through gaps in the rows and missing blanking panels"
+  ],
+  "a": 3,
+  "ex": "A low delta-T usually means supply air is bypassing the IT equipment through gaps and missing blanking panels and mixing with the return. Containment does the opposite: it stops mixing and raises the return temperature and delta-T.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › Containment and delta-T"
+ },
+ {
+  "id": "10.2-13",
+  "task": "10.2",
+  "kind": "know",
+  "type": "num",
+  "q": "Under the thermal guidelines, what is the most, in °C, that the inlet temperature of IT equipment other than tape should change in any 15 min?",
+  "a": 5,
+  "unit": "°C",
+  "tol": 0,
+  "ex": "The thermal guidelines limit the change to 5°C (9°F) in any 15 min and 20°C (36°F) in an hour, and a CRAH failure test passes only if inlet temperatures stay in range and within that limit. The 20°C figure is the hourly limit, not the 15-minute one.",
+  "ref": "ASHRAE TC 9.9 thermal guidelines, 5th edition (2021)",
+  "confirmInEdition": true,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › Key facts"
+ },
+ {
+  "id": "10.2-14",
+  "task": "10.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "Hot aisle containment is being added to a hall. Which two FLS concerns does it raise?",
+  "opts": [
+   "It obstructs sprinkler discharge, and it moves smoke to the return path",
+   "It lowers the return temperature, and it mixes smoke through the IT equipment",
+   "It needs its own clean agent system, with a door fan test of the aisle",
+   "It cuts the airflow aspirating detection needs, so spot detectors must be used"
+  ],
+  "a": 0,
+  "ex": "Containment stops mixing and raises the return temperature and delta-T; for FLS it is a sprinkler obstruction and it moves smoke to the return path. Thinking it lowers the return temperature gets the cooling effect backwards.",
+  "ref": null,
+  "source": "Cooling: CRAH, CRAC, chillers, economizers and liquid cooling › Containment and delta-T"
+ },
+ {
+  "id": "10.3-01",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "After a breaker trips during an IST, you need the order of the breaker, UPS and generator events to the millisecond. Which record do you pull?",
+  "opts": [
+   "The BMS trend log, which records the mechanical plant at short intervals",
+   "The EPMS sequence-of-events record, time-stamped to the millisecond",
+   "The fire alarm event history, which logs every input in the order received",
+   "The generator controller's event log, which records each of its transfers"
+  ],
+  "a": 1,
+  "ex": "The EPMS monitors breakers, UPS, generators and transfer switches and keeps sequence-of-events records, typically time-stamped to the millisecond from a GPS-referenced clock. The BMS watches the mechanical plant and the room environment, not the power path.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Key facts"
+ },
+ {
+  "id": "10.3-02",
+  "task": "10.3",
+  "kind": "know",
+  "type": "num",
+  "q": "A transmitter on a 4 to 20 mA loop is ranged 0 to 100 psi. What pressure, in psi, should the controller show at 16 mA?",
+  "a": 75,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The live span is the 16 mA from 4 to 20, and 16 mA sits 12 mA above the 4 mA zero: three quarters of the span, so 75 psi. Reading 16 mA as 16/20 of the range, 80 psi, is the slip of treating the loop as 0 to 20 mA.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Key facts"
+ },
+ {
+  "id": "10.3-03",
+  "task": "10.3",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the point-to-point checkout of an analog sensor point in order.",
+  "steps": [
+   "Take the tag, range, units and alarm limits from the approved point list",
+   "At the field device, confirm it is the right device in the right place, labeled to match the drawings",
+   "Create the condition at the device, such as warming the sensor or injecting a calibrated signal",
+   "At the controller, check the value, units and scaling against a calibrated reference",
+   "At the graphic, check the label and units, and trip each alarm limit to see it arrive and clear",
+   "Record the point as passed, failed or deferred"
+  ],
+  "ex": "Checkout starts from the approved point list, proves the device, then creates the condition at the device and follows the value to the controller, the graphic and its alarms before the result is recorded. Starting at the graphic is how a scaling error slips through.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Point-to-point checkout"
+ },
+ {
+  "id": "10.3-04",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.3-c01",
+   "step": 1
+  },
+  "lead": "During the IST, operators notice the BMS shows chilled water supply pressure at about half of what the local gauge reads. The point was signed off at point-to-point checkout, and its transmitter is ranged 0 to 100 psi.",
+  "q": "What is the most likely cause?",
+  "opts": [
+   "The transmitter has drifted out of calibration and needs replacing",
+   "The graphic shows the value in the wrong units, such as kPa for psi",
+   "The controller is scaled 0 to 50 psi for a 0 to 100 psi transmitter",
+   "The trend interval is too long, so the value on screen lags the real one"
+  ],
+  "a": 2,
+  "ex": "A transmitter scaled 0 to 50 psi on a 0 to 100 psi loop reads exactly half the true value. A wrong units label or a long trend interval would not halve a live reading.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › What goes wrong"
+ },
+ {
+  "id": "10.3-05",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.3-c01",
+   "step": 2
+  },
+  "q": "How did the error get past point-to-point checkout?",
+  "opts": [
+   "The trend was set at 15-minute intervals, which hid the error",
+   "The point was checked only at the graphic, not against a calibrated reference",
+   "It was checked against a calibrated reference at the controller, but not at the graphic",
+   "The gateway was mapped from an old program, so the label named the wrong point"
+  ],
+  "a": 1,
+  "ex": "A point checked only at the graphic shows that a number updates, not that it is right. Creating the condition at the device and comparing the controller value with a calibrated reference would have caught it, because the scaling error sits at the controller; a trend interval does not change the reading.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › What goes wrong"
+ },
+ {
+  "id": "10.3-06",
+  "task": "10.3",
+  "kind": "know",
+  "type": "multi",
+  "q": "A smoke damper point is commanded over BACnet. Which statements about its command priority are right? Select all that apply.",
+  "opts": [
+   "There are 16 priority levels, and level 16 is the lowest",
+   "Level 1 is manual life safety and level 2 is automatic life safety",
+   "With every level empty, the point takes its relinquish default",
+   "An operator command at level 8 overrides an automatic life safety command",
+   "Only the fire alarm panel may write at levels 1 and 2, so a BMS cannot use them"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "BACnet has 16 command priority levels: 1 is manual life safety, 2 automatic life safety and 16 the lowest, and with every level empty the point takes its relinquish default. A lower-priority command cannot override a life safety one; a BMS can write at those levels, but that still does not make it a listed fire alarm or smoke control system.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Key facts"
+ },
+ {
+  "id": "10.3-07",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "A fire alarm control unit publishes point status to the BMS through a gateway. How should the gateway be set up?",
+  "opts": [
+   "Read-write, so operators can silence nuisance alarms and acknowledge from the BMS",
+   "Read-only, so the BMS cannot acknowledge, silence, reset or disable any point",
+   "Read-write for supervisory points only, so operators can clear trouble signals",
+   "Read-write, so operators can reset the panel remotely after a confirmed false alarm"
+  ],
+  "a": 1,
+  "ex": "A read-only gateway means the BMS cannot act on the fire alarm system. The control unit, its annunciators and the supervising station path remain the required displays and signal paths; the BMS screen is a convenience.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › How the BMS and EPMS see the fire alarm system"
+ },
+ {
+  "id": "10.3-08",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "The design routes a required damper-close output through the BMS instead of a fire alarm relay. What do you do?",
+  "opts": [
+   "Ask the engineer of record for its basis, and test it with the BMS at its worst",
+   "Reject it outright, since no required fire safety output may ever pass through a BMS",
+   "Accept it, since the BMS writes to the damper at BACnet's life safety priority",
+   "Accept it, since the BMS has UPS power and a redundant pair of servers"
+  ],
+  "a": 0,
+  "ex": "Required fire safety functions should run from the fire alarm system's own interface relays to the final device; where a design routes one through the BMS, ask the engineer of record for the basis and test it with the BMS server off or a controller offline. Writing at a life safety priority does not make the BMS a listed fire alarm system.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Life safety must not depend on the BMS"
+ },
+ {
+  "id": "10.3-09",
+  "task": "10.3",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which are checks the FLS engineer makes at the BMS and EPMS interfaces? Select all that apply.",
+  "opts": [
+   "Every fire alarm output to mechanical or electrical equipment works with the BMS server off",
+   "After reset, the BMS does not restart a unit the fire alarm is holding off",
+   "Fire pump, generator and pre-action compressor signals reach the fire alarm panel, not only the BMS",
+   "Leak and temperature alarms reach the fire alarm panel as fire signals",
+   "The BMS alarm screen is accepted in place of the fire alarm annunciator"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "These three are interface checks. Leak, temperature and power alarms are not routed to the fire alarm as fire signals, and the control unit and its annunciators remain the required displays; the BMS screen is a convenience.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › What the FLS engineer checks at the interfaces"
+ },
+ {
+  "id": "10.3-10",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "You are setting up BMS trends before an integrated test. What do you ask for?",
+  "opts": [
+   "15-minute intervals, matching the logging that operations uses day to day",
+   "The controller defaults, checked and adjusted after the test",
+   "Intervals of seconds, set before the test, with storage for all of it",
+   "One-minute intervals, with storage for the busiest step of the test"
+  ],
+  "a": 2,
+  "ex": "Trends need intervals that catch the event, seconds rather than the 15 minutes typical in operation, set before the test with storage for the whole test. At 15-minute intervals the event is invisible, and storage for one step loses the rest.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Trends and alarms"
+ },
+ {
+  "id": "10.3-11",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "Why must the BMS, EPMS, fire alarm and generator control clocks be synchronized before an IST?",
+  "opts": [
+   "So the trends of every system sample at the same instants",
+   "So the generator controls start the sets at the scheduled test time",
+   "So the BMS and fire alarm can share one alarm log through the gateway",
+   "So their event logs can be reconciled into one sequence afterward"
+  ],
+  "a": 3,
+  "ex": "Reconciling event logs after an IST fails when the clocks differ by minutes, so all four are set to one source first. Synchronized clocks do not make trends sample together or merge alarm logs.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Trends and alarms"
+ },
+ {
+  "id": "10.3-12",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "Smoke control is to run through the building automation platform. What has to be true of that equipment?",
+  "opts": [
+   "It is listed for smoke control, not only for building automation",
+   "It commands the fans and dampers at BACnet's life safety priority",
+   "It runs on UPS power, with a redundant pair of servers behind it",
+   "It is programmed and tested by the BMS contractor like any other sequence"
+  ],
+  "a": 0,
+  "ex": "Smoke control run through a building automation platform needs equipment listed for smoke control. A life safety BACnet priority or a redundant, UPS-backed server does not make ordinary BMS equipment a listed smoke control system.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Life safety must not depend on the BMS"
+ },
+ {
+  "id": "10.3-13",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "You put a smoke detector in an electrical room into alarm. The BMS shows the alarm, labeled with a room name that no longer appears on the drawings. What is the likely cause?",
+  "opts": [
+   "The detector was installed in the wrong room and has to be moved",
+   "The fire alarm panel's label is wrong and must be changed to match the BMS",
+   "The BMS point is stale and has not updated since an earlier test",
+   "The gateway was mapped from an old program, before rooms were renumbered"
+  ],
+  "a": 3,
+  "ex": "A gateway mapped from an old program carries old room names, so BMS labels name rooms that were renumbered. Every fire alarm point shown on the BMS is checked for the right label, the right state and read-only access; the panel is not changed to match the BMS.",
+  "ref": null,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › What goes wrong"
+ },
+ {
+  "id": "10.3-14",
+  "task": "10.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "The design has the fire alarm system share equipment with the BMS. What condition does the fire alarm code set on that?",
+  "opts": [
+   "The BMS must not be able to interfere with the fire alarm system's operation",
+   "The shared equipment must be listed for smoke control as well as fire alarm use",
+   "The BMS may write to the shared equipment only at a life safety priority",
+   "The shared equipment must be on UPS power and backed by a redundant server"
+  ],
+  "a": 0,
+  "ex": "The fire alarm code lets a fire alarm system share equipment with non-fire systems only where they cannot interfere with its operation; confirm the rule and its section in the adopted edition. Listing for smoke control is a different rule, for smoke control run through a building automation platform.",
+  "ref": "NFPA 72",
+  "confirmInEdition": true,
+  "source": "Controls and monitoring: BMS, EPMS, point-to-point checks and trends › Life safety must not depend on the BMS"
+ },
+ {
+  "id": "10.4-01",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "A switchgear room has passed its ANSI/NETA ATS acceptance tests and been energized. What changes for FLS work in that room?",
+  "opts": [
+   "Nothing until L4, when the gear first carries load on the load banks",
+   "Who may enter it, and its fire protection is expected to be in service",
+   "Its detection may stay impaired until the IST, since the gear carries no IT load",
+   "The testing firm takes charge of the room until the integrated test is done"
+  ],
+  "a": 1,
+  "ex": "ANSI/NETA ATS field tests, performed by an independent testing firm, show the gear is ready for first energization, and energization changes who may enter the room. The L3 FLS interest is protection in service in energized rooms, so leaving detection impaired until the IST is the wrong call.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › What each level means for electrical and mechanical"
+ },
+ {
+  "id": "10.4-02",
+  "task": "10.4",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the heat-load test of a new hall in order.",
+  "steps": [
+   "Clean the hall and pre-run the load banks outside it, with L3 and L4 signed for power and cooling",
+   "Place the load banks to the design layout, with containment closed and cables clear of exits",
+   "Step the load, holding each step until temperatures settle and recording the readings",
+   "Run the failure and maintenance scenarios at load",
+   "Ramp down, restore every impairment and remove the load banks"
+  ],
+  "ex": "The prerequisites come before anything enters the hall: L3 and L4 signed, the hall clean and the banks pre-run outside. The banks then go in to the design layout, the load is stepped and recorded, the failure scenarios run at load, and the test ends with ramp-down, every impairment restored and the banks removed. Operations, the fire alarm contractor and the supervising station are told before any load goes on.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › Heat-load test sequence"
+ },
+ {
+  "id": "10.4-03",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.4-c01",
+   "step": 1
+  },
+  "lead": "It is the first morning of heat-load testing in a new hall. Minutes after the load banks are switched on, the aspirating detection goes into alarm, and the supervising station receives a signal nobody warned it about.",
+  "q": "What is the most likely source of what the detectors saw?",
+  "opts": [
+   "Moisture condensing off the CRAH coils as the hall warms up",
+   "Refrigerant leaking from a CRAH coil as the cooling load rises",
+   "Burn-off from the new load-bank elements, and dust lifted by their fans",
+   "A transport-time fault in the aspirating pipework, reporting smoke that is not there"
+  ],
+  "a": 2,
+  "ex": "New load-bank elements give off smoke and odor when first heated, and their fans lift construction dust; aspirating and spot detectors see both. A CRAH is a chilled-water coil with no refrigerant, and the burn-off is predictable, which is why it is planned for.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › Heat-load test sequence"
+ },
+ {
+  "id": "10.4-04",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.4-c01",
+   "step": 2
+  },
+  "q": "What should have been done before this morning?",
+  "opts": [
+   "Pre-run the banks outside, clean the hall and plan each detection zone with the fire alarm contractor",
+   "Disable the hall detection for the test week, so burn-off smoke cannot reach the supervising station",
+   "Set the hall's aspirating detection less sensitive for the week, until the burn-off is over",
+   "Run the banks at low load inside the hall, with detection live, until the burn-off smoke stops"
+  ],
+  "a": 0,
+  "ex": "Burn-off is planned with the fire alarm contractor under the impairment procedure: pre-run the banks outside, clean the hall, notify the supervising station, and decide zone by zone whether detection stays live or is impaired with a fire watch. Quietly disabling or desensitizing detection is the shortcut the plan exists to prevent.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › Heat-load test sequence"
+ },
+ {
+  "id": "10.4-05",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "10.4-c01",
+   "step": 3
+  },
+  "q": "Part of that plan is what happens to the releasing circuits. Why must it be decided explicitly?",
+  "opts": [
+   "It need not be: a cross-zoned release needs two detectors, which burn-off will not reach",
+   "Because releasing circuits must be isolated for every heat-load test, and that is logged",
+   "Because the supervising station must approve each releasing zone before load goes on",
+   "Because a detector feeding a clean agent or pre-action release can trigger a discharge"
+  ],
+  "a": 3,
+  "ex": "A detector that counts toward a clean agent or pre-action release can discharge agent on burn-off smoke, so its zone gets an explicit, recorded decision. Burn-off can reach more than one detector, and isolating every releasing circuit by default is not the rule.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › Heat-load test sequence"
+ },
+ {
+  "id": "10.4-06",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "Hall detection was disabled for a week of heat-load tests, and there is no impairment record. What is wrong?",
+  "opts": [
+   "Nothing, as long as the hall stayed unoccupied while the load banks ran",
+   "No approved impairment and no compensating measures, such as a fire watch",
+   "Only the paperwork: it should have been noted out of service on the daily report",
+   "Only that the supervising station was not told; the hall itself was not at risk"
+  ],
+  "a": 1,
+  "ex": "Anything not in service needs an impairment the coordinator has approved, with compensating measures such as a fire watch, before the test starts. A daily-report note or a call to the station is not an approved impairment.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › What goes wrong"
+ },
+ {
+  "id": "10.4-07",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "On a live site, the utility fails and one generator fails to start. Which kind of document is the operator working from?",
+  "opts": [
+   "The IST script, since a failed generator start is one of its scenarios",
+   "A MOP, the approved script for a planned change to live equipment",
+   "An SOP, the routine procedure written for generator runs",
+   "An EOP, the procedure for responding to a failure or alarm"
+  ],
+  "a": 3,
+  "ex": "An EOP covers the response to a failure or alarm, and a utility failure with a generator failing to start is the classic case. A MOP is for one planned change, such as placing a UPS in bypass, and an SOP is a routine operation such as a monthly generator run.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › MOPs, SOPs and EOPs"
+ },
+ {
+  "id": "10.4-08",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "Before heat load starts, one pre-action system in the hall is not yet complete. How is that handled?",
+  "opts": [
+   "Note it on the punch list and finish it after the heat-load tests",
+   "Proceed, since the hall's detection is live and will give early warning of a fire",
+   "Cover it with an approved impairment and compensating measures before the test",
+   "Let the fire alarm contractor decide on the day, since it is a test period"
+  ],
+  "a": 2,
+  "ex": "FLS readiness is an entry criterion in the Cx plan: anything not complete is covered by an impairment the coordinator has approved, with compensating measures, before the test starts. Detection alone does not stand in for an incomplete suppression system.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › FLS before heat load and IST"
+ },
+ {
+  "id": "10.4-09",
+  "task": "10.4",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which does the FLS observer confirm during each failure-mode test? Select all that apply.",
+  "opts": [
+   "No false alarm or release",
+   "No loss of power to FLS equipment",
+   "No damper or door changing state unexpectedly",
+   "Hall detection on test, so the scenario cannot cause an alarm",
+   "A trouble signal at the fire alarm panel, showing its power was cut"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "During each failure or maintenance scenario the FLS observer confirms no false alarm or release, no loss of FLS power and no damper or door changing state unexpectedly. Putting detection on test would hide a false alarm, and a power trouble at the panel is a failure, not a pass.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › Failure-mode and maintenance-mode tests"
+ },
+ {
+  "id": "10.4-10",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "During a CRAH failure test, the other units ramp up and inlet temperatures stay in range. What else does the FLS engineer watch?",
+  "opts": [
+   "Whether hot-aisle temperatures approach heat detector and sprinkler ratings",
+   "Nothing more: inlet temperatures in range mean the FLS side has passed too",
+   "Whether the hall's spot smoke detectors go into alarm on the warmer return air",
+   "Whether the duct detectors on the remaining units alarm as their airflow rises"
+  ],
+  "a": 0,
+  "ex": "Contained hot-aisle return air is often 85°F or higher and can exceed 100°F, and a CRAH failure pushes it toward heat detector and sprinkler ratings. Inlet temperatures passing says nothing about the hot aisle.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › What goes wrong"
+ },
+ {
+  "id": "10.4-11",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "At L2, you walk a new hall for FLS interests. What do you look for?",
+  "opts": [
+   "Factory test records for the generators and the witness test reports for the switchgear",
+   "Clearances to sprinklers and detectors, and cable tray and busway as obstructions",
+   "Fire scenarios under real heat load, with the load banks running and detection live",
+   "Point-to-point records for the BMS and the alarm routing tables for every mapped point"
+  ],
+  "a": 1,
+  "ex": "At L2 the equipment is set and piped, and the FLS interest is clearances to sprinklers and detectors and cable tray and busway acting as obstructions. Factory tests are L1, point-to-point is L3, and fire scenarios under heat load belong at L5.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › What each level means for electrical and mechanical"
+ },
+ {
+  "id": "10.4-12",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "In the open-a-breaker test, the A-side breaker is opened under a MOP. When does the test pass?",
+  "opts": [
+   "The B side carries dual-corded load and the STS transfers single-corded load",
+   "The ATS transfers to the generator and the UPS drops its load to bypass",
+   "The load stays on the A side through the static bypass while the breaker is open",
+   "All loads drop and restart on the B side once the STS has finished its transfer"
+  ],
+  "a": 0,
+  "ex": "The test passes when the B side carries dual-corded load and the STS transfers single-corded load, with no loss to the IT load. The ATS is upstream of the UPS and is not the device being tested here, and any load dropping is a failure.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › Failure-mode and maintenance-mode tests"
+ },
+ {
+  "id": "10.4-13",
+  "task": "10.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "On a live site, you plan a fire alarm test that will stop two CRAHs in an operating hall. What must the test run under?",
+  "opts": [
+   "The fire alarm contractor's standard test procedure, since it is FLS work",
+   "An SOP, since fire alarm testing is a routine operation done the same way",
+   "A verbal OK from the operations shift lead, since the test is short",
+   "An approved MOP, like any test step that touches operating equipment"
+  ],
+  "a": 3,
+  "ex": "On a live site every test step that touches operating equipment runs under an approved MOP, including FLS tests that stop fans or remove power. Being FLS work, being short, or being routine elsewhere does not exempt it.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › MOPs, SOPs and EOPs"
+ },
+ {
+  "id": "10.4-14",
+  "task": "10.4",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which belong in the FLS entry criteria for heat load and the IST? Select all that apply.",
+  "opts": [
+   "Hall detection commissioned, with aspirating transport times proven",
+   "Clean agent systems armed",
+   "Exits, exit signs and emergency lighting complete",
+   "Hall detection disabled until the load banks have burned off",
+   "Fire alarm accepted, with monitoring to start after the IST"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "Before heat load and IST the fire alarm is accepted and monitored, hall detection is commissioned with aspirating transport times proven, sprinklers or pre-action are in service, clean agent is armed, and exits, exit signs and emergency lighting are complete. Anything short of that needs an approved impairment, not disabled detection or deferred monitoring.",
+  "ref": null,
+  "source": "Electrical and mechanical Cx levels, load-bank and integrated test scripts › FLS before heat load and IST"
+ }
+]

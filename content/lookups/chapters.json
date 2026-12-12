@@ -310,6 +310,72 @@
      "source": "https://www.mikeholt.com/instructor2/img/product/pdf/1762973281.pdf"
     }
    }
+  },
+  "fmclass": {
+   "2025-12": {
+    "1020": {
+     "title": "Automatic Water Control Valves for Dry Pipe, Deluge and Preaction Sprinkler Systems",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2024-05": {
+    "1042": {
+     "title": "Vane-Type Waterflow Alarm Indicators",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2024-11": {
+    "1046": {
+     "title": "Flow Test Equipment for Fire Protection Systems",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2023-08": {
+    "1311": {
+     "title": "Centrifugal Fire Pumps, Split-Case Type (Axial or Radial)",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2024-02": {
+    "1330": {
+     "title": "Fire Pump Monitoring and Automated Testing",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2022-04": {
+    "1333": {
+     "title": "Diesel Engine Fire Pump Drivers",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2021-09": {
+    "3010": {
+     "title": "Fire Alarm Signaling Systems",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2023-01": {
+    "3230": {
+     "title": "Smoke Actuated Detectors for Automatic Alarm Signaling",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    },
+    "5600": {
+     "title": "Clean Agent Extinguishing Systems",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2021-01": {
+    "5560": {
+     "title": "Water Mist Systems",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   },
+   "2023-09": {
+    "5580": {
+     "title": "Hybrid (Water and Inert Gas) Fire Extinguishing Systems",
+     "source": "https://www.fmapprovals.com/approval-standards (the class standard itself, title page)"
+    }
+   }
   }
  }
 }

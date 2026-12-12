@@ -23,9 +23,9 @@
      "id": "1.2",
      "name": "Design review and submittal review",
      "codeDriven": false,
-     "adds": "What to check in a design review and a submittal review, and listings and approvals",
      "topics": [
-      "X5"
+      "X5",
+      "C11"
      ]
     },
     {
@@ -70,10 +70,10 @@
      "id": "1.7",
      "name": "Site safety: impairments, fire watch, hot work, LOTO and NFPA 70E",
      "codeDriven": true,
-     "adds": "Lockout/tagout and NFPA 70E electrical safety on a live site",
      "topics": [
       "C8",
-      "C9"
+      "C9",
+      "C12"
      ]
     },
     {
@@ -541,29 +541,33 @@
      "id": "10.1",
      "name": "Electrical distribution: switchgear, UPS topologies, redundancy, ATS and STS, load banks",
      "codeDriven": false,
-     "adds": "Data-center electrical distribution at working level",
-     "topics": []
+     "topics": [
+      "D1"
+     ]
     },
     {
      "id": "10.2",
      "name": "Cooling: CRAH and CRAC units, chillers and economizers, liquid cooling, and what fire and life safety shuts down",
      "codeDriven": false,
-     "adds": "Data-center cooling at working level",
-     "topics": []
+     "topics": [
+      "D2"
+     ]
     },
     {
      "id": "10.3",
      "name": "Controls and monitoring: BMS and EPMS, point-to-point checks, alarms and trends",
      "codeDriven": false,
-     "adds": "BMS and EPMS at working level",
-     "topics": []
+     "topics": [
+      "D3"
+     ]
     },
     {
      "id": "10.4",
      "name": "Data-center Cx across disciplines: L1–L5, load-bank and integrated test scripts, redundancy and maintainability",
      "codeDriven": false,
-     "adds": "How electrical and mechanical commissioning runs alongside fire and life safety",
-     "topics": []
+     "topics": [
+      "D4"
+     ]
     }
    ]
   }

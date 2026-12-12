@@ -65,6 +65,6 @@ test('every opening sentence is verbatim from its guide', () => {
   const text = (f) => plainText(readText(f).replace(/\r\n?/g, '\n'));
   const guide = text('content/study-guide.md');
   const bcxp = text('content/bcxp-guide.md');
-  assert.equal(OPENINGS.length, 10);
+  assert.equal(OPENINGS.length, 11);
   for (const o of OPENINGS) assert.ok((o.guide === 'bcxp' ? bcxp : guide).includes(o.text.replace(/\.$/, '')), `${o.heading}: ${o.text}`);
 });

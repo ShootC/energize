@@ -12,14 +12,60 @@ ENERGIZE 2.0 is live. ENERGIZE 3 rebuilds it as a question trainer for the data-
 | 2 | Engine and screens: four question types and chains, Cite-it, lookup drills, Review, XP / levels / badges, the outline home, Today, a general exam engine (BCxP first); campus, talk-it-through and self-grading removed | **Done** (Dec 11, 2026) |
 | 3 | Lookup tables (`src/data/lookups/<book>.json`) built from the evidence rows | **Done** (Dec 11, 2026) |
 | 4 | Convert the 664 cards into questions, one writer per domain, then a review pass | **Done** (Dec 12, 2026) |
-| 5 | Fill the gaps: new guide content (design and submittal review, LOTO and NFPA 70E, all of domain 10), then questions up to every task's target | Next |
-| 6 | Audit, `VERIFY.md`, QA on both phone sizes, ship (normal push to main, same URL) | |
+| 5 | Fill the gaps: new guide content (design and submittal review, LOTO and NFPA 70E, all of domain 10), then questions up to every task's target | **Done** (Dec 12, 2026) |
+| 6 | Audit, `VERIFY.md`, QA on both phone sizes, ship (normal push to main, same URL) | Next |
 | 7 | ACG CxA track, from ACG's published candidate handbook | |
 | 8 | BCA CCP track, once the official outline is in hand | |
+
+Checks at the end of v3 step 5: `npm run check` (138 tests, all pass; lint clean on all 10 areas; validate clean, 1,628 questions, no coverage warnings on any of the 50 tasks; lookups 853 entries in 20 books, 0 errors, 0 blank fields; audit 0 findings; build: 15 modules, 3,014 KB) · `node tools/smoke.js` 112/112 (every question in the bank graded Right with its key; Cite-it on all 621 look-it-up questions; the new FM Approvals drill round).
 
 Checks at the end of v3 step 4: `npm run check` (138 tests, all pass; validate clean, 1,507 questions with 7 coverage warnings for step 5; lookups 807 entries, 0 errors; audit 0 findings; build: 15 modules, 2,830 KB, full question bank, real lookups) · `node tools/smoke.js` 111/111 (every question in the bank answered with its key and graded Right; Cite-it on all 570 look-it-up questions).
 
 Checks at the end of v3 step 3: `npm run check` (137 tests, all pass; validate clean; lookups 807 entries, 0 errors, 0 blank fields; audit 0 findings; build: 15 modules, 1,669 KB, sample questions, real lookups) · `node tools/smoke.js` 106/106 (the upgrade-from-v1.1 check skips without its tag).
+
+### v3 step 5 · Filling the gaps (Dec 12)
+
+**What there is now.** 1,628 questions (121 new, 15 changed), and every task meets its targets: the validator reports no coverage warnings.
+
+| Domain | Questions | Look-it-up | Chains |
+| --- | --- | --- | --- |
+| 1 Cx process and project delivery | 389 (+32) | 51 (+6) | 68 (+3) |
+| 2 Fire alarm and emergency communications | 209 (+4) | 105 (+3) | 33 |
+| 5 Fire pumps | 133 (+5) | 53 (+5) | 23 |
+| 6 Special hazards | 151 (+14) | 73 (+27) | 23 |
+| 9 Emergency power and integrated systems testing | 169 (+10) | 79 (+10) | 26 |
+| 10 Other disciplines at working level | 56 (new) | 0 | 4 |
+
+Domains 3, 4, 7 and 8 are unchanged. By type: 1,064 mc, 157 multi, 317 num, 90 order; 1,007 know and 621 look-it-up; 264 chains; 371 confirm-in-edition. In the mc questions the right answer is the only longest option 16% of the time and the only shortest 15% (step 4: 17% and 15%); the four-option positions are 243 / 248 / 246 / 240.
+
+**New guide content.**
+- **Cx process and integrated testing** gains two topics: *Design review and submittal review* (C11, task 1.2) and *Lockout/tagout and NFPA 70E electrical safety* (C12, task 1.7). Their section citations rest on public sources: the fire code's Chapter 1 construction-document provisions (a state rulemaking draft that reproduces the 2024 model text), a trade article on the 2025 NFPA 72, OSHA's own regulation pages for 29 CFR 1910.147, 1910.333 and 1926.417, and the NFPA 70E second-draft ballot for the 2027 edition. Numbers seen only in the first draft carry ⚑.
+- **New area: Data-center electrical, mechanical and controls** (`content/field-guide/10-dc-systems.md`, topics D1–D4, tasks 10.1–10.4): power distribution and UPS, redundancy and load banks; cooling and the ASHRAE thermal envelope; BMS and EPMS, BACnet priorities and 4–20 mA scaling; Cx levels, the heat-load test and the IST, with the FLS entry criteria. Working level: it prints no code sections, and typical design values are worded as typical.
+- `content/outline.json` maps 1.2 to X5 and C11, 1.7 to C8, C9 and C12, and 10.1–10.4 to D1–D4; no task is left with `adds`.
+
+**FM Approvals is a lookup book.** `src/data/lookups/fmclass.json`: 34 confirmed entries from eleven class standards (1020, 1042, 1046, 1311, 1330, 1333, 3010, 3230, 5560, 5580, 5600), each checked against the standard's own section headings. Cite-it asks "Which FM Approvals class?" and then "And the exact section in Class NNNN?"; it accepts "5600", "Class 5600" and "FM Approvals Class 5600". There is a drill for the book, and smoke runs a round of it. Twelve new entries came from the new 1.2 section (fire code construction documents, NFPA 72 documentation and voltage drop); the tables now hold 853 entries in 20 books.
+
+**Look-it-up gaps closed.** Fourteen questions were converted to look-it-up: twelve to FM Approvals sections and two to ⚑ chapter-only cites. 6.5-09 was fixed in the same batch (it had a second defensible answer). 33 new questions, 31 of them look-it-up, brought 2.1, 5.4, 6.2, 6.3, 6.4, 6.5 and 9.3 to a third or more.
+
+**How it was made.** Three batches, each with a writer and then a separate reviewer, and the same checker until 0 problems: s5-l (conversions and look-it-up for seven tasks), s5-c (1.2 and 1.7) and s5-d10 (domain 10). Points the reviewers settled:
+- the OSHA and NFPA 70E lockout lists order "apply locks" and "relieve stored energy" differently, so no question grades the order of those two steps;
+- the Cx engineer witnesses and follows the site program and the MOP; no question has them switch gear or treats the content as qualification;
+- domain 10 distractors that had been lengthened by script were rewritten as real mistakes;
+- the heat-load order question was cut to five steps that each have one place.
+
+**App changes.**
+- Cite-it and the drills know the `class` unit; "Class" is capitalized in the section prompt and the citation ("FM Approvals, Class 3230, §4.4.2").
+- `scripts/lint-guide.js` and `scripts/lookups.js` read area files 01–10; `lookups.js` parses FM Class citations and checks that a topic or value doesn't give the class away.
+- Tests: the outline mappings, the drilled book count (20), the Cite-it normalizing of class numbers, and the opening-sentence count (11).
+
+**QA** at 390×844 and 430×932: a domain 10 chain step; FM Approvals Cite-it, right and with a wrong section; the FM Approvals section drill with a miss; an NFPA 70E question with a miss; the home outline with domain 10. No sideways scroll.
+
+**Left for step 6.**
+- NFPA 70E: the 2027 numbers come from the second-draft ballot. Confirm them, and that 2027 is the edition in force, against the published text (in `VERIFY.md`).
+- 10.3-14 (fire alarm equipment shared with other systems) is know-it with confirm-in-edition until an NFPA 72 entry holds the rule.
+- NFPA 4 and NFPA 750 still have no section-level entries; the tasks that use them meet their targets without.
+
+**Next (step 6):** the audit rework, `VERIFY.md`, full QA on both phone sizes, and ship.
 
 ### v3 step 4 · The question bank (Dec 12)
 
