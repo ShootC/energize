@@ -1,0 +1,3675 @@
+[
+ {
+  "id": "3.1-01",
+  "task": "3.1",
+  "kind": "know",
+  "type": "num",
+  "q": "A fire water storage tank has an automatic refill. Within how many hours must it be able to refill the tank?",
+  "a": 8,
+  "unit": "h",
+  "tol": 0,
+  "ex": "The tank standard calls for an automatic refill able to refill the tank within 8 h; confirm it in the adopted edition. The usual field miss is a fill valve isolated after commissioning, so the tank slowly falls after each weekly test.",
+  "ref": "NFPA 22",
+  "confirmInEdition": true,
+  "source": "Water storage tanks › Key facts",
+  "from": [
+   "F7-num-01"
+  ]
+ },
+ {
+  "id": "3.1-02",
+  "task": "3.1",
+  "kind": "know",
+  "type": "num",
+  "q": "What minimum water temperature must be held at the coldest water in a fire water tank, in °F?",
+  "a": 42,
+  "unit": "°F",
+  "tol": 0,
+  "ex": "The tank standard sets 42°F at the coldest water as the minimum; confirm it in the adopted edition. The tempting wrong figure is the low-temperature signal, which comes from the ITM standard and is a different number: people swap the two.",
+  "ref": "NFPA 22",
+  "confirmInEdition": true,
+  "source": "Water storage tanks › Key facts",
+  "from": [
+   "F7-num-01"
+  ]
+ },
+ {
+  "id": "3.1-03",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "At what temperature does the low water temperature signal operate on a fire water tank?",
+  "opts": [
+   "40°F",
+   "32°F",
+   "42°F",
+   "50°F"
+  ],
+  "a": 0,
+  "ex": "The low water temperature signal, from the ITM standard, comes in at 40°F. The tempting 42°F is the minimum water temperature the tank is kept at, which is a separate figure from the tank standard.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water storage tanks › Key facts",
+  "from": [
+   "F7-num-01"
+  ]
+ },
+ {
+  "id": "3.1-04",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every correct statement about inspecting and testing a fire water tank.",
+  "opts": [
+   "The water level is inspected quarterly where the level is supervised",
+   "Cold-weather water temperature is inspected weekly where a low-temperature signal is supervised",
+   "The level and temperature signals are tested annually",
+   "The level and temperature signals are tested quarterly",
+   "Cold-weather water temperature is inspected weekly where there is no supervised signal"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "Level is quarterly with supervision, cold-weather temperature is weekly with a supervised low-temperature signal, and the signals are tested annually, not quarterly. Without a supervised signal the temperature is checked daily, not weekly.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water storage tanks › Key facts",
+  "from": [
+   "F7-mat-01"
+  ]
+ },
+ {
+  "id": "3.1-05",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A steel fire water tank has no corrosion protection. How often is its interior inspected, in years?",
+  "a": 3,
+  "unit": "years",
+  "tol": 0,
+  "ex": "Steel tanks without corrosion protection are inspected inside every 3 years; other tanks every 5 years. The 5-year interval is the tempting answer because it applies to most tanks.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water storage tanks › Key facts",
+  "from": [
+   "F7-mat-01"
+  ]
+ },
+ {
+  "id": "3.1-06",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c01",
+   "step": 1
+  },
+  "lead": "A tank submittal shows a nominal volume that just equals the hydraulic demand times the duration.",
+  "q": "What do you check before accepting the tank capacity?",
+  "opts": [
+   "The nominal volume on the tank nameplate, against the demand and duration, with a note for the owner",
+   "The usable volume above the anti-vortex plate and below the overflow, against demand and duration",
+   "The volume up to the top of the tank shell, with an allowance taken off for sediment on the floor",
+   "The automatic refill rate: if it can refill the tank in time, the capacity is adequate"
+  ],
+  "a": 1,
+  "ex": "Capacity is the usable volume between the overflow and the top of the anti-vortex plate. The water below the plate and above the overflow is not usable, so a tank sized on nominal volume comes up short.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Water storage tanks › What to check at acceptance",
+  "from": [
+   "F7-scn-01"
+  ]
+ },
+ {
+  "id": "3.1-07",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c01",
+   "step": 2
+  },
+  "q": "The tank level transmitter reports only to the building management system. What do you require?",
+  "opts": [
+   "Nothing more, because the building management system is watched around the clock by operations",
+   "A local level gauge that agrees with a manual measurement, in place of any panel signals",
+   "High and low level signals to the fire alarm panel",
+   "A supervisory signal for the fill valve only, with the level left on the building system"
+  ],
+  "a": 2,
+  "ex": "Level has to reach the fire alarm panel as high and low level signals. A local gauge is also checked at acceptance but does not replace them, and a building system alone leaves the fire alarm panel blind to a falling tank.",
+  "ref": null,
+  "source": "Water storage tanks › What goes wrong",
+  "from": [
+   "F7-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.1-08",
+  "task": "3.1",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select every check that belongs in a fire water tank acceptance.",
+  "opts": [
+   "The low-temperature signal is proved with the heater and circulation operating",
+   "The anti-vortex plate is installed and the suction valve is open and supervised",
+   "The automatic fill valve operates, with its fill rate checked and a bypass in place",
+   "Capacity is accepted from the nominal volume on the submittal",
+   "Tank level is reported to the building management system only"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "Acceptance proves the heating and its signal, the outlet arrangement and the fill. Nominal volume and a building-system-only level signal are the two classic misses, not checks.",
+  "ref": null,
+  "source": "Water storage tanks › What to check at acceptance",
+  "from": [
+   "F7-scn-01"
+  ]
+ },
+ {
+  "id": "3.1-09",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "An underground fire main normally runs at 175 psi working pressure. At what pressure, in psi, is it hydrostatically tested?",
+  "a": 225,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The test pressure is 200 psi, or 50 psi above working pressure, whichever is greater: 175 + 50 = 225 psi, which is more than 200 psi. The tempting 200 psi governs only where working pressure is below 150 psi.",
+  "ref": "NFPA 13-2022 §6.10.2.2.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "6",
+   "sec": "6.10.2.2.1"
+  },
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Key facts",
+  "from": [
+   "S1-num-01"
+  ]
+ },
+ {
+  "id": "3.1-10",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The underground hydrostatic test pressure is held for how many hours?",
+  "a": 2,
+  "unit": "h",
+  "tol": 0,
+  "ex": "The hold is 2 h, with the pressure kept within 5 psi of the test pressure. It is measured at the lowest point of the section under test.",
+  "ref": "NFPA 13-2022 §6.10.2.2.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "6",
+   "sec": "6.10.2.2.1"
+  },
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Key facts",
+  "from": [
+   "S1-num-01"
+  ]
+ },
+ {
+  "id": "3.1-11",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A site utility contractor laid the underground and the sprinkler contractor installed the riser. Where is the scope interface usually?",
+  "opts": [
+   "The property line valve pit, usually about 25 ft from the building wall",
+   "The system alarm check valve, about 6 ft above the floor in the riser room",
+   "The first hydrant on the loop, wherever it falls on the site plan",
+   "A flange 5 ft outside the building or 1 ft above the floor"
+  ],
+  "a": 3,
+  "ex": "The interface is usually a flange 5 ft outside the building or 1 ft above the floor. Confirm who flushes and tests each side and that both certificates exist: the gap between two contractors is where an untested, unflushed stub hides.",
+  "ref": null,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Judgment calls",
+  "from": [
+   "S1-num-02"
+  ]
+ },
+ {
+  "id": "3.1-12",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "What is the minimum depth of cover, in ft, for a private fire service main where the frost line does not govern?",
+  "a": 2.5,
+  "unit": "ft",
+  "tol": 0,
+  "ex": "Minimum cover is 2.5 ft, and at least 1 ft below the frost line; confirm both in the adopted edition. The common miss is a regraded area where the cover ends up less than the frost depth.",
+  "ref": "NFPA 24",
+  "cite": {
+   "book": "nfpa24",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Key facts",
+  "from": [
+   "S1-num-03"
+  ]
+ },
+ {
+  "id": "3.1-13",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "What depth of cover is required for a private fire service main under railroad tracks?",
+  "opts": [
+   "4 ft",
+   "2.5 ft",
+   "3 ft",
+   "5 ft"
+  ],
+  "a": 0,
+  "ex": "Under railroad tracks the cover is 4 ft (confirm in the adopted edition). The tempting 3 ft is the driveway figure, and 2.5 ft is the general minimum.",
+  "ref": "NFPA 24",
+  "cite": {
+   "book": "nfpa24",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Key facts",
+  "from": [
+   "S1-num-03"
+  ]
+ },
+ {
+  "id": "3.1-14",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The underground flushing flow table is built on what velocity, in ft/s?",
+  "a": 10,
+  "unit": "ft/s",
+  "tol": 0,
+  "ex": "The flushing flow table is built on 10 ft/s, which sets the flow for each pipe size. A flush through a small drain reaches only a fraction of the table flow, and debris stays in the pipe.",
+  "ref": "NFPA 24-2013 Table 10.10.2.1.3",
+  "cite": {
+   "book": "nfpa24",
+   "ch": "10",
+   "sec": "Table 10.10.2.1.3"
+  },
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Key facts",
+  "from": [
+   "S1-mat-01"
+  ]
+ },
+ {
+  "id": "3.1-15",
+  "task": "3.1",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the underground main acceptance in the usual order, from the open trench to the signed certificate.",
+  "steps": [
+   "Inspect bedding, joints, restraint and thrust blocks before backfill",
+   "Backfill the trench between joints so the pipe cannot move",
+   "Fill slowly from the low end and bleed air at hydrants and high points",
+   "Flush each section until the water runs clear and hydrostatically test it, holding 2 h",
+   "Obtain the signed underground certificate before the riser is connected"
+  ],
+  "ex": "Inspect before backfill, backfill between joints so the pipe cannot move under pressure, fill slowly and bleed the air, then flush and pressure test, and get the signed certificate before the riser is connected. The guide flushes first by default, but whether the standard fixes the order of the two tests is not confirmed, so follow the AHJ where it differs.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › How it's tested",
+  "from": [
+   "S1-ord-01"
+  ]
+ },
+ {
+  "id": "3.1-16",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c02",
+   "step": 1
+  },
+  "lead": "You arrive to witness the flush of a new 8 in. underground main. The contractor has one hose running on a 2 in. drain and says it has been flowing for an hour.",
+  "q": "The contractor asks you to sign off the flush. What do you say?",
+  "opts": [
+   "Yes, an hour of flushing is long enough for a main of this size, so sign the flush off now and move on to the hydrostatic test",
+   "Not yet: flow and clear water are the criteria, so flush through a full-size opening at the table flow and measure it",
+   "Yes, once the water runs clear at the drain the pipe is clean and the flush is complete",
+   "Not yet: run the same drain for a second hour so the total flow reaches the table value"
+  ],
+  "a": 1,
+  "ex": "There is no fixed time: the criteria are the table flow and water that runs clear. A 2 in. drain passes a fraction of the flow and leaves debris in the pipe, so another hour through it proves nothing.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › What goes wrong",
+  "from": [
+   "S1-scn-01"
+  ]
+ },
+ {
+  "id": "3.1-17",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "3.1-c02",
+   "step": 2
+  },
+  "q": "What flushing flow does the table give for 8 in. pipe, in gpm?",
+  "a": 1560,
+  "unit": "gpm",
+  "tol": 0,
+  "ex": "The table, built on 10 ft/s, gives 1,560 gpm for 8 in. pipe. A single 2 in. drain cannot pass anything like that, which is why debris stays in the main.",
+  "ref": "NFPA 24-2013 Table 10.10.2.1.3",
+  "cite": {
+   "book": "nfpa24",
+   "ch": "10",
+   "sec": "Table 10.10.2.1.3"
+  },
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Key facts",
+  "from": [
+   "S1-scn-01",
+   "S1-mat-01"
+  ]
+ },
+ {
+  "id": "3.1-18",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c02",
+   "step": 3
+  },
+  "q": "The riser was connected before the main was flushed. What now?",
+  "opts": [
+   "Flush through the riser drain and carry on, since the strainers will catch what is left",
+   "Run the hydrostatic test first so the pressure pushes the debris out through the hydrants",
+   "Disconnect and flush the lead-in, then inspect and clean the system valve and strainers",
+   "Leave it connected and note it as a risk for the ITM contractor to follow up"
+  ],
+  "a": 2,
+  "ex": "Debris is now in the system valve and cross mains, so the lead-in is disconnected and flushed and the valve and strainers are cleaned. Strainers and pressure do not clear a main that was never flushed.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › What goes wrong",
+  "from": [
+   "S1-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.1-19",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c02",
+   "step": 4
+  },
+  "q": "You will quote the flushing flow table in a report on a job under the current edition. What do you do first?",
+  "opts": [
+   "Quote the older edition's table as printed, since flushing flows do not change between editions",
+   "Quote the sprinkler standard's repeat of the table, which always carries the current numbering",
+   "Drop the table reference and quote the flow figures alone, which avoids any edition problem",
+   "Confirm the table in the adopted edition, because the private mains standard was reorganized"
+  ],
+  "a": 3,
+  "ex": "The table number is confirmed only for an older edition of the private mains standard, which has since been reorganized, so older numbers may not match. Confirm the table in the adopted edition before quoting it.",
+  "ref": "NFPA 24",
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint",
+  "from": [
+   "S1-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.1-20",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c03",
+   "step": 1
+  },
+  "lead": "The contractor says the underground hydrostatic test passed yesterday. There is no gauge calibration record and nobody witnessed it.",
+  "q": "What do you do?",
+  "opts": [
+   "Repeat the 2 h test with a witness (AHJ or owner's representative) and a calibrated gauge",
+   "Accept it on the contractor's signed statement and file the statement with the certificate",
+   "Ask for photos of the gauge and accept the test if the reading in them looks right",
+   "Repeat only the last 30 min of the hold and accept the first part as reported"
+  ],
+  "a": 0,
+  "ex": "An unwitnessed test is a claim, not a record, and the pipe is about to be buried for good. Repeat the whole 2 h test with a witness and a calibrated gauge; a statement or a photo is still someone's word.",
+  "ref": null,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Judgment calls",
+  "from": [
+   "S1-scn-02"
+  ]
+ },
+ {
+  "id": "3.1-21",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c03",
+   "step": 2
+  },
+  "q": "Before acceptance tests run, who must be notified under the fire code?",
+  "opts": [
+   "The water authority only",
+   "The fire code official",
+   "The insurer's field engineer only",
+   "The owner's insurance broker"
+  ],
+  "a": 1,
+  "ex": "The fire code official is notified before acceptance tests. An insurer may also want to witness, but that is a site arrangement, not the code requirement.",
+  "ref": "IFC-2024 §901.5",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "901.5"
+  },
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Judgment calls",
+  "from": [
+   "S1-scn-02"
+  ]
+ },
+ {
+  "id": "3.1-22",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c03",
+   "step": 3
+  },
+  "q": "The test failed once, then \"passed\" after more water was pumped in. When is that acceptable?",
+  "opts": [
+   "Whenever the final reading holds steady for the 2 h, whatever was pumped in beforehand to get it there",
+   "When the contractor logs the extra water in the daily report and signs the entry",
+   "Only if the make-up water is measured and within the leakage allowance; else find the leak",
+   "When the pressure is brought back to the test pressure within the first hour"
+  ],
+  "a": 2,
+  "ex": "Make-up water is only acceptable when it is measured against the leakage allowance. Pumping in unmeasured water just hides a leak that will be buried.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Judgment calls",
+  "from": [
+   "S1-scn-02-f1"
+  ]
+ },
+ {
+  "id": "3.1-23",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c03",
+   "step": 4
+  },
+  "q": "The allowable make-up water in the underground test comes from a formula. What are its inputs?",
+  "opts": [
+   "The pipe material, the soil type and the air temperature during the test",
+   "The number of joints, fittings and thrust blocks in the section tested",
+   "The pipe age, the depth of burial and the number of hydrants on the section",
+   "The length of pipe tested, its diameter and the average test pressure"
+  ],
+  "a": 3,
+  "ex": "The allowance is based on pipe length, nominal diameter and test pressure. Confirm the formula and when measured make-up water applies in the adopted edition before relying on it.",
+  "ref": "NFPA 24",
+  "cite": {
+   "book": "nfpa24",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint › Judgment calls",
+  "from": [
+   "S1-scn-02-f2"
+  ]
+ },
+ {
+  "id": "3.1-24",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this underground hydrostatic test record should not be accepted. Which one?",
+  "opts": [
+   "Test pressure: 200 psi, or 50 psi above working pressure, whichever is greater",
+   "Pressure measured at the lowest point of the section under test",
+   "Trench backfilled between joints so the pipe cannot move",
+   "Duration: 2 h, pressure held within 5 psi of the test pressure",
+   "Start and finish pressures and make-up water recorded",
+   "Section tested against a closed gate valve at the building end",
+   "Result: gauge loss of less than 5 psi"
+  ],
+  "a": 5,
+  "ex": "A test against a closed gate valve either seeps and \"fails\" or only proves the valve; the section should be tested against blind flanges or test caps. The 5 psi loss line looks lenient but is correct for a buried main.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint",
+  "from": [
+   "S1-def-01"
+  ]
+ },
+ {
+  "id": "3.1-25",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this thrust restraint inspection note is wrong. Which one?",
+  "opts": [
+   "Concrete thrust blocks bear on undisturbed soil",
+   "Blocks sized on the normal pressure, not the test pressure",
+   "Blocks sized on the bearing strength of the actual soil",
+   "Rods, clamps and bolts coated against corrosion before backfill",
+   "Each block leaves the joint and its bolts accessible",
+   "The lead-in riser stub has its own restraint"
+  ],
+  "a": 1,
+  "ex": "A thrust block is sized on the test pressure, not the normal pressure. The line on bearing strength is right: the block is sized on the actual soil.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint",
+  "from": [
+   "S1-def-02"
+  ]
+ },
+ {
+  "id": "3.1-26",
+  "task": "3.1",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which of these rules belong to the aboveground wet-pipe sprinkler piping test, not the underground main test?",
+  "opts": [
+   "The trench is backfilled between joints before the test, with joints left exposed where the AHJ wants to see them",
+   "The test passes on a gauge loss of less than 5 psi",
+   "The pressure is held within 5 psi of the test pressure for the 2 h",
+   "The test passes only with no drop in gauge pressure and no visible leak",
+   "The fire department connection piping is hydrostatically tested with the system"
+  ],
+  "a": [
+   3,
+   4
+  ],
+  "ex": "The aboveground criterion is stricter: no gauge drop and no visible leak, with the FDC piping included. The 5 psi allowances and the backfill between joints belong to the buried main and must not be carried indoors.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Underground mains: flushing, hydrostatic testing and restraint",
+  "from": [
+   "S1-mat-02"
+  ]
+ },
+ {
+  "id": "3.1-27",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "On-site hydrants and a private main are needed when part of a building that is not sprinklered throughout is farther than how many feet from a street hydrant?",
+  "a": 400,
+  "unit": "ft",
+  "tol": 0,
+  "ex": "The trigger is 400 ft for a building that is not sprinklered throughout. A building sprinklered throughout gets a longer distance.",
+  "ref": "IFC-2024 §507.5.1",
+  "cite": {
+   "book": "ifc",
+   "ch": "5",
+   "sec": "507.5.1"
+  },
+  "source": "Hydrants, fire flow and flow testing › Key facts",
+  "from": [
+   "S2-num-01"
+  ]
+ },
+ {
+  "id": "3.1-28",
+  "task": "3.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "On-site hydrants are needed when part of a building sprinklered throughout is farther than how many feet from a street hydrant?",
+  "a": 600,
+  "unit": "ft",
+  "tol": 0,
+  "ex": "A building sprinklered throughout gets 600 ft instead of the 400 ft that applies otherwise. The tempting 400 ft is the distance for a building that is not sprinklered throughout.",
+  "ref": "IFC-2024 §507.5.1",
+  "cite": {
+   "book": "ifc",
+   "ch": "5",
+   "sec": "507.5.1"
+  },
+  "source": "Hydrants, fire flow and flow testing › Key facts",
+  "from": [
+   "S2-num-01"
+  ]
+ },
+ {
+  "id": "3.1-29",
+  "task": "3.1",
+  "kind": "know",
+  "type": "num",
+  "q": "At what minimum residual pressure, in psi, is hydrant fire flow rated?",
+  "a": 20,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "Fire flow is rated at 20 psi residual. Capacity classes and flows at this pressure are only meaningful if the residual was actually pulled down to a valid level in the test.",
+  "ref": "NFPA 291",
+  "confirmInEdition": true,
+  "source": "Hydrants, fire flow and flow testing › Key facts",
+  "from": [
+   "S2-num-02"
+  ]
+ },
+ {
+  "id": "3.1-30",
+  "task": "3.1",
+  "kind": "know",
+  "type": "num",
+  "q": "A hydrant flow test is valid only if the residual falls at least what percent below static?",
+  "a": 10,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The residual must be at least 10% below static; with too small a drop the supply curve can be drawn almost anywhere. The 2019 edition asked for a 25% drop or the full fire demand flowing, so confirm the adopted edition.",
+  "ref": "NFPA 291",
+  "confirmInEdition": true,
+  "source": "Hydrants, fire flow and flow testing › Key facts",
+  "from": [
+   "S2-num-02"
+  ]
+ },
+ {
+  "id": "3.1-31",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A hydrant rated 500 to 999 gpm at 20 psi residual is Class B. What are its cap and bonnet colors?",
+  "opts": [
+   "Green",
+   "Red",
+   "Orange",
+   "Light blue"
+  ],
+  "a": 2,
+  "ex": "Class B is orange; Class A is green and Class C is red. The color scheme is a recommendation that applies only where the water authority uses it, so do not read a color as a measured flow.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Hydrants, fire flow and flow testing",
+  "from": [
+   "S2-mat-01"
+  ]
+ },
+ {
+  "id": "3.1-32",
+  "task": "3.1",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select every correct pairing of hydrant class and cap and bonnet color.",
+  "opts": [
+   "Class AA (1,500 gpm or more): light blue",
+   "Class A (1,000 to 1,499 gpm): green",
+   "Class B (500 to 999 gpm): red",
+   "Class C (under 500 gpm): orange",
+   "Class C (under 500 gpm): red"
+  ],
+  "a": [
+   0,
+   1,
+   4
+  ],
+  "ex": "Class AA is light blue, Class A green and Class C red. Class B is orange: red and orange are the pair people swap. The scheme is a recommendation that applies only where the water authority uses it.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Hydrants, fire flow and flow testing",
+  "from": [
+   "S2-mat-01"
+  ]
+ },
+ {
+  "id": "3.1-33",
+  "task": "3.1",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the hydrant flow test in order.",
+  "steps": [
+   "Get permission from the water authority and notify the code official and monitoring company",
+   "Pick the test hydrant nearest the site connection and flow hydrants downstream of it",
+   "Put a cap gauge on the test hydrant and record the static pressure",
+   "Open the flow hydrant until the residual drop is big enough to be valid",
+   "Read the pitot pressure and the residual at the same moment",
+   "Close the flow hydrant slowly, then recheck static",
+   "Calculate the flow and record the test data"
+  ],
+  "ex": "Permission and notice, choose hydrants so the water flows past the test hydrant, static, flow, pitot and residual together, close slowly, recheck static, then calculate and record. A flow hydrant upstream of the test hydrant gives a residual that does not represent the supply to the site.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Hydrants, fire flow and flow testing › How it's tested",
+  "from": [
+   "S2-ord-01"
+  ]
+ },
+ {
+  "id": "3.1-34",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c04",
+   "step": 1
+  },
+  "lead": "The flow test report behind a sprinkler design shows a 2 psi drop on a 70 psi static.",
+  "q": "Is this a usable test?",
+  "opts": [
+   "No: the drop is too small to define a supply curve, so repeat with more outlets flowing",
+   "Yes: a drop that small shows the main has plenty of capacity in hand",
+   "Yes, provided the hydraulic calculation built on it was checked carefully",
+   "Yes, once the flow is extrapolated to the fire flow with the standard formula to correct the small drop"
+  ],
+  "a": 0,
+  "ex": "A valid test pulls the residual well below static. With a 2 psi drop the two points define almost no curve, and any extrapolation from them is unreliable; checking the calculation never looks at the test under it.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Hydrants, fire flow and flow testing",
+  "from": [
+   "S2-scn-01"
+  ]
+ },
+ {
+  "id": "3.1-35",
+  "task": "3.1",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "3.1-c04",
+   "step": 2
+  },
+  "q": "What is the smallest drop, in psi, that makes a test on a 70 psi static valid?",
+  "a": 7,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "A valid test needs the residual at least 10% below static, and 10% of 70 psi is 7 psi, so a 2 psi drop falls well short.",
+  "ref": "NFPA 291",
+  "confirmInEdition": true,
+  "source": "Hydrants, fire flow and flow testing",
+  "from": [
+   "S2-scn-01"
+  ]
+ },
+ {
+  "id": "3.1-36",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c04",
+   "step": 3
+  },
+  "q": "The drop was fine, but the test was run at 2 a.m. with full tanks. What is the problem?",
+  "opts": [
+   "There is none: a night test is cleaner and is the preferred time to run it",
+   "Demand then is far below the daytime peak; retest at peak demand or adjust the curve",
+   "Night pressures are lower than daytime ones, so the test is conservative and fine",
+   "The test hydrant should have been downstream of the flow hydrant at that hour, so the residual reads true"
+  ],
+  "a": 1,
+  "ex": "Test at a time of peak demand on the water system, or adjust the curve for seasonal and daily swings using the water authority's data. A night test with full tanks flatters the supply.",
+  "ref": null,
+  "source": "Hydrants, fire flow and flow testing",
+  "from": [
+   "S2-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.1-37",
+  "task": "3.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.1-c04",
+   "step": 4
+  },
+  "q": "The site superintendent asks whether the fire flow is the sprinkler design number. Your answer?",
+  "opts": [
+   "Yes: the larger of the two numbers is the one design figure, and it covers both needs on the site",
+   "Yes: the sprinkler demand is added on top of the fire flow, and the total is the single design figure",
+   "No: fire flow is the fire department's water, sprinkler demand is separate, and both must be met",
+   "No: once the building is sprinklered throughout, the fire flow no longer applies and only sprinkler demand matters"
+  ],
+  "a": 2,
+  "ex": "They are different calculations with different owners, and both have to be met. A sprinklered building can earn a reduction in fire flow, but not the end of it.",
+  "ref": null,
+  "source": "Hydrants, fire flow and flow testing › Judgment calls",
+  "from": [
+   "S2-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.2-01",
+  "task": "3.2",
+  "kind": "know",
+  "type": "num",
+  "q": "In a hydraulic calculation, how much pressure does each foot of height represent, in psi per ft?",
+  "a": 0.433,
+  "unit": "psi/ft",
+  "tol": 0,
+  "ex": "Elevation pressure is 0.433 psi per ft of height. It is physics, not a code value, and it applies when moving the supply curve from the test hydrant to the base of the riser as well as up to the remote area.",
+  "ref": null,
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-num-01"
+  ]
+ },
+ {
+  "id": "3.2-02",
+  "task": "3.2",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "3.2-c01",
+   "step": 1
+  },
+  "lead": "A sprinkler covers 130 ft² at a design density of 0.15 gpm/ft².",
+  "q": "What minimum flow must it deliver, in gpm?",
+  "a": 19.5,
+  "unit": "gpm",
+  "tol": 0,
+  "ex": "Minimum flow is density times area: 0.15 gpm/ft² × 130 ft² = 19.5 gpm. This is the flow the sprinkler must deliver, not what it happens to deliver at some convenient pressure.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-num-02"
+  ]
+ },
+ {
+  "id": "3.2-03",
+  "task": "3.2",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "3.2-c01",
+   "step": 2
+  },
+  "q": "At what pressure, in psi, does a K-5.6 sprinkler deliver that flow?",
+  "a": 12.1,
+  "unit": "psi",
+  "tol": 0.1,
+  "ex": "From Q = K√P, the pressure is (19.5 ÷ 5.6)² = 12.1 psi. The usual slip is forgetting to square the ratio.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-num-02"
+  ]
+ },
+ {
+  "id": "3.2-04",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "What is the design point for an ordinary hazard Group 2 space?",
+  "opts": [
+   "0.15 gpm/ft² over 1,500 ft²",
+   "0.20 gpm/ft² over 2,500 ft²",
+   "0.30 gpm/ft² over 1,500 ft²",
+   "0.20 gpm/ft² over 1,500 ft²"
+  ],
+  "a": 3,
+  "ex": "Ordinary hazard Group 2 is 0.20 gpm/ft² over 1,500 ft²; Group 1 is 0.15 over the same area. The 2,500 ft² area belongs to extra hazard.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "19",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-mat-01"
+  ]
+ },
+ {
+  "id": "3.2-05",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "What is the design point for an extra hazard Group 2 space?",
+  "opts": [
+   "0.40 gpm/ft² over 2,500 ft²",
+   "0.30 gpm/ft² over 2,500 ft²",
+   "0.40 gpm/ft² over 1,500 ft²",
+   "0.20 gpm/ft² over 2,500 ft²"
+  ],
+  "a": 0,
+  "ex": "Extra hazard Group 2 is 0.40 gpm/ft² over 2,500 ft²; Group 1 is 0.30 over the same area. Light hazard is 0.10 over 1,500 ft².",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "19",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-mat-01"
+  ]
+ },
+ {
+  "id": "3.2-06",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "How does the sprinkler standard set the design criteria for a new system?",
+  "opts": [
+   "Any point on a density and area curve that the designer picks, such as a lower density over a larger area",
+   "One density and area point per hazard class; the older curves remain only for evaluating existing systems",
+   "A fixed density per hazard class, with the area of operation set by the AHJ at plan review",
+   "A density only, with the area taken from the number of sprinklers on the remote branch line"
+  ],
+  "a": 1,
+  "ex": "New systems use a single density and area point for each hazard class. Picking any point on a curve was the older practice, and the curves are kept only to evaluate existing systems.",
+  "ref": "NFPA 13-2022 §19.2.3.1.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "19",
+   "sec": "19.2.3.1.1"
+  },
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-mat-01"
+  ]
+ },
+ {
+  "id": "3.2-07",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "What Hazen-Williams C-factor is used for black or galvanized steel pipe in a wet system? Give the plain number.",
+  "a": 120,
+  "unit": "",
+  "tol": 0,
+  "ex": "Black or galvanized steel in a wet system is calculated at C = 120. A higher C understates friction loss and overstates the margin; check that the C-factors match the installed pipe.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "28",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-mat-02"
+  ]
+ },
+ {
+  "id": "3.2-08",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every measure that lets black steel pipe in a dry or pre-action system be calculated at C = 120 instead of 100.",
+  "opts": [
+   "Nitrogen",
+   "A vapor corrosion inhibitor",
+   "Vacuum",
+   "Galvanized pipe in place of black steel",
+   "A thicker pipe wall schedule"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "In the 2025 edition nitrogen, a vapor corrosion inhibitor or vacuum all allow 120; in 2022 only nitrogen did. Galvanized pipe and heavier pipe do not change it: black or galvanized steel in a dry system stays at 100.",
+  "ref": "NFPA 13-2025 §28.3.4.8.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "28",
+   "sec": "28.3.4.8.1"
+  },
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-mat-02"
+  ]
+ },
+ {
+  "id": "3.2-09",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which pipe is calculated at a Hazen-Williams C of 150?",
+  "opts": [
+   "Black steel pipe in a wet system",
+   "Cement-lined ductile iron pipe",
+   "Copper, stainless steel and plastic",
+   "Galvanized steel pipe in a dry system on air"
+  ],
+  "a": 2,
+  "ex": "Copper, stainless steel and plastic use 150. Cement-lined ductile iron is 140, black steel in a wet system 120, and steel in a dry system on air 100.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "28",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Hydraulic calculations and design basis › Key facts",
+  "from": [
+   "S5-mat-02"
+  ]
+ },
+ {
+  "id": "3.2-10",
+  "task": "3.2",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the check of a hydraulic calculation against the supply in order.",
+  "steps": [
+   "Confirm the hazard classification of each space against how it is really used",
+   "Confirm the density, area, hose allowance and duration for that hazard",
+   "Check the remote area, C-factors, pipe data and device losses against the installed system",
+   "Read the demand at the base of the riser: total flow and required pressure",
+   "Compare the demand with the adjusted supply curve and note the margin"
+  ],
+  "ex": "Hazard first, then the criteria it sets, then the inputs checked against the building, then the demand at the riser, then the demand against the adjusted supply. Only after that are the data plate and the main drain test compared with the final calculation.",
+  "ref": null,
+  "source": "Hydraulic calculations and design basis › Sequence: checking the supply against the demand",
+  "from": [
+   "S5-ord-01"
+  ]
+ },
+ {
+  "id": "3.2-11",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c02",
+   "step": 1
+  },
+  "lead": "The final hydraulic calculation shows the demand 2 psi under the adjusted supply curve. The designer says it complies.",
+  "q": "Do you raise it?",
+  "opts": [
+   "No: the standard only requires the supply to meet the demand, so there is nothing to log and no margin is needed",
+   "Yes, and reject the design, since the sprinkler standard sets a fixed margin that this does not meet",
+   "Only if the AHJ asks, because the size of the margin is the designer's decision alone",
+   "Yes: it is legal, but log it as an owner risk: the first drop in municipal pressure makes the system deficient"
+  ],
+  "a": 3,
+  "ex": "The standard sets no numerical margin, so 2 psi is legal. It is still a risk, and fixing it after turnover means a pump or larger pipe; practice is commonly 10% or 10 psi.",
+  "ref": null,
+  "source": "Hydraulic calculations and design basis › Judgment calls",
+  "from": [
+   "S5-scn-01"
+  ]
+ },
+ {
+  "id": "3.2-12",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c02",
+   "step": 2
+  },
+  "q": "The AHJ wants a 10% margin and the designer says the standard needs none. What decides it?",
+  "opts": [
+   "The adopted local amendment: ask to see it in writing",
+   "The designer, because the standard sets none and the AHJ cannot add to it",
+   "The AHJ in every case, because the AHJ interprets the standard on site",
+   "The insurer, because its field engineer reviews the calculation last"
+  ],
+  "a": 0,
+  "ex": "A fixed cushion is law only where the jurisdiction adopted it. Ask to see the amendment in writing rather than arguing from either side.",
+  "ref": null,
+  "source": "Hydraulic calculations and design basis › Judgment calls",
+  "from": [
+   "S5-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.2-13",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c02",
+   "step": 3
+  },
+  "q": "The insurer wants a higher density or a bigger area than the code requires. Whose criteria govern?",
+  "opts": [
+   "The code's: once the AHJ approves the design, the insurer's criteria carry no weight in the project",
+   "The insurer's: it is a contract and OPR matter that usually governs an insured data center",
+   "The lower of the two, which avoids paying for extra pipe and pumps the code does not require",
+   "Neither: the designer picks the density and area that suit the layout and the budget best"
+  ],
+  "a": 1,
+  "ex": "The insurer's criteria are not a code matter but a contract and OPR matter, and on an insured data center they commonly set the design.",
+  "ref": null,
+  "source": "Hydraulic calculations and design basis › Judgment calls",
+  "from": [
+   "S5-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.2-14",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c03",
+   "step": 1
+  },
+  "lead": "Late in the job the backflow preventer was changed from a double check to a reduced-pressure assembly. The hydraulic calculation was not reissued.",
+  "q": "Why does the change matter, and what do you ask for?",
+  "opts": [
+   "It does not matter: a backflow preventer has no effect on the demand, so only the drawings need updating",
+   "It matters for the drawings only, since assembly losses are already covered by the usual pipe allowances",
+   "It adds friction loss the calculation never saw: ask for a recalculation, then recheck the margin and data plate",
+   "Ask for the old calculation to be signed again, since the design area and remote sprinklers have not changed"
+  ],
+  "a": 2,
+  "ex": "Backflow preventer losses must be included in the calculation, and a late change means the demand at the riser is no longer the one that was checked. Recheck the margin against the adjusted supply and the data plate against the final calculation.",
+  "ref": null,
+  "source": "Hydraulic calculations and design basis › What goes wrong",
+  "from": [
+   "S5-scn-02"
+  ]
+ },
+ {
+  "id": "3.2-15",
+  "task": "3.2",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "3.2-c03",
+   "step": 2
+  },
+  "q": "Roughly how many psi of loss does the change from a double check to a reduced-pressure assembly add?",
+  "a": 10,
+  "unit": "psi",
+  "tol": 2,
+  "ex": "The change adds roughly 10 psi of loss, which can use up the whole margin if the calculation was tight. It is a rule-of-thumb figure, so a nearby answer is accepted.",
+  "ref": null,
+  "source": "Hydraulic calculations and design basis › What goes wrong",
+  "from": [
+   "S5-scn-02"
+  ]
+ },
+ {
+  "id": "3.2-16",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c03",
+   "step": 3
+  },
+  "q": "The main was also rerouted around steel in the field, adding elbows and length. What do you require?",
+  "opts": [
+   "Nothing: only a change in pipe size needs a revised calculation, so the reroute is fine as it is",
+   "A note on the as-built drawing, since elbows add very little loss on a main that size",
+   "A new calculation only if the AHJ asks for one at final inspection",
+   "A revised calculation, since the added elbows and length were never recalculated"
+  ],
+  "a": 3,
+  "ex": "Any change in pipe size, length of a main or sprinklers added in the remote area needs a revised calculation. Small relocations within the same pipe size seldom matter.",
+  "ref": null,
+  "source": "Hydraulic calculations and design basis",
+  "from": [
+   "S5-scn-02-f1"
+  ]
+ },
+ {
+  "id": "3.2-17",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c03",
+   "step": 4
+  },
+  "q": "Why not accept a calculation built on the raw flow test numbers?",
+  "opts": [
+   "The fire code wants supply data adjusted for seasonal and daily swings; a raw test may be a night one",
+   "Raw numbers are acceptable whenever the flow test is less than a year old and was witnessed",
+   "The raw numbers must first be converted to a 20 psi residual before the calculation can use them",
+   "The calculation has to use the water authority's computer model instead of any field test data"
+  ],
+  "a": 0,
+  "ex": "The supply data used for design is adjusted for seasonal and daily fluctuation as the water authority and code official approve. A night test with no adjustment overstates the supply.",
+  "ref": "IFC-2024 §903.3.5",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "903.3.5"
+  },
+  "source": "Hydraulic calculations and design basis",
+  "from": [
+   "S5-scn-02-f2"
+  ]
+ },
+ {
+  "id": "3.2-18",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line on this design summary for a space classified ordinary hazard Group 2 is wrong. Which one?",
+  "opts": [
+   "Design point: 0.20 gpm/ft² over 1,500 ft²",
+   "Hazen-Williams C, black steel, wet system: 150",
+   "Hose stream allowance: 250 gpm",
+   "Water supply duration: 60 to 90 min",
+   "Elevation pressure: 0.433 psi per ft of height",
+   "No sprinkler calculated below 7 psi",
+   "Supply data adjusted for seasonal and daily fluctuation"
+  ],
+  "a": 1,
+  "ex": "Black or galvanized steel in a wet system is calculated at C = 120; 150 is for copper, stainless steel and plastic. A C-factor that is too high understates friction loss and overstates the margin.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Hydraulic calculations and design basis",
+  "from": [
+   "S5-def-01"
+  ]
+ },
+ {
+  "id": "3.2-19",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Within how many inches below the sprinkler deflector do obstructions block pattern development?",
+  "a": 18,
+  "unit": "in.",
+  "tol": 0,
+  "ex": "Obstructions within 18 in. below the deflector block pattern development, so anything in that zone is checked against the beam rule and the three-times rule. Lower, wider objects are a different question: sprinklers underneath.",
+  "ref": "NFPA 13-2025 §9.5.5.2.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "9",
+   "sec": "9.5.5.2.1"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-num-01"
+  ]
+ },
+ {
+  "id": "3.2-20",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Where an obstruction rule sets the sprinkler distance as a multiple of the obstruction's largest dimension, what is the minimum multiple? Give a plain number.",
+  "a": 3,
+  "unit": "",
+  "tol": 0,
+  "ex": "Keep the sprinkler at least 3 times the obstruction's largest dimension away. In light and ordinary hazard the rule covers structural members only, so check the hazard class before you call an obstruction under it.",
+  "ref": "NFPA 13-2022 §10.2.7.3.1.3",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "10",
+   "sec": "10.2.7.3.1.3"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-num-02"
+  ]
+ },
+ {
+  "id": "3.2-21",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The three-times rule distance is capped at how many inches?",
+  "a": 24,
+  "unit": "in.",
+  "tol": 0,
+  "ex": "However large the obstruction, the required distance stops at 24 in. Below that cap it is set by the obstruction's largest dimension.",
+  "ref": "NFPA 13-2022 §10.2.7.3.1.3",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "10",
+   "sec": "10.2.7.3.1.3"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-num-02"
+  ]
+ },
+ {
+  "id": "3.2-22",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "In light and ordinary hazard, the three-times rule applies to which obstructions?",
+  "opts": [
+   "Any obstruction, including pipes and light fixtures",
+   "Obstructions wider than 4 ft only",
+   "Structural members only",
+   "Obstructions within 12 in. of the ceiling only"
+  ],
+  "a": 2,
+  "ex": "In light and ordinary hazard the rule covers structural members only, so a light fixture, pipe or cable tray beside a sprinkler is judged by the beam rule and the 18 in. zone. In extra hazard it covers those items too.",
+  "ref": "NFPA 13-2022 §10.2.7.3.1.4",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "10",
+   "sec": "10.2.7.3.1.4"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-num-02"
+  ]
+ },
+ {
+  "id": "3.2-23",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Standard spray sprinkler, ordinary hazard: what is the maximum coverage per sprinkler, in ft²?",
+  "a": 130,
+  "unit": "ft²",
+  "tol": 0,
+  "ex": "Ordinary hazard is limited to 130 ft² per sprinkler. The tempting 225 ft² is the light hazard figure.",
+  "ref": "NFPA 13-2025 Table 10.2.4.2.1(b)",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "10",
+   "sec": "Table 10.2.4.2.1(b)"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-mat-01"
+  ]
+ },
+ {
+  "id": "3.2-24",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Standard spray sprinklers in a light hazard space: what is the maximum distance between sprinklers, in ft?",
+  "a": 15,
+  "unit": "ft",
+  "tol": 0,
+  "ex": "Light hazard allows sprinklers up to 15 ft apart, the same spacing as ordinary hazard.",
+  "ref": "NFPA 13-2025 Table 10.2.4.2.1(a)",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "10",
+   "sec": "Table 10.2.4.2.1(a)"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-mat-01"
+  ]
+ },
+ {
+  "id": "3.2-25",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Standard spray sprinkler, extra hazard: what is the usual maximum coverage per sprinkler, in ft²?",
+  "a": 100,
+  "unit": "ft²",
+  "tol": 0,
+  "ex": "Extra hazard is limited to 100 ft² per sprinkler, against 130 for ordinary and 225 for light hazard. It rises to 130 ft² only where the design density is under 0.25 gpm/ft².",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-mat-01"
+  ]
+ },
+ {
+  "id": "3.2-26",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Extra hazard spacing is normally 12 ft. Where can it go to 15 ft?",
+  "opts": [
+   "Where quick-response sprinklers are used",
+   "Where the space is Group 1 rather than Group 2",
+   "Where the ceiling is smooth and flat",
+   "Where the design density is under 0.25 gpm/ft²"
+  ],
+  "a": 3,
+  "ex": "Both the 130 ft² coverage and the 15 ft spacing open up for extra hazard only where the density is under 0.25 gpm/ft². Response type and group do not change the limits.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-mat-01"
+  ]
+ },
+ {
+  "id": "3.2-27",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A glass bulb sprinkler has a red bulb. What is its temperature rating?",
+  "opts": [
+   "155°F",
+   "135°F",
+   "175°F",
+   "200°F"
+  ],
+  "a": 0,
+  "ex": "Red is 155°F. Orange is 135°F, yellow 175°F, green 200°F and blue 286°F.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-mat-02"
+  ]
+ },
+ {
+  "id": "3.2-28",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every correct pairing of glass bulb color and temperature rating.",
+  "opts": [
+   "Orange: 135°F",
+   "Yellow: 200°F",
+   "Green: 200°F",
+   "Blue: 286°F",
+   "Red: 175°F"
+  ],
+  "a": [
+   0,
+   2,
+   3
+  ],
+  "ex": "Orange is 135°F, red 155°F, yellow 175°F, green 200°F and blue 286°F. Yellow and red are the two that are shifted in the wrong options. Ordinary ratings suit ceilings up to 100°F.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-mat-02"
+  ]
+ },
+ {
+  "id": "3.2-29",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "What is the minimum distance, in ft, between standard spray sprinklers unless they are baffled?",
+  "a": 6,
+  "unit": "ft",
+  "tol": 0,
+  "ex": "Sprinklers are at least 6 ft apart, to prevent cold soldering, unless baffled. Do not confuse this minimum with the 15 ft maximum spacing.",
+  "ref": "NFPA 13-2025 §10.2.6.4.2",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "10",
+   "sec": "10.2.6.4.2"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-num-03"
+  ]
+ },
+ {
+  "id": "3.2-30",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c04",
+   "step": 1
+  },
+  "lead": "In a mechanical room you find a 5 ft wide duct installed after the sprinkler rough-in, with no sprinkler under it. The contractor says the ceiling sprinklers cover it.",
+  "q": "What do you say?",
+  "opts": [
+   "The ceiling sprinklers are enough while the duct sits close to the ceiling",
+   "The beam rule covers ducts of any width, so a sprinkler on each side is enough if the spacing is under 15 ft",
+   "A fixed obstruction wider than 4 ft needs sprinklers beneath it, whatever its distance below the ceiling",
+   "A sprinkler is needed only if the duct hangs more than 18 in. below the deflector"
+  ],
+  "a": 2,
+  "ex": "Anything fixed and wider than 4 ft needs sprinklers beneath it. Adding one is usually faster than moving the duct, but it goes on the hydraulic calculation if it is in the remote area.",
+  "ref": "NFPA 13-2025 §9.5.5.3.2.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "9",
+   "sec": "9.5.5.3.2.1"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Obstruction rules in practice",
+  "from": [
+   "S6-scn-01"
+  ]
+ },
+ {
+  "id": "3.2-31",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c04",
+   "step": 2
+  },
+  "q": "On a second obstruction, a cable tray stack, the contractor says it is only 46 in. wide. What do you do?",
+  "opts": [
+   "Accept 46 in., since it is under 4 ft wide and sprinklers on either side can cover it",
+   "Accept it, provided the beam rule is met at both neighboring sprinklers on either side",
+   "Take the width printed in the manufacturer's catalog as final, since it is the stated size",
+   "Measure the whole assembly with supports and neighbors, since the rule is about what blocks water"
+  ],
+  "a": 3,
+  "ex": "The rule is about what blocks water, so measure the whole assembly with its supports. Several narrow items side by side with small gaps are judged as one obstruction in practice.",
+  "ref": null,
+  "source": "Sprinkler selection, spacing and obstructions",
+  "from": [
+   "S6-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.2-32",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c04",
+   "step": 3
+  },
+  "q": "What should a supplemental sprinkler under an obstruction generally match?",
+  "opts": [
+   "The ceiling sprinklers' K-factor, orientation and type",
+   "Only the temperature rating of the ceiling sprinklers nearby",
+   "The pipe size of the nearest branch line serving it",
+   "Nothing: any listed sprinkler may be used"
+  ],
+  "a": 0,
+  "ex": "It should generally match the ceiling sprinklers in K-factor, orientation and coverage type; matching only the temperature rating or the pipe size does not make it a match.",
+  "ref": "NFPA 13-2025 §9.5.5.3.3.2",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "9",
+   "sec": "9.5.5.3.3.2"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Obstruction rules in practice",
+  "from": [
+   "S6-scn-01"
+  ]
+ },
+ {
+  "id": "3.2-33",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c04",
+   "step": 4
+  },
+  "q": "A supplemental sprinkler goes under open grating, which is not flat and solid. What does it need?",
+  "opts": [
+   "A guard, so a passing worker cannot strike it",
+   "A water shield, so spray from above does not cool it",
+   "A higher temperature rating than the ceiling sprinklers",
+   "A quick-response element"
+  ],
+  "a": 1,
+  "ex": "Under open grating, or any obstruction that is not flat and solid, the sprinkler needs a water shield so that spray from the ceiling sprinklers does not cool it.",
+  "ref": "NFPA 13-2025 §9.5.5.3.3.4",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "9",
+   "sec": "9.5.5.3.3.4"
+  },
+  "source": "Sprinkler selection, spacing and obstructions › Obstruction rules in practice",
+  "from": [
+   "S6-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.2-34",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c05",
+   "step": 1
+  },
+  "lead": "The owner asks you to leave the sprinklers out of the main electrical room, to keep water off the switchgear.",
+  "q": "How do you answer?",
+  "opts": [
+   "Agree: electrical rooms are always exempt from sprinklers once the owner asks for the omission in writing",
+   "Agree if the switchgear is dry-type, whatever else is stored in the room and however it is built",
+   "They are required unless all the conditions are met; the water concern is handled with pre-action or shields",
+   "Refuse flatly: the standard allows no exception, and there is no other way to address the owner's concern"
+  ],
+  "a": 2,
+  "ex": "Sprinklers may be omitted only when every condition is met, such as a dedicated room of 2 h fire-rated construction with dry-type equipment and no storage. Omission by preference is a finding.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Sprinkler selection, spacing and obstructions › Judgment calls",
+  "from": [
+   "S6-scn-02"
+  ]
+ },
+ {
+  "id": "3.2-35",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.2-c05",
+   "step": 2
+  },
+  "q": "Why not fit high-temperature sprinklers everywhere, so nothing goes off by accident?",
+  "opts": [
+   "No reason: a higher rating only costs more, so it is the safer choice in every space",
+   "They would open too early in cool spaces and cause accidental discharge",
+   "They are listed only for storage areas and cannot be used in support spaces",
+   "Too high a rating delays operation; choose from the ceiling temperature measured at full load"
+  ],
+  "a": 3,
+  "ex": "Too high a rating delays operation and too low a rating in a hot space causes accidental discharge. Measure the real ceiling temperature at full load.",
+  "ref": null,
+  "source": "Sprinkler selection, spacing and obstructions › Selection points",
+  "from": [
+   "S6-scn-02-f1"
+  ]
+ },
+ {
+  "id": "3.2-36",
+  "task": "3.2",
+  "kind": "lookup",
+  "type": "multi",
+  "chain": {
+   "id": "3.2-c05",
+   "step": 3
+  },
+  "q": "Select every item that is among the conditions for leaving sprinklers out of an electrical room. All the conditions must be met.",
+  "opts": [
+   "The room is dedicated to the electrical equipment",
+   "The room has 2 h fire-rated construction",
+   "The equipment is dry-type",
+   "No storage is kept in the room",
+   "The owner asks in writing to keep water off the switchgear"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "Sprinklers may be omitted only when every condition is met, such as a dedicated room of 2 h fire-rated construction with dry-type equipment and no storage; confirm the full list in the adopted edition. The owner's wish to keep water off switchgear is not a condition: it is handled with pre-action or shields.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Sprinkler selection, spacing and obstructions",
+  "from": [
+   "S6-scn-02-f2"
+  ]
+ },
+ {
+  "id": "3.2-37",
+  "task": "3.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this sprinkler layout checklist is wrong. Which one?",
+  "opts": [
+   "Light and ordinary hazard: sprinklers at most 15 ft apart",
+   "Sprinklers at least 6 ft apart, unless baffled",
+   "Sprinkler at least 4 in. from a wall",
+   "Deflector 1 in. to 12 in. below the ceiling, unobstructed construction",
+   "Storage kept 18 in. minimum below the deflector",
+   "ESFR and CMSA sprinklers: 36 in. clearance",
+   "Ordinary hazard: maximum coverage 225 ft² per sprinkler"
+  ],
+  "a": 6,
+  "ex": "Ordinary hazard is limited to 130 ft² per sprinkler; 225 ft² is the light hazard limit. Check it wherever a support space was reclassified after the layout was drawn.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Sprinkler selection, spacing and obstructions › Key facts (standard spray upright and pendent sprinklers)",
+  "from": [
+   "S6-def-01"
+  ]
+ },
+ {
+  "id": "3.3-01",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Cold weather stops the water test and an interim air test is run on the sprinkler piping. At what pressure, in psi?",
+  "a": 40,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The interim air test is 40 psi for 24 h. It is only an interim measure in freezing weather: the water test is still owed, and closing out the system on the air test alone is the mistake.",
+  "ref": "NFPA 13-2022 §29.2.2",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "29",
+   "sec": "29.2.2"
+  },
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Key facts",
+  "from": [
+   "S3-num-01"
+  ]
+ },
+ {
+  "id": "3.3-02",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "On the interim air test of sprinkler piping, a loss of more than how many psi means a leak to fix?",
+  "a": 1.5,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "Leaks that lose more than 1.5 psi over the 24 h air test are fixed. It is the same air test used on dry-pipe systems.",
+  "ref": "NFPA 13-2022 §29.2.2",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "29",
+   "sec": "29.2.2"
+  },
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Key facts",
+  "from": [
+   "S3-num-01"
+  ]
+ },
+ {
+  "id": "3.3-03",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "Between what flows must a vane-type waterflow switch operate, as an approval criterion?",
+  "opts": [
+   "1 to 4 gpm",
+   "20 to 50 gpm",
+   "4 to 20 gpm",
+   "10 to 60 gpm"
+  ],
+  "a": 2,
+  "ex": "The approval criterion for a vane-type switch is operation at a flow between 4 and 20 gpm. That is low because the alarm has to respond to the flow of one open sprinkler of the smallest orifice installed, not to a large flow.",
+  "ref": "FM Class 1042 (May 2024) §4.5",
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Key facts",
+  "from": [
+   "S3-num-02"
+  ]
+ },
+ {
+  "id": "3.3-04",
+  "task": "3.3",
+  "kind": "know",
+  "type": "num",
+  "q": "The retard on a vane-type waterflow switch is adjustable from instant up to what maximum, in seconds?",
+  "a": 120,
+  "unit": "s",
+  "tol": 0,
+  "ex": "The retard is adjustable from instant up to 120 s as an approval criterion. A retard left at its maximum is how the panel signal ends up late.",
+  "ref": "FM Class 1042 (May 2024) §3.2.3",
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Key facts",
+  "from": [
+   "S3-num-02"
+  ]
+ },
+ {
+  "id": "3.3-05",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A modification to an existing sprinkler system is normally tested at working pressure. Above how many affected sprinklers is the new work isolated and given a full hydrostatic test?",
+  "a": 20,
+  "unit": "sprinklers",
+  "tol": 0,
+  "ex": "Where more than 20 sprinklers are affected, the new work is isolated and given the full hydrostatic test; below that, working pressure is enough. Relocating 10 sprinklers does not need the full test.",
+  "ref": "NFPA 13-2022 §30.8.1.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "30",
+   "sec": "30.8.1.1"
+  },
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Key facts",
+  "from": [
+   "S3-num-03"
+  ]
+ },
+ {
+  "id": "3.3-06",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A tenant change affects 25 sprinklers on an existing system, and the new work can be isolated. What test does it get?",
+  "opts": [
+   "Test it at the system working pressure, as for any modification",
+   "Run an interim air test at 40 psi for 24 h instead of a water test",
+   "Retest the whole existing system at 200 psi for 2 h",
+   "Isolate the new work and test it at 200 psi for 2 h"
+  ],
+  "a": 3,
+  "ex": "More than 20 affected sprinklers means the isolated new work is tested at 200 psi for 2 h. Working pressure is enough only for smaller changes, and the full test applies to the new work, not to the whole existing system.",
+  "ref": "NFPA 13-2022 §30.8.1.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "30",
+   "sec": "30.8.1.1"
+  },
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Key facts",
+  "from": [
+   "S3-num-03"
+  ]
+ },
+ {
+  "id": "3.3-07",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Waterflow test at the inspector's test connection: within how many minutes of flow starting must the local waterflow alarm sound?",
+  "a": 5,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The local waterflow alarm sounds within 5 min of flow starting, by the sprinkler standard. The panel signal has its own, tighter limit under the fire alarm code; confirm both in the adopted editions.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "29",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Key facts",
+  "from": [
+   "S3-num-04"
+  ]
+ },
+ {
+  "id": "3.3-08",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Waterflow test at the inspector's test connection: within how many seconds of flow starting must the signal reach the fire alarm control unit?",
+  "a": 90,
+  "unit": "s",
+  "tol": 0,
+  "ex": "The signal is due at the control unit within 90 s of flow, by the fire alarm code. The local alarm limit is a different standard and a different device, and it is much longer.",
+  "ref": "NFPA 72",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "17",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Key facts",
+  "from": [
+   "S3-num-04"
+  ]
+ },
+ {
+  "id": "3.3-09",
+  "task": "3.3",
+  "kind": "know",
+  "type": "multi",
+  "q": "The inspector's test connection is opened and flows like one sprinkler. Select everything that should happen.",
+  "opts": [
+   "A waterflow alarm for that zone at the fire alarm control unit",
+   "Building notification appliances sound",
+   "The exterior waterflow device sounds",
+   "A supervisory signal at the panel",
+   "A trouble signal at the panel"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "One-sprinkler flow gives a waterflow alarm for the zone, building notification, a signal to the supervising station and the exterior device. Supervisory and trouble signals belong to valve and wiring conditions, not to flow.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Cause and effect",
+  "from": [
+   "S3-mat-01"
+  ]
+ },
+ {
+  "id": "3.3-10",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "Which event gives a supervisory signal at the panel, with no alarm and no notification appliances?",
+  "opts": [
+   "A control valve moved off fully open",
+   "The inspector's test connection opened",
+   "A surge in the water supply pressure",
+   "The main drain opened"
+  ],
+  "a": 0,
+  "ex": "A valve off fully open is supervisory only. A supply surge gives nothing because the retard absorbs it, and the test connection gives a waterflow alarm.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Cause and effect",
+  "from": [
+   "S3-mat-01"
+  ]
+ },
+ {
+  "id": "3.3-11",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this wet-pipe hydrostatic test record is not acceptable. Which one?",
+  "opts": [
+   "Test pressure 200 psi, read at the low point of the system",
+   "Test pump isolated during the hold",
+   "Duration 2 h",
+   "Weeping ceiling fitting sealed with sodium silicate",
+   "FDC piping hydrostatically tested with the system",
+   "Start and end pressure recorded",
+   "Result: no drop in gauge pressure and no visible leakage"
+  ],
+  "a": 3,
+  "ex": "Chemicals such as sodium silicate or brine are not allowed for stopping leaks: the joint is remade and the full 2 h starts again. Isolating the test pump is correct, because a leaking pump check valve can make the gauge fall.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain",
+  "from": [
+   "S3-def-01"
+  ]
+ },
+ {
+  "id": "3.3-12",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c01",
+   "step": 1
+  },
+  "lead": "During a wet-pipe hydrostatic test the gauge drops a few psi over the 2 h and nobody can find a leak. The foreman wants to top it up and call it a pass.",
+  "q": "What do you do?",
+  "opts": [
+   "Top it up to the test pressure and count only the time left on the clock",
+   "Accept it: a couple of psi is within the allowance when no leak can be seen",
+   "Fail it: vent, isolate the test pump, find and fix the cause, then restart the full 2 h",
+   "Accept it and leave a note for the ITM contractor to check the piping at the first annual"
+  ],
+  "a": 2,
+  "ex": "The criterion is no drop and no visible leak for 2 h, so a drop with no leak found is still a fail. The 5 psi allowance belongs to buried mains, and nobody tops it up.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain",
+  "from": [
+   "S3-scn-01"
+  ]
+ },
+ {
+  "id": "3.3-13",
+  "task": "3.3",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "3.3-c01",
+   "step": 2
+  },
+  "q": "Select the usual causes of a pressure drop with no visible leak.",
+  "opts": [
+   "Trapped air cooling in the piping",
+   "A leaking check valve on the test pump",
+   "A weeping fitting above a ceiling",
+   "Water hammer from the building supply",
+   "The test gauge read at the high point instead of the low point"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "Trapped air cooling, a leaking test pump check valve and a weep above a ceiling are the usual causes. Fix them by venting properly, isolating the pump and retesting; the other two options are not on the list.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › What goes wrong",
+  "from": [
+   "S3-scn-01"
+  ]
+ },
+ {
+  "id": "3.3-14",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c01",
+   "step": 3
+  },
+  "q": "Why is the sprinkler piping tested with water at 200 psi and not just with air?",
+  "opts": [
+   "Air is allowed whenever the contractor prefers it, as long as the loss stays within the allowance",
+   "Water is required only for systems above a set size; smaller systems may finish on air",
+   "Air testing may replace the water test entirely when the loss stays under 1.5 psi",
+   "Air stores energy and hides small leaks, so it is only an interim measure in freezing weather"
+  ],
+  "a": 3,
+  "ex": "Air stores energy and hides small leaks. It is an interim measure in freezing weather only, and the water test is still owed.",
+  "ref": "NFPA 13-2022 §29.2.1.5",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "29",
+   "sec": "29.2.1.5"
+  },
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Judgment calls",
+  "from": [
+   "S3-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.3-15",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c01",
+   "step": 4
+  },
+  "q": "In the aboveground hydrostatic test, how is loss judged?",
+  "opts": [
+   "Either a drop in gauge pressure or visible leakage",
+   "Only a gauge loss of more than 5 psi",
+   "Only visible leakage at the joints that are exposed",
+   "Both a gauge drop and visible leakage together"
+  ],
+  "a": 0,
+  "ex": "A drop in gauge pressure or visible leakage fails the test. The 5 psi gauge allowance is the buried-main criterion, and waiting for both signs together would pass leaking pipe.",
+  "ref": "NFPA 13-2022 §29.2.1.2",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "29",
+   "sec": "29.2.1.2"
+  },
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain",
+  "from": [
+   "S3-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.3-16",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c02",
+   "step": 1
+  },
+  "lead": "You open the inspector's test connection and time it. The local alarm sounds, but the waterflow signal reaches the fire alarm control unit well over 90 s after flow started.",
+  "q": "What do you check first?",
+  "opts": [
+   "Check the fire alarm control unit itself, which probably needs replacing or reprogramming first",
+   "Check the waterflow switch retard: at its maximum it eats the 90 s, so shorten it and retest",
+   "Check the flow at the test connection, which probably needs to be raised above one sprinkler's",
+   "Check the main drain, since a slow signal usually means a low residual pressure at the riser"
+  ],
+  "a": 1,
+  "ex": "A retard left at maximum is the usual reason the panel signal is late. Shorten it to the least that still rides through supply surges, then time the test again.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain",
+  "from": [
+   "S3-scn-02"
+  ]
+ },
+ {
+  "id": "3.3-17",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c02",
+   "step": 2
+  },
+  "q": "What is the size limit on the restricting orifice at the inspector's test connection?",
+  "opts": [
+   "No smaller than the largest sprinkler orifice installed",
+   "The same size as the system main drain valve",
+   "No larger than the smallest sprinkler orifice installed",
+   "No restricting orifice: the connection is opened fully with nothing fitted"
+  ],
+  "a": 2,
+  "ex": "The test connection must flow like one sprinkler of the smallest orifice installed. With no orifice, or one that is too large, the test proves nothing about one-sprinkler sensitivity.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › What goes wrong",
+  "from": [
+   "S3-scn-02"
+  ]
+ },
+ {
+  "id": "3.3-18",
+  "task": "3.3",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "3.3-c02",
+   "step": 3
+  },
+  "q": "The alarm timing is fine, but the main drain residual is far below what the calculation expected. Select the likely causes.",
+  "opts": [
+   "A partly closed valve upstream",
+   "A stuck check valve",
+   "An undersized or obstructed lead-in",
+   "A waterflow switch retard set to its maximum",
+   "Spare sprinklers missing from the cabinet"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "A closed or partly closed valve, a stuck check valve or a restricted lead-in all show up as a low residual. The retard affects alarm timing, not pressure, and the spare cabinet has nothing to do with the supply.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › What goes wrong",
+  "from": [
+   "S3-scn-02-f1"
+  ]
+ },
+ {
+  "id": "3.3-19",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c02",
+   "step": 4
+  },
+  "q": "Which standard sets the limit for how long the local waterflow alarm may take to sound?",
+  "opts": [
+   "NFPA 72, the fire alarm code",
+   "NFPA 25, the ITM standard",
+   "The fire code, the IFC",
+   "NFPA 13, the sprinkler standard"
+  ],
+  "a": 3,
+  "ex": "The local alarm limit belongs to the sprinkler standard. The panel signal limit belongs to the fire alarm code and is owned by the fire alarm area; the section for each is not confirmed here.",
+  "ref": "NFPA 13",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "29",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain",
+  "from": [
+   "S3-scn-02-f2"
+  ]
+ },
+ {
+  "id": "3.3-20",
+  "task": "3.3",
+  "kind": "know",
+  "type": "order",
+  "chain": {
+   "id": "3.3-c03",
+   "step": 1
+  },
+  "lead": "You are accepting a new wet-pipe sprinkler system.",
+  "q": "Put the wet-pipe acceptance in order, from before you test to the last thing you do.",
+  "steps": [
+   "Confirm the underground certificate is in hand and walk the system against the approved drawings",
+   "Notify the AHJ, the owner and the monitoring company, and put the alarm points in test",
+   "Fill and vent, then pump to 200 psi read at the low point",
+   "Hold for 2 h and walk every joint: no gauge drop, no visible leakage, FDC piping included",
+   "Relieve the test pressure and return to normal supply pressure",
+   "Run the timed waterflow test, the main drain test, the valve tamper tests and the backflow forward-flow test",
+   "Collect the signed aboveground certificate",
+   "Return the alarm points to normal with the monitoring company and confirm every valve is open"
+  ],
+  "ex": "Prerequisites and notice come first, then the hydrostatic test, which is run before the alarm and drain tests because those run at normal supply pressure. The signed certificate comes once the tests are done, and the alarm points go back to normal last.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Walk me through it",
+  "from": [
+   "S3-scn-03",
+   "S3-ord-01"
+  ]
+ },
+ {
+  "id": "3.3-21",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c03",
+   "step": 2
+  },
+  "q": "The AHJ only wants to witness the last 15 min of the hold. What is your call?",
+  "opts": [
+   "It is the AHJ's call, but your record still shows the full 2 h with start and end readings",
+   "Insist that the AHJ witness the full 2 h, or the test does not count, and stop the work until they do",
+   "Shorten your own record to the 15 min the AHJ witnessed",
+   "Ask the contractor to run only the last 15 min, to match the AHJ's visit"
+  ],
+  "a": 0,
+  "ex": "Which part of the hold the AHJ attends is the AHJ's decision. Your record still has to show the full 2 h with start and end readings.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Judgment calls",
+  "from": [
+   "S3-scn-03-f1"
+  ]
+ },
+ {
+  "id": "3.3-22",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c03",
+   "step": 3
+  },
+  "q": "The contractor says the hydro test passed last week, before the ceilings went in. What do you do?",
+  "opts": [
+   "Accept the contractor's word, since the ceilings now cover the joints and a retest would mean opening them",
+   "Ask for the signed certificate and gauge serial number; retest the critical-room zones if nobody independent saw it",
+   "Accept it if the contractor can show the pump log and gauge readings for the day of the test",
+   "Retest only the fire department connection piping, which is the usual weak point in the system"
+  ],
+  "a": 1,
+  "ex": "A test with no independent witness is a claim, not a record. Zones over critical rooms are where a slow weep does the most damage.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Wet-pipe acceptance: hydrostatic test, alarms and main drain › Judgment calls",
+  "from": [
+   "S3-scn-03-f2"
+  ]
+ },
+ {
+  "id": "3.3-23",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Up to what system volume, in gal, is there no water delivery time limit on a dry-pipe system?",
+  "a": 500,
+  "unit": "gal",
+  "tol": 0,
+  "ex": "Up to 500 gal there is no delivery time limit. The volume limit removes the time criterion, not the trip test: you still trip the valve and record the times as the baseline.",
+  "ref": "NFPA 13-2016 §7.2.3.3",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "7",
+   "sec": "7.2.3.3"
+  },
+  "source": "Dry-pipe systems: trip test and water delivery › Key facts",
+  "from": [
+   "S4-num-01"
+  ]
+ },
+ {
+  "id": "3.3-24",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Up to what system volume, in gal, is there no water delivery time limit when a quick-opening device is fitted?",
+  "a": 750,
+  "unit": "gal",
+  "tol": 0,
+  "ex": "With a quick-opening device the no-limit volume rises to 750 gal. The tempting 500 gal is the figure without one.",
+  "ref": "NFPA 13-2016 §7.2.3.4",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "7",
+   "sec": "7.2.3.4"
+  },
+  "source": "Dry-pipe systems: trip test and water delivery › Key facts",
+  "from": [
+   "S4-num-01"
+  ]
+ },
+ {
+  "id": "3.3-25",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "A differential-type dry-pipe valve holds back several psi of water for each psi of air. What is the typical ratio?",
+  "opts": [
+   "About 1 to 2 psi of water per psi of air",
+   "About 2 to 3 psi of water per psi of air",
+   "About 5 to 6.5 psi of water per psi of air",
+   "About 8 to 10 psi of water per psi of air"
+  ],
+  "a": 2,
+  "ex": "The differential ratio is typically 5.0 to 6.5: water psi held per psi of air. So the air pressure is far below the water pressure.",
+  "ref": "FM Class 1020 (Dec 2025) §1.9",
+  "source": "Dry-pipe systems: trip test and water delivery › Key facts",
+  "from": [
+   "S4-num-02"
+  ]
+ },
+ {
+  "id": "3.3-26",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A dry-pipe system is large enough that the delivery time limit applies. For ordinary hazard, with 2 remote sprinklers open, what is the maximum water delivery time, in seconds?",
+  "a": 50,
+  "unit": "s",
+  "tol": 0,
+  "ex": "Ordinary hazard allows 50 s with 2 remote sprinklers open, timed from fully opening the inspector's test connection to water at that connection. The 60 s basic limit is the tempting figure.",
+  "ref": "NFPA 13-2016 Table 7.2.3.6.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "7",
+   "sec": "Table 7.2.3.6.1"
+  },
+  "source": "Dry-pipe systems: trip test and water delivery › Key facts",
+  "from": [
+   "S4-mat-01"
+  ]
+ },
+ {
+  "id": "3.3-27",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "High-piled storage on a dry-pipe system, with 4 remote sprinklers open: what is the maximum water delivery time, in seconds?",
+  "a": 40,
+  "unit": "s",
+  "tol": 0,
+  "ex": "High-piled storage allows 40 s with 4 remote sprinklers open, tighter than extra hazard with the same 4 sprinklers. The values are confirmed for the 2016 numbering only.",
+  "ref": "NFPA 13-2016 Table 7.2.3.6.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "7",
+   "sec": "Table 7.2.3.6.1"
+  },
+  "source": "Dry-pipe systems: trip test and water delivery › Key facts",
+  "from": [
+   "S4-mat-01"
+  ]
+ },
+ {
+  "id": "3.3-28",
+  "task": "3.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which dry-pipe water delivery limit applies whatever the system volume?",
+  "opts": [
+   "Light hazard",
+   "Ordinary hazard",
+   "Extra hazard",
+   "Dwelling units"
+  ],
+  "a": 3,
+  "ex": "Dwelling units must deliver within 15 s with 1 remote sprinkler open, whatever the volume. The light, ordinary and extra hazard limits have the volume exemptions of 500 or 750 gal.",
+  "ref": "NFPA 13-2016 Table 7.2.3.6.1",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "7",
+   "sec": "Table 7.2.3.6.1"
+  },
+  "source": "Dry-pipe systems: trip test and water delivery › Key facts",
+  "from": [
+   "S4-mat-01"
+  ]
+ },
+ {
+  "id": "3.3-29",
+  "task": "3.3",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the dry-pipe acceptance in order.",
+  "steps": [
+   "Hydrostatically test the piping at 200 psi for 2 h",
+   "Drain fully, including every low-point auxiliary drain",
+   "Run the 24 h air test at 40 psi",
+   "Set the valve and record air and water pressures",
+   "Confirm the low-air supervisory signal by bleeding air slowly",
+   "Full-flow trip test from the inspector's test connection at the most remote point",
+   "Record trip pressure, time to trip and time until water discharges",
+   "Drain, reset the valve, restore air and confirm recovery within 30 min"
+  ],
+  "ex": "Water test, drain, air test, set the valve, low-air supervisory, timed trip test, record, then drain and reset. The air test comes after the draining so the piping is empty, and every auxiliary drain is drained because water left in low points freezes and splits fittings in the first cold snap.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Dry-pipe systems: trip test and water delivery › How it's tested",
+  "from": [
+   "S4-ord-01"
+  ]
+ },
+ {
+  "id": "3.3-30",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c04",
+   "step": 1
+  },
+  "lead": "The contractor says the dry-pipe system at the loading dock is under 500 gal, so there is no need for the timed trip test.",
+  "q": "What do you say?",
+  "opts": [
+   "Still trip it: the volume limit drops the time criterion, not the trip test; the times become the baseline",
+   "Agree: with no delivery time limit to meet, a timed trip test would measure nothing useful at all",
+   "Agree, but ask for a 24 h air test result in place of the trip test and the recorded times",
+   "Disagree, and fail the system if the delivery time at the test connection is over 60 s, the basic limit"
+  ],
+  "a": 0,
+  "ex": "Under 500 gal the delivery time limit goes away, but the trip test does not. The trip pressure, trip time and delivery time recorded at acceptance are the baseline for every later trip test.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Dry-pipe systems: trip test and water delivery › Judgment calls",
+  "from": [
+   "S4-scn-01"
+  ]
+ },
+ {
+  "id": "3.3-31",
+  "task": "3.3",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "3.3-c04",
+   "step": 2
+  },
+  "q": "The measured water delivery time is over the limit. Select the likely causes.",
+  "opts": [
+   "The system is too large",
+   "The air pressure is set far above what the valve needs",
+   "The quick-opening device is isolated or flooded",
+   "The control valve is fully open",
+   "The piping was hydrostatically tested at 200 psi"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "A large system, air set far too high and an isolated or flooded quick-opening device all lengthen delivery. Fixes are lowering the air to the manufacturer's value, restoring the device or subdividing the system.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Dry-pipe systems: trip test and water delivery › What goes wrong",
+  "from": [
+   "S4-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.3-32",
+  "task": "3.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.3-c04",
+   "step": 3
+  },
+  "q": "The operator wants the air pressure set higher to be safe against false trips. What is your call?",
+  "opts": [
+   "Agree: higher air is always the safer setting, and delivery time is set by the piping alone",
+   "Set what the manufacturer gives for the supply pressure and no more: higher air lengthens delivery",
+   "Agree, but only in winter, when false trips are most likely and the compressor runs more often",
+   "Agree, and add a second compressor so that the extra pressure recovers faster after a trip"
+  ],
+  "a": 1,
+  "ex": "Higher air pressure feels safer against false trips but lengthens water delivery. Set what the manufacturer gives for the supply pressure.",
+  "ref": null,
+  "source": "Dry-pipe systems: trip test and water delivery › Judgment calls",
+  "from": [
+   "S4-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.4-01",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "What clear working space must be kept at a fire department connection?",
+  "opts": [
+   "24 in. wide, 24 in. deep and 60 in. high",
+   "36 in. wide, 36 in. deep and 48 in. high",
+   "36 in. wide, 36 in. deep and 78 in. high",
+   "48 in. wide, 36 in. deep and 60 in. high"
+  ],
+  "a": 2,
+  "ex": "The FDC needs a working space 36 in. wide, 36 in. deep and 78 in. high, clear of fences, plants and walls. Inlets facing a wall or sitting behind landscaping are a routine finding.",
+  "ref": "IFC-2024 §912.4.2",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "912.4.2"
+  },
+  "source": "Standpipes, hose connections and the fire department connection › Key facts",
+  "from": [
+   "S7-num-01"
+  ]
+ },
+ {
+  "id": "3.4-02",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "By height, the fire code requires standpipes at how many stories or more?",
+  "a": 4,
+  "unit": "stories",
+  "tol": 0,
+  "ex": "Standpipes are required at 4 or more stories, or where a floor is more than 30 ft above or below fire department vehicle access. Large single-story data centers can still need hose connections because of floor area.",
+  "ref": "IFC-2024 §905.3.1",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "905.3.1"
+  },
+  "source": "Standpipes, hose connections and the fire department connection › Key facts",
+  "from": [
+   "S7-num-02"
+  ]
+ },
+ {
+  "id": "3.4-03",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A standpipe is also required where a floor is more than how many feet above or below fire department vehicle access?",
+  "a": 30,
+  "unit": "ft",
+  "tol": 0,
+  "ex": "The height trigger is a floor more than 30 ft above or below vehicle access, or 4 or more stories. A building can fall under the story count and still be caught by the distance.",
+  "ref": "IFC-2024 §905.3.1",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "905.3.1"
+  },
+  "source": "Standpipes, hose connections and the fire department connection › Key facts",
+  "from": [
+   "S7-num-02"
+  ]
+ },
+ {
+  "id": "3.4-04",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Standpipe design: what flow, in gpm, is required for the first standpipe?",
+  "a": 500,
+  "unit": "gpm",
+  "tol": 0,
+  "ex": "The first standpipe flows 500 gpm, two 2½ in. outlets at 250 gpm each. Each additional standpipe adds 250 gpm.",
+  "ref": "NFPA 14",
+  "cite": {
+   "book": "nfpa14",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Standpipes, hose connections and the fire department connection › Key facts",
+  "from": [
+   "S7-num-03"
+  ]
+ },
+ {
+  "id": "3.4-05",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Standpipe design: what flow, in gpm, is added for each additional standpipe?",
+  "a": 250,
+  "unit": "gpm",
+  "tol": 0,
+  "ex": "Each additional standpipe adds 250 gpm to the 500 gpm of the first one. The total is capped at 1,000 gpm in a fully sprinklered building and 1,250 gpm otherwise.",
+  "ref": "NFPA 14",
+  "cite": {
+   "book": "nfpa14",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Standpipes, hose connections and the fire department connection › Key facts",
+  "from": [
+   "S7-num-03"
+  ]
+ },
+ {
+  "id": "3.4-06",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "What minimum residual pressure, in psi, does a 1½ in. Class II hose outlet need at design flow?",
+  "a": 65,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "A 1½ in. Class II outlet needs 65 psi residual, against 100 psi for a 2½ in. outlet. The two figures are easy to swap when checking a flow test.",
+  "ref": "NFPA 14",
+  "cite": {
+   "book": "nfpa14",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Standpipes, hose connections and the fire department connection › Key facts",
+  "from": [
+   "S7-mat-01",
+   "S7-num-03"
+  ]
+ },
+ {
+  "id": "3.4-07",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "An automatic dry standpipe over 750 gal must deliver 250 gpm at the most remote outlet within how many minutes of opening it?",
+  "a": 3,
+  "unit": "min",
+  "tol": 0,
+  "ex": "An automatic dry standpipe over 750 gal must deliver 250 gpm at the most remote outlet within 3 min of opening it.",
+  "ref": "NFPA 14-2016 §11.5.7.2",
+  "cite": {
+   "book": "nfpa14",
+   "ch": "11",
+   "sec": "11.5.7.2"
+  },
+  "source": "Standpipes, hose connections and the fire department connection › Key facts",
+  "from": [
+   "S7-num-04"
+  ]
+ },
+ {
+  "id": "3.4-08",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every correct statement about standpipe classes.",
+  "opts": [
+   "Class I provides 2½ in. hose connections for the fire department",
+   "Class II provides 1½ in. hose stations for trained occupants",
+   "Class III provides both 1½ in. and 2½ in. connections",
+   "Class II provides 2½ in. connections for the fire department",
+   "Class I provides 1½ in. hose stations for occupants"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "Class I is 2½ in. for the fire department, Class II is 1½ in. for trained occupants, and Class III has both. The two wrong statements swap the sizes between Class I and Class II.",
+  "ref": "NFPA 14",
+  "cite": {
+   "book": "nfpa14",
+   "ch": "3",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Standpipes, hose connections and the fire department connection › Key facts",
+  "from": [
+   "S7-mat-01"
+  ]
+ },
+ {
+  "id": "3.4-09",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.4-c01",
+   "step": 1
+  },
+  "lead": "During the standpipe flow test the topmost 2½ in. outlet reads far less than 100 psi at flow. The contractor says the sprinkler demand is lower, so it is fine.",
+  "q": "What do you say?",
+  "opts": [
+   "Fine: the sprinkler demand governs the system, so a lower pressure at the outlet is acceptable",
+   "Fine: pressure is judged at the lowest outlet on the standpipe, not at the topmost one",
+   "Fine, as long as the flow itself reaches the calculated total for that standpipe",
+   "Not fine: that pressure is for fire department hose, and the sprinkler demand cannot trade it away"
+  ],
+  "a": 3,
+  "ex": "The minimum residual at a 2½ in. outlet at design flow is 100 psi. It is there for fire department hose, so the lower sprinkler demand is no excuse.",
+  "ref": "NFPA 14",
+  "cite": {
+   "book": "nfpa14",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Standpipes, hose connections and the fire department connection › Judgment calls",
+  "from": [
+   "S7-scn-01"
+  ]
+ },
+ {
+  "id": "3.4-10",
+  "task": "3.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.4-c01",
+   "step": 2
+  },
+  "q": "What is the usual cause, and how do you find it?",
+  "opts": [
+   "Pressure-regulating valves set for the wrong floor; test each at design flow and record its pressures",
+   "Air trapped at the topmost outlet; bleed it and retest, which usually cures the pressure",
+   "Hose valves left capped by the contractor; remove every cap and run the flow test again",
+   "An undersized fire department connection; flow the connection alone with a pumper to check it"
+  ],
+  "a": 0,
+  "ex": "Pressure-regulating valves set for the wrong floor are the usual cause of far less than 100 psi at flow. Test each at its design flow and record inlet and outlet pressures, static and residual.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Standpipes, hose connections and the fire department connection › What goes wrong",
+  "from": [
+   "S7-scn-01"
+  ]
+ },
+ {
+  "id": "3.4-11",
+  "task": "3.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.4-c01",
+   "step": 3
+  },
+  "q": "The contractor asks to skip the standpipe flow test altogether. What do you tell them?",
+  "opts": [
+   "It can be skipped if the hydrostatic test passed, since pressure proves the system",
+   "Only the AHJ can waive it; with a fire pump it is normally run with the pump acceptance test",
+   "The owner can waive it in writing, because it is a performance test, not a code test",
+   "It can be deferred to the first five-year ITM flow test, when the building is occupied"
+  ],
+  "a": 1,
+  "ex": "The flow test may be waived only with the AHJ's approval. Where a fire pump feeds the standpipe, running it with the pump acceptance test saves a second flow.",
+  "ref": null,
+  "source": "Standpipes, hose connections and the fire department connection › Judgment calls",
+  "from": [
+   "S7-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.4-12",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.4-c01",
+   "step": 4
+  },
+  "q": "The AHJ's preferred FDC location conflicts with the site security fence. What does the code allow?",
+  "opts": [
+   "A fence around the FDC with the working space cut back to fit",
+   "Moving the FDC to the rear of the building behind the fence line",
+   "A gate with a sign and emergency operation, where approved",
+   "A locked cage over the FDC, with the key held by the owner only"
+  ],
+  "a": 2,
+  "ex": "The code allows a gate with a sign and emergency operation where approved. The FDC itself stays on the street side or facing the apparatus road, fully visible.",
+  "ref": "IFC-2024 §912.4",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "912.4"
+  },
+  "source": "Standpipes, hose connections and the fire department connection",
+  "from": [
+   "S7-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.4-13",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A supervised control valve is closed slowly. Within how many turns of the handwheel must the supervisory signal arrive?",
+  "a": 2,
+  "unit": "turns",
+  "tol": 0,
+  "ex": "The tamper switch signals within 2 turns of the handwheel, and clears only when the valve is fully open. A switch set so loosely that the valve is half closed before it signals is a common finding.",
+  "ref": "NFPA 72",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "17",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › Key facts",
+  "from": [
+   "S8-num-01"
+  ]
+ },
+ {
+  "id": "3.4-14",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The tamper signal limit is also stated as a fraction of the valve's travel from open. What fraction?",
+  "opts": [
+   "One-tenth",
+   "One-third",
+   "One-half",
+   "One-fifth"
+  ],
+  "a": 3,
+  "ex": "The signal is due within 2 turns or one-fifth of the travel from open. A signal at one-half travel comes far too late to catch a valve that is nearly shut.",
+  "ref": "NFPA 72",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "17",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › Key facts",
+  "from": [
+   "S8-num-01"
+  ]
+ },
+ {
+  "id": "3.4-15",
+  "task": "3.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "How often is a control valve inspected when it is sealed, and when it is locked?",
+  "opts": [
+   "Sealed weekly, locked monthly",
+   "Sealed monthly, locked weekly",
+   "Both weekly, sealed or locked",
+   "Both monthly, sealed or locked"
+  ],
+  "a": 0,
+  "ex": "Weekly if sealed, monthly if locked, and less often if electrically supervised. Each valve is also operated through its full range and returned every year.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "13",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › Key facts",
+  "from": [
+   "S8-num-02"
+  ]
+ },
+ {
+  "id": "3.4-16",
+  "task": "3.4",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select every condition that gives a supervisory signal at the panel.",
+  "opts": [
+   "A riser or sectional control valve closed 2 turns",
+   "A backflow isolation valve closed",
+   "Low air pressure on a dry or pre-action system",
+   "Low temperature in the valve room or tank",
+   "A tamper switch wire cut or cover removed",
+   "The inspector's test connection opened"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "A valve off normal, low air and low temperature are all supervisory signals. A cut wire or removed cover is a trouble signal, and flow at the test connection is a waterflow alarm.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › Cause and effect",
+  "from": [
+   "S8-mat-01"
+  ]
+ },
+ {
+  "id": "3.4-17",
+  "task": "3.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "A riser control valve is closed 2 turns during acceptance. What happens at the building?",
+  "opts": [
+   "The panel shows an alarm signal and the building notification appliances sound the evacuation",
+   "A supervisory signal goes to the panel and supervising station, with no evacuation",
+   "The panel shows a trouble signal only, and the supervising station is not told about it",
+   "Nothing: the switch only reports once the valve is fully closed, so the test is not complete"
+  ],
+  "a": 1,
+  "ex": "A valve closed 2 turns gives a supervisory signal for that valve at the panel and the supervising station, with no evacuation. The switch is due to signal within 2 turns of the handwheel, well before the valve is fully closed.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › Cause and effect",
+  "from": [
+   "S8-mat-01"
+  ]
+ },
+ {
+  "id": "3.4-18",
+  "task": "3.4",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the valve supervision and backflow acceptance in order.",
+  "steps": [
+   "List every valve that can shut off water",
+   "Confirm each is a listed indicating type, identified by a sign",
+   "Close each supervised valve slowly and count turns",
+   "Confirm the panel shows a supervisory signal and the supervising station receives it",
+   "Reopen fully and confirm the signal restores only at full open",
+   "Lock or seal the valve open"
+  ],
+  "ex": "List, identify, close and count, confirm the signal, reopen and confirm restoration, then lock. The backflow forward-flow test and the tester's performance test are separate and different: one proves design flow passes, the other that the checks hold backward.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › How it's tested",
+  "from": [
+   "S8-ord-01"
+  ]
+ },
+ {
+  "id": "3.4-19",
+  "task": "3.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.4-c02",
+   "step": 1
+  },
+  "lead": "You ask for the backflow preventer forward-flow test. The contractor hands you the certified backflow tester's certificate and says that covers it.",
+  "q": "Does it?",
+  "opts": [
+   "Yes: the certified tester's test also proves the assembly passes the system's design flow",
+   "Yes, as long as the certificate is less than a year old and the tester is certified",
+   "No: it proves the checks hold backward; only a forward-flow test proves design flow passes",
+   "No, but a look at the assembly data plate and its listed ratings can stand in for it"
+  ],
+  "a": 2,
+  "ex": "They are different tests. The certificate shows the checks hold backward; only a forward-flow test shows the assembly passes design flow.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › Judgment calls",
+  "from": [
+   "S8-scn-01"
+  ]
+ },
+ {
+  "id": "3.4-20",
+  "task": "3.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.4-c02",
+   "step": 2
+  },
+  "q": "How do you run the forward-flow test?",
+  "opts": [
+   "Close the downstream isolation valve, pressurize the upstream side and watch the gauge for a drop",
+   "Flow only the hose demand through the test header and take one reading downstream of the assembly",
+   "Pressurize the assembly to 200 psi and hold it for 2 h, as for the piping",
+   "Flow the system demand through the assembly, measure it, and record the pressures either side"
+  ],
+  "a": 3,
+  "ex": "Use the test header or hose valves, measure the flow and record the pressure on both sides. A hold test shows tightness, not flow capacity.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › How it's tested",
+  "from": [
+   "S8-scn-01"
+  ]
+ },
+ {
+  "id": "3.4-21",
+  "task": "3.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.4-c02",
+   "step": 3
+  },
+  "q": "Full demand cannot be flowed through the assembly because of drainage limits. What do you do?",
+  "opts": [
+   "Flow the most that can be handled, record it, log the limitation for the owner, and fix the drainage",
+   "Pass the test, since a partial flow still proves that the checks open and the assembly works",
+   "Waive the test and rely on the certified tester's certificate instead, as it covers the assembly",
+   "Flow a lower demand that the drain can take and record it as the system demand"
+  ],
+  "a": 0,
+  "ex": "Record the most that can be flowed and log the limitation for the owner, then fix the drainage. Recording a lower figure as the demand would hide the gap.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › Judgment calls",
+  "from": [
+   "S8-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.4-22",
+  "task": "3.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.4-c02",
+   "step": 4
+  },
+  "q": "The owner asks whether the valves need locks or tamper switches. What is your call?",
+  "opts": [
+   "Tamper switches only, since electrical supervision makes locks and seals redundant",
+   "Both: the fire code requires electrical supervision, and locks or seals stop casual closure",
+   "Locks only, since electrical supervision is an insurer preference and not a code matter",
+   "Neither, if the valves are post indicator types, since the indicator shows the position"
+  ],
+  "a": 1,
+  "ex": "For a data center, both. The fire code requires electrical supervision, and insurers commonly expect locks or seals as well.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Valves, supervision and backflow prevention › Judgment calls",
+  "from": [
+   "S8-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.5-01",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select the tasks done quarterly.",
+  "opts": [
+   "The main drain test on one downstream system, where the only supply is through a backflow preventer",
+   "Testing mechanical waterflow alarm devices (water motor gong)",
+   "The dry-pipe valve trip test",
+   "Internal assessment of piping",
+   "The backflow preventer forward-flow test",
+   "The dry system air leakage test"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "ex": "The main drain test downstream of a backflow preventer or pressure-reducing valve and the water motor gong test are quarterly. The valve trip test and the backflow forward-flow test are yearly, the air leakage test is every 3 years, and the internal assessment is every 5 years.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "13",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-mat-01"
+  ]
+ },
+ {
+  "id": "3.5-02",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "How often are vane and pressure switch waterflow alarm devices tested?",
+  "opts": [
+   "Quarterly",
+   "Every year",
+   "Semiannually",
+   "Every 5 years"
+  ],
+  "a": 2,
+  "ex": "Vane and pressure switch devices are tested semiannually. The tempting quarterly interval is the one for mechanical water motor gongs.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "13",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-mat-01"
+  ]
+ },
+ {
+  "id": "3.5-03",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "How often are gauges on wet-pipe systems inspected?",
+  "opts": [
+   "Weekly",
+   "Monthly",
+   "Quarterly",
+   "Every year"
+  ],
+  "a": 2,
+  "ex": "Gauges on wet systems are inspected quarterly. Gauges on dry and pre-action systems are checked more often, weekly, or monthly where the air pressure is supervised at a constantly attended location.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "5",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-mat-01"
+  ]
+ },
+ {
+  "id": "3.5-04",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The internal assessment of sprinkler piping is repeated at what interval, in years?",
+  "a": 5,
+  "unit": "years",
+  "tol": 0,
+  "ex": "The internal assessment opens the system at a flushing connection and a branch line to look for foreign material, and it is repeated every 5 years. It is different from an obstruction investigation, which is triggered by conditions, not the calendar.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › Obstruction investigation and internal assessment",
+  "from": [
+   "S9-mat-01"
+  ]
+ },
+ {
+  "id": "3.5-05",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select the tasks done every 5 years.",
+  "opts": [
+   "Standpipe flow test",
+   "Hydrostatic test of manual and semiautomatic dry standpipes",
+   "Main drain test at each water supply lead-in",
+   "Backflow preventer forward-flow test",
+   "Dry system air leakage test"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "ex": "The standpipe flow test and the dry standpipe hydrostatic test are every 5 years. The main drain and backflow forward-flow tests are every year, and the dry system air leakage test is every 3 years.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "6",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-mat-01"
+  ]
+ },
+ {
+  "id": "3.5-06",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "How often are quick-opening devices on a dry system tested?",
+  "opts": [
+   "Monthly",
+   "Every year",
+   "Every 3 years",
+   "Quarterly"
+  ],
+  "a": 3,
+  "ex": "Quick-opening devices are tested quarterly. The yearly interval is the trip test of the dry valve itself, and the 3-year interval is the full-flow trip.",
+  "ref": "NFPA 25-2017 §13.4.5.2.4",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "13",
+   "sec": "13.4.5.2.4"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-mat-02"
+  ]
+ },
+ {
+  "id": "3.5-07",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "How often is the dry-pipe valve trip test run, and in what weather?",
+  "opts": [
+   "Every year, in warm weather",
+   "Every year, in the coldest weather, to prove the heating",
+   "Every 3 years, in warm weather",
+   "Quarterly, in any weather"
+  ],
+  "a": 0,
+  "ex": "The valve trip test is yearly and in warm weather: water left in low points after a test freezes and splits fittings in the first cold snap. Compare each trip with the acceptance trip pressure, trip time and delivery time.",
+  "ref": "NFPA 25-2017 §13.4.5.2.2",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "13",
+   "sec": "13.4.5.2.2"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-mat-02"
+  ]
+ },
+ {
+  "id": "3.5-08",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select the dry-pipe tests done every 3 years.",
+  "opts": [
+   "Full-flow trip test with the control valve fully open",
+   "Dry system air leakage test",
+   "Quick-opening device test",
+   "Dry-pipe valve trip test in warm weather"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "ex": "The full-flow trip with the control valve fully open and the air leakage test are every 3 years. Quick-opening devices are quarterly and the valve trip test is yearly.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "13",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-mat-02"
+  ]
+ },
+ {
+  "id": "3.5-09",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "num",
+  "q": "On the main drain test, a drop in full-flow pressure of how many percent from the acceptance or earlier tests has to be investigated?",
+  "a": 10,
+  "unit": "%",
+  "tol": 0,
+  "ex": "A 10% drop in full-flow pressure from acceptance or earlier tests is investigated. That only works if the acceptance static and residual were recorded: with no baseline there is nothing to compare with.",
+  "ref": "NFPA 25-2017 §13.2.5.3",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "13",
+   "sec": "13.2.5.3"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-num-01"
+  ]
+ },
+ {
+  "id": "3.5-10",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A sample area holds 200 sprinklers. How many sprinklers go in the test sample?",
+  "a": 4,
+  "unit": "sprinklers",
+  "tol": 0,
+  "ex": "The sample is 4 sprinklers or 1% of those in the sample area, whichever is more. In a sample area of 200, 1% is only 2, so the floor of 4 applies.",
+  "ref": "NFPA 25-2026 §5.3.1.2",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "5",
+   "sec": "5.3.1.2"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Key facts: sprinkler testing and replacement ages",
+  "from": [
+   "S9-num-02"
+  ]
+ },
+ {
+  "id": "3.5-11",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A sample area holds 1,000 sprinklers. How many sprinklers go in the test sample?",
+  "a": 10,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The sample is 4 sprinklers or 1% of those in the sample area, whichever is more. In a sample area of 1,000, 1% is 10, which is more than 4, so 10 apply.",
+  "ref": "NFPA 25-2026 §5.3.1.2",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "5",
+   "sec": "5.3.1.2"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Key facts: sprinkler testing and replacement ages",
+  "from": [
+   "S9-num-02"
+  ]
+ },
+ {
+  "id": "3.5-12",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Automated test equipment that does not flow water is installed on the waterflow devices. How often is a real water-flow test still required, in years?",
+  "a": 3,
+  "unit": "years",
+  "tol": 0,
+  "ex": "Automated equipment that does not flow water still needs a real water-flow test every 3 years. Ask whether automated or remote testing equipment is installed and how it is verified.",
+  "ref": "NFPA 25-2026 §4.7.4.2",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "4",
+   "sec": "4.7.4.2"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Key facts: frequencies to know at turnover",
+  "from": [
+   "S9-num-03"
+  ]
+ },
+ {
+  "id": "3.5-13",
+  "task": "3.5",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "3.5-c01",
+   "step": 1
+  },
+  "lead": "The owner's facility manager asks what fire protection records and items you will hand over at turnover so their ITM contractor has a baseline.",
+  "q": "Select the items on the baseline list.",
+  "opts": [
+   "Static and residual main drain pressures for every riser, with date and which valves were open",
+   "Dry and pre-action trip pressures, trip times and water delivery times",
+   "The backflow forward-flow test: flow and pressure upstream and downstream",
+   "The valve list with normal positions, tamper addresses and locks",
+   "A one-page statement that every system passed its tests"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "The baseline is measured numbers plus the certificates, design records and valve list. A pass statement carries no values to compare against later, so it is no baseline.",
+  "ref": null,
+  "source": "Water-based system inspection, testing and maintenance › Sequence: the turnover baseline",
+  "from": [
+   "S9-scn-03"
+  ]
+ },
+ {
+  "id": "3.5-14",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "3.5-c01",
+   "step": 2
+  },
+  "q": "The spare sprinkler cabinet is missing types that were added during fit-out. What must the cabinet and its list hold?",
+  "opts": [
+   "The most common type with one wrench, and a list of the other types by name and the year fitted",
+   "Every type installed, its wrenches, and a list by identification number, K-factor, temperature and quantity",
+   "One of each type with its wrenches, and a list of part numbers supplied by the contractor",
+   "Every type installed with its wrenches, and a list held by the ITM contractor at an off-site office"
+  ],
+  "a": 1,
+  "ex": "Stock the cabinet with every type installed and its wrenches. The list gives each sprinkler by identification number with K-factor and temperature rating, the wrench model and the quantity installed.",
+  "ref": "NFPA 25-2026 §5.4.1.6.6.1",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "5",
+   "sec": "5.4.1.6.6.1"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Sequence: the turnover baseline",
+  "from": [
+   "S9-scn-03-f1"
+  ]
+ },
+ {
+  "id": "3.5-15",
+  "task": "3.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.5-c01",
+   "step": 3
+  },
+  "q": "What do you record so the sprinkler testing clock can be tracked?",
+  "opts": [
+   "The contractor's warranty end date for each system",
+   "The date of the last main drain test on each riser",
+   "The installation year of sprinklers by area",
+   "The date of the last trip test on each dry valve"
+  ],
+  "a": 2,
+  "ex": "Sprinkler testing ages run from the installation year, so record it by area at turnover. Test dates for other equipment do not tell you how old the sprinklers are.",
+  "ref": null,
+  "source": "Water-based system inspection, testing and maintenance › Sequence: the turnover baseline",
+  "from": [
+   "S9-scn-03-f2"
+  ]
+ },
+ {
+  "id": "3.5-16",
+  "task": "3.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.5-c02",
+   "step": 1
+  },
+  "lead": "A year after turnover the ITM contractor runs the main drain test and asks you for the acceptance numbers. Nobody recorded them.",
+  "q": "Why does that matter?",
+  "opts": [
+   "It does not matter: the annual test passes whenever the residual is above the design demand",
+   "The calculated residual at the riser can stand in for the measured numbers, so nothing is lost",
+   "Only the AHJ needs them, and only at the final inspection before the owner takes the building",
+   "The annual test is judged against the acceptance values, and with none recorded there is no baseline"
+  ],
+  "a": 3,
+  "ex": "A 10% drop in full-flow pressure from acceptance is investigated, so acceptance values are the baseline. Record static and residual for every riser, with date and which valves were open.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › What goes wrong",
+  "from": [
+   "S9-scn-01"
+  ]
+ },
+ {
+  "id": "3.5-17",
+  "task": "3.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.5-c02",
+   "step": 2
+  },
+  "q": "The records show a dry system's water delivery time growing year on year. What does that trigger?",
+  "opts": [
+   "An obstruction investigation",
+   "Nothing: the delivery limit applies only at acceptance, so the trend is not a problem",
+   "A full flushing program straight away, before any investigation",
+   "A replacement of the dry-pipe valve"
+  ],
+  "a": 0,
+  "ex": "A delivery time markedly longer than at acceptance triggers an obstruction investigation. A full flushing program follows only if the investigation finds enough material to obstruct pipe or sprinklers.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › Obstruction investigation and internal assessment",
+  "from": [
+   "S9-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.5-18",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "3.5-c02",
+   "step": 3
+  },
+  "q": "An obstruction investigation examines at least how many points? Give a plain number.",
+  "a": 4,
+  "unit": "",
+  "tol": 0,
+  "ex": "It examines at least 4 points: the system valve, the riser, a cross main and a branch line. It is triggered by conditions, not by the calendar.",
+  "ref": "NFPA 25-2017 §14.3.2.2",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "14",
+   "sec": "14.3.2.2"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Obstruction investigation and internal assessment",
+  "from": [
+   "S9-scn-01-f1"
+  ]
+ },
+ {
+  "id": "3.5-19",
+  "task": "3.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.5-c02",
+   "step": 4
+  },
+  "q": "Public summaries mention both 50% and 25% as the delivery-time increase that triggers the investigation. What do you do?",
+  "opts": [
+   "Use 25%, since the stricter number is always right for the owner",
+   "Confirm the figure in the adopted edition",
+   "Use 50%, since it appears first in the summaries",
+   "Leave the trigger out and investigate only on a pinhole leak"
+  ],
+  "a": 1,
+  "ex": "The trigger figure is not settled across public summaries, so confirm it in the adopted edition and cite that edition. Main drain numbering has also moved between editions.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Water-based system inspection, testing and maintenance › Edition notes",
+  "from": [
+   "S9-scn-01-f2"
+  ]
+ },
+ {
+  "id": "3.5-20",
+  "task": "3.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.5-c03",
+   "step": 1
+  },
+  "lead": "The owner asks why a brand-new sprinkler system needs an inspection contract in its first year.",
+  "q": "What do you tell them?",
+  "opts": [
+   "Nothing is due until the first annual inspection, since new equipment is still under warranty",
+   "Only the owner's insurer requires it in the first year, and the fire code leaves it until later",
+   "ITM starts the day the system is accepted: the weekly, monthly and quarterly tasks do not wait",
+   "It is optional until the system has had its first impairment or its first failed test"
+  ],
+  "a": 2,
+  "ex": "The ITM standard takes over the day the system is accepted. Field experience, not a figure from the standard, is that the first year is when valves get left closed after fit-out work and low points freeze.",
+  "ref": null,
+  "source": "Water-based system inspection, testing and maintenance › Judgment calls",
+  "from": [
+   "S9-scn-02"
+  ]
+ },
+ {
+  "id": "3.5-21",
+  "task": "3.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.5-c03",
+   "step": 2
+  },
+  "q": "The AHJ has adopted the 2020 or 2023 edition of the ITM standard, not 2026. What do you follow?",
+  "opts": [
+   "The newest edition for everything, since it replaces whichever edition the AHJ adopted earlier",
+   "The adopted edition only, and ignore later clarifications even where they are stricter",
+   "Whichever edition the ITM contractor knows best, since they will be doing the work",
+   "The adopted edition for compliance, and later clarifications as owner policy where stricter"
+  ],
+  "a": 3,
+  "ex": "Compliance follows the adopted edition. Later clarifications, such as impairment notification, are worth adopting as owner policy where they are stricter.",
+  "ref": null,
+  "source": "Water-based system inspection, testing and maintenance › Judgment calls",
+  "from": [
+   "S9-scn-02-f1"
+  ]
+ },
+ {
+  "id": "3.5-22",
+  "task": "3.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "3.5-c03",
+   "step": 3
+  },
+  "q": "Sprinklers reach their test age and the population is small. Sample test or replace?",
+  "opts": [
+   "Replace: often cheaper than lab testing, and it resets the clock",
+   "Sample test: lab testing is always the cheaper route for any size of population",
+   "Replace only the sprinklers that look corroded",
+   "Defer both until a sprinkler fails in service"
+  ],
+  "a": 0,
+  "ex": "For a small population, replacing is often cheaper than lab testing, and it resets the clock. If one sample sprinkler fails, every sprinkler the sample represents is replaced anyway.",
+  "ref": null,
+  "source": "Water-based system inspection, testing and maintenance › Judgment calls",
+  "from": [
+   "S9-scn-02-f2"
+  ]
+ },
+ {
+  "id": "3.5-23",
+  "task": "3.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this sprinkler testing and replacement summary is wrong. Which one?",
+  "opts": [
+   "Standard-response sprinklers: sample tested at 50 years, then every 10 years",
+   "Fast-response sprinklers: sample tested at 25 years, then every 10 years",
+   "Dry sprinklers: sample tested at 20 years, then every 10 years",
+   "Harsh or corrosive environments: sample tested every 5 years, or replaced",
+   "One sample sprinkler fails: a second sample is tested before replacing",
+   "Sprinklers made before 1920: replaced, no testing option",
+   "Field-painted cover plates: replaced with listed parts"
+  ],
+  "a": 4,
+  "ex": "If one sample sprinkler fails, every sprinkler the sample represents is replaced; there is no second sample. The age lines are right, including 25 years for fast-response and 20 for dry sprinklers.",
+  "ref": "NFPA 25-2026 §5.3.1.3",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "5",
+   "sec": "5.3.1.3"
+  },
+  "source": "Water-based system inspection, testing and maintenance › Key facts: sprinkler testing and replacement ages",
+  "from": [
+   "S9-def-01"
+  ]
+ }
+]

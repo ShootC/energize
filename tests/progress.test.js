@@ -60,7 +60,7 @@ test('outline mastery: tasks "n of m"; a domain is the sum of its tasks over its
   assert.equal(d1.weight, 15);
   const empty = om.find((d) => d.id === 10);
   assert.deepEqual([empty.right, empty.total, empty.share], [0, 0, 0]);
-  assert.equal(om.reduce((s, d) => s + d.tasks.length, 0), 49);
+  assert.equal(om.reduce((s, d) => s + d.tasks.length, 0), 50);
 });
 
 test('streak: study days in a row, current and best; alive through today if yesterday counted', () => {

@@ -11,13 +11,81 @@ ENERGIZE 2.0 is live. ENERGIZE 3 rebuilds it as a question trainer for the data-
 | 1 | Outline and schema: `content/outline.json`, the question and lookup schemas, the validator, tests | **Done** (Dec 11, 2026) |
 | 2 | Engine and screens: four question types and chains, Cite-it, lookup drills, Review, XP / levels / badges, the outline home, Today, a general exam engine (BCxP first); campus, talk-it-through and self-grading removed | **Done** (Dec 11, 2026) |
 | 3 | Lookup tables (`src/data/lookups/<book>.json`) built from the evidence rows | **Done** (Dec 11, 2026) |
-| 4 | Convert the 664 cards into questions, one writer per domain, then a review pass | Next |
-| 5 | Fill the gaps: new guide content (design and submittal review, LOTO and NFPA 70E, all of domain 10), then questions up to every task's target | |
+| 4 | Convert the 664 cards into questions, one writer per domain, then a review pass | **Done** (Dec 12, 2026) |
+| 5 | Fill the gaps: new guide content (design and submittal review, LOTO and NFPA 70E, all of domain 10), then questions up to every task's target | Next |
 | 6 | Audit, `VERIFY.md`, QA on both phone sizes, ship (normal push to main, same URL) | |
 | 7 | ACG CxA track, from ACG's published candidate handbook | |
 | 8 | BCA CCP track, once the official outline is in hand | |
 
+Checks at the end of v3 step 4: `npm run check` (138 tests, all pass; validate clean, 1,507 questions with 7 coverage warnings for step 5; lookups 807 entries, 0 errors; audit 0 findings; build: 15 modules, 2,830 KB, full question bank, real lookups) · `node tools/smoke.js` 111/111 (every question in the bank answered with its key and graded Right; Cite-it on all 570 look-it-up questions).
+
 Checks at the end of v3 step 3: `npm run check` (137 tests, all pass; validate clean; lookups 807 entries, 0 errors, 0 blank fields; audit 0 findings; build: 15 modules, 1,669 KB, sample questions, real lookups) · `node tools/smoke.js` 106/106 (the upgrade-from-v1.1 check skips without its tag).
+
+### v3 step 4 · The question bank (Dec 12)
+
+**What there is.** 1,507 graded questions in `src/data/questions/01.json`–`09.json`, converted from the 664 v2 cards. The ten sample questions are part of the bank; they come first in their tasks. Domain 10 has none yet (step 5).
+
+| Domain | Questions | Look-it-up | Chains |
+| --- | --- | --- | --- |
+| 1 Cx process and project delivery | 357 | 45 | 65 |
+| 2 Fire alarm and emergency communications | 205 | 102 | 33 |
+| 3 Sprinklers, standpipes and water supply | 151 | 77 | 18 |
+| 4 Pre-action and the data hall | 125 | 52 | 24 |
+| 5 Fire pumps | 128 | 48 | 23 |
+| 6 Special hazards | 137 | 46 | 23 |
+| 7 Smoke control, HVAC shutdown and passive protection | 121 | 71 | 24 |
+| 8 Energy storage and other hazards | 124 | 60 | 21 |
+| 9 Emergency power and integrated systems testing | 159 | 69 | 26 |
+
+By type: 972 mc, 143 multi, 307 num, 85 order; 937 know and 570 look-it-up; 257 chains; 351 confirm-in-edition. In the mc questions the right answer is the longest option 17% of the time and the shortest 15%, and the four-option positions are 220 / 226 / 222 / 217. The bank is larger than the plan's 1,100–1,300 because scenario cards with follow-ups became chains of two to four questions.
+
+**How it was made.** Twelve batches (domain 1 in three: the field cards, BCxP topics X1–X6 and X7–X13; domain 2 in two; one per domain after that). Each batch had a writer agent working from its cards, the guide sections they cite and the lookup entries for their books, and then a separate reviewer agent. A shared brief set the rules, and a checker ran on every batch until it reported 0 problems:
+- every card and every follow-up is in some question's `from`, or listed as dropped with a reason;
+- every number in a question, its answer, its steps or its explanation appears in the guide or the cards, and a number question never states its own answer;
+- a look-it-up question with a section rests on a confirmed or draft lookup entry, and its `ref` is that entry's evidence; a flag entry means confirm-in-edition, chapter only;
+- nothing in the question, options, steps or explanation gives away the chapter or section Cite-it asks for (the explanation shows before Cite-it);
+- in four-option mc, no answer position over 35%, and the right answer is neither the longest nor the shortest option in more than 35% of questions.
+
+The reviewers read every question as a student would. Across the batches they found and fixed:
+- **Wrong keys:** about five, e.g. a marked answer its own explanation contradicted, and a right answer missing from the options.
+- **Order questions with steps that could honestly swap:** about 50, merged or trimmed until every position is forced. Order steps no longer carry position words ("first layer", "only then").
+- **Distractors:** partly-right ones, silly ones, and wrong options padded with filler to beat the length rule.
+- **Explanations:** claims the guide doesn't make, and sibling questions whose explanation or stem gave away the next answer.
+- **Cites:** a cite on an entry that doesn't hold the fact (now a know question), and ⚑ facts missing confirm-in-edition.
+- **Duplicates:** near-duplicates cut, and five questions that repeated sample questions. Where a card was converted only as a sample question, the sample question carries it in `from`.
+
+My own pass after the reviews: the fire pump troubleshooting order and the underground flush-and-hydro order no longer grade an order the guide marks unconfirmed; one payback statistic became a multiple choice that both published figures answer; a duplicate-stem scan and an all-of-the-above scan found nothing.
+
+**Outline changes.** New task **1.8 Existing building and ongoing commissioning** (topics X9–X12), so the outline has 50 tasks. The BCxP topics X1–X13 now feed a domain 1 task as well as the BCxP exam track. The rule is now: every topic feeds exactly one task, at most one exam track, and at least one of the two. The 240 practice-exam questions are unchanged and stay the BCxP track, drawn by blueprint domain and task.
+
+**App changes.**
+- **Cite-it reference:** the result panel no longer shows the reference above Cite-it on a look-it-up question. It gave the chapter and section away (a step 2 bug). The citation shows after Cite-it.
+- **Number answers:** fractions are accepted ("1/8 in.", "1 1/2", "3/4"). The question's own unit is stripped first, so units with digits work ("2,500 ft²", "12 to 1"). Inch answers in sixteenths are shown as fractions ("1/8 in.").
+- **Smoke test:** its fixed checks now run on a sample-bank copy built into a temp folder, so they don't move when the bank changes. A new section drives `dist/index.html` itself: the full bank loads, every question is answered with its key and graded Right, Cite-it is run on every look-it-up question, inch answers are typed as fractions, and nothing shows null, undefined or NaN.
+- **New test:** `tests/convert.test.js` holds step 4's done rule. Every v2 card and follow-up is in some question's `from`, or in the table below.
+
+**The v2 cards** stay in `src/data/cards/` as the source the `from` ids point to; `schema.js`, `grader.js` and the audit still check them until the step 6 audit rework.
+
+#### Dropped v2 cards
+
+| Card | Why |
+| --- | --- |
+| `X1-num-01` | Exam logistics only: how many scored questions the blueprint has and how many each domain carries. It teaches no commissioning. |
+| `X13-scn-02-f1` | The guide has no section on green-building rating-system credits, so the claim cannot rest on it; the code-versus-contract order of authority it leads to is tested in the main step. |
+| `X9-scn-02-f2` | A team-roles list with an arguable in-or-out option; the owner, facility staff and CxP roles are tested in the scope and plan questions. |
+| `X9-scn-03-f1` | Near-duplicate of the questions on who owns and approves the current facility requirements. |
+| `X9-scn-04-f2` | A minor point (the detailed monitoring and test plans come later) that the monitoring-plan questions cover. |
+| `X11-scn-03-f1` | Near-duplicate: the training question already has the option that sends a report in place of training, and says why it fails. |
+
+**Left for step 5** (the validator's warnings):
+- **Domain 10 (10.1–10.4):** no questions. Their guide content comes first.
+- **Task 2.1:** 14 questions, against a target of 15.
+- **Look-it-up share below a third:** 5.4 (12 of 37), 6.2 (10 of 36), 6.3 (2 of 10), 6.4 (4 of 32), 6.5 (3 of 10), 9.3 (8 of 40). Their facts sit in books with no section-level lookup entries: NFPA 12, NFPA 750, NFPA 4, FM Class standards, NFPA 2001 Annex D, and flag-only chapters of NFPA 25 and 2001. New evidence rows, then lookups, then questions.
+- **Task 1.2:** has questions, and still needs its design and submittal review guide content (`adds`).
+
+**QA** at 390×844 and 430×932: Today on the real bank; a ⚑ chapter-only Cite-it; a full chapter-and-section Cite-it ("60 seconds" accepted); a two-step chain with its situation; fractions typed and shown; a wrong number answer; the rebuilt pump troubleshooting order; a multi in task 1.8; the home outline with 1.8 and no sample notice. No sideways scroll.
+
+**Next (step 5):** fill the gaps above. Guide content and evidence first, then lookups, then questions, each batch checked and reviewed the same way.
 
 ### v3 step 3 · Lookup tables (Dec 11)
 

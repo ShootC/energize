@@ -14,7 +14,7 @@ A question trainer for commissioning engineers on data-center projects, built on
 - Every fact comes from `content/study-guide.md` (the field guide) or `content/bcxp-guide.md`, and names its standard, edition and section. Items not yet confirmed from a public source carry ⚑ and are listed in [`VERIFY.md`](VERIFY.md).
 - One file, no server, no accounts, no network. Installs to a phone's home screen and runs offline.
 
-> **Version 3, in progress.** The trainer runs end to end with the full lookup tables (807 entries in 19 books) and a 10-question sample bank; the full question bank comes next. The live site still runs version 2.0 until version 3 ships. How it is being built: `PROGRESS.md`.
+> **Version 3, in progress.** The trainer runs end to end with 1,507 graded questions (domains 1–9, converted from the version 2 cards) and the full lookup tables (807 entries in 19 books). Next: domain 10 and the few tasks still short of their targets. The live site still runs version 2.0 until version 3 ships. How it is being built: `PROGRESS.md`.
 
 ## Get it on your phone
 
@@ -46,7 +46,7 @@ If this browser ran an earlier version of ENERGIZE, its record is left exactly a
 
 ## Updating the content
 
-Facts live in `content/`: the field guide is written one area per file in `content/field-guide/` and joined into `content/study-guide.md`; the BCxP guide is written one part per file in `content/bcxp/` and joined into `content/bcxp-guide.md` (run `node scripts/join-guide.js` after editing either). Cards are one file per area in `src/data/cards/<letter>.json` (see the README there); practice-exam questions are `src/data/exam.json`. After editing:
+Facts live in `content/`: the field guide is written one area per file in `content/field-guide/` and joined into `content/study-guide.md`; the BCxP guide is written one part per file in `content/bcxp/` and joined into `content/bcxp-guide.md` (run `node scripts/join-guide.js` after editing either). Questions are one file per domain in `src/data/questions/<NN>.json` and lookups one file per book in `src/data/lookups/<book>.json`; practice-exam questions are `src/data/exam.json`. The version 2 cards (`src/data/cards/<letter>.json`) stay as the source the questions were converted from. After editing:
 
 ```bash
 npm run guide        # join content/field-guide/*.md → content/study-guide.md
@@ -79,7 +79,7 @@ node tools/smoke.js          # headless Edge/Chrome: Today through every questio
 
 Dev parameters on the page (never saved): `?date=2026-12-11` for today, `?q=<question id>` to open one question (its whole chain), `?seed=abc` to draw the same practice exam every time. State is in `localStorage` under `energize.state.v3`; Settings → Reset clears it.
 
-Layout: `src/engine/` (rules, pure JS, tested), `src/ui/` (screens), `src/pwa/` (manifest and service worker templates), `src/data/` (questions, lookups, the practice exam, and the v2 cards until they are converted), `content/` (the outline and guides: the source of truth), `tools/` (bank loader, markdown renderer, icon, smoke test), `scripts/` (guide join, lint, audit), `tests/`.
+Layout: `src/engine/` (rules, pure JS, tested), `src/ui/` (screens), `src/pwa/` (manifest and service worker templates), `src/data/` (questions, lookups, the practice exam, and the v2 cards the questions were converted from), `content/` (the outline and guides: the source of truth), `tools/` (bank loader, markdown renderer, icon, smoke test), `scripts/` (guide join, lint, audit), `tests/`.
 
 ## Sources
 

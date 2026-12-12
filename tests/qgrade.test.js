@@ -29,6 +29,14 @@ test('numbers: spaces, thousands commas, a trailing unit and a leading + parse; 
     ['0', 0],
   ];
   for (const [text, n] of cases) assert.equal(parseNumber(text), n, text);
+  // Fractions, as the guide writes clearances; a unit with a digit in it, taken off first.
+  for (const [text, n] of [['1/8 in.', 0.125], ['3/4', 0.75], ['1 1/2 in.', 1.5], ['-1/2', -0.5]]) assert.equal(parseNumber(text), n, text);
+  for (const text of ['1/0', '1/8/2', '1/8 2']) assert.equal(parseNumber(text), null, text);
+  assert.equal(parseNumber('12 to 1'), null);
+  assert.equal(parseNumber('12 to 1', 'to 1'), 12);
+  assert.equal(parseNumber('2,500 ft²', 'ft²'), 2500);
+  assert.equal(parseNumber('2500', 'ft²'), 2500);
+  assert.equal(gradeAnswer({ type: 'num', a: 0.125, unit: 'in.', tol: 0 }, { text: '1/8 in.' }).ok, true);
   for (const text of ['', '   ', 'abc', 'thirty', '30 to 40', '30-40', '1,50', '1,5000', '30 % 2', null, undefined, '+', '.']) assert.equal(parseNumber(text), null, String(text));
 });
 

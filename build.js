@@ -142,11 +142,12 @@ export function bookInfo() {
 }
 
 // The data the app gets, validated: { data, problems, warnings }. `questions` / `lookups` stand in
-// for the files (the tests use them to feed a bad bank).
-export function appData(root = ROOT, { questions = null, lookups = null, guideHeadings, bcxpHeadings } = {}) {
+// for the files (the tests use them to feed a bad bank; the smoke test builds a copy on the
+// sample bank with sample: true, so the app says it is the sample).
+export function appData(root = ROOT, { questions = null, lookups = null, sample = false, guideHeadings, bcxpHeadings } = {}) {
   const topics = readJson(root, 'content/topics.json', null);
   const outline = readJson(root, OUTLINE_FILE, null);
-  const qb = questions ? { items: questions, sample: false } : loadQuestionBank(root);
+  const qb = questions ? { items: questions, sample } : loadQuestionBank(root);
   const lb = lookups ? { items: lookups, sample: false } : loadLookupTables(root);
   const exam = readJson(root, EXAM_FILE, null);
   const problems = [];
@@ -166,11 +167,11 @@ export function appData(root = ROOT, { questions = null, lookups = null, guideHe
   return { data, problems, warnings };
 }
 
-export function build({ root = ROOT, out = join(ROOT, 'dist/index.html'), write = true, log = console.log, questions = null, lookups = null } = {}) {
+export function build({ root = ROOT, out = join(ROOT, 'dist/index.html'), write = true, log = console.log, questions = null, lookups = null, sample = false } = {}) {
   if (!guideIsCurrent(root)) throw new Error('Build stopped — content/study-guide.md or content/bcxp-guide.md is out of date with its parts (run: node scripts/join-guide.js)');
   const guide = renderMarkdown(readFileSync(join(root, 'content/study-guide.md'), 'utf8'), { idPrefix: 'g-' });
   const bcxp = renderMarkdown(readFileSync(join(root, 'content/bcxp-guide.md'), 'utf8'), { idPrefix: 'b-' });
-  const app = appData(root, { questions, lookups, guideHeadings: guide.headings.map((x) => x.text), bcxpHeadings: bcxp.headings.map((x) => x.text) });
+  const app = appData(root, { questions, lookups, sample, guideHeadings: guide.headings.map((x) => x.text), bcxpHeadings: bcxp.headings.map((x) => x.text) });
   const { problems, warnings } = app;
   if (problems.length) throw new Error(`Build stopped — invalid data:\n  ${problems.join('\n  ')}\n(run: node validate.js)`);
 

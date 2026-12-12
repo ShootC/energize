@@ -9,7 +9,21 @@ import { formatDay } from '../engine/dates.js';
 const KIND_LABEL = { know: 'Know it', lookup: 'Look it up' };
 const SET_LABEL = { today: 'Today', task: 'Task practice', review: 'Review', one: 'Practice' };
 const fmtNum = (n) => (Number.isInteger(n) ? n.toLocaleString('en-US') : String(n));
-const withUnit = (n, unit) => (unit ? `${fmtNum(n)}${/^[%×°]/.test(unit) ? '' : ' '}${unit}` : fmtNum(n));
+// Inches are read as fractions on site: 0.125 in. shows as 1/8 in., 1.5 in. as 1 1/2 in.
+function inchFraction(n) {
+  if (!(n > 0) || Number.isInteger(n)) return null;
+  const whole = Math.trunc(n);
+  const sixteenths = (n - whole) * 16;
+  if (Math.abs(sixteenths - Math.round(sixteenths)) > 1e-9) return null;
+  let [num, den] = [Math.round(sixteenths), 16];
+  while (num % 2 === 0) [num, den] = [num / 2, den / 2];
+  return `${whole ? `${whole} ` : ''}${num}/${den}`;
+}
+const withUnit = (n, unit) => {
+  if (!unit) return fmtNum(n);
+  const shown = (/^in\.?$/.test(unit) && inchFraction(n)) || fmtNum(n);
+  return `${shown}${/^[%×°]/.test(unit) ? '' : ' '}${unit}`;
+};
 
 function sourceLink(source, onSource, label = 'Read it in the guide') {
   if (!source) return null;
@@ -142,14 +156,16 @@ function answerLine(q, answer) {
   return null;
 }
 
-function resultPanel(q, answer, onSource) {
+// A question with Cite-it shows its reference only in the Cite-it panel's citation, once
+// Cite-it is done or skipped: printed here, it would answer Cite-it before it is asked.
+function resultPanel(q, answer, onSource, cites = false) {
   return h(
     'section',
     { class: `result ${answer.ok ? 'is-right' : 'is-wrong'}`, id: 'q-result', 'aria-labelledby': 'q-result-head' },
     h('div', { class: 'result-head' }, h('h2', { id: 'q-result-head', tabindex: '-1' }, answer.ok ? 'Right' : 'Not quite'), h('span', { class: 'xp-gain num' }, `+${answer.xp} XP`)),
     answerLine(q, answer),
     h('p', { class: 'explanation' }, q.ex),
-    q.ref ? h('p', { class: 'q-ref' }, h('span', { class: 'label' }, 'Reference'), q.ref) : null,
+    q.ref && !cites ? h('p', { class: 'q-ref' }, h('span', { class: 'label' }, 'Reference'), q.ref) : null,
     sourceLink(q.source, onSource),
   );
 }
@@ -308,7 +324,7 @@ export function questionScreen({ q, k, n, kind, chain, task, books, answer, cite
 
   const after = [];
   if (answer) {
-    after.push(resultPanel(q, answer, onSource));
+    after.push(resultPanel(q, answer, onSource, Boolean(plan)));
     if (plan) after.push(citePanel({ q, plan, rec: citeRec, mine: answer.cite, onCite, onSkip: onCiteSkip }));
     after.push(h('div', { class: 'actions stack' }, h('button', { class: 'btn primary big', type: 'button', id: 'q-next', onclick: onNext }, nextLabel)));
   }

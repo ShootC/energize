@@ -1,0 +1,3102 @@
+[
+ {
+  "id": "5.1-01",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this electric fire pump acceptance test summary is wrong. Which one?",
+  "opts": [
+   "Flow points: churn (no flow), 100% and 150% of rated flow",
+   "Starts: at least 6 automatic and 6 manual",
+   "Each electric start run at least 5 min at full speed",
+   "Total pump running time not less than 1 h",
+   "Motor voltage not more than 10% below or 5% above rated voltage",
+   "Motor current not above full-load amperes times the service factor at any flow point",
+   "Alternate power transfer made with the pump at peak (150%) load"
+  ],
+  "a": 4,
+  "ex": "The voltage limits are reversed: motor voltage must be not more than 5% below or 10% above rated voltage. The line about current is the tempting pick, but it is right; low voltage at the controller is one reason a motor draws more than full-load amperes times service factor at 150%.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-def-01"
+  ]
+ },
+ {
+  "id": "5.1-02",
+  "task": "5.1",
+  "kind": "know",
+  "type": "order",
+  "chain": {
+   "id": "5.1-c01",
+   "step": 1
+  },
+  "lead": "You are witnessing a new fire pump's field acceptance test tomorrow and have to run the day in the right order.",
+  "q": "Put the first half of the test in order, from the paperwork to the 150% flow point.",
+  "steps": [
+   "Confirm the paperwork, including the certified shop test curve for this serial number",
+   "Confirm wiring is complete, walk the installation, notify the supervising station, place the pump signals on test and set up calibrated gauges",
+   "Start the pump at churn and record the readings",
+   "Open hose valves to 100% of rated flow and record",
+   "Increase to 150% of rated flow and record the same data"
+  ],
+  "ex": "Paper first: without the certified shop curve for this serial number there is nothing to judge the readings against. Readiness comes next (wiring, walk-down, signals on test, calibrated gauges), and only then water: churn, 100% and 150% of rated flow.",
+  "ref": null,
+  "source": "Fire pump acceptance test › How it's tested",
+  "from": [
+   "F1-ord-01",
+   "F1-scn-01"
+  ]
+ },
+ {
+  "id": "5.1-03",
+  "task": "5.1",
+  "kind": "know",
+  "type": "order",
+  "chain": {
+   "id": "5.1-c01",
+   "step": 2
+  },
+  "q": "The pump is still running at the 150% point and the readings are recorded. Put the rest of the test in order.",
+  "steps": [
+   "At peak load, fail normal power and watch the transfer to the alternate source and back",
+   "Complete the start count, split between normal and alternate power, and test the controller functions with each remote signal seen at the fire alarm panel",
+   "Restore: close the hose valves slowly, return the controller to automatic, verify the jockey and fire pump start and stop pressures, take the signals off test and confirm the tank is refilling",
+   "Record the data sheet, plotted curve, instrument calibration, attendees, deficiencies and as-left settings"
+  ],
+  "ex": "The transfer is proved while the pump is still at peak load, then the starts and controller functions, then the restore. The record comes last so the as-left settings written down are the real ones. The usual slip is stopping after the hydraulics and never seeing the remote signals at the panel.",
+  "ref": null,
+  "source": "Fire pump acceptance test › How it's tested",
+  "from": [
+   "F1-scn-01"
+  ]
+ },
+ {
+  "id": "5.1-04",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c01",
+   "step": 3
+  },
+  "q": "The site proposes running the acceptance test through a meter loop that recirculates to suction. What is wrong with that?",
+  "opts": [
+   "Nothing: a calibrated meter reads more accurately than pitot readings, so the loop is the better choice",
+   "It proves the pump but not the supply: ask for the hose header so the tank outlet and suction pipe see full flow",
+   "It hides the discharge pressure, so net pressure cannot be worked out",
+   "It leaves the controller signals untested, so those checks would have to be repeated"
+  ],
+  "a": 1,
+  "ex": "A loop that recirculates to suction never makes the supply deliver full flow, so a weak tank outlet or suction pipe stays hidden. Meter accuracy is the tempting argument, but it is not the issue: ask for the hose header on acceptance.",
+  "ref": null,
+  "source": "Fire pump acceptance test › Judgment calls",
+  "from": [
+   "F1-scn-01",
+   "F1-scn-01-f2"
+  ]
+ },
+ {
+  "id": "5.1-05",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "During a fire pump field acceptance test, what is the minimum number of automatic starts?",
+  "a": 6,
+  "unit": "",
+  "tol": 0,
+  "ex": "At least 6 automatic and 6 manual starts, with at least half of them on the alternate source where there is one. Count each kind separately: the 6 manual starts do not make up for fewer automatic ones.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-num-01",
+   "F1-scn-01-f1"
+  ]
+ },
+ {
+  "id": "5.1-06",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Suction and discharge piping gets a hydrostatic test at a base pressure, which is raised where the maximum working pressure is high. What is the base pressure, in psi?",
+  "a": 200,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The base test is 200 psi; where the maximum working pressure is higher, the test is set a margin above it. The tempting figure is 50 psi, but that is the margin above working pressure, not the test pressure.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-num-02"
+  ]
+ },
+ {
+  "id": "5.1-07",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "How long is the hydrostatic test of the suction and discharge piping held, in hours?",
+  "a": 2,
+  "unit": "h",
+  "tol": 0,
+  "ex": "The hold is 2 h. The contractor's certificate for flushing and hydrostatic testing of the suction and discharge piping is one of the papers you confirm before the pump runs, so check the hold time on it.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-num-02"
+  ]
+ },
+ {
+  "id": "5.1-08",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which piping work has to be certified complete before the pump acceptance test starts?",
+  "opts": [
+   "Pressure testing of the sprinkler branch lines the pump will later feed",
+   "Flow testing of the jockey pump on its own sensing line",
+   "Calibration of the controller's pressure recorder",
+   "Flushing and hydrostatic testing of the suction and discharge piping"
+  ],
+  "a": 3,
+  "ex": "Flushing and hydrostatic testing of the suction and discharge piping must be certified complete before the pump runs. The sprinkler branch lines are tempting because they are the pump's load, but they are separate work and not the gate for this test.",
+  "ref": "NFPA 20-2016 §14.1.2",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": "14.1.2"
+  },
+  "source": "Fire pump acceptance test › How it's tested",
+  "from": [
+   "F1-num-02"
+  ]
+ },
+ {
+  "id": "5.1-09",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "On the acceptance test of an electric fire pump, each start is run at full speed for at least how many minutes?",
+  "a": 5,
+  "unit": "min",
+  "tol": 0,
+  "ex": "Each electric start runs at least 5 min at full speed. A diesel is different: it needs no 5 min run between successive starts until the cumulative cranking time reaches 45 s.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-num-03"
+  ]
+ },
+ {
+  "id": "5.1-10",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "What is the least total pump running time, in hours, over the whole acceptance test?",
+  "a": 1,
+  "unit": "h",
+  "tol": 0,
+  "ex": "Not less than 1 h of total pump running time over the whole test. The 5 min at full speed on each electric start is a separate minimum.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-num-03"
+  ]
+ },
+ {
+  "id": "5.1-11",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "At the 150% flow point of the acceptance test, suction pressure must stay at or above what pressure, in psi?",
+  "a": 0,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "Suction pressure must not go below 0 psi at 150%. If it falls toward that, suspect the supply (a partly closed suction valve, an undersized or obstructed supply, or a low tank) before you blame the pump.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › How it's tested",
+  "from": [
+   "F1-num-04"
+  ]
+ },
+ {
+  "id": "5.1-12",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c02",
+   "step": 1
+  },
+  "lead": "At the acceptance test the hose header is wide open and the pump cannot reach 150% of rated flow. The contractor wants to record the test as complete.",
+  "q": "Suction pressure is collapsing toward 0 psi as you approach the 150% point. What is the likely cause?",
+  "opts": [
+   "An impeller trimmed smaller than the curve, so every point reads low",
+   "Wrong rotation, which cuts flow and pressure at every point",
+   "A partly closed suction valve, an obstructed supply or a low tank",
+   "A circulation relief valve stuck open, wasting flow at the high points"
+  ],
+  "a": 2,
+  "ex": "The pump is fine and the supply is not: a suction gauge dropping toward 0 psi at high flow points to a closed or partly closed valve, a short or obstructed supply, or a low tank. A small impeller would show low discharge pressure at every point, not a falling suction gauge.",
+  "ref": null,
+  "source": "Fire pump acceptance test › What goes wrong",
+  "from": [
+   "F1-scn-02",
+   "F1-scn-02-f2"
+  ]
+ },
+ {
+  "id": "5.1-13",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c02",
+   "step": 2
+  },
+  "q": "If the supply truly cannot deliver the peak flow, the test may run to the maximum flow available. What must it still prove?",
+  "opts": [
+   "Churn and the highest flow reached, with the limit noted",
+   "100% of rated flow only, with the system demand checked at the first annual test",
+   "100% of rated flow and the system demand, with the reason for the limit recorded",
+   "Nothing more than the highest flow the supply allows, with the pump judged on that"
+  ],
+  "a": 2,
+  "ex": "It must at least prove 100% of rated flow and the system demand, and the reason is recorded. The guide marks this allowance for checking, so read it in the adopted edition before relying on it.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Judgment calls",
+  "from": [
+   "F1-scn-02",
+   "F1-scn-02-f1"
+  ]
+ },
+ {
+  "id": "5.1-14",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c02",
+   "step": 3
+  },
+  "q": "Why does the reason for a reduced-flow test go in the record?",
+  "opts": [
+   "The same supply limit will govern every annual test",
+   "It lets the AHJ waive the 150% point on the pump's behalf later",
+   "It moves the acceptance curve down to the lower maximum flow",
+   "It passes the deficiency to the supply designer's warranty"
+  ],
+  "a": 0,
+  "ex": "The supply limit does not go away: the same limit will govern every annual test, so the next person needs to know why the peak point was never reached. The acceptance curve itself does not move.",
+  "ref": null,
+  "source": "Fire pump acceptance test › Judgment calls",
+  "from": [
+   "F1-scn-02"
+  ]
+ },
+ {
+  "id": "5.1-15",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c03",
+   "step": 1
+  },
+  "lead": "You arrive to witness a fire pump test. The contractor says the pump was run last week and passed, but there is no certified shop test curve on site.",
+  "q": "What do you do?",
+  "opts": [
+   "Run the test and judge the readings against the nameplate rating, then sign if they are reasonably close to it",
+   "Sign it off on the contractor's word and file last week's readings later",
+   "Run the test anyway and let the contractor plot the readings against a curve supplied afterwards",
+   "Stop and get the certified shop curve for that serial number: without it there is nothing to pass against"
+  ],
+  "a": 3,
+  "ex": "A statement that it passed is not a result: with no certified curve for this serial number there is nothing to pass against, so stop and get it. Running on regardless only produces readings with nothing to compare them to.",
+  "ref": null,
+  "source": "Fire pump acceptance test › Judgment calls",
+  "from": [
+   "F1-scn-03"
+  ]
+ },
+ {
+  "id": "5.1-16",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c03",
+   "step": 2
+  },
+  "q": "Why not judge the readings against the nameplate rating and move on?",
+  "opts": [
+   "The nameplate is acceptable if the contractor's own test already passed",
+   "Acceptance asks whether this pump still makes its factory curve, the certified curve for its serial number",
+   "The nameplate shows only the driver's rating, which has nothing to do with pump pressure",
+   "Nothing is wrong with it: the nameplate is the reference and the shop curve is only needed for annual tests"
+  ],
+  "a": 1,
+  "ex": "Acceptance asks whether this installed pump still makes its factory curve, so the reference is the certified curve for this serial number. Skipping the curve here is also how annual tests end up defaulting to a nameplate curve for the life of the pump.",
+  "ref": null,
+  "source": "Fire pump acceptance test › Judgment calls",
+  "from": [
+   "F1-scn-03",
+   "F1-scn-03-f1"
+  ]
+ },
+ {
+  "id": "5.1-17",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c03",
+   "step": 3
+  },
+  "q": "What is the acceptance criterion for the field test?",
+  "opts": [
+   "The pump delivers rated flow at its nameplate pressure on the day of the test",
+   "Net pressure at each point is at least 95% of the shop curve",
+   "The pump meets system demand at whatever flow the supply can give, with any shortfall noted",
+   "It matches the manufacturer's certified shop test curve within test-equipment accuracy"
+  ],
+  "a": 3,
+  "ex": "Acceptance is a match to the certified shop curve within the accuracy of the test equipment. The 95% line is the annual-test criterion, not the acceptance one.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-scn-03",
+   "F1-scn-03-f2"
+  ]
+ },
+ {
+  "id": "5.1-18",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c03",
+   "step": 4
+  },
+  "q": "Along with the certified shop test curve, which papers are confirmed before the pump test?",
+  "opts": [
+   "The as-left start and stop settings of the jockey and fire pump, as recorded after the test",
+   "The approved drawings, the driver and controller data and the contractors' certificates",
+   "The operations team's weekly test schedule and the first test log",
+   "The insurer's annual curve trend for the site's other pumps"
+  ],
+  "a": 1,
+  "ex": "Before the test you confirm the shop curve, the approved drawings, the driver and controller data and the contractors' certificates. The as-left settings and logs do not exist yet; they are produced by the test and the turnover.",
+  "ref": "NFPA 20-2016 §14.1.3",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": "14.1.3"
+  },
+  "source": "Fire pump acceptance test › How it's tested",
+  "from": [
+   "F1-scn-03",
+   "F1-scn-03-f2"
+  ]
+ },
+ {
+  "id": "5.1-19",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c04",
+   "step": 1
+  },
+  "lead": "During the acceptance test of an electric fire pump you fail normal power with the pump at its highest flow point. It transfers to the generator source and the generator breaker trips. The contractor proposes repeating the transfer at churn and recording that.",
+  "q": "What is your response?",
+  "opts": [
+   "No: the transfer is proved at peak load, so a tripped generator breaker is a failed test",
+   "Yes: a transfer that works at churn proves the switch, and the trip is the generator's issue",
+   "Yes, as long as the trip is logged as a deficiency against the generator",
+   "No: repeat it at 100% of rated flow, the highest load the transfer is judged at"
+  ],
+  "a": 0,
+  "ex": "A breaker that trips at peak load means the alternate source was not sized for starting the pump under load, so the test has found a real fault. Moving the transfer to churn hides it rather than fixing it.",
+  "ref": null,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-scn-04"
+  ]
+ },
+ {
+  "id": "5.1-20",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c04",
+   "step": 2
+  },
+  "q": "The transfer then passes, but the whole start count was done on normal power. Is the start count complete?",
+  "opts": [
+   "Yes: the transfer test already used the alternate source, so the split of starts is covered",
+   "Yes: only the manual starts need to be split between the sources",
+   "No: at least half of the starts go on the alternate source where one is provided",
+   "No: every start has to be repeated on the alternate source"
+  ],
+  "a": 2,
+  "ex": "The count is short: at least half of the automatic and manual starts go on the alternate source where there is one. Repeating every start is the overreaction, and the single transfer test does not stand in for the split.",
+  "ref": null,
+  "source": "Fire pump acceptance test › What goes wrong",
+  "from": [
+   "F1-scn-04",
+   "F1-scn-04-f2",
+   "F1-num-01"
+  ]
+ },
+ {
+  "id": "5.1-21",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "5.1-c04",
+   "step": 3
+  },
+  "q": "The alternate power transfer is made with the pump at its peak load. At what percent of rated flow is that?",
+  "a": 150,
+  "unit": "%",
+  "tol": 0,
+  "ex": "Peak load is 150% of rated flow, with no overcurrent device on either source opening. A transfer shown at a lighter flow proves nothing about starting and carrying the pump under real load; the section numbers are not confirmed in a public source, so check the adopted edition.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-scn-04",
+   "F1-scn-04-f1"
+  ]
+ },
+ {
+  "id": "5.1-22",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A fire pump has to make at least what percent of its rated pressure at 150% of rated flow?",
+  "a": 65,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The overload point is at least 65% of rated pressure at 150% of rated flow. Together with the rated point (100% of flow at 100% of pressure) and the shutoff limit, these are the three points the pump is bought and tested on.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "6",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Pump curves, rated points and the affinity laws › Key facts",
+  "from": [
+   "F2-num-01"
+  ]
+ },
+ {
+  "id": "5.1-23",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "At shutoff, the pressure may not exceed what percent of rated pressure?",
+  "a": 140,
+  "unit": "%",
+  "tol": 0,
+  "ex": "Shutoff is not more than 140% of rated pressure. It is the ceiling for churn: the 65% figure is the floor at 150% of rated flow, and the two are easy to swap.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "6",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Pump curves, rated points and the affinity laws › Key facts",
+  "from": [
+   "F2-num-01"
+  ]
+ },
+ {
+  "id": "5.1-24",
+  "task": "5.1",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "5.1-c05",
+   "step": 1
+  },
+  "lead": "A pump is rated 1,500 gpm at 125 psi. You are working out the points for the test sheet before the test.",
+  "q": "What is the 150% flow point, in gpm?",
+  "a": 2250,
+  "unit": "gpm",
+  "tol": 0,
+  "ex": "150% of 1,500 gpm is 2,250 gpm. The three test points are churn, 100% of rated flow and 150% of it, so work them out from the nameplate before the test.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Worked numbers",
+  "from": [
+   "F2-num-02"
+  ]
+ },
+ {
+  "id": "5.1-25",
+  "task": "5.1",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "5.1-c05",
+   "step": 2
+  },
+  "q": "The pump must make at least 65% of rated pressure at that flow. About how many psi is that, to the whole psi?",
+  "a": 81,
+  "unit": "psi",
+  "tol": 0.5,
+  "ex": "65% of 125 psi is about 81 psi at 2,250 gpm. The 65% applies to the rated pressure; the 150% is the flow at which it is read.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Worked numbers",
+  "from": [
+   "F2-num-02"
+  ]
+ },
+ {
+  "id": "5.1-26",
+  "task": "5.1",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "5.1-c05",
+   "step": 3
+  },
+  "q": "Shutoff may not exceed 140% of rated pressure. What is the greatest net pressure, in psi, this pump may show at churn?",
+  "a": 175,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "140% of 125 psi is 175 psi net. The shutoff limit is a ceiling on churn pressure, while the 65% at 150% of flow is a floor.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Worked numbers",
+  "from": [
+   "F2-num-02"
+  ]
+ },
+ {
+  "id": "5.1-27",
+  "task": "5.1",
+  "kind": "know",
+  "type": "num",
+  "q": "The discharge gauge reads 190 psi and the suction gauge reads 55 psi, with both gauge taps the same pipe size and elevation. What is the net pressure, in psi?",
+  "a": 135,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "Net pressure is what the pump adds: discharge minus suction. Plotting discharge pressure instead makes the pump look far better than it is when suction pressure is high.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Worked numbers",
+  "from": [
+   "F2-num-03"
+  ]
+ },
+ {
+  "id": "5.1-28",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "When do you add the velocity pressure difference when working out net pressure?",
+  "opts": [
+   "Only where the two gauge connections are different pipe sizes",
+   "On every test point, as a standard allowance whatever the gauge connections",
+   "Only at 150% of rated flow, where velocity is highest",
+   "Only where the two gauges sit at different elevations"
+  ],
+  "a": 0,
+  "ex": "The velocity term matters only when the two gauge connections are different pipe sizes. A difference in gauge elevation is corrected separately. With same-size taps the simple discharge minus suction is right.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Formulas",
+  "from": [
+   "F2-scn-02-f2"
+  ]
+ },
+ {
+  "id": "5.1-29",
+  "task": "5.1",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps for reducing field test data and judging it against the shop curve in order.",
+  "steps": [
+   "Compute total flow from the nozzle flows (or read the meter) and net pressure from the discharge and suction gauges, at each test point",
+   "Using the speed measured at each point, correct flow by the speed ratio and net pressure by the speed ratio squared, to rated speed",
+   "Plot corrected net pressure against corrected flow on the sheet with the certified shop curve, and the uncorrected discharge pressure against flow for the system demand",
+   "Compare: the field points should lie on the shop curve within gauge accuracy"
+  ],
+  "ex": "Reduce the readings, correct them to rated speed, plot, then compare. The uncorrected discharge plot is not optional: it is what the system actually receives and is compared with the system demand.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Sequence",
+  "from": [
+   "F2-ord-01"
+  ]
+ },
+ {
+  "id": "5.1-30",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this speed correction is wrong. Which one?",
+  "opts": [
+   "Rated speed 1,770 rpm; measured speed 1,740 rpm",
+   "Measured 1,480 gpm at 118 psi net",
+   "Speed ratio is 1,770 / 1,740 = 1.017",
+   "Corrected flow is 1,480 x 1.017 = 1,505 gpm",
+   "Corrected net pressure plotted against corrected flow on the certified shop curve sheet",
+   "Uncorrected discharge pressure plotted against flow for comparison with the system demand",
+   "Corrected net pressure is 118 x 1.017 = 120 psi"
+  ],
+  "a": 6,
+  "ex": "Pressure corrects by the speed ratio squared: 118 x 1.017 squared = 122 psi. The flow line is the tempting pick but it is right, because flow corrects by the ratio itself and power by its cube.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Worked correction",
+  "from": [
+   "F2-def-01"
+  ]
+ },
+ {
+  "id": "5.1-31",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c06",
+   "step": 1
+  },
+  "lead": "A diesel fire pump's corrected field curve sits right on the shop curve, but the uncorrected discharge pressure at the system demand flow is below the demand. The contractor says it passed.",
+  "q": "What is your position?",
+  "opts": [
+   "It is a pass: the corrected plot is the one compared with the shop curve, so it is the whole result",
+   "It is not a pass: a pump that only meets demand after correction does not meet demand",
+   "It is a pass: the correction shows the pump is sound, so the governor can be set after turnover",
+   "It is not a pass: the pump itself must be bad, since uncorrected pressure is below demand"
+  ],
+  "a": 1,
+  "ex": "Corrected data tells you about the pump; uncorrected data, which is what the system actually receives, tells you about the protection. A good corrected plot answers the first question only, and it does not mean the pump itself is bad.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Judgment calls",
+  "from": [
+   "F2-scn-01"
+  ]
+ },
+ {
+  "id": "5.1-32",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c06",
+   "step": 2
+  },
+  "q": "What if the field curve sits above the shop curve instead?",
+  "opts": [
+   "Accept it: a pump above its curve can only be better than the one that was bought",
+   "Accept it, but note the higher flow for the annual test",
+   "Reject it only if the motor current is also above full-load amperes times the service factor at 150%",
+   "Not a pass to wave through: check impeller trim, speed and gauges, and component ratings at churn"
+  ],
+  "a": 3,
+  "ex": "A curve above the shop curve means something is different from what was bought, such as impeller trim, speed or gauges. The higher pressure also adds to the load on the components, so churn plus maximum suction pressure is checked against their ratings.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Judgment calls",
+  "from": [
+   "F2-scn-01-f1"
+  ]
+ },
+ {
+  "id": "5.1-33",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c06",
+   "step": 3
+  },
+  "q": "Two pumps will run in parallel and one curve looks flat near shutoff. What do you ask for?",
+  "opts": [
+   "Nothing extra: each pump is judged against its own shop curve, which the contractor already holds",
+   "The factory curves of both pumps overlaid, since a flat curve near shutoff matters in parallel",
+   "Both pumps tested together at 150% with the uncorrected plot only",
+   "A speed correction on each pump, since a flat curve means a slow driver"
+  ],
+  "a": 1,
+  "ex": "A flat or rising curve near shutoff matters where pumps run in parallel, so ask for both factory curves overlaid. Judging each pump alone would miss how the two interact.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › Judgment calls",
+  "from": [
+   "F2-scn-01-f2"
+  ]
+ },
+ {
+  "id": "5.1-34",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c07",
+   "step": 1
+  },
+  "lead": "On a diesel fire pump test, every point plots low on pressure, and the tachometer shows the engine running 2% slow. The contractor wants to condemn the pump.",
+  "q": "How do you read the result?",
+  "opts": [
+   "Condemn the pump: pressure is low at every point, so the pump itself is at fault",
+   "Accept it as left: a small shortfall at every point is within gauge accuracy",
+   "Replace the tachometer first, since a pump cannot read low from engine speed alone",
+   "Correct to rated speed and plot: the slow engine may explain the shortfall"
+  ],
+  "a": 3,
+  "ex": "The correction shows whether the pump itself is on its curve, so you neither condemn it on the uncorrected plot nor pass it on the corrected one. It is a diagnosis only: the governor still has to be set to rated speed and the pump retested.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › What goes wrong",
+  "from": [
+   "F2-scn-02"
+  ]
+ },
+ {
+  "id": "5.1-35",
+  "task": "5.1",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "5.1-c07",
+   "step": 2
+  },
+  "q": "A diesel pump runs 2% slow. About what percent low does its pressure read?",
+  "a": 4,
+  "unit": "%",
+  "tol": 0.5,
+  "ex": "Pressure goes with the square of speed, so a diesel 2% slow reads about 4% low. Flow goes with speed itself and power with the cube.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › What goes wrong",
+  "from": [
+   "F2-scn-02"
+  ]
+ },
+ {
+  "id": "5.1-36",
+  "task": "5.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.1-c07",
+   "step": 3
+  },
+  "q": "Now suppose the slow machine is an electric motor running well below nameplate speed. Do you use the speed correction to excuse it?",
+  "opts": [
+   "No: far below nameplate speed, an induction motor has a voltage or overload problem",
+   "Yes: the same correction applies, so the pump passes once corrected",
+   "Yes, but only for flow, with pressure left uncorrected, since the motor is electric",
+   "Only if the AHJ agrees to accept the corrected points"
+  ],
+  "a": 0,
+  "ex": "On an electric pump the speed is a symptom to chase, not a number to correct away: a motor far below nameplate speed has a voltage or overload problem. A diesel is different because its governor can be set to rated speed.",
+  "ref": null,
+  "source": "Pump curves, rated points and the affinity laws › What goes wrong",
+  "from": [
+   "F2-scn-02-f1"
+  ]
+ },
+ {
+  "id": "5.2-01",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Which remote signals does an electric fire pump controller send? Select all that apply.",
+  "opts": [
+   "Pump or motor running",
+   "Loss of phase",
+   "Phase reversal",
+   "Controller connected to the alternate source",
+   "Controller main switch off or in manual",
+   "Common trouble on engine or controller"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "An electric controller sends running, loss of phase, phase reversal and alternate-source signals (the last where there are two sources). Main switch off or in manual and common engine trouble belong to the diesel controller; each signal is read at the fire alarm panel, not just at the controller.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-mat-01"
+  ]
+ },
+ {
+  "id": "5.2-02",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Which remote signals does a diesel fire pump controller send? Select all that apply.",
+  "opts": [
+   "Engine running",
+   "Controller main switch off or in manual",
+   "Common trouble on engine or controller",
+   "Loss of phase",
+   "Phase reversal",
+   "Controller connected to the alternate source"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "A diesel controller sends engine running, main switch off or in manual, and common trouble on engine or controller. The phase and alternate-source signals are electric controller signals; a diesel left in manual is exactly what the switch-position signal is there to catch.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "12",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-mat-01"
+  ]
+ },
+ {
+  "id": "5.2-03",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "A diesel fire pump is running on a fire start. Which of these conditions only signal, with the engine running on? Select all that apply.",
+  "opts": [
+   "Low oil pressure",
+   "High coolant temperature",
+   "Overspeed",
+   "Battery failure",
+   "Charger failure"
+  ],
+  "a": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "ex": "Only overspeed stops a diesel on a fire start: it shuts down and locks out, with a manual reset at the engine. A diesel in a fire start is sacrificed to keep pumping, so the other trouble conditions are signals only.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "12",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Cause and effect",
+  "from": [
+   "F3-mat-02"
+  ]
+ },
+ {
+  "id": "5.2-04",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Where automatic stop is used, what is the minimum run time after an automatic start for an electric fire pump controller, in minutes?",
+  "a": 10,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The electric minimum is 10 min after an automatic start. Automatic stop is a convenience, not the default: a pump that is the only supply to the systems it serves is normally set for manual stop.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-num-01",
+   "F3-scn-02-f1"
+  ]
+ },
+ {
+  "id": "5.2-05",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Where automatic stop is used, what is the minimum run time after an automatic start for a diesel fire pump controller, in minutes?",
+  "a": 30,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The diesel minimum is 30 min after an automatic start, against 10 min for an electric controller. It is the controller's own installation rule, separate from the periodic no-flow test run time.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "12",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-num-01",
+   "F3-scn-02-f1"
+  ]
+ },
+ {
+  "id": "5.2-06",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "A colleague says the controller's minimum run after an automatic start and the periodic no-flow test run are one requirement, because both are 10 min electric and 30 min diesel. Are they?",
+  "opts": [
+   "Yes: the controller's timer enforces the periodic test run, so one rule covers both",
+   "Yes: the periodic test is just the first automatic start repeated every week",
+   "No: the values match, but one is an installation rule for the controller and the other a testing rule in a different standard",
+   "No: the periodic test run is always the longer of the two"
+  ],
+  "a": 2,
+  "ex": "They are two requirements in two standards that share values: the installation standard sets how the controller's automatic stop behaves, and the inspection standard sets how long a periodic run lasts.",
+  "ref": null,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-num-01"
+  ]
+ },
+ {
+  "id": "5.2-07",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "An electric fire pump controller has an automatic test feature. What does it do?",
+  "opts": [
+   "Starts the motor, then holds it running until someone stops it at the controller",
+   "Simulates a phase loss and a phase reversal and reports each to the fire alarm panel",
+   "Starts, runs and stops the motor at the no-flow test frequency and duration required",
+   "Runs the motor at full flow through the test header and records the net pressure"
+  ],
+  "a": 2,
+  "ex": "The feature starts, runs and stops the motor at the no-flow test frequency and duration the inspection standard requires. It is a no-flow churn run, not a flow test and not a signal simulation.",
+  "ref": "NFPA 20-2025 §10.5.2.7.1",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "10",
+   "sec": "10.5.2.7.1"
+  },
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-num-01"
+  ]
+ },
+ {
+  "id": "5.2-08",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A diesel controller's attempt-to-start cycle uses how many crank periods, alternating battery sets?",
+  "a": 6,
+  "unit": "",
+  "tol": 0,
+  "ex": "The attempt-to-start cycle is 6 crank periods, alternating battery sets. If the engine still has not started, the controller gives its failure-to-start signal.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "12",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-num-02"
+  ]
+ },
+ {
+  "id": "5.2-09",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A diesel engine has still not started after the full crank cycle. What does the controller do?",
+  "opts": [
+   "Gives a failure-to-start signal, and the common engine trouble signal goes remote",
+   "Switches the controller to manual and sends the switch-position signal",
+   "Keeps cranking from the second battery set, alternating, until someone resets the controller by hand",
+   "Sends the overspeed signal so the engine is shut down for inspection"
+  ],
+  "a": 0,
+  "ex": "After the full crank cycle the controller gives a failure-to-start signal and the common engine trouble goes remote. Overspeed is a different condition: it is the one that actually shuts the engine down.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "12",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Cause and effect",
+  "from": [
+   "F3-num-02"
+  ]
+ },
+ {
+  "id": "5.2-10",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "On an Approved fire pump engine, the overspeed shutdown operates when the engine tries to exceed what range of rated speed?",
+  "opts": [
+   "105% to 110%",
+   "120% to 130%",
+   "115% to 140%",
+   "110% to 120%"
+  ],
+  "a": 3,
+  "ex": "The overspeed device shuts the engine down at 110% to 120% of rated speed (setting per the engine maker) and needs a manual reset. Where local codes require the engine to keep running, the shutdown may be disabled and only the overspeed alarm kept.",
+  "ref": null,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-num-03"
+  ]
+ },
+ {
+  "id": "5.2-11",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "The circulation relief valve keeps water moving through the pump at churn and is piped to a visible drain. What size is it for a pump rated up to 2,500 gpm?",
+  "opts": [
+   "1/2 in.",
+   "3/4 in.",
+   "1 in.",
+   "1-1/2 in."
+  ],
+  "a": 1,
+  "ex": "It is 3/4 in. for pumps rated up to 2,500 gpm and 1 in. for 3,000 gpm to 5,000 gpm. The tempting 1 in. is the next size band up, for the larger pumps.",
+  "ref": null,
+  "source": "Pump room, protection and power supply › What to check in the room",
+  "from": [
+   "F3-num-04"
+  ]
+ },
+ {
+  "id": "5.2-12",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this pressure sensing line inspection record is wrong. Which one?",
+  "opts": [
+   "Sensing line is 1/2 in. nominal",
+   "One sensing line per controller",
+   "Connected between the discharge check valve and the discharge control valve",
+   "Shutoff valve fitted for maintenance",
+   "Two check valves about 5 ft apart",
+   "Each check valve has a 3/32 in. orifice in the clapper",
+   "Pressure recorder senses and records pressure at each controller"
+  ],
+  "a": 3,
+  "ex": "The sensing line has no shutoff valve: with an isolation valve (or a tap on the system side of the discharge control valve), closing one valve blinds the controller. The two orifice check valves look odd but are right; they damp pressure surges.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-def-01"
+  ]
+ },
+ {
+  "id": "5.2-13",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.2-c01",
+   "step": 1
+  },
+  "lead": "During point-to-point checks you find that every remote signal from the fire pump controller lands on the fire alarm panel as one summary point. The installer says the panel still shows something is wrong.",
+  "q": "What is your response?",
+  "opts": [
+   "Accept it: one trouble point is enough, since someone will read the controller at the pump house",
+   "Have each signal landed as its own point and verified at the panel, because one summary point cannot tell running from phase loss",
+   "Accept it if the summary point is labeled clearly at the panel",
+   "Accept it for now and split the points at the first annual test"
+  ],
+  "a": 1,
+  "ex": "Nobody is in the pump house when it runs, so the remote signals matter as much as the start. A summary point leaves the fire alarm system unable to tell running from phase loss.",
+  "ref": null,
+  "source": "Electric and diesel controllers and their signals › What goes wrong",
+  "from": [
+   "F3-scn-01"
+  ]
+ },
+ {
+  "id": "5.2-14",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.2-c01",
+   "step": 2
+  },
+  "q": "The diesel controller is later left in manual after a test. What tells you?",
+  "opts": [
+   "A switch-position supervisory signal, which exists to catch exactly this",
+   "An alarm at the panel, since an engine that cannot start automatically is a fire condition",
+   "Nothing: the controller only signals engine running and common trouble",
+   "A loss-of-phase signal, since the engine is no longer under automatic control"
+  ],
+  "a": 0,
+  "ex": "A controller selector off or in manual gives a switch-position supervisory signal. It is supervisory, not an alarm, and it is separate from the phase signals, which belong to an electric controller.",
+  "ref": null,
+  "source": "Electric and diesel controllers and their signals › What goes wrong",
+  "from": [
+   "F3-scn-01-f1"
+  ]
+ },
+ {
+  "id": "5.2-15",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.2-c01",
+   "step": 3
+  },
+  "q": "Pump running is a supervisory signal at most sites. What is the alarm?",
+  "opts": [
+   "The pump-running signal when it starts on a pressure drop",
+   "The common trouble signal from the controller",
+   "Waterflow from the sprinkler system",
+   "The alternate-source signal when the transfer switch moves"
+  ],
+  "a": 2,
+  "ex": "Waterflow from the sprinkler system is the alarm. A running pump only says that pressure fell, and the controller signals around it are supervisory or trouble.",
+  "ref": null,
+  "source": "Electric and diesel controllers and their signals › Judgment calls",
+  "from": [
+   "F3-scn-01-f2"
+  ]
+ },
+ {
+  "id": "5.2-16",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.2-c02",
+   "step": 1
+  },
+  "lead": "Operations asks you to set the electric fire pump controller to stop itself after a start so nobody has to go to the pump house. The pump is the only supply to the systems it serves.",
+  "q": "What do you tell them?",
+  "opts": [
+   "Automatic stop is a convenience, not the default: a pump that is the only supply is normally set for manual stop",
+   "Fine: automatic stop is the default setting, and the minimum run time makes it safe for any pump, even the only supply",
+   "Fine, as long as the AHJ is told, because the setting is only a record",
+   "Fine for the electric pump, but the diesel must stay on manual"
+  ],
+  "a": 0,
+  "ex": "A pump that is the only supply to the systems it serves is normally set for manual stop, and insurers and many AHJs want manual stop everywhere. The setting is a recorded decision, so ask who decided.",
+  "ref": null,
+  "source": "Electric and diesel controllers and their signals › Judgment calls",
+  "from": [
+   "F3-scn-02"
+  ]
+ },
+ {
+  "id": "5.2-17",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.2-c02",
+   "step": 2
+  },
+  "q": "The pump can also be started from a pre-action or deluge releasing panel. What is true of that start?",
+  "opts": [
+   "The pump starts, and the releasing panel can stop it again when the system resets",
+   "Only the jockey pump starts, and the fire pump stays on its pressure setting",
+   "The pump starts on the remote start contact and cannot be stopped remotely",
+   "It is treated as a manual start and stops when the run timer expires"
+  ],
+  "a": 2,
+  "ex": "A remote start contact starts the pump and cannot stop it remotely. It stops at the controller, which is one more reason an automatic-stop setting needs a recorded decision.",
+  "ref": null,
+  "source": "Electric and diesel controllers and their signals › Cause and effect",
+  "from": [
+   "F3-scn-02-f2"
+  ]
+ },
+ {
+  "id": "5.2-18",
+  "task": "5.2",
+  "kind": "know",
+  "type": "num",
+  "q": "In the annex setpoint ladder, the jockey start is at least how many psi below the jockey stop?",
+  "a": 10,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The jockey start is at least 10 psi below the jockey stop. This is annex guidance, not an enforceable requirement unless the specification adopts it.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Jockey pump and pressure settings › Key facts",
+  "from": [
+   "F4-num-01"
+  ]
+ },
+ {
+  "id": "5.2-19",
+  "task": "5.2",
+  "kind": "know",
+  "type": "num",
+  "q": "In the annex setpoint ladder, the fire pump start is how many psi below the jockey start?",
+  "a": 5,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The fire pump start is 5 psi below the jockey start. Setting it above the jockey start makes the fire pump start on every small leak.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Jockey pump and pressure settings › Key facts",
+  "from": [
+   "F4-num-01"
+  ]
+ },
+ {
+  "id": "5.2-20",
+  "task": "5.2",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "5.2-c03",
+   "step": 1
+  },
+  "lead": "A fire pump is rated 125 psi with 140 psi churn, and the minimum static suction pressure is 50 psi. You are setting up the annex setpoint ladder.",
+  "q": "The jockey stop is the fire pump churn pressure plus the minimum static suction pressure. What is it, in psi?",
+  "a": 190,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "Churn plus minimum static suction: 140 + 50 = 190 psi. Basing it on maximum suction pressure instead is the trap, because on a low-suction day the jockey could never reach its stop.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Jockey pump and pressure settings › Worked setpoints",
+  "from": [
+   "F4-num-01",
+   "F4-def-01"
+  ]
+ },
+ {
+  "id": "5.2-21",
+  "task": "5.2",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "5.2-c03",
+   "step": 2
+  },
+  "q": "The jockey start is 10 psi below the jockey stop, and the fire pump start is 5 psi below the jockey start. What is the fire pump start, in psi?",
+  "a": 175,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The jockey start is 190 - 10 = 180 psi and the fire pump start is 180 - 5 = 175 psi. Check that 175 psi is still above the highest system demand pressure at the pump discharge.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Jockey pump and pressure settings › Worked setpoints",
+  "from": [
+   "F4-num-01",
+   "F4-def-01"
+  ]
+ },
+ {
+  "id": "5.2-22",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this pressure setpoint sheet is wrong. Which one?",
+  "opts": [
+   "Fire pump rated 125 psi with 140 psi churn",
+   "Minimum static suction 50 psi",
+   "Fire pump start: 180 + 5 = 185 psi",
+   "Jockey stop: 140 + 50 = 190 psi",
+   "Jockey start: 190 - 10 = 180 psi",
+   "Jockey pump on its own sensing line, separate from the fire pump's",
+   "Check: fire pump start is above the highest system demand pressure at the pump discharge"
+  ],
+  "a": 2,
+  "ex": "The fire pump start is 5 psi below the jockey start: 180 - 5 = 175 psi. With the fire pump start above the jockey start, the fire pump starts on every small leak instead of the jockey picking it up.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Jockey pump and pressure settings › Worked setpoints",
+  "from": [
+   "F4-def-01"
+  ]
+ },
+ {
+  "id": "5.2-23",
+  "task": "5.2",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which of these are code requirements for a jockey pump, rather than annex guidance or practice? Select all that apply.",
+  "opts": [
+   "It covers the normal leakage rate of the system",
+   "It has its own sensing line",
+   "It does not over-pressurize system components",
+   "The setpoint ladder",
+   "It is sized at about 1% of the fire pump rated flow",
+   "It has a run-period timer and a cycle counter"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "The code points are normal leakage, its own sensing line and not over-pressurizing components. The setpoint ladder is annex guidance, and the 1% sizing and the timer with a cycle counter are practice only.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Jockey pump and pressure settings › Code or practice",
+  "from": [
+   "F4-mat-01"
+  ]
+ },
+ {
+  "id": "5.2-24",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "How should the setpoint ladder (jockey stop, jockey start, fire pump start) be treated?",
+  "opts": [
+   "As code: the installation standard requires those exact offsets between the jockey and fire pump settings",
+   "As practice only: nothing in the standard suggests such a ladder",
+   "As code for the jockey and annex guidance for the fire pump",
+   "As annex guidance: the usual starting point, not enforceable unless the specification adopts it"
+  ],
+  "a": 3,
+  "ex": "The ladder is annex guidance and the usual starting point, not enforceable text unless the specification adopts it. Where it does not fit the site, for example when the fire pump start falls below demand, the designer decides.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Jockey pump and pressure settings › Code or practice",
+  "from": [
+   "F4-mat-01"
+  ]
+ },
+ {
+  "id": "5.2-25",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Under the installation standard, what is the least a jockey pump's rated capacity can be?",
+  "opts": [
+   "About 1% of the fire pump's rated flow",
+   "Not less than the normal leakage rate of the system",
+   "Enough to make up the allowable underground leakage within about 10 min",
+   "Enough to supply the smallest sprinkler in the system"
+  ],
+  "a": 1,
+  "ex": "The requirement is the normal leakage rate of the system. The 1% of fire pump flow and the 10 min make-up rule are practice only, not requirements.",
+  "ref": "NFPA 20-2025 §4.27.3",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "4",
+   "sec": "4.27.3"
+  },
+  "source": "Jockey pump and pressure settings › Code or practice",
+  "from": [
+   "F4-mat-01"
+  ]
+ },
+ {
+  "id": "5.2-26",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "When does the discharge of a jockey pump need a relief valve?",
+  "opts": [
+   "Only when the jockey is sized above about 1% of the fire pump's rated flow",
+   "Whenever the jockey shares a sensing line with the fire pump",
+   "Never: the main relief valve on the fire pump protects against the jockey",
+   "Where a centrifugal jockey's shutoff exceeds the component pressure ratings, and always with a turbine-vane jockey"
+  ],
+  "a": 3,
+  "ex": "A relief valve is needed where a centrifugal jockey's shutoff pressure exceeds the components' working pressure ratings, and always with a turbine-vane (peripheral) jockey. A jockey with no relief valve and a shutoff above the system rating is a classic miss.",
+  "ref": "NFPA 20-2025 §4.27.5.1",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "4",
+   "sec": "4.27.5.1"
+  },
+  "source": "Jockey pump and pressure settings › Key facts",
+  "from": [
+   "F4-mat-01"
+  ]
+ },
+ {
+  "id": "5.2-27",
+  "task": "5.2",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps for testing jockey and fire pump pressure settings in order.",
+  "steps": [
+   "Record the as-found start and stop setpoints of the jockey and each fire pump from the controllers",
+   "Prove the settings by bleeding at the jockey sensing line: slowly, so the jockey starts and stops at its setpoints and the fire pump stays off; then faster than the jockey can keep up, so the fire pump starts at its setpoint",
+   "With the system back to normal, count jockey starts over a quiet hour"
+  ],
+  "ex": "Record the as-found settings, prove the start points by bleeding at the sensing line, then count jockey starts with the system back to normal. Frequent cycling means a leak, a failed check valve or a waterlogged sensing arrangement.",
+  "ref": null,
+  "source": "Jockey pump and pressure settings › How it's tested",
+  "from": [
+   "F4-ord-01"
+  ]
+ },
+ {
+  "id": "5.2-28",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.2-c04",
+   "step": 1
+  },
+  "lead": "During construction the jockey pump is cycling every few minutes, and the site team wants to stop it by widening the setpoints.",
+  "q": "What do you do?",
+  "opts": [
+   "Find the leak first: a leaking check valve, a weeping test header valve or underground leakage",
+   "Widen the setpoints until the cycling stops, then recheck at turnover",
+   "Raise the jockey stop to fire pump churn plus maximum suction pressure",
+   "Move the fire pump start above the jockey start so that the fire pump takes the load off the jockey pump"
+  ],
+  "a": 0,
+  "ex": "Frequent cycling means a leak, a failed check valve or a waterlogged sensing arrangement, so widening the settings only hides it. Raising the fire pump start above the jockey start is worse: the fire pump then starts on every small leak.",
+  "ref": null,
+  "source": "Jockey pump and pressure settings › What goes wrong",
+  "from": [
+   "F4-scn-01"
+  ]
+ },
+ {
+  "id": "5.2-29",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.2-c04",
+   "step": 2
+  },
+  "q": "At another site the jockey runs continuously and never reaches its stop pressure, and no leak is found. What is the likely cause?",
+  "opts": [
+   "The setpoints were based on minimum static suction pressure, so the jockey stop is set too low and it cycles",
+   "The jockey is rated above the normal leakage rate of the system",
+   "The setpoints were based on maximum suction pressure, so on a low-suction day the stop is out of reach",
+   "The fire pump start is set below the jockey start"
+  ],
+  "a": 2,
+  "ex": "Setpoints built on maximum suction pressure put the stop higher than the jockey can reach when suction is low, so it runs continuously. Ask who calculated the setpoints and from which churn and suction pressures.",
+  "ref": null,
+  "source": "Jockey pump and pressure settings › What goes wrong",
+  "from": [
+   "F4-scn-01-f1"
+  ]
+ },
+ {
+  "id": "5.2-30",
+  "task": "5.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.2-c04",
+   "step": 3
+  },
+  "q": "The fire pump start pressure by the ladder comes out below the demand of the most remote system. What is your call?",
+  "opts": [
+   "Lower the demand of the most remote system to match the ladder",
+   "Use the ladder anyway: the fire pump will still start before pressure falls too far",
+   "The ladder is wrong for this site, not the demand: raise it with the designer",
+   "Move the fire pump start up to the demand and leave the jockey settings as they are"
+  ],
+  "a": 2,
+  "ex": "The ladder is a starting point and the demand is the fixed side, so a conflict means the ladder is wrong for this site. Raise it with the designer rather than adjusting one number on your own.",
+  "ref": null,
+  "source": "Jockey pump and pressure settings › Judgment calls",
+  "from": [
+   "F4-scn-01-f2"
+  ]
+ },
+ {
+  "id": "5.3-01",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A diesel fire pump fuel tank is sized at how many gallons per horsepower, before the allowances for expansion and sump?",
+  "a": 1,
+  "unit": "gal",
+  "tol": 0,
+  "ex": "The tank is 1 gal per horsepower, plus allowances for expansion and sump, and it is dedicated to the fire pump engine. The classic miss is a tank sized for the old engine after a horsepower change in the submittals.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "11",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › Key facts",
+  "from": [
+   "F5-num-01"
+  ]
+ },
+ {
+  "id": "5.3-02",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "On top of the gallons per horsepower, a diesel fire pump fuel tank gets an allowance for expansion. What percent?",
+  "a": 5,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The expansion allowance is 5%, with a further 5% for sump. Check the tank against the horsepower on the engine nameplate, not against the old submittal.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "11",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › Key facts",
+  "from": [
+   "F5-num-01"
+  ]
+ },
+ {
+  "id": "5.3-03",
+  "task": "5.3",
+  "kind": "know",
+  "type": "num",
+  "q": "An Approved fire pump engine proves its cranking capacity at listing with 12 cycles of 15 s crank and 15 s rest, 6 from each battery. At what temperature, in °F?",
+  "a": 40,
+  "unit": "°F",
+  "tol": 0,
+  "ex": "Listing proves the cranking at 40°F, which is a cold-start condition. Two battery units, each able to crank the engine alone, is why you also start from each battery set separately on site.",
+  "ref": null,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › Key facts",
+  "from": [
+   "F5-num-02"
+  ]
+ },
+ {
+  "id": "5.3-04",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "Why do you start the diesel from battery 1 and then from battery 2 with the manual crank controls on site?",
+  "opts": [
+   "Each battery unit must be able to crank the engine alone, and a wrong cable can leave one carrying both",
+   "The two units share the load, so starting from one at a time wears them evenly",
+   "The starts alternate between the units automatically, so doing it by hand only proves the crank buttons",
+   "The start-count requirement is met only when both batteries have been used once"
+  ],
+  "a": 0,
+  "ex": "The engine has two battery units, each able to crank it alone, so each is proved on its own. If one battery carries both starts because of a wrong selector or cable, a start count on a single set would hide it.",
+  "ref": null,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › How it's tested",
+  "from": [
+   "F5-num-02"
+  ]
+ },
+ {
+  "id": "5.3-05",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this diesel fire pump pre-test checklist is wrong. Which one?",
+  "opts": [
+   "Fuel tank dedicated to the fire pump engine",
+   "Two battery units, each able to crank the engine alone",
+   "One battery charger per battery unit",
+   "Fuel level at least one-half of tank capacity",
+   "Jacket water heater holds engine coolant at 120°F",
+   "Cooling loop bypass valves closed, waste cone visible",
+   "Weekly test timer set for a 30 min run"
+  ],
+  "a": 3,
+  "ex": "Fuel level is kept at least two-thirds of tank capacity. Weekly 30 min runs burn fuel, and the answer is to keep the tank above two-thirds, not to shorten the run.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › Key facts",
+  "from": [
+   "F5-def-01"
+  ]
+ },
+ {
+  "id": "5.3-06",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c01",
+   "step": 1
+  },
+  "lead": "A few minutes into the 150% flow point, the diesel driver's high coolant temperature signal comes in.",
+  "q": "What is the likely cause, and what do you check?",
+  "opts": [
+   "The governor is set above rated speed: check the tachometer against nameplate and reset the governor",
+   "A plugged cooling water strainer from an unflushed suction main: check strainers and the regulator",
+   "Suction pressure has collapsed: check the tank level and the suction valves",
+   "The cooling loop regulator is set too high: lower the setting and rerun"
+  ],
+  "a": 1,
+  "ex": "High temperature within minutes at load points to a plugged cooling water strainer: the heat-exchanger loop takes raw water from the pump discharge, so whatever sits in an unflushed suction main ends up in its strainer. The waste cone staying visibly flowing is how the operator knows the engine is being cooled.",
+  "ref": null,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › What goes wrong",
+  "from": [
+   "F5-scn-01"
+  ]
+ },
+ {
+  "id": "5.3-07",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c01",
+   "step": 2
+  },
+  "q": "What if the cooling loop bypass is left open after the test?",
+  "opts": [
+   "It makes the engine run cooler, so nothing needs to be corrected afterwards",
+   "It trips the overspeed shutdown at the next start",
+   "It stops the circulation relief valve from opening at churn",
+   "It wastes water and can starve the pump discharge at low flows"
+  ],
+  "a": 3,
+  "ex": "An open bypass keeps cooling water flowing past the regulator, which wastes water and can starve the pump discharge at low flows. Closed bypass valves belong on the pre-test checklist for that reason.",
+  "ref": null,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › What goes wrong",
+  "from": [
+   "F5-scn-01-f1"
+  ]
+ },
+ {
+  "id": "5.3-08",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c01",
+   "step": 3
+  },
+  "q": "Does a heat-exchanger-cooled diesel pump need a separate circulation relief valve, and what about a radiator-cooled one?",
+  "opts": [
+   "Both need one, because churn heat builds in the casing whichever way the engine is cooled",
+   "Heat-exchanger-cooled: no, since cooling water flows whenever it runs; radiator-cooled: yes",
+   "Neither needs one, because the main relief valve passes water at churn",
+   "The heat-exchanger one does, and the radiator-cooled one does not"
+  ],
+  "a": 1,
+  "ex": "Cooling water flows whenever a heat-exchanger-cooled engine runs, so it supplies the flow a circulation relief valve would. A radiator-cooled engine has no such flow, so it needs the valve.",
+  "ref": null,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › Cooling",
+  "from": [
+   "F5-scn-01-f2"
+  ]
+ },
+ {
+  "id": "5.3-09",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c02",
+   "step": 1
+  },
+  "lead": "Operations wants to cut the diesel fire pump's weekly run to save fuel and avoid wet-stacking a lightly loaded engine.",
+  "q": "What do you tell them?",
+  "opts": [
+   "Keep the full no-flow run and keep the tank above two-thirds instead",
+   "Cut the run to 10 min, which still exercises the pressure switch and sensing line",
+   "Cut the run once the engine has reached operating temperature",
+   "Keep the run but let the tank fall to one-half, since the engine burns less on no flow"
+  ],
+  "a": 0,
+  "ex": "The weekly run is a no-flow 30 min run, and a diesel run cut short never reaches operating temperature. Weekly runs do burn fuel, but that is handled by keeping the tank above two-thirds and managing fuel quality, not by a shorter test.",
+  "ref": null,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › Judgment calls",
+  "from": [
+   "F5-scn-02"
+  ]
+ },
+ {
+  "id": "5.3-10",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c02",
+   "step": 2
+  },
+  "q": "The engine shuts down on low oil pressure during a timer-started weekly test. Is that a problem for a fire start?",
+  "opts": [
+   "Yes: the engine must never shut down on low oil pressure in any start, timer-started or not",
+   "No: the same shutdown protects the engine in a fire start too",
+   "It can operate on a timer-started test but must not on a fire start, so test both modes",
+   "Yes, but only when the test was started with the start button"
+  ],
+  "a": 2,
+  "ex": "The low oil pressure and high temperature shutdowns can operate during a timer-started weekly test but must not operate on a fire start, so you test both modes. In a fire start those conditions are signal only.",
+  "ref": null,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › Judgment calls",
+  "from": [
+   "F5-scn-02-f1"
+  ]
+ },
+ {
+  "id": "5.3-11",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c02",
+   "step": 3
+  },
+  "q": "Diesel fire pump fuel is kept in service at no less than what fraction of the tank capacity?",
+  "opts": [
+   "Two-thirds",
+   "One-quarter",
+   "One-half",
+   "Three-quarters"
+  ],
+  "a": 0,
+  "ex": "At least two-thirds of tank capacity. The weekly no-flow run time and this fuel level are not confirmed in a public source, so check the adopted edition of the inspection standard.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Diesel drivers: fuel, batteries, cooling and run timers › Key facts",
+  "from": [
+   "F5-scn-02",
+   "F5-scn-02-f2"
+  ]
+ },
+ {
+  "id": "5.3-12",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "5.3-c03",
+   "step": 1
+  },
+  "lead": "An electric fire pump is being checked for voltage drop, including on the generator source.",
+  "q": "While the motor is starting, what is the most the voltage at the controller line terminals may drop below rated voltage, in percent?",
+  "a": 15,
+  "unit": "%",
+  "tol": 0,
+  "ex": "Not more than 15% below rated voltage at the controller line terminals while starting. The site failure is a generator-side feeder sized for running current only, so voltage sags past the limit on start.",
+  "ref": "NEC-2023 §695.7(A)",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "695",
+   "sec": "695.7(A)"
+  },
+  "source": "Pump room, protection and power supply › Key facts",
+  "from": [
+   "F6-num-02"
+  ]
+ },
+ {
+  "id": "5.3-13",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "5.3-c03",
+   "step": 2
+  },
+  "q": "With the motor running, what is the most the voltage may drop below motor rated voltage, in percent?",
+  "a": 5,
+  "unit": "%",
+  "tol": 0,
+  "ex": "Not more than 5% below motor rated voltage while running. Keep it apart from the starting limit, which is the larger figure.",
+  "ref": "NEC-2023 §695.7(D)",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "695",
+   "sec": "695.7(D)"
+  },
+  "source": "Pump room, protection and power supply › Key facts",
+  "from": [
+   "F6-num-01"
+  ]
+ },
+ {
+  "id": "5.3-14",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "5.3-c03",
+   "step": 3
+  },
+  "q": "That running limit is judged with the motor drawing what percent of full-load current?",
+  "a": 115,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The running limit is judged at 115% of full-load current, not at the current the motor draws on the day. Ask to see the voltage drop calculation for starting on the generator source as well.",
+  "ref": "NEC-2023 §695.7(D)",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "695",
+   "sec": "695.7(D)"
+  },
+  "source": "Pump room, protection and power supply › Key facts",
+  "from": [
+   "F6-num-01"
+  ]
+ },
+ {
+  "id": "5.3-15",
+  "task": "5.3",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which of these does a compliant fire pump power circuit have? Select all that apply.",
+  "opts": [
+   "Short-circuit protection",
+   "Overload protection",
+   "Ground-fault protection of equipment",
+   "Secondary overcurrent protection on a dedicated transformer",
+   "A listed surge-protective device in or on the controller"
+  ],
+  "a": [
+   0,
+   4
+  ],
+  "ex": "Fire pump power circuits have short-circuit protection only, plus a listed surge-protective device in or on the controller. Overload, equipment ground-fault and secondary transformer protection are all left out on purpose: a burned-out motor in a fire is acceptable and a tripped one is not.",
+  "ref": null,
+  "source": "Pump room, protection and power supply › Key facts",
+  "from": [
+   "F6-mat-01"
+  ]
+ },
+ {
+  "id": "5.3-16",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this pump room inspection checklist is wrong. Which one?",
+  "opts": [
+   "Fully sprinklered non-high-rise building: 1 h fire-rated room, or 50 ft separation",
+   "Room holds pump equipment only; not a storage room",
+   "Floor pitched to a drain so water clears the pump, driver and controller",
+   "Minimum room temperature 32°F",
+   "Emergency lighting not fed from the engine starting batteries",
+   "Eccentric suction reducer installed with the flat side up",
+   "Discharge: check valve then indicating control valve"
+  ],
+  "a": 3,
+  "ex": "The minimum room temperature is 40°F. The usual way it is lost is a unit heater on a circuit that is switched off with construction power, so the room freezes the first winter.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Pump room, protection and power supply › Key facts",
+  "from": [
+   "F6-def-01"
+  ]
+ },
+ {
+  "id": "5.3-17",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c04",
+   "step": 1
+  },
+  "lead": "The electrical engineer proposes adding motor overload protection, and enabling ground-fault protection on the breaker feeding the electric fire pump, to protect the motor.",
+  "q": "How do you respond?",
+  "opts": [
+   "Accept the overload protection but decline the ground-fault protection, which is not permitted",
+   "Decline both: fire pump circuits have short-circuit protection only, since a burned-out motor in a fire beats a tripped one",
+   "Accept both: protecting a motor that size is good practice, and the controller can be reset after the fire",
+   "Accept both and add a secondary overcurrent device on the dedicated transformer"
+  ],
+  "a": 1,
+  "ex": "There is no overload protection and no equipment ground-fault protection in a fire pump power circuit, and the supply overcurrent device is sized to carry locked-rotor current indefinitely. The electrical rules deliberately run the motor to destruction instead of tripping it.",
+  "ref": null,
+  "source": "Pump room, protection and power supply › Judgment calls",
+  "from": [
+   "F6-scn-01"
+  ]
+ },
+ {
+  "id": "5.3-18",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c04",
+   "step": 2
+  },
+  "q": "The upstream breaker also has an adjustable trip set like a normal motor feeder. What goes wrong?",
+  "opts": [
+   "It never trips, so a short circuit can burn the feeder",
+   "It trips only on ground faults, which are not permitted",
+   "Nothing: an adjustable trip is how the feeder is sized to carry locked-rotor current",
+   "It opens on locked rotor before the controller's own protection acts"
+  ],
+  "a": 3,
+  "ex": "An adjustable trip set like a normal motor feeder can open on the locked-rotor current of a start, which is exactly the trip the circuit is built to avoid. The supply device is sized to carry locked rotor indefinitely.",
+  "ref": null,
+  "source": "Pump room, protection and power supply › What goes wrong",
+  "from": [
+   "F6-scn-01-f1"
+  ]
+ },
+ {
+  "id": "5.3-19",
+  "task": "5.3",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c04",
+   "step": 3
+  },
+  "q": "The designer wants the listed fire pump transfer switch in the main electrical room with the other switchgear. Why not?",
+  "opts": [
+   "A fire pump transfer switch has to sit inside the generator enclosure, so the generator plant controls the transfer",
+   "Transfer of power takes place in the pump room, so a listed switch upstream does not meet the rule",
+   "The main electrical room is too warm for a listed transfer switch",
+   "A listed switch is accepted anywhere, but only if the AHJ approves its location"
+  ],
+  "a": 1,
+  "ex": "The transfer of power takes place in the pump room, and a switch upstream in the main electrical room does not meet that rule even if it is listed. Listing and location are separate questions.",
+  "ref": "NEC-2023 §695.3(F)",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "695",
+   "sec": "695.3(F)"
+  },
+  "source": "Pump room, protection and power supply › Judgment calls",
+  "from": [
+   "F6-scn-01-f2"
+  ]
+ },
+ {
+  "id": "5.3-20",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c05",
+   "step": 1
+  },
+  "lead": "During integrated testing the building emergency power off (EPO) is operated and the main breaker shunt trips. The electric fire pump controller goes dead with everything else.",
+  "q": "What is wrong, and what should happen instead?",
+  "opts": [
+   "Nothing is wrong: the EPO is meant to kill every load, and the pump restarts on the generator afterward",
+   "The controller needs its own shunt trip so it drops out cleanly with the main",
+   "The pump should stay on only if the AHJ is on site to authorize it",
+   "The pump is fed downstream of the building main: its supply must be tapped ahead of or separate from the EPO and shunt trip"
+  ],
+  "a": 3,
+  "ex": "A pump fed from a distribution board downstream of the building main dies when the main is opened for firefighting. Its supply must stay energized on an EPO or shunt trip.",
+  "ref": null,
+  "source": "Pump room, protection and power supply › Cause and effect",
+  "from": [
+   "F6-scn-02"
+  ]
+ },
+ {
+  "id": "5.3-21",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c05",
+   "step": 2
+  },
+  "q": "On generator power, what happens to the fire pump when the plant sheds load?",
+  "opts": [
+   "It is never shed: it is a priority load",
+   "It is shed last, after all the data hall loads",
+   "It is shed only if the generator is overloaded",
+   "It is shed with the other motor loads and restarts on its own"
+  ],
+  "a": 0,
+  "ex": "The fire pump is never shed from the generator, and on loss of normal power its own transfer switch starts and moves it to the generator source.",
+  "ref": null,
+  "source": "Pump room, protection and power supply › Cause and effect",
+  "from": [
+   "F6-scn-02"
+  ]
+ },
+ {
+  "id": "5.3-22",
+  "task": "5.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.3-c05",
+   "step": 3
+  },
+  "q": "What do you ask the electrical contractor to show you?",
+  "opts": [
+   "The generator's fuel run time at full building load",
+   "The overload settings on the pump motor starter and the trip curve of the upstream breaker",
+   "Where the pump is tapped from, and what opens upstream of it in an EPO or utility shutdown",
+   "The daily test log for the building main breaker"
+  ],
+  "a": 2,
+  "ex": "The question is where the pump is tapped from and what opens upstream during an EPO or utility shutdown. Overload settings are a trap: a fire pump circuit has none.",
+  "ref": null,
+  "source": "Pump room, protection and power supply › Ask on site",
+  "from": [
+   "F6-scn-02-f1"
+  ]
+ },
+ {
+  "id": "5.4-01",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Which fire pump ITM tasks are weekly? Select all that apply.",
+  "opts": [
+   "Pump house, pump and driver visual inspection",
+   "Diesel pump no-flow (churn) test",
+   "Flow (performance) test",
+   "Fire pump alarm signals test",
+   "Diesel fuel test"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "ex": "The visual inspection and the diesel no-flow test are weekly. The flow test, alarm signals test and diesel fuel test are annual.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-mat-01"
+  ]
+ },
+ {
+  "id": "5.4-02",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Which fire pump ITM tasks are annual? Select all that apply.",
+  "opts": [
+   "Flow (performance) test",
+   "Fire pump alarm signals test",
+   "Main pressure relief valve test",
+   "Diesel fuel test",
+   "Diesel pump no-flow (churn) test"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "The flow test, alarm signals test, main pressure relief valve test and diesel fuel test are annual. The diesel no-flow test is the weekly one, and it is the tempting extra.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-mat-01"
+  ]
+ },
+ {
+  "id": "5.4-03",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Where the annual flow test uses a recirculating meter loop, a full discharge test through the hose header is needed at least every how many years?",
+  "a": 3,
+  "unit": "years",
+  "tol": 0,
+  "ex": "At least every 3 years. A meter loop proves the pump but not the supply, so the hose header run is what keeps the tank outlet and suction pipe in the picture.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-mat-01"
+  ]
+ },
+ {
+  "id": "5.4-04",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "How long does an electric fire pump run at each periodic no-flow test, in minutes?",
+  "a": 10,
+  "unit": "min",
+  "tol": 0,
+  "ex": "An electric pump runs 10 min at each no-flow test, started automatically by a pressure drop at the sensing line.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-num-01"
+  ]
+ },
+ {
+  "id": "5.4-05",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "How long does a diesel fire pump run at each periodic no-flow test, in minutes?",
+  "a": 30,
+  "unit": "min",
+  "tol": 0,
+  "ex": "A diesel runs 30 min at each no-flow test. A diesel run cut to 10 min to save fuel never reaches operating temperature.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-num-01"
+  ]
+ },
+ {
+  "id": "5.4-06",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "To pass the annual flow test, the pump must supply what percent of its rated flow?",
+  "a": 100,
+  "unit": "%",
+  "tol": 0,
+  "ex": "It must supply 100% of rated flow and meet the most demanding system it serves, with net pressure also at least 95% of the reference curve at each flow point. Passing on net pressure alone is not enough.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-num-02"
+  ]
+ },
+ {
+  "id": "5.4-07",
+  "task": "5.4",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps of a periodic no-flow (churn) test in order.",
+  "steps": [
+   "Notify the supervising station",
+   "Drop pressure at the sensing line and record the start pressure",
+   "Record suction and discharge pressure and confirm circulation relief valve flow",
+   "Run the full 10 min or 30 min, then stop",
+   "Confirm the circulation relief valve has closed",
+   "Return to automatic and restore signals"
+  ],
+  "ex": "Notify, start by pressure drop, take the running readings, run the full time, stop, check the circulation relief valve has closed, then return to automatic and restore signals. Starting it with the start button is the usual slip: it never exercises the pressure switch, sensing line and automatic start.",
+  "ref": null,
+  "source": "Fire pump inspection, testing and maintenance › How it's tested",
+  "from": [
+   "F8-ord-01"
+  ]
+ },
+ {
+  "id": "5.4-08",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this weekly diesel fire pump test log is wrong. Which one?",
+  "opts": [
+   "Supervising station notified before the test",
+   "Start pressure recorded",
+   "Suction and discharge pressure recorded; packing drip checked",
+   "Circulation relief valve verified flowing at churn",
+   "Pump started with the start button at the controller",
+   "Oil pressure, speed, coolant temperature and cranking time recorded",
+   "Run time 30 min",
+   "Controller returned to automatic; signals restored"
+  ],
+  "a": 4,
+  "ex": "The no-flow test is started automatically, by a pressure drop at the sensing line. Started with the start button, the pressure switch, sensing line and automatic start are never exercised.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › How it's tested",
+  "from": [
+   "F8-def-01"
+  ]
+ },
+ {
+  "id": "5.4-09",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c01",
+   "step": 1
+  },
+  "lead": "The annual flow test puts a pump at 94% of its acceptance curve, though it still meets system demand. Operations says close enough, see you next year.",
+  "q": "How do you treat it?",
+  "opts": [
+   "As a finding that goes to investigation: impaired on paper, though usually still usable",
+   "As a pass: meeting system demand is the only question that counts, so the 94% figure is irrelevant",
+   "As a pass, with next year's result compared against this one",
+   "As a failed water supply, since the pump is below the line"
+  ],
+  "a": 0,
+  "ex": "The line is a pass/fail trigger for investigation: a pump at 94% that still meets demand is impaired on paper and usually still usable, but it goes to investigation, not next year's test. Meeting demand is one of two questions, not the only one.",
+  "ref": null,
+  "source": "Fire pump inspection, testing and maintenance › Judgment calls",
+  "from": [
+   "F8-scn-01"
+  ]
+ },
+ {
+  "id": "5.4-10",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c01",
+   "step": 2
+  },
+  "q": "A different pump comes in at 96% of its curve but cannot meet system demand. How do you call it?",
+  "opts": [
+   "A pass: it is above the line",
+   "A pass with a note, since the pump itself is above the line",
+   "An impaired pump that is usable, like the one at 94%",
+   "A failed water supply, whatever the percentage"
+  ],
+  "a": 3,
+  "ex": "A pump at 96% that cannot meet demand is a failed water supply. The curve comparison and the system demand are both judged, and clearing the first does not excuse the second.",
+  "ref": null,
+  "source": "Fire pump inspection, testing and maintenance › Judgment calls",
+  "from": [
+   "F8-scn-01-f1"
+  ]
+ },
+ {
+  "id": "5.4-11",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "5.4-c01",
+   "step": 3
+  },
+  "q": "The annual test requires net pressure at least what percent of the reference curve at each flow point?",
+  "a": 95,
+  "unit": "%",
+  "tol": 0,
+  "ex": "At least 95% of the original manufacturer's curve, the original unadjusted field test curve, or a curve generated from the nameplate. The frequency table and this criterion are confirmed only against public revision reports, so confirm in the published edition.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-scn-01",
+   "F8-scn-01-f2",
+   "F8-num-02"
+  ]
+ },
+ {
+  "id": "5.4-12",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c02",
+   "step": 1
+  },
+  "lead": "Reviewing four years of annual pump tests, you see that each report compares the result with the previous year's and notes about 3% lower, acceptable.",
+  "q": "What is wrong, and what should have been done?",
+  "opts": [
+   "Nothing is wrong: 3% a year is inside the allowed drift, so each report stands on its own",
+   "Each test should be plotted on the acceptance curve: comparing with last year hides a 12% loss",
+   "Each test should be compared with the two previous years, so a two-year trend shows",
+   "Each test should be compared with the nameplate curve, which is the fixed baseline"
+  ],
+  "a": 1,
+  "ex": "Comparing each year with the one before hides the drift: 3% a year for four years is a 12% loss nobody flagged. Every annual test is plotted on the acceptance curve, and the nameplate curve is only the fallback when there is none.",
+  "ref": null,
+  "source": "Fire pump inspection, testing and maintenance › What goes wrong",
+  "from": [
+   "F8-scn-02"
+  ]
+ },
+ {
+  "id": "5.4-13",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c02",
+   "step": 2
+  },
+  "q": "Why does it matter if the acceptance curve never reaches the turnover package?",
+  "opts": [
+   "The nameplate curve expires after the first year of service, so a new curve has to be drawn",
+   "The nameplate curve cannot be plotted against net pressure, so annual tests could not be judged",
+   "The nameplate curve can only be used for electric pumps, so diesel tests have no reference",
+   "Every annual test then defaults to the nameplate curve, and the commissioning baseline is lost for the life of the pump"
+  ],
+  "a": 3,
+  "ex": "With no acceptance curve in the turnover package, every annual test defaults to the nameplate curve. The commissioning record sets the baseline for the life of the pump, so the acceptance curve has to be in it.",
+  "ref": null,
+  "source": "Fire pump inspection, testing and maintenance › What goes wrong",
+  "from": [
+   "F8-scn-02-f1"
+  ]
+ },
+ {
+  "id": "5.4-14",
+  "task": "5.4",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "5.4-c02",
+   "step": 3
+  },
+  "q": "You are issuing the commissioning record for the pump. What goes in so the baseline is not lost? Select all that apply.",
+  "opts": [
+   "The unadjusted field test curve",
+   "The corrected curve",
+   "The gauge calibration data",
+   "Last year's annual result",
+   "The contractor's statement that it passed"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "Issue the unadjusted field curve, the corrected curve and the gauge calibration data together. A statement that it passed is not a result, and a previous annual result is not the baseline.",
+  "ref": null,
+  "source": "Fire pump inspection, testing and maintenance › Judgment calls",
+  "from": [
+   "F8-scn-02-f2"
+  ]
+ },
+ {
+  "id": "5.4-15",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c03",
+   "step": 1
+  },
+  "lead": "Operations wants to move the electric fire pump from weekly to monthly no-flow tests. The pump takes suction from a ground-level tank.",
+  "q": "What is your answer?",
+  "opts": [
+   "Yes: monthly is allowed for any electric pump, since only diesel pumps are tested weekly under the standard",
+   "Not for this pump: electric pumps that take suction from ground-level tanks stay weekly",
+   "Yes, if the supervising station is notified before each monthly start",
+   "Yes, if the monthly run is lengthened to the diesel's 30 min"
+  ],
+  "a": 1,
+  "ex": "Monthly is not a blanket option for electric pumps: ones taking suction from ground-level tanks stay weekly. A longer run or a courtesy notice does not change the frequency.",
+  "ref": null,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-scn-03"
+  ]
+ },
+ {
+  "id": "5.4-16",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "multi",
+  "chain": {
+   "id": "5.4-c03",
+   "step": 2
+  },
+  "q": "Which electric fire pumps stay on weekly no-flow tests? Select all that apply.",
+  "opts": [
+   "Those serving high-rise buildings beyond fire department pumping capacity",
+   "Those with limited-service controllers",
+   "Vertical turbine pumps",
+   "Those taking suction from ground-level tanks",
+   "Those with an automatic transfer switch"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "High-rise service beyond fire department pumping capacity, limited-service controllers, vertical turbine pumps and ground-level tank suction all stay weekly. Having a transfer switch is not on the list, and the list itself is not confirmed in a public source, so check the adopted edition.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-scn-03",
+   "F8-scn-03-f1"
+  ]
+ },
+ {
+  "id": "5.4-17",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c03",
+   "step": 3
+  },
+  "q": "The jurisdiction is still on an edition of the ITM standard from before monthly testing of electric pumps was allowed. What do you expect for no-flow tests?",
+  "opts": [
+   "Weekly for all pumps: monthly testing of some electric pumps entered in the 2017 edition",
+   "Monthly for all electric pumps, since older editions allowed it before newer ones tightened it",
+   "The same rules, since editions change only the section numbers",
+   "Weekly for electric pumps and monthly for diesels"
+  ],
+  "a": 0,
+  "ex": "Monthly testing of some electric pumps entered the standard in the 2017 edition. Jurisdictions on older editions, and many insurers, still expect weekly for all pumps.",
+  "ref": null,
+  "source": "Fire pump inspection, testing and maintenance › Edition notes",
+  "from": [
+   "F8-scn-03-f2"
+  ]
+ },
+ {
+  "id": "5.4-18",
+  "task": "5.4",
+  "kind": "know",
+  "type": "order",
+  "q": "An electric fire pump's field points fall below the shop curve. Put the troubleshooting checks in order, working from the readings toward the pump itself.",
+  "steps": [
+   "Check the instruments: swap or re-zero gauges and confirm calibration, pitot position and nozzle size",
+   "Check the arithmetic: net pressure, not discharge pressure, with speed correction applied and the right rated point",
+   "Check speed against nameplate rated speed",
+   "Check electrical input: voltage at the controller under load and current on each phase",
+   "Check the water path and assembly: suction valves and strainer, air, the discharge-side valves, then rotation and coupling alignment",
+   "Inspect the pump: impeller diameter, wear ring clearance, debris in the eye"
+  ],
+  "ex": "Trust the readings first (the instruments, then the arithmetic done on them), then the driver (speed, then the electrical input that explains a slow motor), then the water path and assembly, and only then the pump. Within the water path the guide runs suction, air, the discharge side, then rotation and coupling. Never open the casing before the gauges have been swapped.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Sequence",
+  "from": [
+   "F9-ord-01",
+   "F9-scn-03-f1"
+  ]
+ },
+ {
+  "id": "5.4-19",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "Churn is on the curve, but the 100% and 150% points fall away progressively. What is the likely cause?",
+  "opts": [
+   "An impeller trimmed smaller than the curve at every point",
+   "A main relief valve or drain valve passing water at churn",
+   "A restriction or shortage on the suction side",
+   "A diesel governor set below rated speed"
+  ],
+  "a": 2,
+  "ex": "Churn on the curve with progressive loss as flow rises points to the suction side. A small impeller or a slow driver would pull every point low, including churn.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-mat-01"
+  ]
+ },
+ {
+  "id": "5.4-20",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "All points are low by about the same percentage, and the speed is correct. What is the likely cause?",
+  "opts": [
+   "An impeller trimmed too small, worn rings or the wrong curve",
+   "A restriction or shortage on the suction side, which shows only at high flow",
+   "A diesel governor set low or a motor slowed by low voltage",
+   "Wrong rotation, with the motor running backwards"
+  ],
+  "a": 0,
+  "ex": "A uniform loss at correct speed is the impeller or the wrong curve: compare nameplate and impeller diameter with the certified curve. A uniform loss with low speed is the governor or voltage instead.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-mat-01"
+  ]
+ },
+ {
+  "id": "5.4-21",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "Churn pressure is low, but the flow points are normal. What is the likely cause?",
+  "opts": [
+   "A restriction on the suction side, such as a partly closed valve",
+   "An impeller trimmed smaller than the curve, which lowers every point",
+   "A main relief valve, or a test or drain valve, passing water at churn",
+   "Air entrainment at the tank, which makes the gauges bounce"
+  ],
+  "a": 2,
+  "ex": "Low churn alone is a valve passing water at churn: look at the relief valve sight cone and drains. Suction restrictions and small impellers show up at the flow points.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-mat-01"
+  ]
+ },
+ {
+  "id": "5.4-22",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this troubleshooting crib sheet pairs a symptom with the wrong cause. Which one?",
+  "opts": [
+   "Suction gauge drops toward 0 psi at high flow: partly closed suction valve, undersized or obstructed suction main, low tank",
+   "Motor current high at 150%: low voltage, oversize impeller, or tight packing or misalignment",
+   "Gauges bouncing, crackling noise, flow unstable: relief valve set too low",
+   "Flow by pitot disagrees with flow meter: wrong nozzle coefficient, pitot held off-center, uncalibrated meter",
+   "Diesel overheats during test: cooling loop strainer plugged, regulator set low, loop valve closed",
+   "Churn pressure low but flow points normal: main relief valve or a test or drain valve passing water at churn"
+  ],
+  "a": 2,
+  "ex": "Bouncing gauges, crackling noise and unstable flow mean air entrainment or cavitation: check the tank vortex plate and level, suction leaks and suction pressure. A relief valve set too low shows as discharge pressure capped at one value at every flow.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-def-01"
+  ]
+ },
+ {
+  "id": "5.4-23",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c04",
+   "step": 1
+  },
+  "lead": "On the acceptance test churn is on the curve, but the 100% and 150% points fall away progressively and the suction gauge drops toward 0 psi. The contractor wants to pull the pump casing.",
+  "q": "What do you do instead?",
+  "opts": [
+   "Re-trim the impeller to the next size up and retest",
+   "Change the controller pressure settings and repeat the flow test",
+   "Check wear ring clearance first, since weak pumps usually show it and the casing is already open",
+   "Check suction gauge readings, valves, strainer, tank outlet and level, then flow test the supply"
+  ],
+  "a": 3,
+  "ex": "Churn on the curve with suction falling away at flow is a restriction or shortage on the suction side, so you prove the supply before touching the pump. The wear rings would show as a low curve at every point, not a progressive loss.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-scn-01"
+  ]
+ },
+ {
+  "id": "5.4-24",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c04",
+   "step": 2
+  },
+  "q": "Why not open the casing now and rule the pump out?",
+  "opts": [
+   "The casing can only be opened once the AHJ has seen the readings",
+   "Cheapest checks come first: the gauges are swapped before anyone opens the casing",
+   "Opening the casing voids the certified curve, so it is never done in the field",
+   "The contractor would have to redo the hydrostatic test afterwards, which is too costly"
+  ],
+  "a": 1,
+  "ex": "The cause is usually the supply, the instruments or the speed before it is the pump, so you work from the cheapest check to the most expensive. Gauges are swapped before the casing is opened.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Judgment calls",
+  "from": [
+   "F9-scn-01-f1"
+  ]
+ },
+ {
+  "id": "5.4-25",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c04",
+   "step": 3
+  },
+  "q": "Every valve is open and the tank is full, but there is a backflow preventer on the suction side. What might be going on?",
+  "opts": [
+   "The backflow preventer lifts the suction pressure, which would hide a real supply fault at the tank outlet",
+   "The backflow preventer shows up only at churn and not at flow",
+   "Nothing: a backflow preventer on the suction side cannot affect suction pressure",
+   "The backflow preventer may have more loss than allowed for, which looks like a weak supply"
+  ],
+  "a": 3,
+  "ex": "A backflow preventer on the suction side with more loss than allowed for looks like a weak supply: the suction gauge falls as flow rises. It is a loss in the line, not a boost.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › What goes wrong",
+  "from": [
+   "F9-scn-01-f2"
+  ]
+ },
+ {
+  "id": "5.4-26",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c05",
+   "step": 1
+  },
+  "lead": "A diesel pump tests low at every point with the engine running slow. The contractor applies the affinity laws, shows the corrected points on the curve, and asks you to accept it as left.",
+  "q": "Do you accept it?",
+  "opts": [
+   "No: the correction explains the low reading but does not fix the engine, so set the governor and retest",
+   "Yes: a corrected point on the curve is the same as a pass, because the pump itself is proved sound by the plot",
+   "Yes, as long as the corrected curve is issued with the record",
+   "No: the pump must be replaced, since it cannot make the curve at any speed"
+  ],
+  "a": 0,
+  "ex": "The affinity laws explain a low reading; they do not fix the engine or the voltage, and the as-left pump must make the curve at the speed it will actually run. Use the correction to confirm the diagnosis, then set the governor and retest.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Judgment calls",
+  "from": [
+   "F9-scn-02"
+  ]
+ },
+ {
+  "id": "5.4-27",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c05",
+   "step": 2
+  },
+  "q": "It fails again after the first fix. What do you do?",
+  "opts": [
+   "Repeat the flow test until a run passes, then record that run as the result",
+   "Accept the pump on the corrected curve and record the speed fault as a note",
+   "Stop repeating the flow test and isolate the variable: prove the supply on its own, then test the pump on it",
+   "Swap the instruments and repeat the full acceptance test unchanged"
+  ],
+  "a": 2,
+  "ex": "Repeating the same test only repeats the same unknown. Prove the supply on its own with a hydrant or main flow test, then test the pump on that known supply.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Judgment calls",
+  "from": [
+   "F9-scn-02-f1"
+  ]
+ },
+ {
+  "id": "5.4-28",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c05",
+   "step": 3
+  },
+  "q": "The AHJ accepts the pump below its curve because it still meets demand. What is your call?",
+  "opts": [
+   "Close it: the AHJ's acceptance settles it for everyone, so no deficiency is raised",
+   "Close it, but restate the acceptance curve at the lower result",
+   "Record it as a deficiency against the acceptance criterion: the insurer and next year's 95% comparison start from the curve",
+   "Treat it as a pass for the owner and a deficiency for the AHJ"
+  ],
+  "a": 2,
+  "ex": "The AHJ may accept it, but the curve is still the baseline: the insurer and next year's 95% comparison both start from it. Record the shortfall as a deficiency against the acceptance criterion.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Troubleshooting a failed pump test › Judgment calls",
+  "from": [
+   "F9-scn-02-f2"
+  ]
+ },
+ {
+  "id": "5.4-29",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c06",
+   "step": 1
+  },
+  "lead": "On the first run of a new electric fire pump, pressure and flow are far below the curve at every point, and the motor current is low.",
+  "q": "What is the likely cause?",
+  "opts": [
+   "Wrong rotation",
+   "An impeller trimmed smaller than the curve",
+   "Low voltage at the controller",
+   "Air entrainment at the tank"
+  ],
+  "a": 0,
+  "ex": "Far below the curve at every point with low motor current is wrong rotation. A small impeller would be low at every point too, but it would not drop the motor current this far, and low voltage would raise current, not lower it.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-scn-03"
+  ]
+ },
+ {
+  "id": "5.4-30",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c06",
+   "step": 2
+  },
+  "q": "What is the fix, and the step people forget afterwards?",
+  "opts": [
+   "Swap two leads on the line side, then re-prove the loss-of-phase signal at the panel",
+   "Swap two motor leads on the load side, then re-run the 150% point only",
+   "Change the impeller, then re-prove the alternate-source signal",
+   "Swap two motor leads on the load side, then re-prove the phase-reversal signal"
+  ],
+  "a": 3,
+  "ex": "Swap two motor leads on the load side, then re-prove the phase-reversal signal. The forgotten step is the signal: the fix can leave the controller's reversal detection untested.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-scn-03"
+  ]
+ },
+ {
+  "id": "5.4-31",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c06",
+   "step": 3
+  },
+  "q": "What if the motor current were high at 150% instead of low?",
+  "opts": [
+   "Wrong rotation: swap two leads on the load side and re-prove the phase-reversal signal at the panel",
+   "Low voltage, oversize impeller, or tight packing or misalignment: measure volts under load",
+   "A restriction on the suction side: open the suction valve",
+   "A relief valve set too low: reset it with the manufacturer's representative"
+  ],
+  "a": 1,
+  "ex": "High current at 150% points to low voltage, an oversize impeller, or tight packing or misalignment. Wrong rotation drives current down, not up.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-scn-03-f2"
+  ]
+ },
+ {
+  "id": "5.4-32",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c06",
+   "step": 4
+  },
+  "q": "Rotation is corrected and the test is rerun. Every point is still low, but the tachometer now shows rated speed. What is the likely cause?",
+  "opts": [
+   "Low voltage at the controller slowing the motor",
+   "A partly closed suction valve starving the pump",
+   "The main relief valve passing water at every flow",
+   "A trimmed or worn impeller, or worn wear rings"
+  ],
+  "a": 3,
+  "ex": "Speed is at rated, so the driver is not the cause. With every point low, the next suspects are in the pump: an impeller trimmed smaller than the certified curve, a worn impeller or wear rings, or the wrong curve; compare the nameplate and impeller diameter with the curve. Low voltage would show as low speed, a suction restriction leaves churn on the curve, and a passing relief valve lowers churn only.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Symptom to cause",
+  "from": [
+   "F9-scn-03"
+  ]
+ },
+ {
+  "id": "5.4-33",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c07",
+   "step": 1
+  },
+  "lead": "After two rounds of fixes the fire pump still will not make its curve. The general contractor asks you to accept the sprinkler and pre-action systems it feeds now and close the pump out later.",
+  "q": "What do you say?",
+  "opts": [
+   "Accept the systems and carry the pump as an open item on the punch list",
+   "The pump stays an impairment: the systems it feeds are not accepted until it is fixed or the owner formally accepts another supply",
+   "Accept the systems if the AHJ is told in writing and the pump is retested at the first annual test",
+   "Accept the systems that meet demand on the pump's corrected curve"
+  ],
+  "a": 1,
+  "ex": "A pump that cannot be made to pass stays an impairment, so the systems it feeds are not accepted until it is resolved or the owner formally accepts an alternative supply. Ask for the raw readings, the gauge calibration and the plot against the certified curve: a pass is a plot, not a statement.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › Judgment calls",
+  "from": [
+   "F9-scn-04"
+  ]
+ },
+ {
+  "id": "5.4-34",
+  "task": "5.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c07",
+   "step": 2
+  },
+  "q": "The low curve comes with vibration at every flow. What might explain it?",
+  "opts": [
+   "Construction debris from an unflushed suction main lodged in the impeller eye",
+   "A wrong nozzle coefficient at the pitot, which misreads flow by the same percentage at every point",
+   "A compound suction gauge replaced with a discharge-range gauge",
+   "A governor set low at the factory for a different pump"
+  ],
+  "a": 0,
+  "ex": "Debris from an unflushed suction main lodged in the impeller eye gives a low curve at every flow, often with vibration. Ask whether the suction main was flushed before the pump was connected, and at what flow.",
+  "ref": null,
+  "source": "Troubleshooting a failed pump test › What goes wrong",
+  "from": [
+   "F9-scn-04-f1"
+  ]
+ },
+ {
+  "id": "5.4-35",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "5.4-c07",
+   "step": 3
+  },
+  "q": "Someone suggests using the relief valve to hold down churn pressure on the electric constant-speed pump. What is the answer?",
+  "opts": [
+   "It is acceptable, as long as the valve is set above the highest system demand",
+   "It is acceptable only on the diesel pump, where the governor sets speed",
+   "It is not allowed for that purpose, and it bleeds off the curve",
+   "It is required, to keep churn within 140% of rated pressure"
+  ],
+  "a": 2,
+  "ex": "A relief valve used to control churn pressure on an electric constant-speed pump is not allowed for that purpose and it bleeds off the curve. The limits on a main relief valve are not confirmed in a public source, so check the adopted edition.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Troubleshooting a failed pump test › What goes wrong",
+  "from": [
+   "F9-scn-04",
+   "F9-scn-04-f2"
+  ]
+ },
+ {
+  "id": "5.1-37",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Where the maximum working pressure is high, the hydrostatic test of the suction and discharge piping is set a margin above it. How many psi above?",
+  "a": 50,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The test is 200 psi, or 50 psi above the maximum working pressure where that comes out higher. The tempting 200 is the base figure that applies when working pressure is low, not the margin.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump acceptance test › Key facts",
+  "from": [
+   "F1-num-02"
+  ]
+ },
+ {
+  "id": "5.2-31",
+  "task": "5.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A diesel controller's attempt-to-start cycle uses six crank periods separated by rests. About how long is each crank period, in seconds?",
+  "a": 15,
+  "unit": "s",
+  "tol": 0,
+  "ex": "Each crank period is about 15 s, separated by 15 s rests, alternating battery sets, for 6 periods in all. After the full cycle without a start the controller gives its failure-to-start signal.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "12",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Electric and diesel controllers and their signals › Key facts",
+  "from": [
+   "F3-num-02"
+  ]
+ },
+ {
+  "id": "5.2-32",
+  "task": "5.2",
+  "kind": "know",
+  "type": "num",
+  "q": "In the annex setpoint ladder, each additional fire pump starts how many psi lower than the one before it?",
+  "a": 10,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "Each additional fire pump is a further 10 psi lower. The 5 psi step is only between the jockey start and the first fire pump start. This is annex guidance, not an enforceable requirement unless the specification adopts it.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Jockey pump and pressure settings › Key facts",
+  "from": [
+   "F4-num-01"
+  ]
+ },
+ {
+  "id": "5.4-36",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "At an annual test the water supply cannot flow beyond the pump's rated flow. What lets the pump still pass?",
+  "opts": [
+   "It meets system demand and makes at least 95% of the reference curve at rated flow",
+   "It makes at least 95% of the reference curve at churn, since that point needs no extra flow",
+   "It meets system demand, whatever its pressure against the curve at rated flow",
+   "Its net pressure at rated flow matches last year's result"
+  ],
+  "a": 0,
+  "ex": "Where the supply cannot flow beyond rated, the pump is acceptable if it meets system demand and makes at least 95% of the reference curve at rated flow. Demand alone is not enough, and neither is the curve alone.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-num-02"
+  ]
+ },
+ {
+  "id": "5.4-37",
+  "task": "5.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "At each no-flow test the circulation relief valve is inspected. What does that inspection verify?",
+  "opts": [
+   "That water flows through the valve at churn",
+   "That the valve passes the pump's full rated flow to the drain",
+   "That the valve is closed while the pump runs at churn",
+   "That the valve opens only on the 150% flow point"
+  ],
+  "a": 0,
+  "ex": "The inspection is made at each no-flow test and verifies that water flows through the valve at churn. A valve that is not flowing at churn is a finding.",
+  "ref": "NFPA 25",
+  "cite": {
+   "book": "nfpa25",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Fire pump inspection, testing and maintenance › Key facts",
+  "from": [
+   "F8-mat-01"
+  ]
+ }
+]

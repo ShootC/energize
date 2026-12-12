@@ -20,10 +20,23 @@ import { shuffle } from './rng.js';
 const NUMBER_RE = /^([+\-−]?)\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?: \d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\d*\.\d+)\s*(.*)$/;
 
 // "1,500 gpm" → 1500, "+30 %" → 30, "1.35×" → 1.35, " 60 s " → 60. A number with a unit or a
-// word after it is fine; anything else ("30 to 40", "1,50", "abc", "") is null.
-export function parseNumber(text) {
-  const s = String(text ?? '').replace(/[   ]/g, ' ').trim();
+// word after it is fine; anything else ("30 to 40", "1,50", "abc", "") is null. Fractions
+// too, as the guide writes clearances: "1/8 in." → 0.125, "1 1/2" → 1.5 ("1/0" is null).
+// unit: the question's unit, taken off the end first, so a unit with a digit in it ("to 1",
+// "ft²") can be typed with the number.
+const FRACTION_RE = /^([+\-−]?)\s*(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)\s*(.*)$/;
+export function parseNumber(text, unit = '') {
+  let s = String(text ?? '').replace(/[   ]/g, ' ').trim();
   if (!s) return null;
+  const u = String(unit || '').trim();
+  if (u && s.length > u.length && s.toLowerCase().endsWith(u.toLowerCase())) s = s.slice(0, -u.length).trim();
+  const fr = s.match(FRACTION_RE);
+  if (fr) {
+    const [, sign, whole, num, den, rest] = fr;
+    if (Number(den) === 0 || /\d/.test(rest)) return null;
+    const n = (whole ? Number(whole) : 0) + Number(num) / Number(den);
+    return sign && sign !== '+' ? -n : n;
+  }
   const m = s.match(NUMBER_RE);
   if (!m || /\d/.test(m[3])) return null;
   const n = Number(m[2].replace(/[ ,]/g, ''));
@@ -66,7 +79,7 @@ export function gradeAnswer(q, response = {}) {
     };
   }
   if (q.type === 'num') {
-    const value = parseNumber(response.text);
+    const value = parseNumber(response.text, q.unit);
     if (value === null) return { invalid: String(response.text ?? '').trim() ? 'nan' : 'empty' };
     return { ok: Math.abs(value - q.a) <= q.tol + 1e-9, value, answer: q.a, tol: q.tol, unit: q.unit };
   }

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Headless smoke test of dist/index.html in real Chrome, over the DevTools protocol (no npm
-// dependencies). Runs at 390×844 with the network disabled, on the bank the build ships (the
-// sample bank until the full one is written: 10 questions, 3 lookups):
+// Headless smoke test in real Chrome, over the DevTools protocol (no npm dependencies). Runs at
+// 390×844 with the network disabled. The pinned flows run on a copy of the app built with the
+// 10-question sample bank (src/data/sample-questions.json) and the real lookup tables, so they
+// don't move when the question bank changes; dist/index.html itself, the full bank, is checked
+// at the end:
 //
 //   · a fresh start: level, XP, streak, the Today button, the sample notice, the outline;
 //     the earlier v1 and v2 saves left untouched
@@ -18,6 +20,7 @@
 //     a corrupt save set aside
 //   · each question type at 390×844, 430×932 and landscape 844×390; reduced motion; boot
 //     time under 4× CPU throttling
+//   · dist/index.html: the full bank loads, Today and a task run, look-it-up and Cite-it work
 //   · the installable app served over http (service worker, offline reload, a new build's
 //     Reload note) and, where the v1.1-round2 tag exists, an installed v1.1 app upgrading
 //     in place: a fresh start, with its old save kept for export
@@ -32,6 +35,7 @@ import { mkdirSync, writeFileSync, mkdtempSync, rmSync, existsSync, readFileSync
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve, extname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build } from '../build.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, dflt) => {
@@ -48,7 +52,11 @@ const CHROME_CANDIDATES = [
   '/usr/bin/chromium',
 ].filter(Boolean);
 const SHOTS = resolve(arg('--shots', join(tmpdir(), 'energize-smoke')));
-const PAGE = pathToFileURL(join(ROOT, 'dist/index.html')).href;
+// The sample-bank copy the pinned flows run on, built fresh each run.
+const SAMPLE_BUILD = join(tmpdir(), 'energize-smoke-build');
+build({ out: join(SAMPLE_BUILD, 'index.html'), questions: JSON.parse(readFileSync(join(ROOT, 'src/data/sample-questions.json'), 'utf8')), sample: true, log: () => {} });
+const PAGE = pathToFileURL(join(SAMPLE_BUILD, 'index.html')).href;
+const DIST = pathToFileURL(join(ROOT, 'dist/index.html')).href;
 
 const results = [];
 function check(name, ok, detail = '') {
@@ -234,7 +242,7 @@ async function main() {
   const online = (on) => cdp.send('Network.emulateNetworkConditions', { offline: !on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   const open = async (query = '') => {
     const loaded = cdp.waitFor('Page.loadEventFired');
-    await cdp.send('Page.navigate', { url: /^https?:/.test(query) ? query : PAGE + query });
+    await cdp.send('Page.navigate', { url: /^(https?|file):/.test(query) ? query : PAGE + query });
     await loaded;
     await evaluate('new Promise((r) => setTimeout(r, 150))');
   };
@@ -406,7 +414,7 @@ async function main() {
     if (!seenTypes.has(`r-${r.type}`)) {
       seenTypes.add(`r-${r.type}`);
       const res = await evaluate(`({ ex: !!document.querySelector('#q-result .explanation')?.textContent, ref: document.querySelector('#q-result .q-ref')?.textContent || '', src: !!document.querySelector('#q-result .q-source a'), next: !!document.getElementById('q-next') })`);
-      await screenCheck(`result (${r.type}): right or wrong, the answer, the explanation, the reference, the source link`, res.ex && res.src && res.next && (!head.kind.startsWith('Look') || /Reference/.test(res.ref)), JSON.stringify(res), `11-result-${r.type}`);
+      await screenCheck(`result (${r.type}): right or wrong, the answer, the explanation, the source link; a look-it-up reference held back for Cite-it`, res.ex && res.src && res.next && (!head.kind.startsWith('Look') || res.ref === ''), JSON.stringify(res), `11-result-${r.type}`);
     }
     if (cur.id === '7.2-01') {
       const miss = await evaluate(`({ head: document.getElementById('q-result-head')?.textContent, answer: [...document.querySelectorAll('#q-result .answer-list li')].length, note: document.querySelector('#q-result .note')?.textContent || '', wrong: document.querySelectorAll('.opt.wrong').length, missed: document.querySelectorAll('.opt.right.missed').length })`);
@@ -744,7 +752,7 @@ async function main() {
   check('perf: home screen drawn under 1 s at 4× CPU throttle', perf.boot != null && perf.boot < 1000, `${perf.boot} ms`);
 
   // ---- the installable app over http: service worker, offline reload, update ----
-  const site = await serveDist(join(ROOT, 'dist'));
+  const site = await serveDist(SAMPLE_BUILD);
   await online(true);
   const manifest = await (await globalThis.fetch(`${site.url}manifest.webmanifest`)).json();
   const iconsOk = (await Promise.all(manifest.icons.map((i) => globalThis.fetch(site.url + i.src).then((r) => r.ok)))).every(Boolean);
@@ -837,6 +845,73 @@ async function main() {
     } catch {
       /* best effort */
     }
+  }
+
+  // ---- dist/index.html: the full bank ----
+  // Every question is played: shown on its own, answered with its key (which must grade
+  // Right), and on a look-it-up question Cite-it is answered with its cite (both steps ✓).
+  await online(false);
+  const bankFiles = existsSync(join(ROOT, 'src/data/questions')) ? readdirSync(join(ROOT, 'src/data/questions')).filter((n) => n.endsWith('.json')) : [];
+  const bank = bankFiles.flatMap((n) => JSON.parse(readFileSync(join(ROOT, 'src/data/questions', n), 'utf8')));
+  if (bank.length) {
+    await open(`${DIST}?date=${DAY}`);
+    await evaluate('localStorage.clear()');
+    await open(`${DIST}?date=${DAY}`);
+    const real = await evaluate('({ questions: energize.questions.length, sample: energize.data.sample.questions, today: document.getElementById("start-today")?.textContent || "", notes: document.getElementById("sample-note")?.textContent || "" })');
+    await screenCheck('dist: the full bank loads with no sample notice', real.questions === bank.length && !real.sample && !/Sample bank/.test(real.notes) && /^Today · 10 questions/.test(real.today), JSON.stringify(real), '30-dist-home');
+    const sweep = { shown: 0, right: 0, wrong: [], cites: 0, citeBad: [], leaks: [], inches: 0, inchBad: [] };
+    for (let i = 0; i < bank.length; i += 40) {
+      const ids = bank.slice(i, i + 40).map((q) => q.id);
+      const part = await evaluate(`(async () => {
+        const out = { shown: 0, right: 0, wrong: [], cites: 0, citeBad: [], leaks: [], inches: 0, inchBad: [] };
+        // An inch answer in sixteenths is typed as a fraction ("1/8 in.") and shown as one.
+        const inchFrac = (n) => { const w = Math.trunc(n), s16 = (n - w) * 16; if (!(n > 0) || Number.isInteger(n) || Math.abs(s16 - Math.round(s16)) > 1e-9) return null; let a = Math.round(s16), b = 16; while (a % 2 === 0) { a /= 2; b /= 2; } return (w ? w + ' ' : '') + a + '/' + b; };
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        for (const id of ${JSON.stringify(ids)}) {
+          const q = energize.qById.get(id);
+          energize.state.current = { kind: 'one', task: null, date: energize.today, ids: [id], index: 0, answers: {}, start: { xp: energize.state.xp, badges: Object.keys(energize.state.badges) } };
+          energize.go('set');
+          if (!document.getElementById('q-prompt-' + id)) { out.wrong.push(id + ': not shown'); continue; }
+          out.shown++;
+          const tick = (k) => document.getElementById('q-' + id + '-' + k).click();
+          if (q.type === 'mc') tick(q.a);
+          else if (q.type === 'multi') for (const k of q.a) tick(k);
+          else if (q.type === 'num') { const frac = /^in\.?$/.test(q.unit) ? inchFrac(q.a) : null; const f = document.getElementById('num-' + id); f.value = (frac || String(q.a)) + (q.unit ? ' ' + q.unit : ''); f.dispatchEvent(new Event('input', { bubbles: true })); if (frac) { out.inches++; q.frac = frac; } }
+          else if (q.type === 'order') for (const step of q.steps) [...document.querySelectorAll('.pool button')].find((b) => b.textContent === step).click();
+          document.getElementById('q-check')?.click();
+          await sleep(0);
+          const head = document.getElementById('q-result-head')?.textContent;
+          if (head === 'Right') out.right++; else out.wrong.push(id + ': ' + head);
+          if (q.frac) { const shown = document.querySelector('.answer-line b')?.textContent || ''; if (!shown.startsWith(q.frac + ' ')) out.inchBad.push(id + ': ' + shown); delete q.frac; }
+          const main = document.querySelector('main')?.innerText || '';
+          if (/\\b(undefined|null|NaN)\\b/.test(main)) out.leaks.push(id);
+          if (document.getElementById('cite-ch')) {
+            out.cites++;
+            const step = async (k, typed) => { const f = document.getElementById('cite-' + k); if (!f) return false; f.value = typed; document.getElementById('cite-' + k + '-check').click(); await sleep(0); return true; };
+            await step('ch', q.cite.ch);
+            if (q.cite.sec) await step('sec', q.cite.sec);
+            const lines = [...document.querySelectorAll('#cite .cite-line')].map((l) => l.textContent);
+            if (!lines.length || lines.some((l) => !l.startsWith('✓')) || lines.length !== (q.cite.sec ? 2 : 1)) out.citeBad.push(id + ': ' + lines.join(' / '));
+          }
+        }
+        return out;
+      })()`);
+      sweep.shown += part.shown;
+      sweep.right += part.right;
+      sweep.cites += part.cites;
+      sweep.wrong.push(...part.wrong);
+      sweep.citeBad.push(...part.citeBad);
+      sweep.leaks.push(...part.leaks);
+      sweep.inches += part.inches;
+      sweep.inchBad.push(...part.inchBad);
+    }
+    const lookupN = bank.filter((q) => q.kind === 'lookup' && q.cite && q.cite.ch != null).length;
+    console.log(`  full bank: ${sweep.shown} shown · ${sweep.right} right · ${sweep.cites} Cite-its`);
+    check('dist: every question in the bank shows and grades its own key as Right', sweep.shown === bank.length && sweep.right === bank.length, sweep.wrong.slice(0, 8).join(' | '));
+    check('dist: Cite-it on every look-it-up question with a chapter; the right chapter and section are accepted', sweep.cites === lookupN && !sweep.citeBad.length, `${sweep.cites} of ${lookupN} · ${sweep.citeBad.slice(0, 6).join(' | ')}`);
+    check('dist: no question shows null, undefined or NaN', !sweep.leaks.length, sweep.leaks.slice(0, 8).join(' '));
+    check('dist: an inch answer in sixteenths is accepted typed as a fraction and shown as one', sweep.inches > 0 && !sweep.inchBad.length, `${sweep.inches} typed as fractions · ${sweep.inchBad.slice(0, 4).join(' | ')}`);
+    await evaluate('localStorage.clear()');
   }
 
   check('no null, undefined or NaN shown on any pictured screen', leaks.length === 0, leaks.slice(0, 5).join(' | '));

@@ -14,16 +14,19 @@ const tasks = validateOutline(ref.outline).tasks;
 
 // ---------- the outline ----------
 
-test('the outline validates against the topic list: 10 domains, 49 tasks, weights add to 100, every topic mapped once', () => {
+test('the outline validates against the topic list: 10 domains, 50 tasks, weights add to 100, every topic mapped to one task and at most one exam', () => {
   const r = validateOutline(ref.outline, { topics: ref.topics });
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.warnings, []);
   assert.equal(ref.outline.domains.length, 10);
-  assert.equal(r.tasks.size, 49);
+  assert.equal(r.tasks.size, 50);
   assert.equal(ref.outline.domains.reduce((n, d) => n + d.weight, 0), 100);
-  const mapped = [...ref.outline.domains.flatMap((d) => d.tasks.flatMap((t) => t.topics)), ...ref.outline.exams.flatMap((x) => x.topics)];
-  assert.equal(mapped.length, ref.topics.length);
-  assert.equal(new Set(mapped).size, ref.topics.length);
+  const toTasks = ref.outline.domains.flatMap((d) => d.tasks.flatMap((t) => t.topics));
+  const toExams = ref.outline.exams.flatMap((x) => x.topics);
+  assert.equal(new Set(toTasks).size, toTasks.length, 'no topic feeds two tasks');
+  assert.equal(new Set([...toTasks, ...toExams]).size, ref.topics.length, 'every topic feeds something');
+  // Every topic feeds a task: the BCxP topics feed domain 1 as well as the BCxP track.
+  assert.equal(toTasks.length, ref.topics.length);
 });
 
 test('the outline: fire and life safety in depth, the Cx process, other disciplines at working level, BCxP ready and two exams planned', () => {
@@ -33,10 +36,12 @@ test('the outline: fire and life safety in depth, the Cx process, other discipli
   assert.equal(depth[10], 'working');
   assert.deepEqual(ref.outline.exams.map((x) => [x.id, x.status]), [['bcxp', 'ready'], ['cxa', 'planned'], ['ccp', 'planned']]);
   assert.deepEqual(ref.outline.exams[0].topics, ref.topics.filter((t) => /^X/.test(t.id)).map((t) => t.id));
-  // Tasks with no topic behind them say what new guide content they need.
+  // Tasks with no topic behind them say what new guide content they need; so does 1.2,
+  // which has the BCxP document-review topic but not yet submittal review and listings.
   const fresh = [...tasks.values()].filter((t) => !t.topics.length).map((t) => t.id);
-  assert.deepEqual(fresh, ['1.2', '10.1', '10.2', '10.3', '10.4']);
-  for (const id of fresh) assert.ok(tasks.get(id).adds, id);
+  assert.deepEqual(fresh, ['10.1', '10.2', '10.3', '10.4']);
+  for (const id of [...fresh, '1.2']) assert.ok(tasks.get(id).adds, id);
+  assert.deepEqual(tasks.get('1.8').topics, ['X9', 'X10', 'X11', 'X12']);
 });
 
 test('outline mistakes are caught', () => {
@@ -49,6 +54,8 @@ test('outline mistakes are caught', () => {
     [(o) => { o.domains[0].tasks[0].codeDriven = 'yes'; }, /codeDriven is true or false/],
     [(o) => { o.domains[1].tasks[0].topics = ['A2']; }, /A2 is already mapped|A1 feeds no task/],
     [(o) => { o.domains[1].tasks[0].topics = []; }, /adds must say/],
+    [(o) => { o.domains[1].tasks[0].topics.push('X1'); }, /X1 is already mapped to task 1\.1/],
+    [(o) => { o.exams[1].topics = ['X1']; }, /X1 is already mapped to exam bcxp/],
     [(o) => { o.domains[1].tasks[0].topics.push('Z9'); }, /Z9 is not in content\/topics\.json/],
     [(o) => { o.domains[0].depth = 'shallow'; }, /depth is one of/],
     [(o) => { o.exams[0].file = undefined; }, /a ready exam names its file/],

@@ -1,0 +1,3293 @@
+[
+ {
+  "id": "6.1-01",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Clean agent design concentration for a Class C hazard (energized electrical equipment): what minimum safety factor is applied to the Class A extinguishing concentration?",
+  "a": 1.35,
+  "unit": "×",
+  "tol": 0,
+  "ex": "Class C takes the Class A extinguishing concentration × 1.35 as a minimum; Class A is × 1.2 and Class B (cup-burner) × 1.3. The tempting 1.2 is the Class A factor: in a room full of energized gear, confirm the Class C factor was used.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-num-01"
+  ]
+ },
+ {
+  "id": "6.1-02",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c01",
+   "step": 1
+  },
+  "lead": "At acceptance you measure a clean agent room and find that a ceiling was dropped after the agent was sized, so the net room volume is smaller than the calculation assumed.",
+  "q": "What does the smaller volume do to the concentration?",
+  "opts": [
+   "It pulls the concentration down below the design value",
+   "Nothing, because the same mass of agent is still released",
+   "It pushes the concentration up toward the NOAEL",
+   "It changes only the hold time and leaves the concentration alone"
+  ],
+  "a": 2,
+  "ex": "A room built smaller than designed pushes the concentration up toward the NOAEL; a larger one pulls it below design, and both are found by measuring the room at acceptance. The tempting \"nothing changes\" forgets that the agent was sized for a bigger room.",
+  "ref": null,
+  "source": "Clean agent design concentration and safety limits › How the numbers work together",
+  "from": [
+   "G1-scn-01"
+  ]
+ },
+ {
+  "id": "6.1-03",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c01",
+   "step": 2
+  },
+  "q": "What do you ask for before you accept the re-run calculation?",
+  "opts": [
+   "The assumed temperature range and net volume, and the concentration at maximum temperature against the NOAEL",
+   "Only the cylinder fill weights, since the agent mass is unchanged from the design the AHJ approved",
+   "The original shop drawings, to confirm the room volume the agent was designed for",
+   "A letter from the installer confirming the concentration is still above the design value in the room as built"
+  ],
+  "a": 0,
+  "ex": "Ask what temperature range and net volume were assumed and how the concentration at maximum temperature compares with the NOAEL. Fill weights and old drawings describe the room that was designed, not the one that was built.",
+  "ref": null,
+  "source": "Clean agent design concentration and safety limits › Ask on site",
+  "from": [
+   "G1-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.1-04",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c01",
+   "step": 3
+  },
+  "q": "The installer offers to add extra agent in the field \"for margin\". What is the right answer?",
+  "opts": [
+   "Yes: a higher concentration is always safer, so add enough to cover any later change to the room volume",
+   "Yes, as long as the door fan test still passes afterward and the cylinders are re-tagged",
+   "Yes for a halocarbon, but never for an inert gas, whose containers cannot be topped up",
+   "No: more agent raises the concentration toward the NOAEL; margin belongs in the calculation"
+  ],
+  "a": 3,
+  "ex": "Extra agent pushes the concentration toward the NOAEL and raises enclosure pressure, so margin is built into the calculation, not added in the field. The tempting yes treats more agent as free safety; in an occupied room it eats the safety window.",
+  "ref": null,
+  "source": "Clean agent design concentration and safety limits › Judgment calls",
+  "from": [
+   "G1-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.1-05",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c02",
+   "step": 1
+  },
+  "lead": "The design for a normally occupied control room uses a halocarbon concentration above the NOAEL.",
+  "q": "What has to be in place before you accept it?",
+  "opts": [
+   "Nothing more, provided the design stays below the LOAEL",
+   "Exposure limited to the tabulated time, 5 min at most",
+   "A warning sign at the door and no limit on exposure time",
+   "Exposure limited to 30 s for any concentration above the NOAEL"
+  ],
+  "a": 1,
+  "ex": "Above the NOAEL a halocarbon is allowed in a normally occupied space only with exposure limited to the tabulated time, 5 min at most. The 30 s figure is the egress limit above the LOAEL, where the space is normally unoccupied.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-scn-02"
+  ]
+ },
+ {
+  "id": "6.1-06",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c02",
+   "step": 2
+  },
+  "q": "How is the egress time study shown to meet the exposure limits?",
+  "opts": [
+   "It is calculated from the drawings before the layout is finished",
+   "It is walked and timed in the finished room",
+   "It is taken from the agent maker's published exposure table",
+   "It is signed by the designer without a walk-through"
+  ],
+  "a": 1,
+  "ex": "The study is walked and timed in the finished room. An interim amendment to the 2025 edition adds that concentrations tied to exposure under 5 min in a normally occupied space need the study done and approved; a paper study on a draft layout proves nothing.",
+  "ref": "NFPA 2001-2025 §4.3.4",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "4",
+   "sec": "4.3.4"
+  },
+  "source": "Clean agent design concentration and safety limits › Edition notes",
+  "from": [
+   "G1-scn-02",
+   "G1-scn-02-f1"
+  ]
+ },
+ {
+  "id": "6.1-07",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c02",
+   "step": 3
+  },
+  "q": "The designer wants to leave out the pre-discharge time delay. When is that allowed, and what must then be provided?",
+  "opts": [
+   "Whenever the owner prefers a faster release, provided a warning sign is posted at each door of the room",
+   "Only in small rooms with few people, with a manual abort station inside the space",
+   "Never: the delay is required in every clean agent system, however fast the fire grows",
+   "Only where fast fire growth makes the delay the bigger danger, with a supervised lockout valve"
+  ],
+  "a": 3,
+  "ex": "The delay may be omitted only where fast-growing fire makes the delay the bigger danger, and a supervised lockout valve must then lock the system out whenever people are in the space. \"Never\" is tempting because the delay is normally required with both halocarbon and inert gas.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › How the numbers work together",
+  "from": [
+   "G1-scn-02-f2"
+  ]
+ },
+ {
+  "id": "6.1-08",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c03",
+   "step": 1
+  },
+  "lead": "In a clean agent room the cooling units keep running at discharge, and their ducts leave the room.",
+  "q": "What is the problem, and what are the acceptable fixes?",
+  "opts": [
+   "The agent is pumped out; shut the units down and close dampers, or extend the discharge, confirmed by test",
+   "The agent is pumped out; add cylinders in the field to make up the loss and re-run the calculation",
+   "Nothing: running units help mix the agent through the room, so they can stay on through the whole discharge and hold",
+   "The units overheat during the discharge; add a room temperature alarm and carry on with the test"
+  ],
+  "a": 0,
+  "ex": "Units left running with ducts leaving the room pump the agent out. The fixes are shutdown with damper closure, or an extended discharge confirmed by test; topping up cylinders in the field does not fix the cause.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › What goes wrong",
+  "from": [
+   "G1-scn-03"
+  ]
+ },
+ {
+  "id": "6.1-09",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c03",
+   "step": 2
+  },
+  "q": "A cooling unit only recirculates room air and is not isolated before discharge. What does that do to the hazard volume?",
+  "opts": [
+   "Nothing, because a recirculating unit only moves air inside the room and never takes agent out",
+   "Its whole volume, including the part above the ceiling, is added",
+   "Its duct and unit volume below ceiling height are added to the hazard volume",
+   "Its volume is subtracted, because the unit holds agent"
+  ],
+  "a": 2,
+  "ex": "A unit that is not isolated adds its duct and unit volume below ceiling height to the hazard volume. The tempting \"nothing\" ignores that the agent fills the unit too, so the quantity is sized for a bigger volume.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › How the numbers work together",
+  "from": [
+   "G1-scn-03-f1"
+  ]
+ },
+ {
+  "id": "6.1-10",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c03",
+   "step": 3
+  },
+  "q": "What do you ask on site to settle whether the air systems are a problem?",
+  "opts": [
+   "How many cylinders are connected to the room, and when each was last weighed and re-tagged",
+   "Which detector zones start the shutdown, and how they are spaced",
+   "Who owns the sealing work, and when it was finished",
+   "Which air systems run during the hold, and whether the test was run that way"
+  ],
+  "a": 3,
+  "ex": "Ask which air systems run during the hold and whether the integrity test was done in that condition. The other questions are good ones, but they do not tell you whether running units will pump the agent out.",
+  "ref": null,
+  "source": "Enclosure integrity (door fan) testing › Ask on site",
+  "from": [
+   "G1-scn-03-f2"
+  ]
+ },
+ {
+  "id": "6.1-11",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which pair of clean agent design safety factors is right: Class B, and Class A on a system that is hand-actuated only?",
+  "opts": [
+   "Class B 1.3; hand-actuated Class A 1.35",
+   "Class B 1.2; hand-actuated Class A 1.3",
+   "Class B 1.3; hand-actuated Class A 1.3",
+   "Class B 1.35; hand-actuated Class A 1.2"
+  ],
+  "a": 2,
+  "ex": "Class B takes the cup-burner concentration times 1.3, and a Class A system that is actuated by hand only rises from 1.2 to 1.3. Class C is the higher 1.35 and ordinary Class A is 1.2, which is where the wrong pairs come from.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-num-01"
+  ]
+ },
+ {
+  "id": "6.1-12",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "An inert gas system is designed for a concentration between 43% and 52%. For how many minutes at most may people be exposed?",
+  "a": 3,
+  "unit": "min",
+  "tol": 0,
+  "ex": "From 43% to 52% (oxygen 10% to 12%) exposure is limited to 3 min. Below 43% it is 5 min, and the tempting 5 min belongs to that lower band.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-mat-01"
+  ]
+ },
+ {
+  "id": "6.1-13",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every inert gas design concentration band that is for normally unoccupied spaces only.",
+  "opts": [
+   "Below 43%",
+   "43% to 52%",
+   "52% to 62%",
+   "Above 62%"
+  ],
+  "a": [
+   2,
+   3
+  ],
+  "ex": "From 52% to 62% the space is normally unoccupied with exposure limited to 30 s, and above 62% it is unoccupied only. The 43% to 52% band still allows people for 3 min; inert gas is judged on oxygen bands, not on a NOAEL.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-mat-01"
+  ]
+ },
+ {
+  "id": "6.1-14",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The altitude correction to agent quantity applies once ambient pressure is more than what percentage off sea level?",
+  "a": 11,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The correction applies when ambient pressure is more than 11% off sea level, about 3,000 ft of elevation. Below that the sea-level quantity is used unchanged.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-num-02"
+  ]
+ },
+ {
+  "id": "6.1-15",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A clean agent room sits at 5,000 ft. By what factor is the sea-level agent quantity multiplied?",
+  "a": 0.82,
+  "unit": "×",
+  "tol": 0,
+  "ex": "The factor is 0.82 at 5,000 ft (0.89 at 3,000 ft). The air is thinner, so less agent is needed; the tempting mistake is to treat the factor as an increase.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-num-02"
+  ]
+ },
+ {
+  "id": "6.1-16",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "What is the NOAEL for HFC-227ea, as a percentage concentration?",
+  "a": 9,
+  "unit": "%",
+  "tol": 0,
+  "ex": "HFC-227ea has a NOAEL of 9.0% and a LOAEL of 10.5%. The tempting 10.0% is the FK-5-1-12 NOAEL, which has a wider window.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-mat-02"
+  ]
+ },
+ {
+  "id": "6.1-17",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "What is the LOAEL for HFC-125, as a percentage concentration?",
+  "a": 10,
+  "unit": "%",
+  "tol": 0,
+  "ex": "HFC-125 is 7.5% NOAEL and 10.0% LOAEL. The tempting 7.5% is the NOAEL: the highest level with no adverse effect, not the lowest level where one was seen.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-mat-02"
+  ]
+ },
+ {
+  "id": "6.1-18",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "In a normally occupied room, which of these two agents leaves the wider usable window between design concentration and NOAEL?",
+  "opts": [
+   "FK-5-1-12, with a NOAEL of 10.0%",
+   "HFC-227ea, with a NOAEL of 9.0%",
+   "Neither: the window is set by the LOAEL, which is equal for both",
+   "Both are the same, because the design factor sets the window"
+  ],
+  "a": 0,
+  "ex": "FK-5-1-12 has the wide window and HFC-227ea a narrow one. The window runs from the design concentration (bottom) to the NOAEL (top), so it is the NOAEL, not the LOAEL, that sets the top of it.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › How the numbers work together",
+  "from": [
+   "G1-mat-02"
+  ]
+ },
+ {
+  "id": "6.1-19",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this clean agent design basis summary is wrong. Which one?",
+  "opts": [
+   "Hazard: Class C (energized electrical); Class A extinguishing concentration times 1.35, as a minimum",
+   "Agent quantity calculated at the highest expected room temperature",
+   "Concentration reached checked against the NOAEL at the highest expected room temperature",
+   "Halocarbon discharge: 95% of the design quantity within 10 s",
+   "Hold: at least 85% of the minimum design concentration, measured at the highest protected content",
+   "Pre-discharge alarm and time delay provided",
+   "Egress time study done to show the exposure time limits are met"
+  ],
+  "a": 1,
+  "ex": "Agent quantity is calculated at the lowest expected room temperature, because cold gas takes up less volume and gives a lower concentration. The check against the NOAEL is the one done at the highest temperature, because warm gas expands; people swap the two ends.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G1-def-01"
+  ]
+ },
+ {
+  "id": "6.1-20",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Halocarbon clean agent: within how many seconds must 95% of the design quantity be discharged?",
+  "a": 10,
+  "unit": "s",
+  "tol": 0,
+  "ex": "Halocarbons discharge 95% within 10 s. Inert gas is far slower, 60 s for Class B and 120 s for Class A and Class C, so a long discharge time is only normal for inert gas.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G5-num-01"
+  ]
+ },
+ {
+  "id": "6.1-21",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which set of 95% discharge times is right for an inert gas clean agent system?",
+  "opts": [
+   "Class B 120 s; Class A and Class C 60 s",
+   "Class B 60 s; Class A and Class C 120 s",
+   "Class B 10 s; Class A and Class C 60 s",
+   "60 s for every hazard class"
+  ],
+  "a": 1,
+  "ex": "Inert gas is 95% within 60 s for Class B and within 120 s for Class A and Class C. The swapped pair is the usual slip, and 10 s is the halocarbon limit, not an inert gas time.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": [
+   "G5-num-01"
+  ]
+ },
+ {
+  "id": "6.1-22",
+  "task": "6.1",
+  "kind": "know",
+  "type": "num",
+  "q": "In the FM approval standard, the inert gas pressure calculation behind a vent uses a discharge time that many seconds shorter than the design time. How many?",
+  "a": 10,
+  "unit": "s",
+  "tol": 0,
+  "ex": "The vent calculation uses a discharge time 10 s shorter than the design time, at maximum fill and maximum temperature. Sizing the vent from the nominal design discharge time is the mistake.",
+  "ref": "FM Class 5600 (Jan 2023) §5.6.3",
+  "source": "Inert gas, aerosol and pressure venting › Key facts",
+  "from": [
+   "G5-num-02"
+  ]
+ },
+ {
+  "id": "6.1-23",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Why is the halocarbon discharge time held to 10 s?",
+  "opts": [
+   "A slow discharge on a growing fire makes more acid gas from thermal decomposition",
+   "A slow discharge lets the agent separate from the room air before it has a chance to mix",
+   "A slow discharge fills the room beyond the NOAEL before it stops",
+   "A slow discharge cannot be proven by the flow calculation"
+  ],
+  "a": 0,
+  "ex": "The short limit keeps thermal decomposition products such as hydrogen fluoride low: a slow discharge on a growing fire makes more acid gas. It has nothing to do with the NOAEL, which depends on the final concentration, not the discharge speed.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent design concentration and safety limits › How the numbers work together",
+  "from": [
+   "G5-num-01"
+  ]
+ },
+ {
+  "id": "6.1-24",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which inert agent is half nitrogen and half argon?",
+  "opts": [
+   "IG-01",
+   "IG-100",
+   "IG-55",
+   "IG-541"
+  ],
+  "a": 2,
+  "ex": "IG-55 is nitrogen and argon, 50% each. IG-541 is the tempting one: it also has nitrogen and argon, but with 8% carbon dioxide; IG-01 is argon alone and IG-100 nitrogen alone.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "1",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Inert gas, aerosol and pressure venting › Key facts",
+  "from": [
+   "G5-mat-01"
+  ]
+ },
+ {
+  "id": "6.1-25",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "IG-541 is a blend. Select every gas in it.",
+  "opts": [
+   "Nitrogen",
+   "Argon",
+   "Carbon dioxide",
+   "Helium"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "IG-541 is nitrogen 52%, argon 40% and carbon dioxide 8%. People mix it up with IG-55; only IG-541 carries carbon dioxide, and no inert agent here uses helium.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "1",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Inert gas, aerosol and pressure venting › Key facts",
+  "from": [
+   "G5-mat-01"
+  ]
+ },
+ {
+  "id": "6.1-26",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "CO2 total flooding of a surface fire: what is the minimum design concentration?",
+  "a": 34,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The minimum for surface fires is 34%. Dry electrical, deep-seated hazards typically use 50%, so the tempting 50% is the deep-seated figure.",
+  "ref": "NFPA 12",
+  "cite": {
+   "book": "nfpa12",
+   "ch": "5",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Carbon dioxide systems and personnel safety › Key facts",
+  "from": [
+   "G4-num-01"
+  ]
+ },
+ {
+  "id": "6.1-27",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "What is the typical CO2 design concentration for a dry electrical (deep-seated) hazard?",
+  "opts": [
+   "34%",
+   "50%",
+   "40%",
+   "60%"
+  ],
+  "a": 1,
+  "ex": "Dry electrical, deep-seated hazards typically use 50%; the 34% minimum is for surface fires. Concentrations above about 17% cause unconsciousness and death within about 1 min, so every CO2 design concentration is lethal.",
+  "ref": "NFPA 12",
+  "cite": {
+   "book": "nfpa12",
+   "ch": "5",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Carbon dioxide systems and personnel safety › Key facts",
+  "from": [
+   "G4-num-01"
+  ]
+ },
+ {
+  "id": "6.1-28",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "CO2 total flooding of a deep-seated fire: within how many minutes must the design concentration be reached?",
+  "a": 7,
+  "unit": "min",
+  "tol": 0,
+  "ex": "Deep-seated fires get 7 min, with 30% reached within 2 min; surface fires need the design concentration within 1 min. Dry electrical hazards are deep-seated, so the tempting 1 min is wrong for them.",
+  "ref": "NFPA 12",
+  "cite": {
+   "book": "nfpa12",
+   "ch": "5",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Carbon dioxide systems and personnel safety › Key facts",
+  "from": [
+   "G4-num-03"
+  ]
+ },
+ {
+  "id": "6.1-29",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "After a CO2 discharge into a deep-seated hazard, for how many minutes must the concentration be held?",
+  "a": 20,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The hold time for deep-seated fires is 20 min. The workplace rule is separate: it asks for the design concentration within 30 s of discharge, and does not set the hold.",
+  "ref": "NFPA 12",
+  "cite": {
+   "book": "nfpa12",
+   "ch": "5",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Carbon dioxide systems and personnel safety › Key facts",
+  "from": [
+   "G4-num-03"
+  ]
+ },
+ {
+  "id": "6.1-30",
+  "task": "6.1",
+  "kind": "know",
+  "type": "num",
+  "q": "Under the workplace rule, a pre-discharge alarm is required once the CO2 design concentration is at least what percentage?",
+  "a": 4,
+  "unit": "%",
+  "tol": 0,
+  "ex": "A design concentration of 4% or more needs the pre-discharge alarm under the workplace rule. Electric-only alarms are a failure where the system needs the pneumatic alarm.",
+  "ref": "29 CFR §1910.162(b)(5)",
+  "source": "Carbon dioxide systems and personnel safety › Key facts",
+  "from": [
+   "G4-num-02"
+  ]
+ },
+ {
+  "id": "6.1-31",
+  "task": "6.1",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps of a CO2 system acceptance in order.",
+  "steps": [
+   "Close and lock the lockout valve and confirm the supervisory signal at the panel",
+   "Functionally test detection, alarms, shutdowns and the releasing circuit with the control heads removed",
+   "Ventilate, test the air before re-entry, restore, record"
+  ],
+  "ex": "The lockout valve is closed and locked before anything is operated, and the last step is to ventilate and test the air before anyone re-enters. Starting the functional test while gas can still reach the space is the costly slip.",
+  "ref": null,
+  "source": "Carbon dioxide systems and personnel safety › How it's tested",
+  "from": [
+   "G4-ord-01"
+  ]
+ },
+ {
+  "id": "6.1-32",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c04",
+   "step": 1
+  },
+  "lead": "A technician wants to step into an enclosure protected by CO2 for a 5 min task. They say switching off the disconnect switch at the panel is enough.",
+  "q": "What do you require?",
+  "opts": [
+   "The disconnect switch plus a second person standing watch at the door",
+   "The disconnect switch, because it takes the electric release away from the panel",
+   "The lockout valve only for tasks longer than the pre-discharge delay",
+   "The lockout valve is closed and locked every time, even for a short task"
+  ],
+  "a": 3,
+  "ex": "The lockout valve is closed and locked every time, even for 5 min. The disconnect switch plus a watcher is tempting, but both leave the gas able to reach the space.",
+  "ref": "NFPA 12",
+  "cite": {
+   "book": "nfpa12",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Carbon dioxide systems and personnel safety › Judgment calls",
+  "from": [
+   "G4-scn-01"
+  ]
+ },
+ {
+  "id": "6.1-33",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c04",
+   "step": 2
+  },
+  "q": "Why is the disconnect switch at the panel not a substitute?",
+  "opts": [
+   "It only works while someone holds it, like an abort switch",
+   "It disables the alarms but leaves the releasing circuit live",
+   "A manual pneumatic or mechanical release bypasses it",
+   "It is not supervised, so the panel cannot show its position"
+  ],
+  "a": 2,
+  "ex": "Manual pneumatic or mechanical release bypasses the disconnect switch, so only the physical valve stops the gas. The switch is an electrical isolation, and electrical isolation does not stop a mechanical release.",
+  "ref": "NFPA 12",
+  "confirmInEdition": true,
+  "source": "Carbon dioxide systems and personnel safety › Judgment calls",
+  "from": [
+   "G4-scn-01"
+  ]
+ },
+ {
+  "id": "6.1-34",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c04",
+   "step": 3
+  },
+  "q": "The lockout valve is installed but the panel shows nothing when it is closed. What is that?",
+  "opts": [
+   "A finding: an unsupervised valve can be left closed with no signal",
+   "Acceptable, as long as the valve is tagged with a warning label by the installer",
+   "Acceptable, because the pneumatic alarm covers a closed valve",
+   "A finding only if the system also has no pneumatic time delay"
+  ],
+  "a": 0,
+  "ex": "A lockout valve that is installed but not supervised is a finding: it can be left closed after service with no signal, so a real fire gets no CO2. A tag or the pneumatic alarm does not tell the panel the valve is shut.",
+  "ref": null,
+  "source": "Carbon dioxide systems and personnel safety › What goes wrong",
+  "from": [
+   "G4-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.1-35",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "A contractor proposes CO2 for a room people work in because it is cheap. What is your answer?",
+  "opts": [
+   "Yes, if a lockout valve is fitted and the room is signed",
+   "Yes, if the design concentration is held at the surface fire minimum",
+   "Yes, if a pneumatic alarm is added to the electric alarms",
+   "No: CO2 is not for normally occupied spaces, so use a clean agent"
+  ],
+  "a": 3,
+  "ex": "New total flooding CO2 systems are not permitted in normally occupied enclosures except for a short list of special cases, so the answer is a clean agent. Safety devices reduce the risk in an unoccupied space; they do not make a workroom suitable.",
+  "ref": null,
+  "source": "Carbon dioxide systems and personnel safety › Judgment calls",
+  "from": [
+   "G4-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.1-36",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c05",
+   "step": 1
+  },
+  "lead": "A generator enclosure has CO2 total flooding and a cable vault below it. Warning signs are only at the main door.",
+  "q": "Why does the vault matter?",
+  "opts": [
+   "CO2 is lighter than air and collects in the ceiling voids above the vault and the room",
+   "CO2 is about 1.5 times as dense as air, so it flows into pits, vaults and rooms below",
+   "CO2 is the same density as air, so it spreads evenly through the building and the vault",
+   "The vault is the usual place for the CO2 cylinders, so it needs a sign of its own"
+  ],
+  "a": 1,
+  "ex": "CO2 is about 1.5 times as dense as air and flows into low spaces, so those spaces are part of the hazard. The tempting \"lighter than air\" has the direction backwards.",
+  "ref": "NFPA 12",
+  "source": "Carbon dioxide systems and personnel safety › Safety features to find and test",
+  "from": [
+   "G4-scn-02"
+  ]
+ },
+ {
+  "id": "6.1-37",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "multi",
+  "chain": {
+   "id": "6.1-c05",
+   "step": 2
+  },
+  "q": "Select every place a warning sign belongs.",
+  "opts": [
+   "At every entrance",
+   "Inside the space",
+   "In adjacent low areas where gas can collect",
+   "At each manual release",
+   "At the main door only"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "Signs go at every entrance, inside the space, in adjacent low areas such as the cable vault, and at each manual release. Signs only at the main door is a listed failure.",
+  "ref": "NFPA 12",
+  "cite": {
+   "book": "nfpa12",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Carbon dioxide systems and personnel safety › Safety features to find and test",
+  "from": [
+   "G4-scn-02"
+  ]
+ },
+ {
+  "id": "6.1-38",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c05",
+   "step": 3
+  },
+  "q": "What still warns people if electrical power and the panel are lost?",
+  "opts": [
+   "The electric horns on the standby battery, as long as the panel itself is still working",
+   "The pneumatic pre-discharge alarm, a siren driven by the CO2 itself",
+   "The odorizer, which sounds when the gas flows",
+   "The supervisory signal at the panel"
+  ],
+  "a": 1,
+  "ex": "The pneumatic alarm is a siren driven by the CO2 itself, so it sounds even with no power or panel. Electric horns need the panel, and the odorizer only adds a scent to the discharged gas.",
+  "ref": "NFPA 12",
+  "cite": {
+   "book": "nfpa12",
+   "ch": "4",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Carbon dioxide systems and personnel safety › Safety features to find and test",
+  "from": [
+   "G4-scn-02-f1"
+  ]
+ },
+ {
+  "id": "6.1-39",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c06",
+   "step": 1
+  },
+  "lead": "An inert gas room has no pressure relief vent, and nobody on the team will state what pressure the walls can take.",
+  "q": "What do you do?",
+  "opts": [
+   "Accept a typical stud wall strength for now and size the vent later once the design is final",
+   "Accept the room if the door fan test shows it is tight enough to hold the agent for the hold time",
+   "Accept the room if the discharge time is lengthened enough to keep the peak pressure down",
+   "Refuse a default wall strength; get the structural designer's pressure limit and a vent calculation"
+  ],
+  "a": 3,
+  "ex": "Do not accept a default: an inert gas discharge into an unvented stud wall room is a foreseeable failure. A tight room is the opposite of a vented one, since a very tight room needs a dedicated vent.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › Judgment calls",
+  "from": [
+   "G5-scn-01"
+  ]
+ },
+ {
+  "id": "6.1-40",
+  "task": "6.1",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "6.1-c06",
+   "step": 2
+  },
+  "q": "Select the three numbers the designer needs for the vent.",
+  "opts": [
+   "The peak pressure predicted for the discharge",
+   "The pressure the weakest part of the enclosure can take",
+   "The free vent area needed",
+   "The hold time at 85% of design concentration"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "The designer needs the predicted peak pressure, the pressure the weakest part of the enclosure can take (set by the structural designer, not assumed) and the free vent area. Hold time is a retention figure, not a venting one.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › Pressure venting",
+  "from": [
+   "G5-scn-01"
+  ]
+ },
+ {
+  "id": "6.1-41",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c06",
+   "step": 3
+  },
+  "q": "The same room used a halocarbon instead of inert gas. How does the venting need change?",
+  "opts": [
+   "The pressure first goes negative, then positive, so the vent or leakage must work both ways",
+   "The pressure only goes positive, as it does with inert gas, so a relief vent only has to open outward",
+   "The pressure only goes negative, so a vent that opens for positive pressure is not needed at all",
+   "No vent is needed, because the halocarbon discharge is only 10 s and the room leaks enough"
+  ],
+  "a": 0,
+  "ex": "Halocarbons cool the room air as they vaporize, so the pressure first goes negative and then positive as the gas mass arrives. Inert gas only adds pressure, which is why it is the one people think of first.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › Pressure venting",
+  "from": [
+   "G5-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.1-42",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "q": "Where may an inert gas pressure vent discharge?",
+  "opts": [
+   "Into the corridor ceiling void shared with the next protected room",
+   "Into the next protected room, if it has its own vent",
+   "To outdoors or to a large unprotected space",
+   "Into an exit stair, which is the nearest open space"
+  ],
+  "a": 2,
+  "ex": "Vents open to outdoors or to a large unprotected space, never into another protected room or an exit stair. A shared corridor ceiling void is the tempting shortcut, but it sends the pressure and gas into the next protected room.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › Pressure venting",
+  "from": [
+   "G5-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.1-43",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c07",
+   "step": 1
+  },
+  "lead": "An inert gas room has a motorized pressure relief vent on a normal-power circuit that is shed at the same moment the release happens.",
+  "q": "What is wrong?",
+  "opts": [
+   "Nothing: motorized vents open on pressure alone, like gravity vents, so a shed circuit does not matter",
+   "The vent opens too early, before the pre-discharge delay is over, and lets the agent escape",
+   "The vent must be gravity operated, and motors are never permitted on a pressure relief vent",
+   "A motorized vent opens on the release signal and needs power, so on a shed circuit it stays shut"
+  ],
+  "a": 3,
+  "ex": "A motorized vent opens on the release signal and needs power, supervision and a function test. Gravity or counterweighted vents are the ones that open on pressure alone.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › Pressure venting",
+  "from": [
+   "G5-scn-02"
+  ]
+ },
+ {
+  "id": "6.1-44",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c07",
+   "step": 2
+  },
+  "q": "How do you prove a motorized vent?",
+  "opts": [
+   "Open it once by hand and record that the blade moves freely and the stops hold it in place",
+   "Drive it from the release signal in the functional test; confirm it opens and recloses",
+   "Check the nameplate area against the calculation and sign it off without operating it",
+   "Test it only during a full agent discharge, when the real pressure shows whether it opens"
+  ],
+  "a": 1,
+  "ex": "Drive it from the release signal during the functional test and confirm it opens within the delay and recloses for the hold. A hand test proves the blade moves but not that the signal and power reach it.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › How it's tested",
+  "from": [
+   "G5-scn-02"
+  ]
+ },
+ {
+  "id": "6.1-45",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c07",
+   "step": 3
+  },
+  "q": "If it were a gravity vent instead, how would it be tested?",
+  "opts": [
+   "Drive it from the release signal during the functional test",
+   "Supply it with test power and time the motor",
+   "It opens on pressure alone, so lift the blade by hand",
+   "It cannot be tested without a discharge"
+  ],
+  "a": 2,
+  "ex": "A gravity or counterweighted vent opens on pressure alone, so lifting the blade by hand proves it. Power and signal tests are for the motorized type.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › How it's tested",
+  "from": [
+   "G5-scn-02-f1"
+  ]
+ },
+ {
+  "id": "6.1-46",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c08",
+   "step": 1
+  },
+  "lead": "A vendor-supplied battery container arrives with a condensed aerosol unit inside.",
+  "q": "How is such a system designed?",
+  "opts": [
+   "By listed application density, the mass of compound per unit of room volume",
+   "By a gas design concentration with a 1.2 safety factor, as for Class A clean agent",
+   "By the NOAEL of the aerosol, as for a halocarbon",
+   "By the oxygen band, as for an inert gas"
+  ],
+  "a": 0,
+  "ex": "Condensed aerosol is designed by listed application density, not by a gas concentration, and it has its own standard. The concentration and NOAEL ideas belong to gaseous agents.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Inert gas, aerosol and pressure venting › Condensed aerosol",
+  "from": [
+   "G5-scn-03"
+  ]
+ },
+ {
+  "id": "6.1-47",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c08",
+   "step": 2
+  },
+  "q": "How is it accepted?",
+  "opts": [
+   "Review, functional test with the generators disconnected, enclosure check, and no discharge",
+   "A full discharge of one unit in the container, then replacement of that unit afterward",
+   "A pipe pressure test and puff test of the aerosol piping, then the enclosure check only",
+   "A door fan test of the container and nothing else, since the units cannot be functionally tested"
+  ],
+  "a": 0,
+  "ex": "Acceptance follows the clean agent pattern: review, functional test with the generators disconnected, enclosure check and no discharge. A discharge of a unit destroys it, and a pressure and puff test with an enclosure check alone leaves out the functional test.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Inert gas, aerosol and pressure venting › Condensed aerosol",
+  "from": [
+   "G5-scn-03"
+  ]
+ },
+ {
+  "id": "6.1-48",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c08",
+   "step": 3
+  },
+  "q": "Why is aerosol not used across the white space?",
+  "opts": [
+   "Its design needs a gas concentration that the volume of a white space cannot reach",
+   "The generator outlet is hot, so it can only be fitted outdoors",
+   "Discharge cuts visibility to near zero and leaves a fine residue",
+   "It needs a pressure vent far larger than a gas system's"
+  ],
+  "a": 2,
+  "ex": "Discharge cuts visibility to near zero and leaves a fine residue, so it is found in small unoccupied enclosures, cabinets and some battery containers instead. The generator outlet is hot and needs clearances, but that does not bar it from a room.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › Condensed aerosol",
+  "from": [
+   "G5-scn-03-f1"
+  ]
+ },
+ {
+  "id": "6.1-49",
+  "task": "6.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.1-c08",
+   "step": 4
+  },
+  "q": "What do you ask on site about aerosol units?",
+  "opts": [
+   "Whether the units have been weighed in the last 6 months and their weights tagged",
+   "Whether any unit is inside vendor-supplied equipment unknown to the fire alarm contractor",
+   "Whether the units have a 30 s time delay and a pre-discharge alarm in the container",
+   "Whether the units were included in the pressure vent calculation for the room around them"
+  ],
+  "a": 1,
+  "ex": "The point is hidden units: an aerosol unit inside vendor-supplied equipment can be unknown to the fire alarm contractor. The weighing and delay questions belong to gaseous systems.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › Ask on site",
+  "from": [
+   "G5-scn-03-f2"
+  ]
+ },
+ {
+  "id": "6.2-01",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A clean agent pipe network is tested pneumatically, closed circuit, for 10 min. What is the test pressure?",
+  "a": 40,
+  "unit": "psi",
+  "tol": 0,
+  "ex": "The test is pneumatic, closed circuit, at 40 psi for 10 min. Do not confuse it with a sprinkler hydrostatic test, which runs at far higher pressure for far longer.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Key facts",
+  "from": [
+   "G2-num-01"
+  ]
+ },
+ {
+  "id": "6.2-02",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "On the clean agent pipe pressure test, what is the largest pressure drop, as a percentage of the test pressure, at the end of the test that still passes?",
+  "a": 20,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The pass criterion is a drop of no more than 20% of the test pressure after 10 min. If the contractor has no record, witness the test again rather than accept a verbal; the test is only 10 min long.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Key facts",
+  "from": [
+   "G2-num-01"
+  ]
+ },
+ {
+  "id": "6.2-03",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "What does the flow (\"puff\") test show on a clean agent pipe network?",
+  "opts": [
+   "The network holds pressure with no more than a 20% drop",
+   "Each nozzle discharges its calculated share of the agent",
+   "The room reaches the design concentration at the highest protected equipment",
+   "Gas comes out of every nozzle, so flow is continuous and unobstructed"
+  ],
+  "a": 3,
+  "ex": "Nitrogen or an inert gas is blown through the network to show flow at every nozzle, with no caps or debris left in the pipe. The pressure drop is the pressure test, and concentration is proved by calculation and the integrity test.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "10",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Key facts",
+  "from": [
+   "G2-num-01",
+   "G2-ord-01"
+  ]
+ },
+ {
+  "id": "6.2-04",
+  "task": "6.2",
+  "kind": "know",
+  "type": "num",
+  "q": "Under the workplace rule for refillable agent containers, how often, in months, are weight and pressure checked at least?",
+  "a": 6,
+  "unit": "months",
+  "tol": 0,
+  "ex": "Weight and pressure are checked at least every 6 months. People quote the annual inspection by a knowledgeable person, every 12 months, and forget this shorter container check.",
+  "ref": "29 CFR §1910.160(b)(7)",
+  "source": "Clean agent acceptance testing › Key facts",
+  "from": [
+   "G2-num-02"
+  ]
+ },
+ {
+  "id": "6.2-05",
+  "task": "6.2",
+  "kind": "know",
+  "type": "num",
+  "q": "Under the workplace rule, a refillable container needs maintenance when its pressure is down by more than what percentage?",
+  "a": 10,
+  "unit": "%",
+  "tol": 0,
+  "ex": "Maintenance is called for if weight is down more than 5% or pressure more than 10%. The tempting 5% is the weight figure.",
+  "ref": "29 CFR §1910.160(b)(7)",
+  "source": "Clean agent acceptance testing › Key facts",
+  "from": [
+   "G2-num-02"
+  ]
+ },
+ {
+  "id": "6.2-06",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "An inert gas container is refilled or replaced when it has lost more than what percentage of its pressure, adjusted for temperature?",
+  "a": 5,
+  "unit": "%",
+  "tol": 0,
+  "ex": "An inert gas container is judged on pressure alone, more than 5% lost, corrected for temperature. Reading the gauge without correcting for room temperature is the usual mistake.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "11",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Key facts",
+  "from": [
+   "G2-num-03"
+  ]
+ },
+ {
+  "id": "6.2-07",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which type of clean agent container is also judged on loss of agent weight when deciding to refill it?",
+  "opts": [
+   "An inert gas container: more than 5% weight loss or more than 10% pressure loss",
+   "Both types, on the same 5% weight limit",
+   "A halocarbon container: more than 5% weight loss or more than 10% pressure loss",
+   "Neither type: weight only goes on the inspection tag and never decides a refill"
+  ],
+  "a": 2,
+  "ex": "Halocarbon containers are judged on agent weight as well as pressure (5% weight or 10% pressure). An inert gas container is judged on pressure alone, more than 5% lost, corrected for temperature.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "11",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Key facts",
+  "from": [
+   "G2-num-03"
+  ]
+ },
+ {
+  "id": "6.2-08",
+  "task": "6.2",
+  "kind": "know",
+  "type": "order",
+  "q": "Put these clean agent acceptance steps in the order they are done.",
+  "steps": [
+   "Collect the documents: shop drawings, flow calculations, sequence of operation",
+   "Notify, then remove every electric actuator from its container valve",
+   "Run the sequence of operation without discharge",
+   "Test the abort switch, then the manual release",
+   "Restore: check for no voltage on the releasing circuit, refit each actuator"
+  ],
+  "ex": "Paper first, then make the system safe by taking the actuators off before anything is operated. The sequence and the abort and manual release are tested with the actuators off, and the actuators go back only after the releasing circuit is proved dead.",
+  "ref": null,
+  "source": "Clean agent acceptance testing › How it's tested",
+  "from": [
+   "G2-ord-01"
+  ]
+ },
+ {
+  "id": "6.2-09",
+  "task": "6.2",
+  "kind": "know",
+  "type": "multi",
+  "q": "The second detector (or second zone) goes into alarm during a clean agent functional test. Select everything that happens.",
+  "opts": [
+   "The pre-discharge alarm sounds",
+   "The time delay starts",
+   "Air handling shuts down and dampers close",
+   "Door holders release",
+   "The releasing circuit energizes at once"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "The second input starts the pre-discharge alarm and the time delay, shuts air handling down, closes dampers and releases door holders. The releasing circuit energizes only when the delay expires; the first detector gave an alarm and no release.",
+  "ref": null,
+  "source": "Clean agent acceptance testing › Cause and effect",
+  "from": [
+   "G2-mat-01"
+  ]
+ },
+ {
+  "id": "6.2-10",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "An electric actuator has been removed from a container valve. Select what the system does.",
+  "opts": [
+   "Gives a supervisory or trouble signal",
+   "The system cannot release",
+   "It releases anyway at the end of the delay",
+   "Nothing: the panel supervises detectors only"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "ex": "A removed actuator (or an operated disconnect switch) gives a supervisory or trouble signal and the system cannot release. Missing actuator supervision, so a head left off after service gives no signal, is a defect to find at acceptance.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Cause and effect",
+  "from": [
+   "G2-mat-01"
+  ]
+ },
+ {
+  "id": "6.2-11",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "During the time delay someone holds the abort switch, and someone else operates the manual release station. What happens?",
+  "opts": [
+   "The system releases: the manual release overrides the abort",
+   "Nothing, because the abort holds the countdown while it is held",
+   "The delay restarts at full time and the release is cancelled",
+   "It gives a supervisory signal and releases once the abort is let go"
+  ],
+  "a": 0,
+  "ex": "The manual release station releases regardless of the abort switch. The abort stops the countdown only while held, which is why a latching abort would be dangerous.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Cause and effect",
+  "from": [
+   "G2-mat-01"
+  ]
+ },
+ {
+  "id": "6.2-12",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this clean agent functional test record describes a failure, not a pass. Which one?",
+  "opts": [
+   "Every electric actuator removed from its container valve and fitted to a test device",
+   "First detector in alarm: first-stage alarm, no release",
+   "Second detector in alarm: pre-discharge alarm and the time delay start",
+   "Time delay timed with a stopwatch",
+   "Abort switch held during the delay: countdown stops; released: the timer resets to full",
+   "Manual release: releases regardless of the abort switch",
+   "Restore: no voltage on the releasing circuit before each actuator is refitted to its container"
+  ],
+  "a": 4,
+  "ex": "Holding the abort stops the countdown and releasing it lets the release proceed; an abort wired to reset the timer to full is a defect. People accept it because the room \"did not discharge\", which is exactly the problem in a real fire.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › How it's tested",
+  "from": [
+   "G2-def-01"
+  ]
+ },
+ {
+  "id": "6.2-13",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c01",
+   "step": 1
+  },
+  "lead": "The contractor wants to run the clean agent functional test with the actuators still on the cylinders, \"because the disconnect switch is off\".",
+  "q": "What do you say?",
+  "opts": [
+   "That is acceptable if the switch is tagged and a second person watches the panel during the test",
+   "That is acceptable if the cylinder valves are also closed and the discharge piping is capped",
+   "That is acceptable for the first test but not for a retest after the program has changed",
+   "A single switch is one layer: pull the actuators and put a test device or lamp on the circuit"
+  ],
+  "a": 3,
+  "ex": "Actuator removal is the positive isolation; a single switch is one layer, and the supervision of actuator removal is itself a test item. Tagging the switch adds paperwork, not a second layer.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Judgment calls",
+  "from": [
+   "G2-scn-01"
+  ]
+ },
+ {
+  "id": "6.2-14",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c01",
+   "step": 2
+  },
+  "q": "A control head is left off its cylinder and the panel shows nothing. What does that tell you?",
+  "opts": [
+   "The disconnect switch is working as designed",
+   "Actuator supervision is missing, so a head left off gives no signal",
+   "The panel is correct, since the cylinder still has agent in it and the disconnect switch is off",
+   "The signal was only delayed by the time delay"
+  ],
+  "a": 1,
+  "ex": "A removed actuator should give a supervisory or trouble signal; silence means the supervision is missing. The disconnect switch is a separate layer and does not report a head left off.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › What goes wrong",
+  "from": [
+   "G2-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.2-15",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c01",
+   "step": 3
+  },
+  "q": "The contractor says the pipe pressure test passed but has no record. What do you do?",
+  "opts": [
+   "Accept the verbal if the contractor's foreman was present for the test",
+   "Witness it again, because a verbal is not a record",
+   "Accept a signed letter from the contractor in place of the record",
+   "Skip it and rely on the puff test"
+  ],
+  "a": 1,
+  "ex": "Witness the test again rather than accept a verbal; it takes only 10 min. A signed letter or a foreman's word is still someone's word, and the puff test shows flow, not that the pipe holds pressure.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Judgment calls",
+  "from": [
+   "G2-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.2-16",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c02",
+   "step": 1
+  },
+  "lead": "The owner wants the abort switch to latch, so that the room is never discharged by mistake.",
+  "q": "How do you answer?",
+  "opts": [
+   "Yes, if the latch is reset by a key switch at the panel and the key is held by the building owner only",
+   "Yes, as long as the abort also gives a supervisory signal while it is latched in",
+   "Yes, if the manual release is also made to latch off whenever the abort is latched",
+   "No: a latching abort leaves a real fire with no release; the abort is a hold and manual release must work"
+  ],
+  "a": 3,
+  "ex": "A latching abort leaves a real fire with no release. The abort holds the countdown only while held and the manual release beats it; treating the abort as a disable switch is the mistake.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Judgment calls",
+  "from": [
+   "G2-scn-02"
+  ]
+ },
+ {
+  "id": "6.2-17",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c02",
+   "step": 2
+  },
+  "q": "You find that releasing the abort resets the timer to full time. What is that?",
+  "opts": [
+   "A wiring or program defect: the abort should hold the countdown, then let it proceed",
+   "Acceptable, because the room is still protected once the full delay runs again",
+   "Correct behavior, since the delay restarts to give people leaving the room more time",
+   "Acceptable if the delay is the typical 30 s, because the extra time is then still short"
+  ],
+  "a": 0,
+  "ex": "The abort must hold the countdown, not restart it. A restart delays the release again each time the switch is used, which is the opposite of what a hold is for.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › What goes wrong",
+  "from": [
+   "G2-scn-02-f1"
+  ]
+ },
+ {
+  "id": "6.2-18",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c02",
+   "step": 3
+  },
+  "q": "The sequence fails a second time on timing. What do you do next?",
+  "opts": [
+   "Re-time the delay again with a second stopwatch and average the two readings",
+   "Widen the allowed timing range in the test record until the delay passes",
+   "Stop chasing symptoms; compare the panel program printout with the sequence of operation",
+   "Replace the time delay module and the releasing relay, then repeat the whole sequence from the start"
+  ],
+  "a": 2,
+  "ex": "When it fails twice, compare the panel program printout with the sequence of operation line by line. Retiming or swapping parts chases symptoms; the program is the likely cause.",
+  "ref": null,
+  "source": "Clean agent acceptance testing › Judgment calls",
+  "from": [
+   "G2-scn-02-f2"
+  ]
+ },
+ {
+  "id": "6.2-19",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c03",
+   "step": 1
+  },
+  "lead": "The owner's project manager asks why you are not discharging the clean agent to prove the system works.",
+  "q": "What is your answer?",
+  "opts": [
+   "A discharge is the real test, but it is skipped only to save the cost of the agent and the room downtime",
+   "A discharge is not called for because the flow calculation by itself proves the hold time of the room",
+   "A discharge would prove less than the functional test, since it only shows the agent leaves the cylinders",
+   "Acceptance rests on pressure, puff, functional and integrity tests; the listed calculation is validated"
+  ],
+  "a": 3,
+  "ex": "Concentration and hold are proved by calculation and the integrity test, and the listed calculation is validated at the approval laboratory. Cost, lost room time and an avoidable emission of a regulated gas are further reasons, not the main one.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Why a full discharge test is rarely done",
+  "from": [
+   "G2-scn-03"
+  ]
+ },
+ {
+  "id": "6.2-20",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c03",
+   "step": 2
+  },
+  "q": "When is a discharge test still run?",
+  "opts": [
+   "Whenever the door fan test passes on the first try, to confirm the predicted hold by measurement",
+   "When the design is outside listed limits or the AHJ requires one; meter it at several heights",
+   "Whenever the owner pays for a refill in advance, since the agent is then no longer a cost",
+   "Whenever the sequence of operation has been changed, since only a discharge shows the new timing"
+  ],
+  "a": 1,
+  "ex": "A discharge is the fallback when the design is outside the listed limits or the AHJ requires it; concentration is then metered at several heights for the hold. A changed sequence of operation is retested without discharge.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Why a full discharge test is rarely done",
+  "from": [
+   "G2-scn-03-f1"
+  ]
+ },
+ {
+  "id": "6.2-21",
+  "task": "6.2",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "6.2-c03",
+   "step": 3
+  },
+  "q": "Behind an approved flow calculation, nozzle pressure is predicted to within what percentage of measured?",
+  "a": 10,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The approved flow calculation predicts nozzle pressure within 10% of measured. The 1 s and 10 s figures are the discharge time accuracies for halocarbon and inert gas, a different measure.",
+  "ref": "FM Class 5600 (Jan 2023) §4.6.2",
+  "source": "Clean agent acceptance testing › Key facts",
+  "from": [
+   "G2-scn-03-f2"
+  ]
+ },
+ {
+  "id": "6.2-22",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "Why not refit the actuators as soon as the panel is reset?",
+  "opts": [
+   "The reset clears the supervisory signal, so the panel no longer shows the actuators as removed from the valves",
+   "The actuators must be tested again on a test device first, before they go back on the valves",
+   "A live releasing circuit or latched alarm makes a refitted actuator discharge; meter the circuit",
+   "The reset only takes effect after the supervising station is restored and has acknowledged it"
+  ],
+  "a": 2,
+  "ex": "An actuator refitted while the releasing circuit is energized or an alarm is latched discharges the system. Meter the circuit first, every time.",
+  "ref": null,
+  "source": "Clean agent acceptance testing › What goes wrong",
+  "from": [
+   "G2-scn-04",
+   "G2-scn-04-f1"
+  ]
+ },
+ {
+  "id": "6.2-23",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "What predicted hold do you look for in the door fan report, and at what height?",
+  "opts": [
+   "At least 10 min, or long enough for trained people to respond, at the highest equipment",
+   "At least 10 min, at floor level where the agent collects and the leakage is greatest in the room",
+   "At least 10 min, at the ceiling where the agent is the last part of the room to mix",
+   "Whatever the contractor chose, as long as it is above the 85% limit at some height"
+  ],
+  "a": 0,
+  "ex": "The prediction is at the height of the highest protected equipment, for at least 10 min or long enough for trained people to respond. A floor or ceiling height says nothing about the top of the racks.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Clean agent acceptance testing › Walk me through it",
+  "from": [
+   "G2-scn-04-f2"
+  ]
+ },
+ {
+  "id": "6.2-24",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Enclosure integrity: what percentage of the minimum design concentration must remain at the minimum protected height?",
+  "a": 85,
+  "unit": "%",
+  "tol": 0,
+  "ex": "At least 85% of the minimum design concentration must remain, measured at the highest height of protected content, for 10 min or long enough for trained people to respond. The door fan test predicts it without a discharge.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Enclosure integrity (door fan) testing › Key facts",
+  "from": [
+   "G3-num-01"
+  ]
+ },
+ {
+  "id": "6.2-25",
+  "task": "6.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "After acceptance, how often, in months, is a clean agent enclosure inspected for new penetrations or changes?",
+  "a": 12,
+  "unit": "months",
+  "tol": 0,
+  "ex": "The enclosure is inspected every 12 months, with a retest where integrity is in doubt. A passing acceptance report is not good for the life of the room.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "11",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Enclosure integrity (door fan) testing › Key facts",
+  "from": [
+   "G3-num-02"
+  ]
+ },
+ {
+  "id": "6.2-26",
+  "task": "6.2",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps of a door fan test in order.",
+  "steps": [
+   "Fit the calibrated fan in a doorway and seal around the panel",
+   "Measure the static pressure across the enclosure with the fan sealed",
+   "Pressurize, then depressurize, the room, recording fan flow and room pressure",
+   "Calculate the equivalent leakage area and the predicted retention time"
+  ],
+  "ex": "The fan goes in and the static pressure bias is read with it sealed before the fan runs. Pressurizing and depressurizing give the measurements, and the leakage area and retention time are calculated from them.",
+  "ref": null,
+  "source": "Enclosure integrity (door fan) testing › How it's tested",
+  "from": [
+   "G3-ord-01"
+  ]
+ },
+ {
+  "id": "6.2-27",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this door fan test report is wrong. Which one?",
+  "opts": [
+   "Room finished and in its discharge condition; penetrations firestopped",
+   "Air handling set as at discharge: units that shut down are off and their dampers closed",
+   "Calibrated fan fitted in a doorway and sealed around the panel",
+   "Static pressure across the enclosure measured with the fan sealed",
+   "Room pressurized only; fan flow and room pressure recorded at each point",
+   "Lower leakage not measured: half of the total leakage taken as low-level leakage",
+   "Predicted retention time calculated at the minimum protected height",
+   "Acceptance: predicted retention time at or above the required time"
+  ],
+  "a": 4,
+  "ex": "The test runs in both directions, pressurizing and depressurizing, and the results are averaged. A report that records one direction only is incomplete, which is easy to miss because it still produces a retention time.",
+  "ref": null,
+  "source": "Enclosure integrity (door fan) testing › Key facts",
+  "from": [
+   "G3-def-01"
+  ]
+ },
+ {
+  "id": "6.2-28",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c04",
+   "step": 1
+  },
+  "lead": "The contractor hands you a passing door fan report from last month. Since then a dozen new cable penetrations have been cut into the room.",
+  "q": "Do you accept the report?",
+  "opts": [
+   "No: any change to the enclosure is a reason to retest, and the report shows a room that is gone",
+   "Yes: a passing report stays valid until the next 12-month inspection of the enclosure",
+   "Yes, if the new penetrations are firestopped afterward and the firestopping is documented in the report",
+   "Yes, with a note on the report listing the new penetrations and who cut them"
+  ],
+  "a": 0,
+  "ex": "Any change to the enclosure (new penetration, door hardware, damper, ceiling work) is a reason to retest. Firestopping or a note does not restore the leakage figure the report was based on.",
+  "ref": null,
+  "source": "Enclosure integrity (door fan) testing › Judgment calls",
+  "from": [
+   "G3-scn-01"
+  ]
+ },
+ {
+  "id": "6.2-29",
+  "task": "6.2",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "6.2-c04",
+   "step": 2
+  },
+  "q": "After sealing, the room still will not pass. Select the acceptable options.",
+  "opts": [
+   "More sealing",
+   "An extended discharge to make up losses",
+   "For a room with mixing, a continuous-mixing model with more initial agent",
+   "Lowering the minimum protected height below the equipment"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "More sealing, an extended discharge, or (for a room with mixing) a continuous-mixing model with more initial agent are the options. Lowering the protected height below the equipment is not one: it makes the number look good and means nothing.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Enclosure integrity (door fan) testing › Judgment calls",
+  "from": [
+   "G3-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.2-30",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c04",
+   "step": 3
+  },
+  "q": "What do you check about the protected height before you trust a predicted retention time?",
+  "opts": [
+   "That the minimum protected height is the height of the raised floor, where most of the leaks are",
+   "That the minimum protected height is half the room height, as the standard assumes",
+   "That the minimum protected height is the top of the tallest protected equipment, with cable tray",
+   "That the height matches the one in the original design drawing, whatever was built"
+  ],
+  "a": 2,
+  "ex": "Ask what the tallest protected equipment is and whether that is the minimum protected height in the report. A lower height makes the predicted time look good and means nothing.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Enclosure integrity (door fan) testing › Ask on site",
+  "from": [
+   "G3-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.2-31",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c05",
+   "step": 1
+  },
+  "lead": "A recirculating cooling unit keeps running through the hold period in a clean agent room.",
+  "q": "What does that change about the door fan test and its report?",
+  "opts": [
+   "Nothing, because the test is only for leakage and the model does not depend on air handling",
+   "The model changes from a descending interface to continuous mixing; test as at discharge",
+   "The test must be run twice, once with the unit on and once off, and the better result used",
+   "The unit must be taped off, because it does not affect the model once the dampers are shut"
+  ],
+  "a": 1,
+  "ex": "A running recirculating unit changes the model from a descending interface to continuous mixing. A report that used the descending interface model anyway is wrong.",
+  "ref": null,
+  "source": "Enclosure integrity (door fan) testing › How it's tested",
+  "from": [
+   "G3-scn-02"
+  ]
+ },
+ {
+  "id": "6.2-32",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c05",
+   "step": 2
+  },
+  "q": "You find the dampers were taped shut for the test. What is the problem?",
+  "opts": [
+   "None: taping dampers is the normal way to isolate them for a test, and the tape is then removed",
+   "The tape is fine as long as it is removed before the report is signed and filed",
+   "The dampers should be left open so the fan sees free air through the ducts",
+   "Dampers must be installed and able to close; taped dampers do not show the room as it will be"
+  ],
+  "a": 3,
+  "ex": "The test must show the room as it will be at discharge, so dampers must be installed and able to close themselves. Taping them shut hides a leak that will exist in service.",
+  "ref": null,
+  "source": "Enclosure integrity (door fan) testing › What goes wrong",
+  "from": [
+   "G3-scn-02-f1"
+  ]
+ },
+ {
+  "id": "6.2-33",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c05",
+   "step": 3
+  },
+  "q": "Leaks are found both high and low. Which do you push to seal first?",
+  "opts": [
+   "The high leaks: they let the agent escape through the ceiling before it can mix down",
+   "Neither: only the total leakage area matters",
+   "The low leaks: they let the heavy mixture drain, so sealing them buys most time",
+   "The high leaks, because low leaks help air flow in"
+  ],
+  "a": 2,
+  "ex": "Low leaks let the heavy agent-air mixture drain, and sealing them buys the most time. Both high and low leaks are needed for flow to happen, so sealing either helps.",
+  "ref": null,
+  "source": "Enclosure integrity (door fan) testing › Judgment calls",
+  "from": [
+   "G3-scn-02-f2"
+  ]
+ },
+ {
+  "id": "6.2-34",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c06",
+   "step": 1
+  },
+  "lead": "A clean agent room passes its retention test easily because it has been sealed very tight.",
+  "q": "What is still left to check?",
+  "opts": [
+   "The relief vent area and peak pressure, since the discharge pressure may have nowhere to go",
+   "Nothing: a long hold time is the only result of the test, and the room is accepted",
+   "The agent weight, which must be reduced for a tight room so it does not overpressure",
+   "The discharge time, which must be lengthened for a tight room so the pressure stays low in the room"
+  ],
+  "a": 0,
+  "ex": "A room can pass by being so tight that the discharge pressure has nowhere to go, so the same leakage figures are used to check the vent area and peak pressure. Hold time is not the only result of the test.",
+  "ref": null,
+  "source": "Enclosure integrity (door fan) testing › What goes wrong",
+  "from": [
+   "G3-scn-03"
+  ]
+ },
+ {
+  "id": "6.2-35",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c06",
+   "step": 2
+  },
+  "q": "The AHJ would rather see a discharge test than a door fan test. What do you say?",
+  "opts": [
+   "Agree, because a discharge is more accurate than any model and the AHJ has asked for it",
+   "Agree, but only for halocarbon systems, where the agent is cheap enough to discharge",
+   "Refuse, because a discharge is never allowed on a clean agent system once it is installed and in service",
+   "The door fan test is the standard's own method for worst-case retention; keep discharge for the rest"
+  ],
+  "a": 3,
+  "ex": "The door fan test is the standard's own method and predicts worst-case retention. A discharge is kept for cases the model cannot cover; refusing outright is wrong, because the AHJ can require it.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Enclosure integrity (door fan) testing › Judgment calls",
+  "from": [
+   "G3-scn-03-f1"
+  ]
+ },
+ {
+  "id": "6.2-36",
+  "task": "6.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.2-c06",
+   "step": 3
+  },
+  "q": "How does the door fan result help with venting a very tight room?",
+  "opts": [
+   "Natural leakage is ignored in the vent calculation, because only the vent itself counts",
+   "Measured natural leakage counts toward vent area; a very tight room needs a dedicated vent",
+   "A tight room needs no vent, because the door fan test passed with a long predicted hold time",
+   "Natural leakage counts for inert gas only, never for halocarbon, whose pressure goes negative first"
+  ],
+  "a": 1,
+  "ex": "Natural leakage measured by the door fan test counts toward vent area; a very tight room needs a dedicated vent. Passing the hold time does not remove the need for relief.",
+  "ref": null,
+  "source": "Inert gas, aerosol and pressure venting › Pressure venting",
+  "from": [
+   "G3-scn-03-f2"
+  ]
+ },
+ {
+  "id": "6.3-01",
+  "task": "6.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which set of water mist pressure classes, by pipe pressure, is right?",
+  "opts": [
+   "Low 175 psi or less; intermediate above 175 and below 500 psi; high 500 psi or more",
+   "Low 200 psi or less; intermediate above 200 and below 500 psi; high 500 psi or more",
+   "Low 175 psi or less; intermediate above 175 and below 350 psi; high 350 psi or more",
+   "Low 175 psi or less; intermediate above 175 and below 1000 psi; high 1000 psi or more"
+  ],
+  "a": 0,
+  "ex": "Low pressure is 175 psi or less, intermediate is above 175 and below 500 psi, and high is 500 psi or more. The class sets the hydrostatic test, so applying the sprinkler test to a high pressure system is the mistake to avoid.",
+  "ref": "NFPA 750",
+  "cite": {
+   "book": "nfpa750",
+   "ch": "3",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water mist systems › Key facts",
+  "from": [
+   "G6-num-01"
+  ]
+ },
+ {
+  "id": "6.3-02",
+  "task": "6.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A high pressure water mist system is hydrostatically tested. Which test is right?",
+  "opts": [
+   "200 psi for 2 h, as for sprinkler piping",
+   "1.5 times working pressure for 10 min, then working pressure for 110 min",
+   "1.5 times working pressure for 2 h",
+   "Working pressure for 10 min, then 1.5 times working pressure for 110 min"
+  ],
+  "a": 1,
+  "ex": "Intermediate and high pressure systems are tested at 1.5 times working pressure for 10 min, then working pressure for 110 min. The sprinkler-style 200 psi for 2 h is only for the low pressure class.",
+  "ref": "NFPA 750",
+  "cite": {
+   "book": "nfpa750",
+   "ch": "13",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water mist systems › Key facts",
+  "from": [
+   "G6-num-01"
+  ]
+ },
+ {
+  "id": "6.3-03",
+  "task": "6.3",
+  "kind": "know",
+  "type": "num",
+  "q": "Data hall water mist listing: what is the longest water delivery delay allowed, in seconds?",
+  "a": 30,
+  "unit": "s",
+  "tol": 0,
+  "ex": "The listing covers single interlock pre-action only, with water delivery delay of 30 s at most; the trip test at acceptance confirms the delay.",
+  "ref": "FM Class 5560 (Jan 2021) §1.2.3.13",
+  "source": "Water mist systems › Key facts",
+  "from": [
+   "G6-num-02"
+  ]
+ },
+ {
+  "id": "6.3-04",
+  "task": "6.3",
+  "kind": "know",
+  "type": "num",
+  "q": "Data hall water mist listing: for how many minutes must the water supply last to the hydraulically most remote nozzles?",
+  "a": 60,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The listing needs 60 min of water to the hydraulically most remote nozzles. A shorter supply departs from the tested arrangement and the listing then stops applying.",
+  "ref": "FM Class 5560 (Jan 2021) §1.2.3.13",
+  "source": "Water mist systems › Key facts",
+  "from": [
+   "G6-num-02"
+  ]
+ },
+ {
+  "id": "6.3-05",
+  "task": "6.3",
+  "kind": "know",
+  "type": "num",
+  "q": "Hybrid (water and inert gas) data hall listing: what is the minimum discharge time, in minutes?",
+  "a": 3,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The hybrid listing needs discharge of at least 3 min, a 10 min overall protection time and safety factors of 1.2 on nitrogen and 1.25 on water. It is a separate approval from water mist.",
+  "ref": "FM Class 5580 (Sep 2023) §1.2.4.3",
+  "source": "Water mist systems › Key facts",
+  "from": [
+   "G6-num-03"
+  ]
+ },
+ {
+  "id": "6.3-06",
+  "task": "6.3",
+  "kind": "know",
+  "type": "num",
+  "q": "Hybrid data hall listing: what is the safety factor applied to the water?",
+  "a": 1.25,
+  "unit": "×",
+  "tol": 0,
+  "ex": "The factor is 1.25 on water and 1.2 on nitrogen. The tempting 1.2 is the nitrogen factor; checking a hybrid system against the water mist listing is the larger mistake.",
+  "ref": "FM Class 5580 (Sep 2023) §1.2.4.3",
+  "source": "Water mist systems › Key facts",
+  "from": [
+   "G6-num-03"
+  ]
+ },
+ {
+  "id": "6.3-07",
+  "task": "6.3",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps of a water mist acceptance in order.",
+  "steps": [
+   "Get the listing and the design manual and check the room against each limit",
+   "Flush until clean before nozzles go in",
+   "Hydrostatically test at the pressure for the system's class",
+   "Trip test zone or pre-action valves and confirm water delivery within the listed delay",
+   "Test alarms, supervisory signals and interlocks with the fire alarm system",
+   "Record results on the manufacturer's acceptance form"
+  ],
+  "ex": "The listing comes first because every limit is checked against it, and flushing comes before the nozzles go in. Debris that a sprinkler would pass will block a mist nozzle, and the results are recorded last.",
+  "ref": null,
+  "source": "Water mist systems › How it's tested",
+  "from": [
+   "G6-ord-01"
+  ]
+ },
+ {
+  "id": "6.3-08",
+  "task": "6.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this summary of a data hall water mist listing is wrong. Which one?",
+  "opts": [
+   "Airflow up through perforated floor tiles: tested up to 3.3 ft/s",
+   "Horizontal airflow from cabinets: tested up to 4 ft/s",
+   "Pre-action arrangement: double interlock only",
+   "Water delivery delay: 30 s at most",
+   "Water supply: 60 min to the hydraulically most remote nozzles",
+   "Design area above the floor: 6 nozzles, or 1.5 times the number that opened in the fire tests, whichever is greater",
+   "Cables with a fire propagation index of 26 or less"
+  ],
+  "a": 2,
+  "ex": "The data hall listing covers single interlock pre-action only. Double-interlock pre-action where only single interlock was tested means the listing does not cover the hazard as built; people assume the double interlock common elsewhere carries over.",
+  "ref": "FM Class 5560 (Jan 2021) §1.2.3.13",
+  "source": "Water mist systems › Key facts",
+  "from": [
+   "G6-def-01",
+   "G6-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.3-09",
+  "task": "6.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.3-c01",
+   "step": 1
+  },
+  "lead": "Containment panels were added to a water mist data hall after the design, and the contractor wants to move a few nozzles to clear them, calling it minor.",
+  "q": "What do you say?",
+  "opts": [
+   "Nozzles can be shifted a little if the hydraulic calculation still passes with the new layout",
+   "Mist behaves like a sprinkler, so the AHJ can approve the move without the manufacturer",
+   "Move them, but flush the pipe again afterward and record the new nozzle positions",
+   "Spacing and height limits come from fire tests, so any departure goes to the manufacturer"
+  ],
+  "a": 3,
+  "ex": "Water mist has no generic design method: spacing and height limits come from fire tests, so any departure goes back to the manufacturer in writing. Mist also has little momentum and does not throw past obstructions, so containment panels matter.",
+  "ref": null,
+  "source": "Water mist systems › Judgment calls",
+  "from": [
+   "G6-scn-01"
+  ]
+ },
+ {
+  "id": "6.3-10",
+  "task": "6.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.3-c01",
+   "step": 2
+  },
+  "q": "Someone asks why not use mist everywhere, since it uses less water. What is the answer?",
+  "opts": [
+   "The listing is narrow: the data hall listing covers cable fires, not the equipment itself",
+   "Mist is only approved for low ceilings, whatever the hazard and whatever the room contains",
+   "Mist cannot be used on a site that already has sprinklers in the same data hall",
+   "Mist uses more water than sprinklers in a data hall once the supply time is counted"
+  ],
+  "a": 0,
+  "ex": "The data hall listing covers cable fires and stops applying when the room departs from the tested arrangement. Using less water is the attraction, not a reason the listing is broad.",
+  "ref": null,
+  "source": "Water mist systems › Judgment calls",
+  "from": [
+   "G6-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.4-01",
+  "task": "6.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Aspirating smoke detection, standard design: what is the maximum transport time, in seconds, from the most remote port to the detector?",
+  "a": 120,
+  "unit": "s",
+  "tol": 0,
+  "ex": "The maximum is 120 s; very early warning designs use 60 s and early warning 90 s. A measured time of 125 s is a failure, and the fix is in the pipe, not in rounding.",
+  "ref": "NFPA 72",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "17",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts",
+  "from": [
+   "G7-num-01"
+  ]
+ },
+ {
+  "id": "6.4-02",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "A single sampling port acting as a spot detector must alarm between which obscuration values?",
+  "opts": [
+   "0.2 %/ft and 1.0 %/ft",
+   "1.5 %/ft and 4 %/ft",
+   "0.05 %/ft and 0.5 %/ft",
+   "0.5 %/ft and 4 %/ft"
+  ],
+  "a": 3,
+  "ex": "Each port alarms between 0.5 %/ft and 4 %/ft when it acts as a spot detector. That is the sensitivity at the port; the detector setting is far lower because of dilution, and reading one as the other is the mistake.",
+  "ref": "FM Class 3230 (Jan 2023) §4.4.3",
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts",
+  "from": [
+   "G7-num-02"
+  ]
+ },
+ {
+  "id": "6.4-03",
+  "task": "6.4",
+  "kind": "know",
+  "type": "num",
+  "q": "A pipe network has 20 holes and the target is 1.0 %/ft at one hole. Roughly what detector threshold, in %/ft, is needed?",
+  "a": 0.05,
+  "unit": "%/ft",
+  "tol": 0.01,
+  "ex": "Smoke entering one hole is mixed with clean air from all the others, so the threshold is about the hole sensitivity divided by the number of holes: 1.0 over 20 is near 0.05 %/ft. Setting the detector to the port figure gives a system 20 times too coarse.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Sensitivity classes",
+  "from": [
+   "G7-num-03"
+  ]
+ },
+ {
+  "id": "6.4-04",
+  "task": "6.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Very early warning design for a telecom or data space: what transport time, in seconds, applies?",
+  "a": 60,
+  "unit": "s",
+  "tol": 0,
+  "ex": "Very early warning uses 60 s and 200 ft² per port; early warning uses 90 s and 400 ft² per port. Designing to the general 120 s limit when the basis calls for very early warning is the mistake.",
+  "ref": "NFPA 76",
+  "cite": {
+   "book": "nfpa76",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts",
+  "from": [
+   "G7-mat-01"
+  ]
+ },
+ {
+  "id": "6.4-05",
+  "task": "6.4",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every figure that belongs to very early warning at each port.",
+  "opts": [
+   "Alert at 0.2 %/ft",
+   "Alarm at 1.0 %/ft",
+   "Transport time of 90 s",
+   "200 ft² per port",
+   "400 ft² per port"
+  ],
+  "a": [
+   0,
+   1,
+   3
+  ],
+  "ex": "Very early warning is alert 0.2 %/ft, alarm 1.0 %/ft, 60 s and 200 ft² per port. The 90 s and 400 ft² belong to early warning, which alarms at 1.5 %/ft.",
+  "ref": "NFPA 76",
+  "cite": {
+   "book": "nfpa76",
+   "ch": "8",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts",
+  "from": [
+   "G7-mat-01"
+  ]
+ },
+ {
+  "id": "6.4-06",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this aspirating detection design checklist is wrong. Which one?",
+  "opts": [
+   "Pipe network design based on and backed by computer-based fluid dynamics calculations",
+   "Each sampling port treated as a spot-type detector for spacing and location",
+   "Transport time from the most remote port to the detector: 120 s maximum",
+   "A 20% change in airflow gives a trouble signal",
+   "A fall in airflow is a break; a rise is an obstruction",
+   "The airflow change is reported within 200 s",
+   "Pipe identified as smoke detector sampling tube at least every 20 ft"
+  ],
+  "a": 4,
+  "ex": "It is the other way round: a fall in airflow is an obstruction and a rise is a break. A blocked pipe passes less air, and a broken pipe lets extra air in; people swap them when reading a fault at the detector display.",
+  "ref": "FM Class 3230 (Jan 2023) §4.4.1",
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Key facts",
+  "from": [
+   "G7-def-01"
+  ]
+ },
+ {
+  "id": "6.4-07",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c01",
+   "step": 1
+  },
+  "lead": "An aspirating pipe measures 125 s transport time from its far hole. The contractor says that is close enough.",
+  "q": "What do you say?",
+  "opts": [
+   "Round it to 120 s, since 5 s is within the error of a hand-held stopwatch test",
+   "Not a pass: 120 s is the limit, so fix the pipe with shorter runs, more detectors or larger pipe",
+   "Pass it, since the detector is still very sensitive and the smoke will arrive anyway",
+   "Widen the alarm threshold so the detector responds sooner and the measured time comes under the limit"
+  ],
+  "a": 1,
+  "ex": "The approval requirement is a response in 120 s or less from the port with the longest transport time, so 125 s fails. Rounding a measured failure into a pass is the mistake; the fix is physical.",
+  "ref": "FM Class 3230 (Jan 2023) §4.4.2",
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Judgment calls",
+  "from": [
+   "G7-scn-01"
+  ]
+ },
+ {
+  "id": "6.4-08",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c01",
+   "step": 2
+  },
+  "q": "The pipe network was built differently from the calculation (extra elbows, longer runs, different hole sizes). What does that mean?",
+  "opts": [
+   "Nothing, because the stopwatch test replaces the calculation for the as-built network",
+   "The calculated figures still hold if the hole count is unchanged, whatever the elbows and runs",
+   "The predicted time and balance are unknown, so the calculation is re-run on the as-built pipe",
+   "Only the airflow fault band needs to be reset, since it was set from the old calculation"
+  ],
+  "a": 2,
+  "ex": "A network built differently from the calculation has unknown transport time and balance, so the calculation is re-run on the as-built pipe. Extra elbows and longer runs change the time even if the hole count does not.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › What goes wrong",
+  "from": [
+   "G7-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.4-09",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c01",
+   "step": 3
+  },
+  "q": "What do you ask for before you agree a fix?",
+  "opts": [
+   "The port sensitivity and transport time calculated, and whether it was re-run as built",
+   "The factory default thresholds, the firmware version and the configuration file of the detector",
+   "The cooling unit schedule and the number of air changes per hour in the room",
+   "The date of the last annual test and the baseline airflow"
+  ],
+  "a": 0,
+  "ex": "Ask for the port sensitivity and transport time in the calculation and whether it was re-run for the as-built pipe. Without that you cannot tell whether the pipe or the calculation is wrong.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Ask on site",
+  "from": [
+   "G7-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.4-10",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c02",
+   "step": 1
+  },
+  "lead": "A designer proposes one aspirating detector as both zones of a cross-zone clean agent release, using two of its alarm levels.",
+  "q": "What is your response?",
+  "opts": [
+   "Two levels of one detector are not independent, so they cannot serve as both zones",
+   "Accept it if the two levels are set far enough apart on the detector's sensitivity scale",
+   "Accept it if the detector has two separate pipes feeding two sampling chambers",
+   "Accept it if the second level is delayed by the pre-discharge time delay"
+  ],
+  "a": 0,
+  "ex": "Cross-zoning needs two independent detection inputs, and two levels of one detector are not independent. Counting thresholds as separate detectors is the mistake.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Judgment calls",
+  "from": [
+   "G7-scn-02"
+  ]
+ },
+ {
+  "id": "6.4-11",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c02",
+   "step": 2
+  },
+  "q": "How are the four alarm levels (alert, action, fire 1, fire 2) normally mapped?",
+  "opts": [
+   "Alert is the building alarm and action is the first releasing input, with fire 1 as the second input",
+   "All four give a fire alarm, but at different volumes that the sequence of operation sets",
+   "Alert and action are supervisory or investigation signals; fire 1 is the alarm, fire 2 a releasing input",
+   "Alert and action release the agent, and fire 1 and fire 2 give the building alarm"
+  ],
+  "a": 2,
+  "ex": "A common mapping is alert and action to supervisory or staff investigation, fire 1 to the building alarm, and fire 2 to a releasing input. The mapping is a design decision recorded in the sequence of operation.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Alarm thresholds",
+  "from": [
+   "G7-scn-02",
+   "G7-scn-02-f2"
+  ]
+ },
+ {
+  "id": "6.4-12",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c02",
+   "step": 3
+  },
+  "q": "Why not leave the thresholds at the factory settings?",
+  "opts": [
+   "Factory settings are always too coarse to meet any design, whatever the room is like",
+   "They may be too sensitive or too coarse; set them after background monitoring in the running room",
+   "Factory settings cannot be changed once the detector has been commissioned and signed off",
+   "Factory settings can be left as they are if the airflow has been normalized for each pipe in the running room"
+  ],
+  "a": 1,
+  "ex": "Defaults are either too sensitive for the room or too coarse for the design, so thresholds are set after a period of background monitoring in the running room. Normalized airflow says nothing about the threshold.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › What goes wrong",
+  "from": [
+   "G7-scn-02-f1"
+  ]
+ },
+ {
+  "id": "6.4-13",
+  "task": "6.4",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "6.4-c03",
+   "step": 1
+  },
+  "lead": "You are reviewing aspirating detection for a data hall with hot aisle containment.",
+  "q": "Select every place the sampling should cover.",
+  "opts": [
+   "Across the cooling unit return grilles",
+   "At the top of the hot aisles or in the return plenum",
+   "Inside the containment",
+   "At the ceiling",
+   "At the ceiling only, as in an ordinary room"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "In a data hall smoke is diluted and carried to the cooling unit returns, so sample where the air goes: return grilles, the top of hot aisles or return plenum, inside containment, and also at the ceiling. A ceiling-only layout is copied from an ordinary room.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › High-airflow spaces",
+  "from": [
+   "G7-scn-03"
+  ]
+ },
+ {
+  "id": "6.4-14",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c03",
+   "step": 2
+  },
+  "q": "What do you check about the containment?",
+  "opts": [
+   "That the containment is sampled at the ceiling above it only, since that is where smoke finally collects",
+   "That the containment has one sampling port shared by all aisles, to keep the pipe short",
+   "That the containment is vented into the ceiling void so that smoke can reach the ceiling",
+   "That each separate air zone is sampled, and no inside port short-circuits to an outside one"
+  ],
+  "a": 3,
+  "ex": "Hot aisle containment creates separate air zones; each needs sampling, and a port inside must not short-circuit to one outside. Sampling above the containment misses the zone where the smoke is.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › High-airflow spaces",
+  "from": [
+   "G7-scn-03"
+  ]
+ },
+ {
+  "id": "6.4-15",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c03",
+   "step": 3
+  },
+  "q": "The detector sits in a different pressure zone from the space it samples. What do you check?",
+  "opts": [
+   "That its exhaust is vented outdoors, to keep the detector clean and the filter loading low in the zone",
+   "That its filter is changed, because the zones differ and the filter loads faster",
+   "That its exhaust returns to the space it samples, or the pressure difference changes the flow",
+   "Nothing, because airflow supervision will report any change in flow as a trouble signal"
+  ],
+  "a": 2,
+  "ex": "The exhaust is returned to the space it samples when the detector is in a different pressure zone, or the pressure difference changes the flow. Airflow supervision would report it only as a fault after the fact.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › High-airflow spaces",
+  "from": [
+   "G7-scn-03-f1"
+  ]
+ },
+ {
+  "id": "6.4-16",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c03",
+   "step": 4
+  },
+  "q": "Someone asks why not just use spot detectors. What is your call?",
+  "opts": [
+   "It costs more and needs calculation and upkeep, but it is the only practical early detection in high airflow",
+   "Spot detectors are better, because they need no calculation and give the same early warning in high airflow",
+   "Aspirating is cheaper, because one detector replaces many spot detectors in a room like this",
+   "Spot detectors are fine if their spacing is halved, because the airflow is then no longer a problem"
+  ],
+  "a": 0,
+  "ex": "Aspirating is the only practical way to detect early in high airflow, and the easy way to test detection above tall racks or under floors without access. The cost and upkeep are the price.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › Judgment calls",
+  "from": [
+   "G7-scn-03-f2"
+  ]
+ },
+ {
+  "id": "6.4-17",
+  "task": "6.4",
+  "kind": "know",
+  "type": "num",
+  "q": "Aspirating detector airflow supervision: what percentage change in airflow must give a trouble signal?",
+  "a": 20,
+  "unit": "%",
+  "tol": 0,
+  "ex": "A 20% change gives a trouble signal: a fall is an obstruction and a rise is a break. Widening the fault band in the program until the faults stop hides real blockages.",
+  "ref": "FM Class 3230 (Jan 2023) §4.4.1",
+  "source": "Aspirating smoke detection acceptance testing › Key facts",
+  "from": [
+   "G8-num-01"
+  ]
+ },
+ {
+  "id": "6.4-18",
+  "task": "6.4",
+  "kind": "know",
+  "type": "num",
+  "q": "An aspirating detector airflow change must be reported as trouble within how many seconds?",
+  "a": 200,
+  "unit": "s",
+  "tol": 0,
+  "ex": "The change must be reported within 200 s. At acceptance you prove both directions, blocking the pipe for the low-flow fault and opening it for the high-flow fault.",
+  "ref": "FM Class 3230 (Jan 2023) §4.4.1",
+  "source": "Aspirating smoke detection acceptance testing › Key facts",
+  "from": [
+   "G8-num-01"
+  ]
+ },
+ {
+  "id": "6.4-19",
+  "task": "6.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "How often is the periodic test of aspirating detection done, and what is it compared with?",
+  "opts": [
+   "Every 6 months, compared with the factory default thresholds",
+   "Annually, compared with the design calculation only",
+   "Every 3 years, compared with the previous periodic test",
+   "Annually, compared with the acceptance baseline"
+  ],
+  "a": 3,
+  "ex": "The periodic test is annual and is compared with the acceptance baseline, which is why the baseline airflow, thresholds and configuration file are kept. A comparison with only the calculation would miss slow drift.",
+  "ref": "NFPA 72",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "14",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection acceptance testing › Key facts",
+  "from": [
+   "G8-scn-03-f2"
+  ]
+ },
+ {
+  "id": "6.4-20",
+  "task": "6.4",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps of an aspirating detection acceptance test in order.",
+  "steps": [
+   "Collect the as-built pipe isometric and the calculation re-run on it",
+   "Normalize the detector's airflow and record the flow for each pipe",
+   "Introduce smoke at the most remote hole and time it to the first response",
+   "Continue the smoke until each threshold is reached in turn",
+   "Test the low-flow and high-flow faults by blocking, then opening, the pipe",
+   "Restore outputs, clear the panel and restore the supervising station"
+  ],
+  "ex": "The calculation comes first and the airflow is normalized with the room in its normal running condition before anything is timed. Smoke at the far hole gives the transport time, the same smoke carries on through the thresholds, and outputs are restored last.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › How it's tested",
+  "from": [
+   "G8-ord-01"
+  ]
+ },
+ {
+  "id": "6.4-21",
+  "task": "6.4",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select every input that gives a trouble signal at the panel on a typical aspirating detector.",
+  "opts": [
+   "Alert or action threshold",
+   "Fire 1 threshold",
+   "Airflow low or high",
+   "Filter fault"
+  ],
+  "a": [
+   2,
+   3
+  ],
+  "ex": "Airflow low or high, and detector, power or filter faults, give trouble. The alert or action threshold gives a supervisory or pre-alarm, and fire 1 gives the fire alarm.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › Cause and effect",
+  "from": [
+   "G8-mat-01"
+  ]
+ },
+ {
+  "id": "6.4-22",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "A typical aspirating detector reaches its alert or action threshold. What does the panel show?",
+  "opts": [
+   "A fire alarm with notification and the supervising station signal, but no release",
+   "A supervisory or pre-alarm signal: staff investigate, no evacuation, no release",
+   "A trouble signal, as for a low airflow fault, because the detector cannot tell the two apart",
+   "A fire alarm with release of the first zone, as a fire 1 threshold would do"
+  ],
+  "a": 1,
+  "ex": "Alert or action gives a supervisory or pre-alarm; fire 1 is the fire alarm. The usual miss is testing thresholds at the detector display only and never tracing them to the fire alarm panel signal.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › Cause and effect",
+  "from": [
+   "G8-mat-01"
+  ]
+ },
+ {
+  "id": "6.4-23",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this aspirating detection test record is wrong. Which one?",
+  "opts": [
+   "Cooling units running in normal mode, doors closed",
+   "Supervising station notified; releasing outputs and shutdowns bypassed",
+   "Airflow normalized and the flow recorded for each pipe",
+   "Smoke introduced at the hole nearest the detector on each pipe",
+   "Stopwatch stopped when the detector first responds",
+   "Pipe blocked: trouble signal at the detector and the panel",
+   "End cap removed: trouble signal; joint remade"
+  ],
+  "a": 3,
+  "ex": "Transport time is measured from the most remote hole, or the end-of-line test point, of each pipe. Smoke at the nearest hole proves nothing about the far end; people use it because it is the one they can reach.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › How it's tested",
+  "from": [
+   "G8-def-01"
+  ]
+ },
+ {
+  "id": "6.4-24",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c04",
+   "step": 1
+  },
+  "lead": "On an aspirating pipe the measured transport time is far shorter than the calculated time, and well inside the limit. The contractor calls it a good result.",
+  "q": "What do you say?",
+  "opts": [
+   "Faster is better: it means the holes are sized correctly and the pipe is cleaner than the drawings show",
+   "A broken pipe or missing end cap may be letting air in near the detector, so the far holes are barely sampled",
+   "Nothing to investigate: acceptance only needs a time under the 120 s limit, however short",
+   "It is fine if the airflow fault band is unchanged and the detector shows no faults"
+  ],
+  "a": 1,
+  "ex": "A time far shorter than calculated points to a broken pipe or missing end cap letting air in close to the detector. Reading faster as better is the mistake.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › What goes wrong",
+  "from": [
+   "G8-scn-01"
+  ]
+ },
+ {
+  "id": "6.4-25",
+  "task": "6.4",
+  "kind": "know",
+  "type": "multi",
+  "chain": {
+   "id": "6.4-c04",
+   "step": 2
+  },
+  "q": "Select the likely causes if the measured time were far longer than calculated instead.",
+  "opts": [
+   "Blocked or undersized holes",
+   "Glue or swarf in the pipe",
+   "A leak near the detector",
+   "Pipe longer than drawn",
+   "Smoke applied at the most remote hole"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "Blocked or undersized holes, glue or swarf, a leak near the detector, or pipe longer than drawn all lengthen the time. Applying smoke at the most remote hole is the correct method, not a cause.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › What goes wrong",
+  "from": [
+   "G8-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.4-26",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c04",
+   "step": 3
+  },
+  "q": "A pipe meets 120 s but misses its calculated time by a wide margin. What do you do?",
+  "opts": [
+   "Accept it, because it is within the code limit and the detector responds to smoke",
+   "Accept it, and record the measured time as the new calculated time for the as-built pipe",
+   "Re-run the test with smoke until the measured and calculated times agree",
+   "A failure to investigate: the gap from the calculated time is evidence of a defect"
+  ],
+  "a": 3,
+  "ex": "Acceptance is a time within the code limit and close to the calculated time. A wide gap means the pipe is not as calculated even if the limit is met.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection acceptance testing › Judgment calls",
+  "from": [
+   "G8-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.4-27",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c05",
+   "step": 1
+  },
+  "lead": "The contractor says the aspirating transport time passed and shows you only the calculation.",
+  "q": "Do you accept it?",
+  "opts": [
+   "No: the calculation is the prediction; the stopwatch test at each pipe's far hole is the acceptance",
+   "Yes, if the calculation was run on the as-built pipe and the isometric has been signed by the designer",
+   "Yes, if the airflow readings match the calculation for every pipe and every hole size recorded",
+   "Yes, if the detector reports no faults after the test and the thresholds match the design"
+  ],
+  "a": 0,
+  "ex": "The calculation is the prediction; the witnessed test at the far hole is the acceptance. Even an as-built calculation is software output standing in for a test.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Aspirating smoke detection acceptance testing › Judgment calls",
+  "from": [
+   "G8-scn-02"
+  ]
+ },
+ {
+  "id": "6.4-28",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c05",
+   "step": 2
+  },
+  "q": "There is no way to reach the far end of a pipe above a live hall. What do you ask for?",
+  "opts": [
+   "A waiver, since the pipe cannot be tested and the calculation can then stand in its place",
+   "A second detector at the near end of the pipe, so that the pipe is split in two",
+   "A fixed test point added now, such as a capped tee at an accessible point",
+   "A test at the nearest hole, adjusted by calculation to give the far hole figure"
+  ],
+  "a": 2,
+  "ex": "Have a fixed test point added now, because every annual test will need it. Testing at the nearest hole is the shortcut that proves nothing about the far end.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › Judgment calls",
+  "from": [
+   "G8-scn-02-f1"
+  ]
+ },
+ {
+  "id": "6.4-29",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c05",
+   "step": 3
+  },
+  "q": "The AHJ wants every hole smoke-tested. What is a reasonable plan?",
+  "opts": [
+   "Refuse, because only the most remote hole of the whole system is ever tested for transport time, never each pipe",
+   "Time every hole separately against the calculation and accept the slowest of them all",
+   "Test every hole on the day and agree the test method with the AHJ afterward",
+   "Show airflow at every hole and transport time at each pipe's worst hole, method agreed beforehand"
+  ],
+  "a": 3,
+  "ex": "Airflow at every hole plus transport time at the worst hole of each pipe is reasonable. Agree the method before the day so the test is not argued on site.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › Judgment calls",
+  "from": [
+   "G8-scn-02-f2"
+  ]
+ },
+ {
+  "id": "6.4-30",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c06",
+   "step": 1
+  },
+  "lead": "After turnover an aspirating detector throws airflow faults every time a cooling unit starts. The contractor offers to widen the airflow fault band in the program.",
+  "q": "What went wrong, and what do you ask for?",
+  "opts": [
+   "The fault band was too tight; widen it until the faults stop appearing in the log",
+   "The baseline was taken with the cooling units off; re-normalize with the room running normally",
+   "The detector is too sensitive to the cooling units; lower the alert threshold to suit the running room",
+   "The pipe is blocked by the cooling unit airflow; replace the detector filter and the end cap"
+  ],
+  "a": 1,
+  "ex": "A baseline taken with the cooling units off is wrong once a unit starts. Widening the fault band until the faults stop hides real blockages.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › What goes wrong",
+  "from": [
+   "G8-scn-03"
+  ]
+ },
+ {
+  "id": "6.4-31",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c06",
+   "step": 2
+  },
+  "q": "Why not commission the detector early, while construction is still finishing?",
+  "opts": [
+   "The pipe cannot be pressure tested until all the finishes are complete",
+   "The panel will not accept a new detector until the turnover documents are issued",
+   "Dust is still in the air, so filters load and the baseline is wrong",
+   "The transport time is shorter while the room is open, so the baseline reads fast"
+  ],
+  "a": 2,
+  "ex": "Commissioning with construction dust in the air loads the filters and gives a wrong baseline. Prerequisites include a clean room with final ceiling and floor tiles in.",
+  "ref": null,
+  "source": "Aspirating smoke detection: classes, sensitivity and transport time › What goes wrong",
+  "from": [
+   "G8-scn-03-f1"
+  ]
+ },
+ {
+  "id": "6.4-32",
+  "task": "6.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.4-c06",
+   "step": 3
+  },
+  "q": "Once the faults stop after re-normalizing, what do you keep?",
+  "opts": [
+   "The baseline airflow for each pipe and the firmware and configuration file",
+   "Only the transport times, because airflow varies with the cooling units and is not a baseline",
+   "Only the thresholds, because they drive the panel signals and nothing else needs recording",
+   "Nothing: the detector stores its own history, so the paper record can be dropped"
+  ],
+  "a": 0,
+  "ex": "Keep the baseline airflow for each pipe, the firmware and the configuration file; they are what every later test is compared with. Ask who holds them after turnover.",
+  "ref": null,
+  "source": "Aspirating smoke detection acceptance testing › How it's tested",
+  "from": [
+   "G8-scn-03-f2"
+  ]
+ },
+ {
+  "id": "6.5-01",
+  "task": "6.5",
+  "kind": "know",
+  "type": "mc",
+  "q": "Behind an FM approval, how close must the flow calculation predict the discharge time to the measured time?",
+  "opts": [
+   "Within 10 s for a halocarbon and 1 s for an inert gas",
+   "Within 1 s for both agent types",
+   "Within 1 s for a halocarbon and 10 s for an inert gas",
+   "Within 10 s for both agent types"
+  ],
+  "a": 2,
+  "ex": "The approved flow calculation predicts halocarbon discharge time within 1 s and inert gas within 10 s. That laboratory validation is why acceptance needs no discharge, provided the installed pipe and nozzles match the calculation.",
+  "ref": "FM Class 5600 (Jan 2023) §4.6.2",
+  "source": "Gaseous systems under FM Global › Key facts",
+  "from": [
+   "G9-num-01"
+  ]
+ },
+ {
+  "id": "6.5-02",
+  "task": "6.5",
+  "kind": "know",
+  "type": "mc",
+  "q": "Which FM data sheet covers data centers and related facilities?",
+  "opts": [
+   "FM DS 5-32",
+   "FM DS 4-2",
+   "FM DS 4-9",
+   "FM DS 5-48"
+  ],
+  "a": 0,
+  "ex": "Data centers are FM DS 5-32. FM DS 4-9 is clean agent, FM DS 4-2 is water mist and FM DS 5-48 is automatic fire detection; mixing the 4s up is the usual slip.",
+  "ref": null,
+  "source": "Gaseous systems under FM Global › Key facts",
+  "from": [
+   "G9-mat-01"
+  ]
+ },
+ {
+  "id": "6.5-03",
+  "task": "6.5",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "For water mist, what does the insurer expect of the system?",
+  "opts": [
+   "Any listed system, since a general listing mark means the same as FM approval",
+   "Any approved system, provided the nozzle spacing is within the sprinkler rules",
+   "An FM Approved system used only for the occupancy it was approved for",
+   "An approved system, with the occupancy decided on site by the installer"
+  ],
+  "a": 2,
+  "ex": "The insurer expects an FM Approved system used for the occupancy it was approved for, and the listing is checked against the room. A general listing mark is not the same as FM approval.",
+  "ref": "FM DS 4-2",
+  "cite": {
+   "book": "fmds",
+   "ch": "4-2",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Water mist systems › FM Global",
+  "from": [
+   "G9-mat-01"
+  ]
+ },
+ {
+  "id": "6.5-04",
+  "task": "6.5",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select what the insurer's clean agent guidance expects.",
+  "opts": [
+   "Equipment approved as a complete system with approved detection and releasing controls",
+   "A reserve supply where refill is slow",
+   "Enclosure integrity proved by test, with the hold time met",
+   "A gaseous system accepted in place of sprinklers where contents are combustible"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "The clean agent guidance wants a complete approved system, a reserve where refill is slow, and an enclosure proved by test with the hold time met. FM does not accept a gaseous system in place of sprinklers where the contents are combustible.",
+  "ref": "FM DS 4-9",
+  "cite": {
+   "book": "fmds",
+   "ch": "4-9",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Gaseous systems under FM Global › How FM's view differs",
+  "from": [
+   "G9-mat-01"
+  ]
+ },
+ {
+  "id": "6.5-05",
+  "task": "6.5",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps for handling FM Global on a suppression project in order.",
+  "steps": [
+   "Find out whether the site is FM-insured and whether there is a plan review letter",
+   "Compare the design with the data sheet recommendations and resolve differences in writing before installation",
+   "Invite the FM field engineer to the acceptance test and the integrity test",
+   "Send the acceptance form and reports afterward"
+  ],
+  "ex": "Find out early whether FM is involved, resolve the data sheet gaps in writing before installation, then bring the field engineer to the tests and send the reports afterward. The costly slip is meeting the insurer at acceptance, after the equipment is bought.",
+  "ref": null,
+  "source": "Gaseous systems under FM Global › How it's handled on a project",
+  "from": [
+   "G9-ord-01"
+  ]
+ },
+ {
+  "id": "6.5-06",
+  "task": "6.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.5-c01",
+   "step": 1
+  },
+  "lead": "On an FM-insured site the contractor offers an equivalent clean agent system that is listed but not FM Approved.",
+  "q": "Who decides, and what do you do?",
+  "opts": [
+   "It is the AHJ's call, because a general listing mark is enough for the code to be met",
+   "It is the contractor's call, since the equipment is equivalent and the listing is the same",
+   "It is your call, as the commissioning authority, once you have read both listings in full",
+   "The owner's and insurer's call before purchase; check the FM listing and raise the gap"
+  ],
+  "a": 3,
+  "ex": "A listed but not FM Approved equivalent is the owner's and insurer's call before purchase. A general listing mark is not the same as FM approval, and your job is to check the listing and raise the gap, not decide it.",
+  "ref": null,
+  "source": "Gaseous systems under FM Global › Judgment calls",
+  "from": [
+   "G9-scn-01"
+  ]
+ },
+ {
+  "id": "6.5-07",
+  "task": "6.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.5-c01",
+   "step": 2
+  },
+  "q": "The design is code-compliant but not to the data sheet. How do you treat it?",
+  "opts": [
+   "Fail it, because the data sheet overrides the code and the AHJ must be told so",
+   "Pass it, because code compliance settles the matter and the data sheet is only advice to the owner",
+   "The AHJ enforces the code; the data sheet is the owner's risk matter, so raise the gap",
+   "Pass it if the AHJ signs, and report it to the insurer later when the owner asks"
+  ],
+  "a": 2,
+  "ex": "Code compliance and data sheet compliance are different questions: the AHJ enforces the code, and the insurer's recommendations are the owner's risk matter. Raise the gap and let the owner decide.",
+  "ref": null,
+  "source": "Gaseous systems under FM Global › Judgment calls",
+  "from": [
+   "G9-scn-01-f1"
+  ]
+ },
+ {
+  "id": "6.5-08",
+  "task": "6.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.5-c01",
+   "step": 3
+  },
+  "q": "The data sheet and NFPA 2001 give different values for a criterion. What do you test to?",
+  "opts": [
+   "The stricter one the owner agreed to, recording where each criterion came from",
+   "The NFPA value, since the AHJ enforces it and the insurer's sheet is only a guide",
+   "The data sheet value, since the insurer pays the loss and the AHJ can be told later",
+   "The average of the two values, noting both sources in the acceptance record"
+  ],
+  "a": 0,
+  "ex": "Test to the stricter value the owner has agreed to and record which standard each criterion came from. Picking one source by habit leaves the owner exposed on the other.",
+  "ref": null,
+  "source": "Gaseous systems under FM Global › Judgment calls",
+  "from": [
+   "G9-scn-01-f2"
+  ]
+ },
+ {
+  "id": "6.5-09",
+  "task": "6.5",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "6.5-c02",
+   "step": 1
+  },
+  "lead": "The owner asks whether the clean agent system means sprinklers can be left out of an FM-insured data hall.",
+  "q": "What is your answer?",
+  "opts": [
+   "Yes, if the clean agent system is FM Approved and has a connected reserve supply on the site",
+   "Yes, if the sprinklers are replaced by water mist",
+   "Yes, if the building contents are not combustible",
+   "No: sprinklers stay primary, and clean agent is added to cut equipment and smoke damage"
+  ],
+  "a": 3,
+  "ex": "FM does not accept a gaseous system in place of sprinklers where the building or its contents are combustible, so sprinklers stay primary. The reserve and the approval do not change the role of the gas.",
+  "ref": "FM DS 5-32",
+  "cite": {
+   "book": "fmds",
+   "ch": "5-32",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Gaseous systems under FM Global › How FM's view differs",
+  "from": [
+   "G9-scn-02"
+  ]
+ },
+ {
+  "id": "6.5-10",
+  "task": "6.5",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "6.5-c02",
+   "step": 2
+  },
+  "q": "What do you confirm before you quote the data sheet?",
+  "opts": [
+   "Which data sheet revision the designer used, and whether the plan review letter is closed",
+   "Whether the sprinkler design follows the same revision of the sprinkler data sheet",
+   "Which agent the designer chose, and its NOAEL against the design concentration reached in the room",
+   "Who witnessed the integrity test, and when the report was sent to the insurer"
+  ],
+  "a": 0,
+  "ex": "Confirm which revision the designer used, given the 2026 revision of the data center data sheet, and whether there is a plan review letter with all its recommendations closed. The month of the revision is not confirmed.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Gaseous systems under FM Global › Ask on site",
+  "from": [
+   "G9-scn-02-f1"
+  ]
+ }
+]

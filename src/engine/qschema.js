@@ -72,11 +72,13 @@ export function validateOutline(outline, { topics = null } = {}) {
   const tasks = new Map();
   if (!outline || !Array.isArray(outline.domains)) return { errors: ['outline.json must be an object with domains[]'], warnings, tasks };
   const topicIds = topics ? new Set(topics.map((t) => t.id)) : null;
-  const mapped = new Map(); // topic id -> where it is mapped
-  const mapTopic = (t, where) => {
+  // A topic feeds at most one task and at most one exam track (a BCxP topic can feed both:
+  // its Cx process content is job content too), and every topic feeds at least one.
+  const mapped = { task: new Map(), exam: new Map() }; // topic id -> where it is mapped
+  const mapTopic = (t, where, kind = 'task') => {
     if (topicIds && !topicIds.has(t)) errors.push(`${where}: topic ${t} is not in content/topics.json`);
-    if (mapped.has(t)) errors.push(`${where}: topic ${t} is already mapped to ${mapped.get(t)}`);
-    mapped.set(t, where);
+    if (mapped[kind].has(t)) errors.push(`${where}: topic ${t} is already mapped to ${mapped[kind].get(t)}`);
+    mapped[kind].set(t, where);
   };
   let weight = 0;
   outline.domains.forEach((d, i) => {
@@ -117,9 +119,9 @@ export function validateOutline(outline, { topics = null } = {}) {
     if (!EXAM_STATUS.includes(x && x.status)) errors.push(`${xw}: status is ${EXAM_STATUS.join(' or ')}`);
     if (x && x.status === 'ready' && !isStr(x.file)) errors.push(`${xw}: a ready exam names its file`);
     if (!Array.isArray(x && x.topics)) errors.push(`${xw}: topics[] is required`);
-    else for (const t of x.topics) mapTopic(t, xw);
+    else for (const t of x.topics) mapTopic(t, xw, 'exam');
   });
-  if (topicIds) for (const t of topicIds) if (!mapped.has(t)) errors.push(`topic ${t} feeds no task or exam`);
+  if (topicIds) for (const t of topicIds) if (!mapped.task.has(t) && !mapped.exam.has(t)) errors.push(`topic ${t} feeds no task or exam`);
   return { errors, warnings, tasks };
 }
 

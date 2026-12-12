@@ -1,0 +1,3956 @@
+[
+ {
+  "id": "9.1-01",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The main fuel tank of a generator in a class of 24 h or less must hold at least what percentage of the low-fuel sensor quantity?",
+  "a": 133,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The main tank holds at least 133% of the low-fuel sensor quantity for a class of 24 h or less. The tempting 100% is the figure for a class over 24 h; the short classes keep the larger margin.",
+  "ref": "NFPA 110-2025 §5.5.3.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "5",
+   "sec": "5.5.3.1"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-num-01"
+  ]
+ },
+ {
+  "id": "9.1-02",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Under the 2025 edition, how is the main tank sized for a class over 24 h?",
+  "opts": [
+   "At least 133% of the low-fuel sensor quantity, as for every class",
+   "The IT run time the owner asked for, whatever the class",
+   "At least 100% of the low-fuel sensor quantity",
+   "At least 133% of the quantity needed for the class at full load"
+  ],
+  "a": 2,
+  "ex": "The 2025 edition relaxed the rule: a class over 24 h needs at least 100% of the low-fuel sensor quantity. The tempting 133% is the older rule, which applied to every class, and is still the figure for a class of 24 h or less.",
+  "ref": "NFPA 110-2025 §5.5.3.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "5",
+   "sec": "5.5.3.2"
+  },
+  "source": "Emergency power supply systems: level, type and class › Edition notes",
+  "from": [
+   "E1-num-01"
+  ]
+ },
+ {
+  "id": "9.1-03",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "On an NFPA 110 engine, which pair gives the crank limiter time-outs for a cycle crank of 3 cycles and for a continuous crank?",
+  "opts": [
+   "45 s for the cycle crank; 75 s for the continuous crank",
+   "75 s for the cycle crank; 45 s for the continuous crank",
+   "90 s for the cycle crank; 45 s for the continuous crank",
+   "75 s for the cycle crank; 30 s for the continuous crank"
+  ],
+  "a": 1,
+  "ex": "A cycle crank of 3 cycles times out at 75 s, each cycle being about 15 s of cranking then about 15 s of rest; a continuous crank times out sooner, at 45 s, because the engine never rests. Swapping the two is the usual slip.",
+  "ref": "NFPA 110-2025 Table 5.6.4.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "5",
+   "sec": "Table 5.6.4.2"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-num-02"
+  ]
+ },
+ {
+  "id": "9.1-04",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "At a generator set, how much working space does NFPA 110 call for in the direction of access?",
+  "a": 36,
+  "unit": "in.",
+  "tol": 0,
+  "ex": "At least 36 in. in the direction of access, an easy check with a tape on the room walk. Nothing unrelated to the source belongs in the generator room, so look for the space lost to storage or other equipment.",
+  "ref": "NFPA 110-2025 §7.2.6",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.2.6"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-num-03"
+  ]
+ },
+ {
+  "id": "9.1-05",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every value that is a listed NFPA 110 type (seconds until power is back at the transfer switch).",
+  "opts": [
+   "10",
+   "48",
+   "120",
+   "0.25",
+   "U",
+   "6"
+  ],
+  "a": [
+   0,
+   2,
+   4
+  ],
+  "ex": "Types are U, 10, 60, 120, M and X, the maximum time in seconds the transfer switch load terminals may be without acceptable power. 48, 0.25 and 6 are classes, in hours: people swap the two labels, but type is seconds and class is hours.",
+  "ref": "NFPA 110-2025 Table 4.1(b)",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "4",
+   "sec": "Table 4.1(b)"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-mat-01"
+  ]
+ },
+ {
+  "id": "9.1-06",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every value that is a listed NFPA 110 class (hours the system runs at rated load without refuelling).",
+  "opts": [
+   "0.25",
+   "60",
+   "48",
+   "6",
+   "M"
+  ],
+  "a": [
+   0,
+   2,
+   3
+  ],
+  "ex": "Classes are 0.083, 0.25, 2, 6, 48 and X, in hours. 60 and M are types: 60 is a time in seconds and M is manual. The mix-up is natural because both tables list a number and a letter code.",
+  "ref": "NFPA 110-2025 Table 4.1(a)",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "4",
+   "sec": "Table 4.1(a)"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-mat-01"
+  ]
+ },
+ {
+  "id": "9.1-07",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this Level 1 generator design check is wrong. Which one?",
+  "opts": [
+   "Cranking cycle: about 15 s of cranking then about 15 s of rest",
+   "Starting battery recharge time, Level 1: 36 h",
+   "Annunciation, Level 1: local plus remote",
+   "Indoor Level 1 generator room: 2 h fire-resistance-rated separation",
+   "Normal lighting, Level 1 room: at least 3.0 fc average at floor level",
+   "Working space at the set: at least 36 in. in the direction of access",
+   "Battery-powered emergency lighting at the generator, charged from the load side of the transfer switch"
+  ],
+  "a": 1,
+  "ex": "The starting battery recharge time is 24 h for Level 1; 36 h is the Level 2 figure. The working-space line is the tempting one because it also says 36, but that is inches and is right.",
+  "ref": "NFPA 110-2025 Table 5.6.4.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "5",
+   "sec": "Table 5.6.4.2"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-def-01"
+  ]
+ },
+ {
+  "id": "9.1-08",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c01",
+   "step": 1
+  },
+  "lead": "The electrical contractor tells you the generator plant is optional standby for the IT load, so NFPA 110 does not apply to it: \"Why are you asking me about NFPA 110?\"",
+  "q": "What do you do first?",
+  "opts": [
+   "Accept the label: optional standby is outside NFPA 110, so there is nothing to check",
+   "Ask the owner to confirm the generator is sized for the IT run time",
+   "Ask for the load-add sequence and check the IT load comes up first",
+   "Trace each life safety load to its source; get level, type and class in writing"
+  ],
+  "a": 3,
+  "ex": "The label does not settle it: trace each life safety load to its source and get level, type and class in writing. Accepting \"optional standby\" is the real mistake, because the plant can also feed life safety loads.",
+  "ref": null,
+  "source": "Emergency power supply systems: level, type and class › Judgment calls",
+  "from": [
+   "E1-scn-01"
+  ]
+ },
+ {
+  "id": "9.1-09",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c01",
+   "step": 2
+  },
+  "q": "You find the plant feeds the IT load and also one emergency panel. What level is the source built and tested to?",
+  "opts": [
+   "Level 2, because most of the load is optional standby",
+   "Level 1 for the whole source",
+   "Level 1 for the emergency panel feeder only; the rest stays outside NFPA 110",
+   "No level: the plant is optional standby, whatever else it feeds"
+  ],
+  "a": 1,
+  "ex": "One emergency panel on the plant makes the source a Level 1 EPS, and then the whole source is built and tested to Level 1. Splitting the plant into a Level 1 feeder and an exempt remainder is the tempting shortcut, but the source is one thing.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Emergency power supply systems: level, type and class › What drives each choice",
+  "from": [
+   "E1-scn-01"
+  ]
+ },
+ {
+  "id": "9.1-10",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c01",
+   "step": 3
+  },
+  "q": "The same plant feeds both IT and life safety, and the IT load sequence is slow. What must still be true?",
+  "opts": [
+   "The IT loads go first, because they are most of the plant load",
+   "Life safety loads come up within their type time, first in the load-add sequence",
+   "Every load is picked up in the same sequence, within the longest type time",
+   "The life safety loads can wait for the IT sequence if battery units cover the gap"
+  ],
+  "a": 1,
+  "ex": "Life safety loads must be picked up within their type time even if the IT sequence is slower, so check the load-add sequence puts them first. Letting battery units cover the wait is tempting but moves the life safety timing off the generator.",
+  "ref": null,
+  "source": "Emergency power supply systems: level, type and class › Judgment calls",
+  "from": [
+   "E1-scn-01-f1"
+  ]
+ },
+ {
+  "id": "9.1-11",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c01",
+   "step": 4
+  },
+  "q": "The tank holds 48 h of fuel. Does that make the system Class 48?",
+  "opts": [
+   "Yes: class follows the fuel the tank can hold",
+   "Yes, but only if the low-fuel alarm is set to match",
+   "No: it is Class 6, the next listed class down",
+   "No: class comes from the code, not the tank size"
+  ],
+  "a": 3,
+  "ex": "A 48 h tank does not make the system Class 48. The class is what the code requires and the design declares, and extra fuel is simply margin. Reading the class off the tank is the mistake, since the tank is sized from the class, not the reverse.",
+  "ref": null,
+  "source": "Emergency power supply systems: level, type and class › Judgment calls",
+  "from": [
+   "E1-scn-01-f2"
+  ]
+ },
+ {
+  "id": "9.1-12",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c02",
+   "step": 1
+  },
+  "lead": "The drawings show a fuel tank sized for the IT run time, but nobody on the team can state the NFPA 110 class of the system.",
+  "q": "What do you ask for, and what do you check against it?",
+  "opts": [
+   "Level, type and class in writing, then the low-fuel setpoint checked against class",
+   "The fuel delivery contract, then the tank volume checked against the IT run time",
+   "The generator maker's load-bank report, then the fuel burn checked against the tank",
+   "The one-line diagram, then the transfer switch ratings checked against the load"
+  ],
+  "a": 0,
+  "ex": "Level, type and class are the first check on any generator serving life safety loads, and the low-fuel alarm setpoint is then checked against the class. A tank sized for the IT run time says nothing about the class.",
+  "ref": null,
+  "source": "Emergency power supply systems: level, type and class › Ask on site",
+  "from": [
+   "E1-scn-02"
+  ]
+ },
+ {
+  "id": "9.1-13",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c02",
+   "step": 2
+  },
+  "q": "The low-fuel sensor on the main tank must signal when less than what quantity remains?",
+  "opts": [
+   "A convenient fraction of the tank, as the installer set it",
+   "The fuel needed to run the IT load at its average draw",
+   "The fuel needed to run the class at full load",
+   "The 133% tank-size quantity for the class"
+  ],
+  "a": 2,
+  "ex": "The sensor signals when less than the fuel needed for the class at full load remains, calculated by the designer from the full-load burn rate. A convenient percentage is the usual mistake, because it says nothing about the class.",
+  "ref": "NFPA 110-2025 §5.5.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "5",
+   "sec": "5.5.2"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-scn-02",
+   "E1-scn-02-f1"
+  ]
+ },
+ {
+  "id": "9.1-14",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c02",
+   "step": 3
+  },
+  "q": "A shared bulk tank serves the Level 1 generators and other fuel users, with no reserved quantity. What does the code expect?",
+  "opts": [
+   "Other users may draw freely as long as the low-fuel alarm is working",
+   "The generator quantity is checked on the weekly inspection and topped up by delivery",
+   "A second shared tank is enough if both tanks are linked",
+   "A drawdown level or similar passive feature must reserve the Level 1 fuel quantity"
+  ],
+  "a": 3,
+  "ex": "Level 1 fuel is reserved: a drawdown level (a higher suction for the other users) or a dedicated tank does it. A working low-fuel alarm is tempting, but it only warns after the reserve has already been used by others.",
+  "ref": "NFPA 110-2025 §5.5.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "5",
+   "sec": "5.5.1"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-scn-02-f2"
+  ]
+ },
+ {
+  "id": "9.1-15",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c03",
+   "step": 1
+  },
+  "lead": "On a Level 1 system you find the generator start circuit is plain two-wire with no monitoring.",
+  "q": "What does NFPA 110 expect of the start signal circuit on a Level 1 system?",
+  "opts": [
+   "It is wired two-wire, and a fault raises a trouble signal at the annunciator",
+   "Monitored for broken, disconnected or shorted wires; a fault starts the set",
+   "It is monitored, and a fault locks the generator out until reset",
+   "It is monitored only on the circuit of the first transfer switch"
+  ],
+  "a": 1,
+  "ex": "On Level 1 the start signal circuit is monitored for broken, disconnected or shorted wires, and a fault on it starts the generator. A trouble-only or lockout response is tempting but would leave the building without power exactly when the circuit failed.",
+  "ref": "NFPA 110-2025 §5.6.5.9",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "5",
+   "sec": "5.6.5.9"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-scn-03"
+  ]
+ },
+ {
+  "id": "9.1-16",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c03",
+   "step": 2
+  },
+  "q": "How do you prove it at acceptance?",
+  "opts": [
+   "Read the start circuit drawing and confirm the monitoring relay is shown",
+   "Start the set once from a transfer switch test button and watch the transfer",
+   "Pull a wire on the start circuit: the set should start",
+   "Insulation-resistance test the start circuit and record the reading"
+  ],
+  "a": 2,
+  "ex": "Pull a wire during acceptance and the set should start. A start that works on test does not show the circuit is monitored; the mistake is to assume it is.",
+  "ref": null,
+  "source": "Emergency power supply systems: level, type and class › What goes wrong",
+  "from": [
+   "E1-scn-03"
+  ]
+ },
+ {
+  "id": "9.1-17",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c03",
+   "step": 3
+  },
+  "q": "Why is one successful start from a transfer switch test button not enough proof of the start circuit?",
+  "opts": [
+   "It skips undervoltage sensing and the start circuit from every switch",
+   "It does not run the engine long enough to reach speed",
+   "A test button start is only allowed on Level 2 systems",
+   "It runs the set unloaded, so the transfer is never exercised"
+  ],
+  "a": 0,
+  "ex": "Engine start is confirmed from the initiating circuit of every transfer switch, and a test button skips undervoltage sensing and each switch's own start circuit. One good start from one button feels like proof but covers only one path.",
+  "ref": null,
+  "source": "The utility-failure integrated test › Judgment calls",
+  "from": [
+   "E1-scn-03-f2"
+  ]
+ },
+ {
+  "id": "9.1-18",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c03",
+   "step": 4
+  },
+  "q": "The contractor says the monitored start circuit was not in the edition they priced. What is the right response?",
+  "opts": [
+   "The 2025 edition added it for Level 1; check the adopted edition",
+   "It has been required in every edition, so it is a contractor miss",
+   "It is not required on any level, so drop the finding",
+   "It applies to Level 2 only, so the contractor is right"
+  ],
+  "a": 0,
+  "ex": "The 2025 edition added the monitored start circuit for Level 1, so the adopted edition decides. Treating it as a long-standing rule overstates the case, and dropping it ignores the edition the project may have adopted.",
+  "ref": null,
+  "source": "Emergency power supply systems: level, type and class › Edition notes",
+  "from": [
+   "E1-scn-03-f1"
+  ]
+ },
+ {
+  "id": "9.1-19",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c04",
+   "step": 1
+  },
+  "lead": "The contractor times the return of power at the generator breaker and reports that the system met its type time.",
+  "q": "Where is the type time measured?",
+  "opts": [
+   "At the generator breaker, when it closes",
+   "At the generator controller, when it reaches rated speed",
+   "At the load terminals of the transfer switch",
+   "At the main switchboard, when normal power is lost"
+  ],
+  "a": 2,
+  "ex": "Type is the maximum time the load terminals of the transfer switch may be without acceptable power. A time taken at the generator breaker leaves out the transfer, which is where the delay is usually found.",
+  "ref": "NFPA 110-2025 §4.3",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "4",
+   "sec": "4.3"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-scn-04"
+  ]
+ },
+ {
+  "id": "9.1-20",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c04",
+   "step": 2
+  },
+  "q": "Which description of the emergency power supply system (EPSS) is right?",
+  "opts": [
+   "It is the generator set alone, with its fuel and starting system",
+   "The source through the transfer switches to their load terminals",
+   "It is the whole building electrical system from the utility service",
+   "It is the transfer switches and the loads they feed"
+  ],
+  "a": 1,
+  "ex": "The EPS is the source itself; the EPSS runs from the source through the transfer switches to their load terminals. Calling the generator the EPSS is the tempting slip, and it is what leads to timing the clock at the generator.",
+  "ref": null,
+  "source": "Emergency power supply systems: level, type and class › What drives each choice",
+  "from": [
+   "E1-scn-04"
+  ]
+ },
+ {
+  "id": "9.1-21",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c04",
+   "step": 3
+  },
+  "q": "What decides the type and the level of a system?",
+  "opts": [
+   "NFPA 110 decides both, from the generator size and the fuel on site, and the designer confirms",
+   "The designer chooses both from the owner's run-time requirement and the project budget",
+   "Type comes from the fuel tank size and level from the size of the load that is served",
+   "Type follows the code's restoration time; level follows the code requiring the load"
+  ],
+  "a": 3,
+  "ex": "Type follows the electrical code's restoration time (10 s for emergency systems, 60 s for legally required standby), and level comes from the code that requires the load. NFPA 110 does not pick either; it only says how good the system must be.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Emergency power supply systems: level, type and class › What drives each choice",
+  "from": [
+   "E1-scn-04-f1"
+  ]
+ },
+ {
+  "id": "9.1-22",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Under NFPA 110, where is a Level 1 system used?",
+  "opts": [
+   "Where power must be back within 10 s",
+   "Where failure is less critical to human life and safety",
+   "Where failure of the equipment could cost human life or cause serious injury",
+   "Where the system must run a class of 48 h"
+  ],
+  "a": 2,
+  "ex": "Level is about how critical the load is: Level 1 where failure could cost human life or cause serious injury, Level 2 where it is less critical. Restoration time belongs to type and run time to class, so those are the tempting wrong answers.",
+  "ref": "NFPA 110-2025 §4.4.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "4",
+   "sec": "4.4.1"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-scn-04-f2"
+  ]
+ },
+ {
+  "id": "9.1-23",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this indoor Level 1 generator room review is wrong. Which one?",
+  "opts": [
+   "Separate room, holding only the generator and its own equipment",
+   "Not in the same room as normal service equipment rated over 150 V to ground and 1000 A or more",
+   "Dry chemical only where the generator maker certifies it will not harm the set",
+   "Nothing unrelated to the source stored in the room",
+   "Room separated by 2 h fire-resistance-rated construction",
+   "Carbon dioxide suppression accepted with combustion air drawn from inside the room"
+  ],
+  "a": 5,
+  "ex": "Carbon dioxide or halon is allowed in the generator room only where the combustion air comes from outside. The dry chemical line is the tempting pick, but it is right: dry chemical needs the maker's certification that it will not harm the set.",
+  "ref": "NFPA 110-2025 §7.11.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.11.2"
+  },
+  "source": "Emergency power supply systems: level, type and class › Key facts",
+  "from": [
+   "E1-def-02"
+  ]
+ },
+ {
+  "id": "9.1-24",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "After normal power is lost, what is the longest an emergency system may take to restore power?",
+  "a": 10,
+  "unit": "s",
+  "tol": 0,
+  "ex": "Emergency systems are available never more than 10 s after loss of normal power. The tempting figure is 60 s, which is the legally required standby limit; do not apply either to every generator-backed load.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "700",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Key facts",
+  "from": [
+   "E2-num-01"
+  ]
+ },
+ {
+  "id": "9.1-25",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "After normal power is lost, what is the longest a legally required standby system may take to restore power?",
+  "a": 60,
+  "unit": "s",
+  "tol": 0,
+  "ex": "Legally required standby is not more than 60 s. The tempting 10 s is the emergency system limit; optional standby has no time set by code and may be manual.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "701",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Key facts",
+  "from": [
+   "E2-num-01"
+  ]
+ },
+ {
+  "id": "9.1-26",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Exposed emergency cable or raceway must be marked as part of the emergency system. At what maximum interval, in feet?",
+  "a": 25,
+  "unit": "ft",
+  "tol": 0,
+  "ex": "Boxes and enclosures are permanently marked, and exposed cable or raceway is marked at intervals of 25 ft or less. The common defect is raceway marked only at the boxes, so walk a feeder and count the markings.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "700",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Key facts",
+  "from": [
+   "E2-num-02"
+  ]
+ },
+ {
+  "id": "9.1-27",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "In a typical data center, which loads do the building and fire codes place in the emergency group? Select every one.",
+  "opts": [
+   "Egress and exit lighting",
+   "Smoke control",
+   "IT load",
+   "Elevators",
+   "Fire alarm relying on the generator",
+   "UPS and cooling"
+  ],
+  "a": [
+   0,
+   4
+  ],
+  "ex": "Emergency loads are those essential to getting people out: egress and exit lighting, and fire alarm and emergency voice where they rely on the generator. Smoke control and elevators are legally required standby; IT, UPS and cooling are optional.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "700",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › What loads go where",
+  "from": [
+   "E2-mat-01"
+  ]
+ },
+ {
+  "id": "9.1-28",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "In a typical data center, which group do smoke control and elevators usually fall in?",
+  "opts": [
+   "Emergency",
+   "Optional standby",
+   "Legally required standby",
+   "Whichever group the designer picks"
+  ],
+  "a": 2,
+  "ex": "Smoke control and elevators are typically legally required standby: systems whose loss would hamper firefighting or rescue. The classification comes from the adopted building and fire code, not the designer; egress lighting is emergency, and IT load, UPS and cooling are optional.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "701",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › What loads go where",
+  "from": [
+   "E2-mat-01"
+  ]
+ },
+ {
+  "id": "9.1-29",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "multi",
+  "q": "Select every statement that is true of optional standby, compared with emergency and legally required standby.",
+  "opts": [
+   "The code sets no restoration time",
+   "Transfer may be manual",
+   "The code does not require selective coordination",
+   "Wiring must be kept entirely independent of other wiring",
+   "It must transfer automatically within 60 s"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "Optional standby has no restoration time set by code, may transfer manually, and has no code-required selective coordination. Independent wiring is an emergency requirement and the 60 s limit belongs to legally required standby, which is why a load gets mislabelled optional.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "702",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Key facts",
+  "from": [
+   "E2-mat-02"
+  ]
+ },
+ {
+  "id": "9.1-30",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this emergency power design review is wrong. Which one?",
+  "opts": [
+   "Emergency system: power available in never more than 10 s",
+   "Legally required standby: power available in not more than 60 s",
+   "Emergency wiring kept entirely independent of all other wiring and equipment",
+   "Exposed emergency raceway marked at intervals of 25 ft or less",
+   "Emergency transfer switch feeds emergency loads and the generator room heater",
+   "Selective coordination study by an engineer or other qualified person, documented",
+   "Coordination re-evaluated whenever devices are replaced or the system is modified"
+  ],
+  "a": 4,
+  "ex": "An emergency transfer switch may feed emergency loads only; a convenience load such as a unit heater on it is a defect, so move it to another switch. The separation line looks overstated, but it is right: emergency wiring is kept independent.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "700",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Key facts",
+  "from": [
+   "E2-def-01"
+  ]
+ },
+ {
+  "id": "9.1-31",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c05",
+   "step": 1
+  },
+  "lead": "The designer has labelled the smoke control system \"optional standby\", and you suspect it is to avoid the selective coordination study.",
+  "q": "What do you do?",
+  "opts": [
+   "Accept the label, since the owner chooses what to back up",
+   "Go to the code text: if it requires standby power, it is legally required",
+   "Treat it as emergency, with a 10 s transfer, to be safe",
+   "Ask the designer to add smoke control to the study as a courtesy and leave the label"
+  ],
+  "a": 1,
+  "ex": "The classification comes from the adopted building and fire code, not the designer's preference, and the coordination duty follows it. Arguing from the drawings instead of the code text is the mistake; reclassifying as emergency is not the code's answer either.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Judgment calls",
+  "from": [
+   "E2-scn-01"
+  ]
+ },
+ {
+  "id": "9.1-32",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c05",
+   "step": 2
+  },
+  "q": "The AHJ wants a load treated as emergency that the design treats as standby. What now?",
+  "opts": [
+   "The design stands, because the designer is the engineer of record",
+   "The AHJ decides; the cost is a 10 s transfer and independent wiring",
+   "Both classifications are kept on the drawings until the final inspection",
+   "The owner decides, since the owner pays for the generator"
+  ],
+  "a": 1,
+  "ex": "The AHJ decides, and the cost is a 10 s transfer and independent wiring, which is cheap to plan early and costly late. Holding the design position against the AHJ is the tempting mistake.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Judgment calls",
+  "from": [
+   "E2-scn-01-f1"
+  ]
+ },
+ {
+  "id": "9.1-33",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c05",
+   "step": 3
+  },
+  "q": "You are about to quote an NEC-2026 section number in a finding, but the project adopted the 2023 edition. What is the right practice?",
+  "opts": [
+   "Quote the 2026 number as printed, since numbering never differs between editions",
+   "Confirm the number and its wording in the adopted edition, because some sections have moved",
+   "Quote articles only and never sections, because every section was renumbered",
+   "Quote the 2026 number and add a note that the edition was not checked"
+  ],
+  "a": 1,
+  "ex": "Numbering can differ between editions: the 2023 edition uses the same article numbers and the same sections for the 10 s and 60 s limits and for selective coordination, but the IT room special-requirements list was renumbered in the 2026 revision, and the next edition is expected to move many article numbers again. Confirm each number and its wording in the adopted edition.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Edition notes",
+  "from": [
+   "E2-scn-01-f2",
+   "E2-scn-03-f1",
+   "E4-scn-01-f2",
+   "E4-scn-04-f2",
+   "E6-scn-01-f2",
+   "E6-scn-04-f1"
+  ]
+ },
+ {
+  "id": "9.1-34",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c06",
+   "step": 1
+  },
+  "lead": "You are handed a selective coordination study for the emergency system. It models the utility source only.",
+  "q": "What is missing, and what do you ask for?",
+  "opts": [
+   "A generator-source case: ask for both cases and who signed the study",
+   "A short-circuit rating table for the transfer switch",
+   "A larger fault current case, since the generator supplies more current than the utility",
+   "A load-flow case at the 10 s transfer point"
+  ],
+  "a": 0,
+  "ex": "Fault current from the generator is much lower than from the utility, so devices that coordinate on utility may not coordinate on generator. The reverse assumption, more current from the generator, is the tempting error.",
+  "ref": null,
+  "source": "Emergency, legally required and optional standby systems › What goes wrong",
+  "from": [
+   "E2-scn-02",
+   "E2-scn-02-f2"
+  ]
+ },
+ {
+  "id": "9.1-35",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c06",
+   "step": 2
+  },
+  "q": "What else do you check before energization?",
+  "opts": [
+   "That the study carries an engineer's seal, and nothing else",
+   "The breaker nameplates against the one-line, and not the settings",
+   "Every adjustable trip setting in the field against the study",
+   "The utility protective device settings only"
+  ],
+  "a": 2,
+  "ex": "Breaker settings in the field often do not match the study, so compare every adjustable trip setting against the study's table before energization. A signed study that nobody has checked against the installed settings proves little.",
+  "ref": null,
+  "source": "Emergency, legally required and optional standby systems › What goes wrong",
+  "from": [
+   "E2-scn-02"
+  ]
+ },
+ {
+  "id": "9.1-36",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c06",
+   "step": 3
+  },
+  "q": "A breaker is swapped late in construction for a different frame or trip unit. What follows?",
+  "opts": [
+   "Nothing, if the new breaker has the same ampere rating",
+   "The breaker settings are copied from the old unit and noted",
+   "Only the new breaker's own trip curve is checked",
+   "Coordination is re-evaluated and the study re-run"
+  ],
+  "a": 3,
+  "ex": "Coordination must be re-run whenever devices are replaced or the system is modified. A matching ampere rating is the tempting reason to skip it, but a different frame or trip unit changes the curves the study was built on.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "700",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › What goes wrong",
+  "from": [
+   "E2-scn-02-f1"
+  ]
+ },
+ {
+  "id": "9.1-37",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c07",
+   "step": 1
+  },
+  "lead": "Walking the electrical rooms you find emergency and optional standby circuits sharing a vertical switchboard section and a raceway.",
+  "q": "What is the rule for emergency wiring?",
+  "opts": [
+   "It may share a raceway with other circuits if each circuit is labelled",
+   "Entirely independent of all other wiring and equipment, from the source out",
+   "It may share a switchboard section if the breakers are different colours",
+   "It is separated only from the optional standby circuits, and not from normal wiring"
+  ],
+  "a": 1,
+  "ex": "Emergency wiring is kept entirely independent, so sharing a raceway, panelboard or switchboard section breaks the rule. Labels are the tempting fix, but separation has to begin at the source or at dedicated sections.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "700",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Key facts",
+  "from": [
+   "E2-scn-03"
+  ]
+ },
+ {
+  "id": "9.1-38",
+  "task": "9.1",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c07",
+   "step": 2
+  },
+  "q": "Which of these is one of the short list of exceptions to that separation?",
+  "opts": [
+   "A shared panelboard with a barrier between the circuits",
+   "A shared raceway where both circuits come from the generator",
+   "Inside transfer equipment",
+   "A shared switchboard section with the emergency feeders tagged"
+  ],
+  "a": 2,
+  "ex": "The exceptions are a short list: inside transfer equipment, exit and emergency luminaires fed from two sources, and similar. The shared panelboard or section is the real defect; log it as an issue, not as a labelling problem.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "700",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › Key facts",
+  "from": [
+   "E2-scn-03"
+  ]
+ },
+ {
+  "id": "9.1-39",
+  "task": "9.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.1-c07",
+   "step": 3
+  },
+  "q": "The emergency raceways are properly separated but marked only at the boxes. What is your call?",
+  "opts": [
+   "Write it up: marking is required along the raceway; count on a feeder",
+   "Pass it: the code asks only for the boxes and enclosures to be marked",
+   "Pass it if the drawings show the raceway routes",
+   "Ask for a marking at each panelboard and nowhere else"
+  ],
+  "a": 0,
+  "ex": "Boxes and enclosures are permanently marked, and exposed cable or raceway is marked at intervals along its length. Boxes-only marking is the common defect, and it hides which raceways belong to the emergency system.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Emergency, legally required and optional standby systems › What goes wrong",
+  "from": [
+   "E2-scn-03-f2"
+  ]
+ },
+ {
+  "id": "9.2-01",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "What is the minimum time delay, in minutes, on retransfer to normal at an NFPA 110 transfer switch?",
+  "a": 5,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The retransfer delay is 5 min minimum, with automatic bypass if the generator fails. It lets the utility prove itself stable; the usual defect is a delay left at a factory value of a few seconds.",
+  "ref": "NFPA 110-2025 §6.2.8",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.2.8"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-num-01"
+  ]
+ },
+ {
+  "id": "9.2-02",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The delay on start rides through momentary dips. Which pair gives its minimum setting for a typical engine and for a gas turbine?",
+  "opts": [
+   "0.5 s; 1 s for gas turbines",
+   "1 s; 0.5 s for gas turbines",
+   "5 s; 1 s for gas turbines",
+   "1 s; the same for gas turbines"
+  ],
+  "a": 1,
+  "ex": "The start delay is set at 1 s minimum, or 0.5 s for gas turbines, so the engine does not start on every momentary dip. The 5 min figure belongs to the retransfer delay, which is a different timer.",
+  "ref": "NFPA 110-2025 §6.2.5",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.2.5"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-num-02"
+  ]
+ },
+ {
+  "id": "9.2-03",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which transfer switch time delay has no minimum setting under NFPA 110?",
+  "opts": [
+   "The delay on transfer to generator",
+   "The delay on start",
+   "The delay on retransfer to normal",
+   "The engine cooldown before shutdown"
+  ],
+  "a": 0,
+  "ex": "The delay on transfer to generator has no minimum; an adjustable one is provided on Level 1 switches to sequence loads. The start delay, retransfer delay and cooldown all carry minimums, so the transfer delay is easy to confuse with the start delay.",
+  "ref": "NFPA 110-2025 §6.2.7",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.2.7"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-num-02"
+  ]
+ },
+ {
+  "id": "9.2-04",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "After retransfer, for how many minutes, at least, must the engine run unloaded to cool down before shutdown?",
+  "a": 5,
+  "unit": "min",
+  "tol": 0,
+  "ex": "A 5 min minimum unloaded run. It is a separate timer from the retransfer delay, though both are 5 min, so time both during the switch test.",
+  "ref": "NFPA 110-2025 §6.2.10",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.2.10"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-num-03"
+  ]
+ },
+ {
+  "id": "9.2-05",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The unloaded cooldown is not required on air-cooled sets up to what size, in kW?",
+  "a": 15,
+  "unit": "kW",
+  "tol": 0,
+  "ex": "Air-cooled sets of 15 kW or less are exempt from the 5 min cooldown. Larger sets, air-cooled or not, still need it.",
+  "ref": "NFPA 110-2025 §6.2.10.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.2.10.1"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-num-03"
+  ]
+ },
+ {
+  "id": "9.2-06",
+  "task": "9.2",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the transfer switch functional test in order.",
+  "steps": [
+   "Confirm the listing, the short-circuit rating and the upstream protective device, and record every time-delay setting as found",
+   "Operate the test switch: time the start delay, the engine start and the transfer, and confirm no transfer until generator voltage and frequency are in range",
+   "Return the normal source: time the retransfer delay and the engine cooldown",
+   "Operate the bypass-isolation switch to each source and draw the automatic switch out; confirm the load stays on",
+   "Restore every switch to automatic and confirm no \"not in auto\" indication remains"
+  ],
+  "ex": "Documents and as-found settings come first, then the transfer and the retransfer with its two timers. The bypass-isolation step comes after the timer tests because once the automatic switch is drawn out it cannot be timed, and the return to automatic is last. The step people skip is recording settings as found, so nobody can say later what was changed.",
+  "ref": null,
+  "source": "Transfer switches, transfer times and load shed › How it's tested",
+  "from": [
+   "E3-ord-01"
+  ]
+ },
+ {
+  "id": "9.2-07",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "Which transfer arrangement holds in a center-off position for a set time so motor and transformer residual voltage decays?",
+  "opts": [
+   "Open transition",
+   "Closed transition",
+   "Delayed transition",
+   "Bypass-isolation switch"
+  ],
+  "a": 2,
+  "ex": "Delayed transition interrupts the load on purpose, for a set time, so residual voltage decays before reconnection. Open transition also interrupts the load, but only for the short break between sources, with no set hold. These are general industry descriptions, not tied to a section of a standard.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Transfer switches, transfer times and load shed › Transition types",
+  "from": [
+   "E3-mat-01"
+  ]
+ },
+ {
+  "id": "9.2-08",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "q": "Which arrangement makes the new source before breaking the old one, and what does it need?",
+  "opts": [
+   "Open transition, which needs only an in-phase monitor",
+   "Closed transition: it needs the utility's agreement for the brief parallel",
+   "Bypass-isolation, which needs a second automatic switch in series",
+   "Delayed transition, which needs the generator to be in sync with the utility"
+  ],
+  "a": 1,
+  "ex": "Closed transition makes before it breaks when both sources are healthy and in sync, so the two are briefly in parallel; that needs the utility's agreement and protection. It cannot prevent the outage when the normal source fails. Bypass-isolation is a manual path, not a make-before-break transfer. These are general industry descriptions, not tied to a section of a standard.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Transfer switches, transfer times and load shed › Transition types",
+  "from": [
+   "E3-mat-01"
+  ]
+ },
+ {
+  "id": "9.2-09",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "What does a bypass-isolation switch let you do with the automatic transfer switch?",
+  "opts": [
+   "Hold it in a center-off position for a set time so residual voltage decays",
+   "Make the new source before breaking the old one when both are healthy",
+   "Isolate it for service while the bypass works as a manual transfer switch to either source",
+   "Add a second automatic switch in series so a failure still transfers the load"
+  ],
+  "a": 2,
+  "ex": "A bypass-isolation switch lets the automatic switch be isolated while the bypass works as a manual transfer switch to either source, so life safety loads stay on during service. The center-off hold is delayed transition, and make-before-break is closed transition.",
+  "ref": "NFPA 110-2025 §6.4.4",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.4.4"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-mat-01"
+  ]
+ },
+ {
+  "id": "9.2-10",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this transfer switch test record should not have been accepted. Which one?",
+  "opts": [
+   "Time delay on start: 1 s as left",
+   "Transfer inhibited until generator voltage and frequency in range: confirmed",
+   "Engine cooldown: 5 min unloaded run",
+   "Time delay on retransfer to normal: 1 s as left",
+   "Generator failed during the retransfer delay: switch returned to normal at once",
+   "Bypass-isolation operated to each source with the automatic switch drawn out: load stayed on",
+   "\"Not in automatic\" and position indications received at the remote annunciator"
+  ],
+  "a": 3,
+  "ex": "Retransfer to normal needs a 5 min minimum delay; a few seconds left from startup lets the load bounce back onto an unstable utility. The tempting line is the start delay of 1 s, which is correct: 1 s is the minimum for the start delay, not for retransfer.",
+  "ref": "NFPA 110-2025 §6.2.8",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.2.8"
+  },
+  "source": "Transfer switches, transfer times and load shed › How it's tested",
+  "from": [
+   "E3-def-01"
+  ]
+ },
+ {
+  "id": "9.2-11",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "The normal source has returned and the retransfer delay is running when the generator fails. What must the transfer switch do?",
+  "opts": [
+   "Wait out the full delay on the failed source, then transfer",
+   "Hold the load until it is reset by hand",
+   "Bypass the delay and return to normal at once",
+   "Go to center-off so residual voltage decays, then transfer"
+  ],
+  "a": 2,
+  "ex": "The retransfer delay carries an automatic bypass if the generator fails, so the switch returns to normal at once rather than waiting out the delay on a dead source. Testing it means failing the generator during the delay.",
+  "ref": "NFPA 110-2025 §6.2.9",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.2.9"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-ord-01"
+  ]
+ },
+ {
+  "id": "9.2-12",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c01",
+   "step": 1
+  },
+  "lead": "During the load shed test on a paralleled plant, one set is failed and the breaker that opens is not the one the screen says was shed.",
+  "q": "What has probably gone wrong, and how should each shed step be proven?",
+  "opts": [
+   "The screen is slow to refresh; accept the shed list from the controller log",
+   "The failed set was not carrying load; repeat the test with the set unloaded",
+   "Priorities backwards or breaker relabelled; prove it at the actual breaker",
+   "The transfer switch delay is too short; lengthen it and rerun"
+  ],
+  "a": 2,
+  "ex": "Load shed drops the wrong breaker when priorities are backwards or a breaker was relabelled, so each step is proven with the real breaker. Signing off a shed list from the graphics is the mistake.",
+  "ref": null,
+  "source": "Transfer switches, transfer times and load shed › What goes wrong",
+  "from": [
+   "E3-scn-01"
+  ]
+ },
+ {
+  "id": "9.2-13",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c01",
+   "step": 2
+  },
+  "q": "To tell a wrong shed from a right one before the test is run again, what do you ask for?",
+  "opts": [
+   "The load shed priority list and where life safety sits",
+   "The generator maker's load bank report from the factory test",
+   "The retransfer delay settings as left on each switch",
+   "The fuel quantity in the tank at the start of the test"
+  ],
+  "a": 0,
+  "ex": "The priority list shows whether life safety loads are protected: without it you cannot tell a wrong shed from a right one. The delay settings and fuel are other checks, but they do not explain a wrong breaker.",
+  "ref": null,
+  "source": "Transfer switches, transfer times and load shed › Ask on site",
+  "from": [
+   "E3-scn-01-f2"
+  ]
+ },
+ {
+  "id": "9.2-14",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c01",
+   "step": 3
+  },
+  "q": "On loss of a paralleled set, which load drops first?",
+  "opts": [
+   "The highest priority load, to protect the remaining sets",
+   "The load on the failed set's own bus section, whatever its priority",
+   "The load that was added to the bus last",
+   "The lowest priority load, so the highest priority is last affected"
+  ],
+  "a": 3,
+  "ex": "On loss of a set, load drops lowest priority first, so the highest-priority load is last to be affected. The added-last rule is the tempting one, because it matches load add, but shed follows priority, not order of connection.",
+  "ref": "NFPA 110-2025 §6.3.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.3.1"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-scn-01"
+  ]
+ },
+ {
+  "id": "9.2-15",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c01",
+   "step": 4
+  },
+  "q": "The scheme sheds a legally required load before an optional one. How do you log it?",
+  "opts": [
+   "As a tuning item for the controls contractor",
+   "As a code defect, not a tuning item",
+   "As an owner preference to be settled after turnover",
+   "As an observation, since the shed order is a design choice"
+  ],
+  "a": 1,
+  "ex": "Shedding a legally required load before an optional one is a code defect, not tuning, because the code ranks the loads. Calling it a tuning item lets it ride to turnover.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Transfer switches, transfer times and load shed › Judgment calls",
+  "from": [
+   "E3-scn-01-f1"
+  ]
+ },
+ {
+  "id": "9.2-16",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c02",
+   "step": 1
+  },
+  "lead": "The transfer switches feeding the fire and life safety panels are open transition.",
+  "q": "What does that mean for the panels and for your integrated test?",
+  "opts": [
+   "Each panel sees one interruption, on the way to generator, and the test shows that one",
+   "Every FLS panel must ride through two interruptions, and the test must show both",
+   "The panels ride through on battery, so the integrated test needs no retransfer step",
+   "The transfer switches must be replaced with closed transition"
+  ],
+  "a": 1,
+  "ex": "Open transition breaks the old source before making the new one, so there is an outage on the way to generator and a second on the way back. Stopping the watch once the building is on generator misses the second.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Transfer switches, transfer times and load shed › Judgment calls",
+  "from": [
+   "E3-scn-02"
+  ]
+ },
+ {
+  "id": "9.2-17",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c02",
+   "step": 2
+  },
+  "q": "Why not make every switch closed transition and spare the second outage?",
+  "opts": [
+   "It would also remove the first outage, so the generator start would never be tested",
+   "Closed transition is only available on switches without bypass-isolation",
+   "Closed transition adds a center-off delay that lengthens the outage",
+   "The sources briefly run in parallel, which needs the utility's agreement; it is not allowed everywhere"
+  ],
+  "a": 3,
+  "ex": "Closed transition puts the two sources briefly in parallel, which needs the utility's agreement and protection for that condition. It does spare the second outage, but it is not an automatic upgrade.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Transfer switches, transfer times and load shed › Transition types",
+  "from": [
+   "E3-scn-02-f1"
+  ]
+ },
+ {
+  "id": "9.2-18",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c02",
+   "step": 3
+  },
+  "q": "An elevator or large motor trips on the transfer. What do you suspect?",
+  "opts": [
+   "Out-of-phase transfer: no delayed transition or in-phase monitor",
+   "The start delay is too long and the motor has coasted to a stop",
+   "The retransfer delay is too short",
+   "The generator cooldown timer is running during the transfer"
+  ],
+  "a": 0,
+  "ex": "A motor that trips on transfer points to an out-of-phase transfer, where a delayed transition or in-phase monitor is missing or disabled. The retransfer delay is the tempting suspect, but it governs how long the utility must be stable, not the phase at transfer.",
+  "ref": null,
+  "source": "Transfer switches, transfer times and load shed › What goes wrong",
+  "from": [
+   "E3-scn-02-f2"
+  ]
+ },
+ {
+  "id": "9.2-19",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c03",
+   "step": 1
+  },
+  "lead": "The morning after a transfer switch test, you find a switch still in bypass and the generator selector in \"manual\".",
+  "q": "What should have caught it, and what does the test prove about it?",
+  "opts": [
+   "The monthly inspection; the test proves the log entry was made",
+   "The transfer switch test button; the test proves it returns to automatic",
+   "The \"not in automatic\" alarm, proven at the remote annunciator",
+   "The fuel level alarm; the test proves the tank is full"
+  ],
+  "a": 2,
+  "ex": "A switch left in bypass, or a generator left in \"off\" or \"manual\", means the next outage is not answered. The \"not in automatic\" alarm is the safeguard, so prove it reaches the annunciator, then restore every switch to automatic.",
+  "ref": null,
+  "source": "Transfer switches, transfer times and load shed › What goes wrong",
+  "from": [
+   "E3-scn-03"
+  ]
+ },
+ {
+  "id": "9.2-20",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c03",
+   "step": 2
+  },
+  "q": "What must an automatic transfer switch itself do when it is not in automatic?",
+  "opts": [
+   "Hold the load on the generator until reset",
+   "Start the engine and stay on generator power",
+   "Block the test switch from operating",
+   "Show visibly that it is not in automatic"
+  ],
+  "a": 3,
+  "ex": "An automatic transfer switch must show visibly when it is not in automatic, along with being electrically operated, mechanically held and automatic in both directions. A blocked test switch or a held load would hide the state rather than show it.",
+  "ref": "NFPA 110-2025 §6.2.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "6",
+   "sec": "6.2.1"
+  },
+  "source": "Transfer switches, transfer times and load shed › Key facts",
+  "from": [
+   "E3-scn-03-f2"
+  ]
+ },
+ {
+  "id": "9.2-21",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c03",
+   "step": 3
+  },
+  "q": "The monthly test does not show the type time, for example a warm engine and a test-switch start. What follows?",
+  "opts": [
+   "Nothing: the monthly test is enough for the type time",
+   "The capability must still be confirmed at least annually",
+   "The type time is confirmed once at acceptance and not again",
+   "The monthly test is repeated with a cold engine until it shows the time"
+  ],
+  "a": 1,
+  "ex": "When the monthly test does not show the type time, the capability must still be confirmed at least annually. Treating the monthly run as enough is the mistake, since a warm engine hides slow starts.",
+  "ref": "NFPA 110-2025 §8.4.6.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "8",
+   "sec": "8.4.6.2"
+  },
+  "source": "Transfer switches, transfer times and load shed › Judgment calls",
+  "from": [
+   "E3-scn-03-f1"
+  ]
+ },
+ {
+  "id": "9.2-22",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "In the 2 h full-load acceptance test, the first half hour is run at not less than what percentage of nameplate kW?",
+  "a": 30,
+  "unit": "%",
+  "tol": 0,
+  "ex": "The steps are not less than 30% for the first 30 min, not less than 50% for the next 30 min, and 100% for the last 60 min. The tempting 50% is the second step.",
+  "ref": "NFPA 110-2025 §7.13.4.5.4",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.5.4"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-num-01"
+  ]
+ },
+ {
+  "id": "9.2-23",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "A diesel generator cannot meet the monthly load criteria, so it gets an annual load bank test. Which profile does it require?",
+  "opts": [
+   "30% for 30 min, 50% for 30 min, then 100% for 60 min",
+   "At least 50% for 30 continuous min, then at least 75% for 1 continuous h",
+   "At least 50% for 1 continuous h, then at least 75% for 30 continuous min",
+   "At least 75% for 30 continuous min, then 100% for 1 continuous h"
+  ],
+  "a": 1,
+  "ex": "The annual load bank test is not less than 50% of nameplate kW for 30 continuous min, then not less than 75% for 1 continuous h, 1.5 h in total. The 30%, 50% and 100% steps are the acceptance test, a different test.",
+  "ref": "NFPA 110-2025 §8.4.2.4",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "8",
+   "sec": "8.4.2.4"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-num-02"
+  ]
+ },
+ {
+  "id": "9.2-24",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The monthly exercise of a diesel generator: the load is the one that holds the maker's minimum exhaust gas temperature, or not less than what percentage of standby nameplate kW at operating temperature?",
+  "a": 30,
+  "unit": "%",
+  "tol": 0,
+  "ex": "A diesel carries either the load that holds the maker's minimum exhaust gas temperature or not less than 30% of standby nameplate kW. A record with run time but no kW or exhaust temperature cannot be shown to comply.",
+  "ref": "NFPA 110-2025 §8.4.2.1.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "8",
+   "sec": "8.4.2.1.1"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-num-03"
+  ]
+ },
+ {
+  "id": "9.2-25",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The monthly generator exercise must run under load for at least how many minutes?",
+  "a": 30,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The exercise is at least monthly, for at least 30 min, under load. A long run at light load is the tempting shortcut, but it does not meet the load criteria.",
+  "ref": "NFPA 110-2025 §8.4.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "8",
+   "sec": "8.4.2"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-num-03"
+  ]
+ },
+ {
+  "id": "9.2-26",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "A Level 1 source must run continuously for the class duration at least once every how many months?",
+  "a": 36,
+  "unit": "months",
+  "tol": 0,
+  "ex": "At least once every 36 months, a Level 1 source runs continuously for the class duration. Annual is the tempting answer, but that is the load bank test and breaker exercising, which are different tests.",
+  "ref": "NFPA 110-2025 §8.4.9",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "8",
+   "sec": "8.4.9"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-num-04"
+  ]
+ },
+ {
+  "id": "9.2-27",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The 36-month run of a Level 1 source may stop early where the class is longer than a certain number of hours. How many hours?",
+  "a": 4,
+  "unit": "h",
+  "tol": 0,
+  "ex": "The 36-month test may stop at 4 h if the class is longer. When it is combined with a monthly and the annual load bank test, the last hour is at not less than 75% of nameplate kW.",
+  "ref": "NFPA 110-2025 §8.4.9.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "8",
+   "sec": "8.4.9.2"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-num-04"
+  ]
+ },
+ {
+  "id": "9.2-28",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "The 36-month test is combined with a monthly and the annual load bank test. The last hour is at not less than what percentage of nameplate kW?",
+  "a": 75,
+  "unit": "%",
+  "tol": 0,
+  "ex": "When the tests are combined, the last hour is at not less than 75% of nameplate kW. The tempting 100% is the last step of the acceptance test, not of this one.",
+  "ref": "NFPA 110-2025 §8.4.9.7",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "8",
+   "sec": "8.4.9.7"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-num-04"
+  ]
+ },
+ {
+  "id": "9.2-29",
+  "task": "9.2",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the generator on-site acceptance test in order.",
+  "steps": [
+   "Check the documents and confirm the support systems are complete and running",
+   "With the engine cold, fail the normal source and record the start times",
+   "Run on building load for at least 1.5 h",
+   "Restore normal power, record the retransfer delay, and let the engine cool for at least 5 min",
+   "Start the 2 h full-load test"
+  ],
+  "ex": "Documents and support systems come first, then the cold start on a real loss of normal power, the building load run, the retransfer with a cooldown between the two parts, and only then the 2 h full-load test. Treating the load bank run as the whole test is the mistake.",
+  "ref": null,
+  "source": "Generator acceptance and periodic testing › How it's tested",
+  "from": [
+   "E5-ord-01"
+  ]
+ },
+ {
+  "id": "9.2-30",
+  "task": "9.2",
+  "kind": "know",
+  "type": "multi",
+  "q": "Which tasks are done monthly: not weekly, and not annually or less often? Select every one.",
+  "opts": [
+   "Level 1 source inspection",
+   "Exercise under load for at least 30 min",
+   "Level 1 starting batteries tested",
+   "Fuel quality tested",
+   "Level 1 circuit breakers exercised",
+   "Level 2 visual inspection"
+  ],
+  "a": [
+   1,
+   2,
+   5
+  ],
+  "ex": "The exercise under load, the Level 1 starting battery test and the Level 2 visual inspection are monthly. The Level 1 source inspection is weekly, and fuel quality and breaker exercising are annual; the mix-up is between inspecting weekly and exercising monthly.",
+  "ref": null,
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-mat-01"
+  ]
+ },
+ {
+  "id": "9.2-31",
+  "task": "9.2",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select every task that is done annually for a Level 1 source.",
+  "opts": [
+   "Fuel quality tested",
+   "Circuit breakers exercised with the source off",
+   "Starting batteries inspected",
+   "Exercise under load for at least 30 min",
+   "Run for the class duration"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "ex": "Fuel quality testing and Level 1 breaker exercising are annual. Starting batteries are inspected weekly, the exercise is monthly, and the run for the class duration is at least once every 36 months.",
+  "ref": null,
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-mat-01"
+  ]
+ },
+ {
+  "id": "9.2-32",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "How often are Level 1 starting batteries inspected, and how often tested?",
+  "opts": [
+   "Inspected monthly, tested annually",
+   "Inspected weekly, tested annually",
+   "Inspected weekly, tested monthly",
+   "Inspected monthly, tested monthly"
+  ],
+  "a": 2,
+  "ex": "Level 1 starting batteries are inspected weekly and tested monthly. Monthly inspection is the Level 2 pattern, a visual inspection only, which people carry over to Level 1 by mistake.",
+  "ref": "NFPA 110-2025 §8.3.6.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "8",
+   "sec": "8.3.6.1"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-mat-01"
+  ]
+ },
+ {
+  "id": "9.2-33",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this generator acceptance test record does not meet NFPA 110. Which one?",
+  "opts": [
+   "Part 1: cold start on loss of normal power, 1.5 h on the system's actual loads",
+   "Voltage, frequency and amperes read at first load and every 30 min",
+   "Cooldown between parts: 5 min",
+   "Part 2: full-load test, 2 h",
+   "Load steps: 30% for 30 min, 50% for 30 min, 100% for 60 min",
+   "Coolant temperature stable for at least 30 min before the end of the test",
+   "Charge rate after the crank test recorded every 5 min for 15 min"
+  ],
+  "a": 1,
+  "ex": "Readings are taken at first load and every 15 min, so a 30 min log has half the readings the test calls for. The load-step line is the tempting pick because it is full of numbers, but 30%, 50% and 100% are the right steps.",
+  "ref": "NFPA 110-2025 §7.13.4.5.8",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.5.8"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-def-01"
+  ]
+ },
+ {
+  "id": "9.2-34",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c04",
+   "step": 1
+  },
+  "lead": "The generator vendor offers the factory load bank report in place of a site full-load test, and says the building can only supply part of the load anyway.",
+  "q": "How do you respond?",
+  "opts": [
+   "The on-site acceptance test is the final approval; a new Level 1 system fails until it passes",
+   "Accept the factory report if the vendor certifies it, and run the site test only on building load",
+   "Accept the factory report for Level 2 systems and run the site test on Level 1",
+   "Run the site test at the startup load bank value, which is already recorded"
+  ],
+  "a": 0,
+  "ex": "The on-site acceptance test is the final approval test for every system, and a factory or startup load bank test does not replace it. A vendor certification feels like proof, but a new Level 1 system does not comply until the site test passes.",
+  "ref": "NFPA 110-2025 §7.13.2.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.2.1"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-scn-01"
+  ]
+ },
+ {
+  "id": "9.2-35",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c04",
+   "step": 2
+  },
+  "q": "The building cannot supply the full load. What makes up the difference?",
+  "opts": [
+   "Nothing: the test runs at what the building can provide",
+   "The test is stopped at the highest building load and the rest is calculated",
+   "A load bank tops up building load to 100% of nameplate less site derating",
+   "A load bank tops up the load to 100% of the standby rating without derating"
+  ],
+  "a": 2,
+  "ex": "Building load is topped up by a load bank to 100% of nameplate kW less site derating. Cutting the last step to what the building can provide is the common mistake.",
+  "ref": "NFPA 110-2025 §7.13.4.5.2",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.5.2"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-scn-01",
+   "E5-num-01"
+  ]
+ },
+ {
+  "id": "9.2-36",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c04",
+   "step": 3
+  },
+  "q": "The site load bank is resistive only. Is that acceptable?",
+  "opts": [
+   "No: the site test must always run at the rated power factor",
+   "Yes: if the maker ran the rated power factor test first",
+   "Yes, with no condition, since the load is the same",
+   "Yes, but only for Level 2 systems"
+  ],
+  "a": 1,
+  "ex": "Unity power factor (a resistive load bank) is allowed on site if the maker ran the rated power factor test before shipment. Rejecting it outright is the tempting reading, but the condition on the factory test is what matters.",
+  "ref": "NFPA 110-2025 §7.13.4.5.5",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.5.5"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-scn-01-f1"
+  ]
+ },
+ {
+  "id": "9.2-37",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c04",
+   "step": 4
+  },
+  "q": "The contractor says the cycle crank test \"is hard on the starter\". Why not skip it?",
+  "opts": [
+   "It may be skipped if the engine starts first time in the other tests",
+   "It may be replaced by a record of the crank limiter setting",
+   "It may be done once per site rather than on each engine",
+   "Required: the maker's own method of preventing the start is allowed"
+  ],
+  "a": 3,
+  "ex": "The cycle crank test is required; the code allows the maker's own method of preventing the start, not skipping the test. The starter argument is tempting, but a successful start on other tests does not show the full crank and rest cycle or the overcrank alarm.",
+  "ref": "NFPA 110-2025 §7.13.4.6",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.6"
+  },
+  "source": "Generator acceptance and periodic testing › Judgment calls",
+  "from": [
+   "E5-scn-01-f2"
+  ]
+ },
+ {
+  "id": "9.2-38",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c05",
+   "step": 1
+  },
+  "lead": "On a hot afternoon the generator fails the full-load test on temperature. The contractor proposes to rerun it early on a cool morning.",
+  "q": "What is your call?",
+  "opts": [
+   "Accept it: the test only needs to show the set can carry full load once at any ambient",
+   "Accept it if the coolant stays below the shutdown setpoint on the cool morning rerun",
+   "No: the criterion is stability relative to ambient, with site derating declared",
+   "Accept it if the maker's rating is quoted at a cool ambient temperature on the data sheet"
+  ],
+  "a": 2,
+  "ex": "The criterion is stability relative to ambient, with site derating declared. A rerun in favourable weather proves the set can pass on a good day, which is not what the site test is for.",
+  "ref": null,
+  "source": "Generator acceptance and periodic testing › Judgment calls",
+  "from": [
+   "E5-scn-02"
+  ]
+ },
+ {
+  "id": "9.2-39",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c05",
+   "step": 2
+  },
+  "q": "The test is stopped at exactly 2 h and the temperature never stabilized. What now?",
+  "opts": [
+   "Extend it; the stable period is part of the test",
+   "Accept it, since the 2 h run time was met",
+   "Accept it if the temperature is below the pre-alarm",
+   "Repeat only the last step after a cooldown"
+  ],
+  "a": 0,
+  "ex": "The stable period is part of the criterion, so stopping at exactly 2 h when the temperature has not levelled off is incomplete. Meeting the time but not the stability is the tempting pass.",
+  "ref": null,
+  "source": "Generator acceptance and periodic testing › What goes wrong",
+  "from": [
+   "E5-scn-02-f1"
+  ]
+ },
+ {
+  "id": "9.2-40",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "9.2-c05",
+   "step": 3
+  },
+  "q": "For how many minutes, at least, must coolant temperature be stable before the end of the full-load test?",
+  "a": 30,
+  "unit": "min",
+  "tol": 0,
+  "ex": "Coolant temperature must be stable for at least 30 min before the end of the full-load test. That is why a test cut off at the minimum time can fail the criterion.",
+  "ref": "NFPA 110-2025 §7.13.4.5.3",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.5.3"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-scn-02-f2"
+  ]
+ },
+ {
+  "id": "9.2-41",
+  "task": "9.2",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c05",
+   "step": 4
+  },
+  "q": "What must a full-load site test not bring in?",
+  "opts": [
+   "The low-fuel alarm or the low-fuel shutdown",
+   "The overcrank alarm or the overspeed shutdown",
+   "The \"not in automatic\" indication at the annunciator",
+   "The high-temperature pre-alarm or shutdown"
+  ],
+  "a": 3,
+  "ex": "A full-load site test must not bring in the high-temperature pre-alarm or shutdown. A set that trips on temperature at full load on site cannot carry its rating there, which is what the test is meant to show.",
+  "ref": "NFPA 110-2025 §5.6.7.7",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "5",
+   "sec": "5.6.7.7"
+  },
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-scn-02"
+  ]
+ },
+ {
+  "id": "9.2-42",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c06",
+   "step": 1
+  },
+  "lead": "Partway through commissioning, the environmental lead warns that one engine has nearly used its annual testing hours, and several tests remain.",
+  "q": "What should have been done from the first start?",
+  "opts": [
+   "Run the remaining tests anyway, since commissioning is exempt from the hour limits",
+   "Track hours per engine against the air permit from the first start",
+   "Reschedule the tests to next year and mark the generator as not yet accepted",
+   "Count only the hours on the load bank and log them at the end"
+  ],
+  "a": 1,
+  "ex": "Federal air rules cap maintenance checks and readiness testing, so hours are tracked per engine from the first start against the air permit. Finding out from the hour meter is the mistake; the environmental lead belongs in the planning.",
+  "ref": null,
+  "source": "Generator acceptance and periodic testing › What goes wrong",
+  "from": [
+   "E5-scn-03"
+  ]
+ },
+ {
+  "id": "9.2-43",
+  "task": "9.2",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "9.2-c06",
+   "step": 2
+  },
+  "q": "Federal air rules limit maintenance checks and readiness testing of an emergency engine to how many hours per calendar year?",
+  "a": 100,
+  "unit": "h",
+  "tol": 0,
+  "ex": "Maintenance checks and readiness testing are limited to 100 h per calendar year. Real emergency operation has no time limit, which is why the limit applies to testing, not outages.",
+  "ref": "40 CFR §60.4211(f)(2)",
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-scn-03"
+  ]
+ },
+ {
+  "id": "9.2-44",
+  "task": "9.2",
+  "kind": "know",
+  "type": "num",
+  "chain": {
+   "id": "9.2-c06",
+   "step": 3
+  },
+  "q": "How many hours of non-emergency running are allowed per calendar year, counted inside that testing limit?",
+  "a": 50,
+  "unit": "h",
+  "tol": 0,
+  "ex": "Up to 50 h per calendar year of non-emergency running, counted inside the 100 h. Real emergency operation has no time limit.",
+  "ref": "40 CFR §60.4211(f)(3)",
+  "source": "Generator acceptance and periodic testing › Key facts",
+  "from": [
+   "E5-scn-03-f1"
+  ]
+ },
+ {
+  "id": "9.2-45",
+  "task": "9.2",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.2-c06",
+   "step": 4
+  },
+  "q": "Why not save hours by running the monthly tests lightly loaded?",
+  "opts": [
+   "Light loads do not reach rated speed, so the start time cannot be recorded",
+   "Wet stacking: unburned fuel in the exhaust from months of low-load runs",
+   "Light loads run the coolant too cold to read, so the test record is invalid",
+   "Light loads are not counted as running hours for the permit"
+  ],
+  "a": 1,
+  "ex": "Lightly loaded diesels wet stack, so the monthly test needs the load that holds the minimum exhaust temperature or at least 30% of nameplate kW. Saving hours that way trades a permit problem for a reliability one.",
+  "ref": null,
+  "source": "Generator acceptance and periodic testing › What goes wrong",
+  "from": [
+   "E5-scn-03-f2"
+  ]
+ },
+ {
+  "id": "9.3-01",
+  "task": "9.3",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the integrated test of a data hall in order, from the preparation before the day to the report.",
+  "steps": [
+   "Before the day, confirm every system has a signed acceptance record and the matrix is the approved revision, then hold the pre-test meeting with all trades and operations",
+   "On the day, place the supervising station account on test and notify the owner, occupants and any witnesses, then open and tag the impairment, verify each isolation and post observers at the outputs",
+   "A single detection input: confirm alarm, notification and supervising station signal, and that nothing releases",
+   "The confirming cross-zoned input: confirm the release output, pre-discharge sequence, HVAC shutdown and damper closure, and time them",
+   "Loss of utility, then repeat the key alarm scenario on generator power",
+   "Record each output as pass or fail against its matrix row with times and log every deviation; restore with a second-person check, take the supervising station off test, close the impairment and issue the report"
+  ],
+  "ex": "Records and the pre-test meeting come first, then notification, impairment, verified isolations and observers, then the scenarios: the second input follows the first, and the key alarm is repeated on generator only after the loss of utility. The record and the restore come last. The step people skip is posting observers at the real outputs and timing them.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Walk me through it",
+  "from": [
+   "C4-scn-01"
+  ]
+ },
+ {
+  "id": "9.3-02",
+  "task": "9.3",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select every place where you post an observer for the integrated test.",
+  "opts": [
+   "Releasing panel and pre-action valve",
+   "Air handlers and dampers, doors, elevators",
+   "Fire pump controller, generator and transfer switches",
+   "Building management screen",
+   "Only at the supervising station's off-site console"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "Observers go at the real outputs: the releasing panel and valve, the air handlers, dampers, doors and elevators, the pump controller, generator and transfer switches, and the building management screen. An observer only at the supervising station sees what was sent, not what happened.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Walk me through it",
+  "from": [
+   "C4-scn-01-f1"
+  ]
+ },
+ {
+  "id": "9.3-03",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "During an integrated test the fire code mandates, one output fails and its equipment is repaired. What does the code require you to retest?",
+  "opts": [
+   "The whole integrated test from the first scenario",
+   "Only the output that failed, and nothing else",
+   "The whole test, unless the AHJ waives it in writing",
+   "Only the functions affected by the repaired or replaced equipment"
+  ],
+  "a": 3,
+  "ex": "Only the functions affected by the repaired or replaced equipment need retesting, not the whole test. Retest the function and anything the repair could have touched, and write down what you chose not to repeat and why.",
+  "ref": "IFC-2024 §901.6.2.1",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "901.6.2.1"
+  },
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "from": [
+   "C4-scn-01-f2"
+  ]
+ },
+ {
+  "id": "9.3-04",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Where the fire code mandates integrated testing to NFPA 4, what is the longest repeat interval, in years, unless the integrated test plan sets another interval?",
+  "a": 10,
+  "unit": "years",
+  "tol": 0,
+  "ex": "Not more than 10 years, unless the NFPA 4 integrated test plan sets another interval. It applies to two mandated cases only, so quoting 10 years for every building is the mistake.",
+  "ref": "IFC-2024 §901.6.2.1",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "901.6.2.1"
+  },
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "from": [
+   "C4-num-01"
+  ]
+ },
+ {
+  "id": "9.3-05",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Which of these makes the fire code require integrated testing to NFPA 4 before the certificate of occupancy?",
+  "opts": [
+   "A clean agent system protecting a data hall",
+   "A fire alarm system integrated with smoke control",
+   "A standby generator serving the building",
+   "A fire pump with a standby power source"
+  ],
+  "a": 1,
+  "ex": "The fire code mandates it for high-rise buildings and for fire alarm systems integrated with smoke control. A clean agent system, a generator or a fire pump alone does not trigger the mandate, so on most data centers NFPA 4 applies because the OPR, the specifications, the AHJ or the insurer calls for it.",
+  "ref": "IFC-2024 §901.6.2.2",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "901.6.2.2"
+  },
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "from": [
+   "C4-num-01"
+  ]
+ },
+ {
+  "id": "9.3-06",
+  "task": "9.3",
+  "kind": "know",
+  "type": "multi",
+  "q": "In a typical data hall pattern, select every input that gives a supervisory signal only: no alarm and no notification appliances.",
+  "opts": [
+   "Aspirating detection, first (alert) threshold",
+   "First smoke detector in the hall",
+   "Waterflow switch",
+   "Valve supervisory (tamper) switch",
+   "Manual pull station",
+   "Low supervisory air or nitrogen alone (double-interlock pre-action)"
+  ],
+  "a": [
+   0,
+   3,
+   5
+  ],
+  "ex": "The first aspirating threshold, a tamper switch and low supervisory air alone are supervisory, and the valve stays closed. A first detector, a waterflow switch and a pull station are alarms with notification. This is the typical pattern; the project's approved matrix governs.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Cause and effect",
+  "from": [
+   "C4-mat-01"
+  ]
+ },
+ {
+  "id": "9.3-07",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "In the typical pattern for a double-interlock pre-action system, detection is confirmed and supervisory pressure is then lost. What happens?",
+  "opts": [
+   "A supervisory signal only, with the valve still closed",
+   "The notification appliances sound, but the valve stays closed until a pull station is operated",
+   "The valve opens and a waterflow alarm follows",
+   "The valve opens but no alarm is given until the fire pump starts"
+  ],
+  "a": 2,
+  "ex": "Detection plus loss of supervisory pressure opens the valve, and the waterflow alarm follows. Low supervisory air alone gives only a supervisory signal, which is why the pairing of detection and air loss is what counts.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Cause and effect",
+  "from": [
+   "C4-mat-01"
+  ]
+ },
+ {
+  "id": "9.3-08",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "In the typical pattern, a manual pull station in the data hall is operated. What is the expected result?",
+  "opts": [
+   "Alarm and notification, and the clean agent pre-discharge timer starts",
+   "A supervisory signal only, because a person has already seen the fire",
+   "Alarm, notification and the pre-action valve opens",
+   "Alarm and notification; releases only if it is a release station"
+  ],
+  "a": 3,
+  "ex": "A pull station gives alarm and notification and does not release suppression unless it is a dedicated release station. Assuming any manual station releases agent is the tempting mistake, and a release from a pull station would be an unintended output.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Cause and effect",
+  "from": [
+   "C4-mat-01"
+  ]
+ },
+ {
+  "id": "9.3-09",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "Which of these is a correct negative check in an integrated test?",
+  "opts": [
+   "A second zone in alarm: confirm the release output operates",
+   "A single detector in alarm: confirm nothing releases",
+   "A waterflow switch operated: confirm alarm and notification",
+   "A loss of utility: confirm the generator starts"
+  ],
+  "a": 1,
+  "ex": "A negative check proves an output that must not happen does not: a single detector must not release, and a supervisory must not sound evacuation. The other options are positives, outputs that must happen, which are what a test tends to check alone.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › How it's tested",
+  "from": [
+   "C4-ord-01"
+  ]
+ },
+ {
+  "id": "9.3-10",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this integrated test report describes a result that should not have been accepted. Which one?",
+  "opts": [
+   "First smoke detector: alarm at the panel and supervising station; no release",
+   "Second zone (cross-zone confirmed): releasing panel energizes the pre-action solenoid",
+   "HVAC shutdown and damper closure: observed at the graphics screen, not at the device",
+   "Waterflow switch: alarm, notification, supervising station",
+   "Valve supervisory (tamper) switch: supervisory signal; no alarm",
+   "Loss of utility power: no false alarm or release on transfer or retransfer",
+   "Selected scenarios repeated on standby power"
+  ],
+  "a": 2,
+  "ex": "Each real output is observed and timed at the device, not at the graphics screen: a screen can show a shutdown the building management system was never programmed to carry out. The release-solenoid line looks alarming but is the expected second-zone result.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › How it's tested",
+  "from": [
+   "C4-def-01"
+  ]
+ },
+ {
+  "id": "9.3-11",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c01",
+   "step": 1
+  },
+  "lead": "During the integrated test the fire alarm panel shows its HVAC shutdown relay has operated, but none of the air handlers in the hall has stopped.",
+  "q": "What has probably happened?",
+  "opts": [
+   "The relay signals a system never programmed to act",
+   "The relay is wired to the wrong air handler",
+   "The air handlers are on generator power and ignore the signal",
+   "The detectors are in the wrong zone for the shutdown"
+  ],
+  "a": 0,
+  "ex": "The matrix says \"HVAC shutdown\" but the relay only signals a system that was never programmed to act. Each system's own acceptance test stops at its terminals, which is why this is found only in the integrated test.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › What goes wrong",
+  "from": [
+   "C4-scn-02"
+  ]
+ },
+ {
+  "id": "9.3-12",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c01",
+   "step": 2
+  },
+  "q": "What does that mean for how you test?",
+  "opts": [
+   "Test to the final device: input device to final output, not a relay clicking",
+   "Test to the relay contact, since the panel is what the fire alarm vendor delivers",
+   "Test to the graphics screen, since it reports the unit state",
+   "Test each side separately and trust the matrix for the link"
+  ],
+  "a": 0,
+  "ex": "End-to-end means input device to final output: the damper moves, the valve opens, the unit stops. Stopping at the relay is the tempting shortcut, and it is exactly where this fault hides. Log the deviation against its matrix row and retest the affected functions.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "from": [
+   "C4-scn-02"
+  ]
+ },
+ {
+  "id": "9.3-13",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c01",
+   "step": 3
+  },
+  "q": "For the retest, the contractor wants to simulate the input from the panel instead of using the real device. When is that acceptable?",
+  "opts": [
+   "Always, if the panel log shows the input was received",
+   "Never: every retest must use the real device",
+   "Only for repeat runs, once the real device is proven",
+   "Only when the AHJ is not witnessing"
+  ],
+  "a": 2,
+  "ex": "Simulation is accepted for repeat runs after the real device has been proven once. A simulated input skips the device, wiring and zone assignment, so accepting it for the first run would hide the very faults the test is looking for.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Judgment calls",
+  "from": [
+   "C4-scn-02-f1"
+  ]
+ },
+ {
+  "id": "9.3-14",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c01",
+   "step": 4
+  },
+  "q": "Every output works on normal power. Which failure can still appear only on loss of power?",
+  "opts": [
+   "A relay that clicks but does not move the damper",
+   "A control panel or damper actuator on an unbacked circuit",
+   "Detector labels that do not match the room names operations uses",
+   "Two systems each assuming the other closes the damper"
+  ],
+  "a": 1,
+  "ex": "Outputs can fail on generator because a control panel or damper actuator is on an unbacked circuit; a transfer or retransfer dip can also drop a releasing panel into trouble. The other faults show up on normal power too.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › What goes wrong",
+  "from": [
+   "C4-scn-02-f2"
+  ]
+ },
+ {
+  "id": "9.3-15",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c02",
+   "step": 1
+  },
+  "lead": "The building is not a high-rise and has no smoke control. The contractor says integrated testing to NFPA 4 therefore does not apply to this data center.",
+  "q": "How do you answer?",
+  "opts": [
+   "Agree: with no mandate in the fire code, integrated testing is optional for this project",
+   "Disagree: the fire code mandates NFPA 4 for every data center, whatever the OPR says",
+   "Agree, but ask the owner to add it to the project as a nice-to-have item",
+   "Right on the mandate, wrong on the project: the OPR or AHJ can call for it"
+  ],
+  "a": 3,
+  "ex": "The I-codes mandate NFPA 4 only for high-rise buildings and fire alarm systems integrated with smoke control, but on most data center projects it applies because the OPR, specifications, AHJ or insurer calls for it. Treating the mandate as the only source is the mistake.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "from": [
+   "C4-scn-03"
+  ]
+ },
+ {
+  "id": "9.3-16",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c02",
+   "step": 2
+  },
+  "q": "The AHJ does not require NFPA 4, but the OPR does. What stands?",
+  "opts": [
+   "The AHJ's requirement stands, since the AHJ has the final word",
+   "Neither: the contract has to be changed first",
+   "The OPR stands; the AHJ's acceptance is only the minimum",
+   "Neither: the insurer decides when the two differ"
+  ],
+  "a": 2,
+  "ex": "The OPR stands, and the AHJ's acceptance is only the minimum. Letting the AHJ's silence cancel the OPR drops the testing the owner asked for.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Judgment calls",
+  "from": [
+   "C4-scn-03-f1"
+  ]
+ },
+ {
+  "id": "9.3-17",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c02",
+   "step": 3
+  },
+  "q": "Your call: does the integrated test actuate every input, or a sample?",
+  "opts": [
+   "Each input type and each output once; the plan states the sample",
+   "Every input device in the building, since a sample proves nothing",
+   "One input per system, with outputs checked on the graphics screen",
+   "Only the inputs the AHJ names in the permit"
+  ],
+  "a": 0,
+  "ex": "Individual device testing belongs to each system's own acceptance test. The integrated test covers every different input type and every output at least once, and the plan states the sample and why.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › Judgment calls",
+  "from": [
+   "C4-scn-03-f2"
+  ]
+ },
+ {
+  "id": "9.3-18",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c02",
+   "step": 4
+  },
+  "q": "Even where integrated testing is not mandated, what does the fire code still require when the initiating system has its required test?",
+  "opts": [
+   "That the whole building is tested end to end under NFPA 4",
+   "That each subordinate system repeats its own acceptance test",
+   "That the supervising station confirms receipt of every signal",
+   "The subordinate systems' intended response is verified"
+  ],
+  "a": 3,
+  "ex": "When the initiating system has its required test, the intended response of the subordinate systems must be verified. That is a check of the responses, not a full end-to-end NFPA 4 test, and the two are easy to confuse.",
+  "ref": "IFC-2024 §901.6.2",
+  "cite": {
+   "book": "ifc",
+   "ch": "9",
+   "sec": "901.6.2"
+  },
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "from": [
+   "C4-scn-03"
+  ]
+ },
+ {
+  "id": "9.3-19",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c03",
+   "step": 1
+  },
+  "lead": "At the kickoff nobody can say who is running the integrated test or what the test plan must contain.",
+  "q": "Who is responsible for running the integrated test under NFPA 4?",
+  "opts": [
+   "The AHJ, who names an inspector for the purpose",
+   "An integrated testing agent, named by the owner, who runs the test",
+   "The fire alarm contractor, as the system that starts most sequences",
+   "The commissioning authority, by default, with no naming needed"
+  ],
+  "a": 1,
+  "ex": "The owner names an integrated testing agent, who plans, schedules, documents, coordinates and carries out the test and must know how the installed systems interact. The AHJ, the fire alarm contractor and the commissioning authority are not the default. Confirm the wording in the adopted edition.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "from": [
+   "C4-scn-04"
+  ]
+ },
+ {
+  "id": "9.3-20",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c03",
+   "step": 2
+  },
+  "q": "What must the integrated test plan contain?",
+  "opts": [
+   "A list of devices and their addresses, from the fire alarm database",
+   "Written: systems, scenarios, expected responses, extent and frequency",
+   "The test scripts of each system's own acceptance test, bound together",
+   "Only the scenarios, with the pass criteria left to the observers"
+  ],
+  "a": 1,
+  "ex": "The plan is written and lists the systems, scenarios, expected responses, extent of testing and frequency. A device list or a bundle of acceptance scripts misses the interactions, which are the point of the test. Confirm the wording in the adopted edition.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "from": [
+   "C4-scn-04"
+  ]
+ },
+ {
+  "id": "9.3-21",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c03",
+   "step": 3
+  },
+  "q": "Before you quote NFPA 4 to the team, what do you find out first?",
+  "opts": [
+   "Whether the building is a high-rise, since the standard applies only then",
+   "Whether the fire alarm vendor has used it before",
+   "Whether the standard has a free public copy",
+   "Whether NFPA 3 and 4 are in the contract documents, and which edition"
+  ],
+  "a": 3,
+  "ex": "Check what the contract names and which edition, since the project documents decide what applies and the NFPA 4 section numbers are not confirmed. Quoting a standard the contract never named is the tempting error.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "Integrated testing and the cause-and-effect matrix › Edition notes",
+  "from": [
+   "C4-scn-04-f1"
+  ]
+ },
+ {
+  "id": "9.3-22",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c03",
+   "step": 4
+  },
+  "q": "What if nobody is ever named as integrated testing agent?",
+  "opts": [
+   "Each trade stops at its own terminals; name the role",
+   "The AHJ will name an agent at inspection, so nothing is lost",
+   "The commissioning authority carries the test automatically",
+   "The test proceeds, with the lead trade in charge by default"
+  ],
+  "a": 0,
+  "ex": "With no named agent each trade tests only up to its own terminal strip, so the interfaces go untested. Name the role at the kickoff rather than hope one emerges.",
+  "ref": null,
+  "source": "Integrated testing and the cause-and-effect matrix › What goes wrong",
+  "from": [
+   "C4-scn-04-f2"
+  ]
+ },
+ {
+  "id": "9.3-23",
+  "task": "9.3",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the utility-failure test, from the fire and life safety side, in order from the day before to the record.",
+  "steps": [
+   "Before the day, confirm every FLS system, generator and transfer switch has passed its own test and the matrix covers loss and return of power",
+   "Notify the AHJ, supervising station, insurer and operations, post observers with stopwatches at each station, and record the as-found state: all normal, engines cold, generators in automatic",
+   "Open the real utility breakers, watch the gap (no alarm, no release, no recall, no EPO trip, panels on battery with a power trouble only) and time the generators: emergency loads back within 10 s, legally required standby within 60 s",
+   "On generator, walk the stations, prove a real alarm, a smoke control sequence, an elevator recall and a pump start, and hold for at least 1.5 h",
+   "Close the utility, time the retransfer delay and watch the retransfer bump",
+   "Walk it all again for anything latched or needing a reset, then pull the event logs and reconcile the times"
+  ],
+  "ex": "Prerequisites first, then notices, observers and the as-found state, a real outage with the timed return of power, proof of the FLS functions on generator for the planned run, the retransfer, and a final walk and the logs. The usual mistake is to watch the outage closely and ignore the retransfer, a second power loss with open transition.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "The utility-failure integrated test › Walk me through it",
+  "from": [
+   "E4-scn-01"
+  ]
+ },
+ {
+  "id": "9.3-24",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "In a new, unoccupied building, how does NFPA 110 say the acceptance outage is created?",
+  "opts": [
+   "Operate one transfer switch test function with the engine warm and the load low",
+   "Open only the main breaker feeding the life safety panels, with the engine cold",
+   "Simulate the loss at the generator controller, with the engine already warm",
+   "Open all switches or breakers supplying normal power, with the engine cold"
+  ],
+  "a": 3,
+  "ex": "In a new unoccupied building the outage is created by opening all switches or breakers supplying normal power, engine cold, emergency load at operating level. A test function is the existing occupied building method, and it skips the real outage.",
+  "ref": "NFPA 110-2025 §7.13.4.3.1",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.3.1"
+  },
+  "source": "The utility-failure integrated test › Key facts",
+  "from": [
+   "E4-scn-01-f1"
+  ]
+ },
+ {
+  "id": "9.3-25",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "Why is the as-found state recorded before the utility is opened?",
+  "opts": [
+   "So the generators can be started from the same readings",
+   "So later troubles can be told apart from old ones",
+   "So the AHJ can sign the record at the end of the day",
+   "So the supervising station can clear its test account"
+  ],
+  "a": 1,
+  "ex": "Recording the as-found state (all normal, no troubles, generators in automatic, engines cold) before the outage lets you tell troubles the outage caused from ones that were already there.",
+  "ref": null,
+  "source": "The utility-failure integrated test › How it's tested",
+  "from": [
+   "E4-ord-01"
+  ]
+ },
+ {
+  "id": "9.3-26",
+  "task": "9.3",
+  "kind": "know",
+  "type": "multi",
+  "q": "The utility has just been opened and the generators are not yet on line. Select everything that is expected in the gap.",
+  "opts": [
+   "AC power trouble at the fire alarm and releasing panels",
+   "Fans stop",
+   "Battery lighting units come on at once",
+   "Fire alarm",
+   "Elevator recall",
+   "EPO trip"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "In the gap the panels run on battery with a power trouble only, fans stop and battery lighting units come on at once. No alarm, no elevator recall and no EPO trip: the observer's job in the gap is to look for what should not happen.",
+  "ref": null,
+  "source": "The utility-failure integrated test › Cause and effect",
+  "from": [
+   "E4-mat-01"
+  ]
+ },
+ {
+  "id": "9.3-27",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "q": "In the typical pattern, what is expected at the pre-action system and the fire pump controller in the gap before the generators are on line?",
+  "opts": [
+   "The pre-action valve opens to protect the building, and the pump starts on the loss of power",
+   "No release and the pre-action air holds; the controller shows its normal source lost",
+   "No release, but the air is vented to avoid a false trip; the controller shows normal",
+   "A supervisory low-air signal at once; the pump controller shows no change"
+  ],
+  "a": 1,
+  "ex": "In the gap nothing releases and the pre-action air holds, and the fire pump controller shows that its normal source is lost. Opening the valve or venting the air on a loss of power is not what the matrix expects.",
+  "ref": null,
+  "source": "The utility-failure integrated test › Cause and effect",
+  "from": [
+   "E4-mat-01"
+  ]
+ },
+ {
+  "id": "9.3-28",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "num",
+  "q": "In the NFPA 110 acceptance test that starts from loss of normal power, what is the minimum run on building load, in hours?",
+  "a": 1.5,
+  "unit": "h",
+  "tol": 0,
+  "ex": "Not less than 1.5 h on building load, with no minimum load for this part. The same part has the start confirmed from every transfer switch and the start times recorded; ending the run once the transfers are timed is the mistake.",
+  "ref": "NFPA 110-2025 §7.13.4.3.4",
+  "cite": {
+   "book": "nfpa110",
+   "ch": "7",
+   "sec": "7.13.4.3.4"
+  },
+  "source": "The utility-failure integrated test › Key facts",
+  "from": [
+   "E4-num-01"
+  ]
+ },
+ {
+  "id": "9.3-29",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "One line in this integrated test record is not acceptable. Which one?",
+  "opts": [
+   "Fire alarm placed on test for signals only, not for functions",
+   "As found: all systems normal, no troubles, generators in automatic, engines cold",
+   "During the gap: fire alarm and releasing panels on battery with a power trouble only",
+   "Emergency loads confirmed at 10 s or less",
+   "Held on generator for at least 1.5 h",
+   "Legally required standby loads confirmed at 120 s or less",
+   "After retransfer: no latched troubles, no devices needing reset"
+  ],
+  "a": 5,
+  "ex": "Legally required standby loads are confirmed at 60 s or less, so a record accepting 120 s has passed a failed test. The 120 s figure is a listed NFPA 110 type but not the standby limit; the other lines are what the procedure asks for.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "701",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "The utility-failure integrated test › How it's tested",
+  "from": [
+   "E4-def-01"
+  ]
+ },
+ {
+  "id": "9.3-30",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c04",
+   "step": 1
+  },
+  "lead": "After the retransfer, a releasing panel sits in fault. The contractor says it \"always shows that fault after a power bump, just reset it\".",
+  "q": "What is your answer?",
+  "opts": [
+   "No: return to normal without anyone touching it is the requirement",
+   "Reset it and note it, since a power bump is expected to latch faults",
+   "Reset it, then rerun the retransfer only if it faults again",
+   "Accept it if the fault shows on the panel display and the supervising station"
+  ],
+  "a": 0,
+  "ex": "Return to normal without anyone touching it is the requirement, and a reset that needs a technician at 3 a.m. is a defect. Resetting and moving on is the mistake: any hand reset is a finding.",
+  "ref": null,
+  "source": "The utility-failure integrated test › Judgment calls",
+  "from": [
+   "E4-scn-02"
+  ]
+ },
+ {
+  "id": "9.3-31",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c04",
+   "step": 2
+  },
+  "q": "Where do you look first?",
+  "opts": [
+   "The generator voltage regulator, for overshoot on retransfer",
+   "The supervising station account, for a latched test condition",
+   "Weak or disconnected batteries, or no ride-through",
+   "The detector sensitivity settings"
+  ],
+  "a": 2,
+  "ex": "A panel that reboots on the retransfer bump points to weak or disconnected batteries or a power supply with no ride-through, so test battery condition first. Voltage overshoot is the tempting suspect but would not explain a panel that rebooted.",
+  "ref": null,
+  "source": "The utility-failure integrated test › What goes wrong",
+  "from": [
+   "E4-scn-02"
+  ]
+ },
+ {
+  "id": "9.3-32",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c04",
+   "step": 3
+  },
+  "q": "The fix is made and the utility-failure event has to be rerun. How much of it do you repeat?",
+  "opts": [
+   "Only the retransfer, with the engines left warm",
+   "The whole event, cold engines included",
+   "Only the panel that faulted",
+   "The outage only, since the retransfer was already seen"
+  ],
+  "a": 1,
+  "ex": "If the test fails and is repeated, repeat the whole event, cold engines included. A warm-engine rerun hides slow starts, which is the fault a cold start is there to expose.",
+  "ref": null,
+  "source": "The utility-failure integrated test › Judgment calls",
+  "from": [
+   "E4-scn-02-f1"
+  ]
+ },
+ {
+  "id": "9.3-33",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c04",
+   "step": 4
+  },
+  "q": "For the rerun, the owner will not allow a real outage because early IT load is already live. What is your call?",
+  "opts": [
+   "Waive the full test, since the unit tests of each system have already passed",
+   "Run the test from a transfer switch test button instead of opening the utility",
+   "Hold the load until the owner allows a real outage, whatever the schedule says",
+   "Agree partial proofs in writing; run the full test before the next load step"
+  ],
+  "a": 3,
+  "ex": "Agree in writing which parts are proven by partial tests and schedule the full test before the next load step. A test button substitute is tempting but is not a utility failure.",
+  "ref": null,
+  "source": "The utility-failure integrated test › Judgment calls",
+  "from": [
+   "E4-scn-02-f2"
+  ]
+ },
+ {
+  "id": "9.3-34",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c05",
+   "step": 1
+  },
+  "lead": "Well into the run on generator, a pre-action system brings in a low-air supervisory. Nothing is leaking.",
+  "q": "What do you suspect, and what is the fix?",
+  "opts": [
+   "A slow leak in the system, to be found with a bubble test on the pipework",
+   "The nitrogen generator was set too low at the factory and never reset",
+   "Pre-action air compressor on a non-generator panel; move the circuit",
+   "The low-air supervisory is faulty and should be bypassed for the run"
+  ],
+  "a": 2,
+  "ex": "A pre-action air compressor on a non-generator panel stops with the utility, and pressure decays until the supervisory or the valve trips. Topping up the air and carrying on is the mistake.",
+  "ref": null,
+  "source": "The utility-failure integrated test › What goes wrong",
+  "from": [
+   "E4-scn-03"
+  ]
+ },
+ {
+  "id": "9.3-35",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c05",
+   "step": 2
+  },
+  "q": "What should your walk of the stations on generator have checked?",
+  "opts": [
+   "That air compressors or nitrogen generators are running",
+   "That the air pressure was topped up from a portable compressor",
+   "That the supervisory signals were silenced at the panel",
+   "That the compressors were switched to manual"
+  ],
+  "a": 0,
+  "ex": "On generator you check that panels have cleared the AC trouble and that air compressors or nitrogen generators for pre-action systems are running. A portable top-up would hide the unbacked circuit.",
+  "ref": null,
+  "source": "The utility-failure integrated test › How it's tested",
+  "from": [
+   "E4-scn-03"
+  ]
+ },
+ {
+  "id": "9.3-36",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c05",
+   "step": 3
+  },
+  "q": "In the same test, the fire alarm control unit stays on battery for the whole time on generator. What do you suspect?",
+  "opts": [
+   "The battery charger has failed and the unit is draining its batteries down",
+   "The unit has lost its connection to the supervising station on generator",
+   "The generator frequency is out of range for the unit's power supply",
+   "Its circuit is on an optional standby panel that is shed under load shed"
+  ],
+  "a": 3,
+  "ex": "A control unit that stays on battery while the generator is on line usually has its circuit on an optional standby panel that is shed. Move it, because a long run on generator would flatten the batteries.",
+  "ref": null,
+  "source": "The utility-failure integrated test › What goes wrong",
+  "from": [
+   "E4-scn-03-f1"
+  ]
+ },
+ {
+  "id": "9.3-37",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c05",
+   "step": 4
+  },
+  "q": "In the same test, a data hall dropped on its EPO the moment the utility opened. What is the likely cause and fix?",
+  "opts": [
+   "A station was operated by mistake; add a cover to the station and relabel it",
+   "Undervoltage release drops out; use energy-to-trip or back the control power",
+   "The fire alarm sent an EPO signal on loss of power; remove that output",
+   "The generator transferred too slowly; shorten the start delay on every switch"
+  ],
+  "a": 1,
+  "ex": "An EPO or shunt-trip circuit built with an undervoltage release drops out on the outage and trips the room. Use a design that needs energy to trip, or back the control power and supervise it.",
+  "ref": null,
+  "source": "The utility-failure integrated test › What goes wrong",
+  "from": [
+   "E4-scn-03-f2"
+  ]
+ },
+ {
+  "id": "9.3-38",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c06",
+   "step": 1
+  },
+  "lead": "The stair observer reports that egress lighting on the emergency transfer switch came back later than the emergency limit, though the generators started promptly.",
+  "q": "What do you suspect?",
+  "opts": [
+   "The generators started but did not reach rated speed",
+   "The emergency switch waits behind a load-add sequence",
+   "The battery units delayed the generator-fed lights",
+   "The lighting circuit is on the optional standby switch"
+  ],
+  "a": 1,
+  "ex": "Generator-fed egress lighting takes longer than the limit when the emergency switch waits behind a load-add sequence. The generators starting promptly is what makes the delay point at the switch, not at the engines.",
+  "ref": null,
+  "source": "The utility-failure integrated test › What goes wrong",
+  "from": [
+   "E4-scn-04"
+  ]
+ },
+ {
+  "id": "9.3-39",
+  "task": "9.3",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c06",
+   "step": 2
+  },
+  "q": "What is the criterion, and how do you log the exception?",
+  "opts": [
+   "Emergency loads at 60 s or less; accept it because the battery units covered the dark interval",
+   "Emergency loads at 10 s or less, but accept a later time where battery units cover it",
+   "Emergency loads at 10 s or less, timed from generator start",
+   "10 s or less, timed from opening the utility; log the exception and ask about load-add"
+  ],
+  "a": 3,
+  "ex": "The criterion is emergency loads at 10 s or less, timed from the opening of the utility. Accepting it because the battery units covered the dark interval is the mistake; ask where each FLS load sits in the sequence and log the exception.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "700",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "The utility-failure integrated test › Key facts",
+  "from": [
+   "E4-scn-04"
+  ]
+ },
+ {
+  "id": "9.3-40",
+  "task": "9.3",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.3-c06",
+   "step": 3
+  },
+  "q": "In the same test, the fire pump controller alarms phase reversal once it is on the generator source. What explains it?",
+  "opts": [
+   "The generator's phase rotation differs from the utility's",
+   "The pump motor was wired backwards at the factory and never corrected",
+   "The controller needs a manual reset after every transfer of its source",
+   "The generator is overloaded by the pump starting on its source"
+  ],
+  "a": 0,
+  "ex": "Generator phase rotation can differ from the utility's, so the controller alarms phase reversal on the alternate source. On generator the controller should show power available on its alternate source.",
+  "ref": null,
+  "source": "The utility-failure integrated test › What goes wrong",
+  "from": [
+   "E4-scn-04-f1"
+  ]
+ },
+ {
+  "id": "9.4-01",
+  "task": "9.4",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the EPO functional test in order.",
+  "steps": [
+   "Get the design basis in writing and review the schematic: trip type, control power, supervision and the trip list",
+   "Inspect each station: location, marking, guard or cover and zone identification",
+   "With IT load absent, operate each station and confirm every listed breaker opens, dedicated HVAC stops and dampers close",
+   "Reset, restore power in the documented order, and record which station was tested, what tripped and the time"
+  ],
+  "ex": "The design basis and schematic come first because they say what each station must trip, then the inspection, the real trip with IT load absent, and last the documented restore and record. Testing only that the button works is the mistake: the proofs that it does not trip matter as much.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › How it's tested",
+  "from": [
+   "E6-ord-01"
+  ]
+ },
+ {
+  "id": "9.4-02",
+  "task": "9.4",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select every test that proves the EPO does not trip when it should not.",
+  "opts": [
+   "Remove EPO control power: supervisory or trouble signal, no trip",
+   "Open one wire on the station loop: trouble, no trip",
+   "Transfer the room between sources: no trip",
+   "Operate each station with IT load absent",
+   "Inspect each station for marking and a guard"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "The no-trip proofs are lost control power, an open wire on the station loop and a transfer between sources. Operating a station tests the trip itself, and inspecting marking and guards checks the hardware, not that the EPO holds off when it should.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "EPO and IT equipment power-down › How it's tested",
+  "from": [
+   "E6-ord-01"
+  ]
+ },
+ {
+  "id": "9.4-03",
+  "task": "9.4",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select everything an EPO must do.",
+  "opts": [
+   "Remove power from a UPS inside the room",
+   "Stop the dedicated HVAC and close its dampers",
+   "Be reachable by responders at the approved locations",
+   "Trip on loss of its own control power",
+   "Reach beyond its zone"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "An EPO must remove power from the IT equipment including a UPS inside the room, stop dedicated HVAC and close dampers, and be obvious, marked and reachable. Tripping on lost control power or reaching beyond its zone are things it must not do.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "EPO and IT equipment power-down › What EPO must and must not do",
+  "from": [
+   "E6-mat-01"
+  ]
+ },
+ {
+  "id": "9.4-04",
+  "task": "9.4",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select everything an EPO must not do.",
+  "opts": [
+   "Trip on a power transfer",
+   "Act as an automatic output of a single smoke detector",
+   "Trip on a ground fault in its wiring",
+   "Close the dampers it is responsible for",
+   "Be marked and obvious"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "It must not trip on a power transfer, on a ground fault in its wiring or on loss of its own control power, and it must not be an automatic output of a single smoke detector. Closing dampers and being marked are required, which is why testing only the first list misses faults.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › What EPO must and must not do",
+  "from": [
+   "E6-mat-01"
+  ]
+ },
+ {
+  "id": "9.4-05",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "Under NFPA 75, what else does operating the HVAC disconnect do?",
+  "opts": [
+   "It starts the smoke control fans for the room",
+   "It releases the clean agent into the room",
+   "It closes all required fire and smoke dampers",
+   "It transfers the room load to the generator"
+  ],
+  "a": 2,
+  "ex": "Operating the HVAC disconnect closes all required fire and smoke dampers, as part of the power-down of the room or zone. Releasing agent or transferring the room load is not part of it.",
+  "ref": "NFPA 75",
+  "cite": {
+   "book": "nfpa75",
+   "ch": "11",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "EPO and IT equipment power-down › Key facts",
+  "from": [
+   "E6-mat-01"
+  ]
+ },
+ {
+  "id": "9.4-06",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this EPO test record shows a failed test that was signed as a pass. Which one?",
+  "opts": [
+   "Each station operated with IT load absent: every listed breaker opened",
+   "Dedicated HVAC stopped and dampers closed",
+   "Stations in one zone did not trip another zone",
+   "EPO control power removed: supervisory or trouble signal, no trip",
+   "UPS input opened; battery stayed connected to the load",
+   "One wire opened on the station loop: trouble, no trip",
+   "Room transferred between sources: no trip"
+  ],
+  "a": 4,
+  "ex": "On an EPO the UPS output drops and the battery disconnects; opening the UPS input alone leaves the load on battery, which defeats the purpose. The control-power line looks like a failure to trip but is the required result.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "EPO and IT equipment power-down › How it's tested",
+  "from": [
+   "E6-def-01"
+  ]
+ },
+ {
+  "id": "9.4-07",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c01",
+   "step": 1
+  },
+  "lead": "In a data hall you find an EPO station on the wall, labelled, and the operations lead tells you quietly that it has been disconnected so nobody can drop the room.",
+  "q": "What is your position?",
+  "opts": [
+   "Leave it, since the operator has the right to disable controls in their own hall",
+   "If it is on the wall it must work; if unwanted, remove it by design change",
+   "Leave it, but add a sign saying it is out of service",
+   "Reconnect it quietly and tell nobody"
+  ],
+  "a": 1,
+  "ex": "An installed, labelled and secretly disabled EPO is a button responders will trust and that will not work. If it is not wanted, take it out by design change with the AHJ's agreement.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "EPO and IT equipment power-down › Judgment calls",
+  "from": [
+   "E6-scn-01"
+  ]
+ },
+ {
+  "id": "9.4-08",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c01",
+   "step": 2
+  },
+  "q": "Is it legitimate for an operator to design out the EPO?",
+  "opts": [
+   "No: every data hall must have an EPO whatever its wiring",
+   "Yes: by leaving the station on the wall and disabling it",
+   "Yes: by not using the code's alternative wiring allowances",
+   "Yes: but only where the room is smaller than a stated floor area"
+  ],
+  "a": 2,
+  "ex": "Many operators design out the EPO by not using the code's alternative wiring allowances, and that is legitimate. What is not legitimate is the installed-but-disabled station.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "EPO and IT equipment power-down › Judgment calls",
+  "from": [
+   "E6-scn-01"
+  ]
+ },
+ {
+  "id": "9.4-09",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c01",
+   "step": 3
+  },
+  "q": "The AHJ asks for an EPO the code does not require. What do you do?",
+  "opts": [
+   "Show the wiring basis and procedure; negotiate its location and guarding",
+   "Refuse, since the code does not require it and the room is already protected",
+   "Install it at the hall door without further discussion with the fire department",
+   "Install it and leave it disconnected until the AHJ stops asking about it"
+  ],
+  "a": 0,
+  "ex": "Show the wiring basis and procedure first; if the AHJ still wants a responder power-down, negotiate a secured fire command location, not the hall door, and its guarding. A disabled station is the one thing to avoid.",
+  "ref": null,
+  "confirmInEdition": true,
+  "source": "EPO and IT equipment power-down › Judgment calls",
+  "from": [
+   "E6-scn-01-f1"
+  ]
+ },
+ {
+  "id": "9.4-10",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c02",
+   "step": 1
+  },
+  "lead": "The contractor reports that the EPO \"passed by simulation\". The IT load arrives next month.",
+  "q": "What do you ask, and what do you insist on?",
+  "opts": [
+   "Ask which trip elements opened; insist every listed breaker opens for real once",
+   "Ask for the simulation report and accept it if signed",
+   "Insist on a real trip only at the first planned outage after turnover",
+   "Accept it if the trip relays operated, since the breakers are tested separately"
+  ],
+  "a": 0,
+  "ex": "A simulated pass says nothing about the trip elements. At least once before IT load arrives every breaker in the trip list opens for real, with the UPS output dropping and the battery disconnecting; the first real trip should not be a fire.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › Judgment calls",
+  "from": [
+   "E6-scn-02"
+  ]
+ },
+ {
+  "id": "9.4-11",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c02",
+   "step": 2
+  },
+  "q": "Suppose instead the facility is already live. How do you test the EPO?",
+  "opts": [
+   "Trip the live room briefly in the lowest-load hour of the week, with operations notified",
+   "Simulate every station on the panel and sign the record without any real trip",
+   "In maintenance bypass, under a method of procedure, proving the final element at an outage",
+   "Test only the stations in unoccupied halls and sign the rest off by inspection"
+  ],
+  "a": 2,
+  "ex": "In a live facility you test in maintenance bypass under a method of procedure, restore the outputs with a second person verifying, and prove the final trip element only at a planned outage. A trip of the live room is the cost the bypass avoids.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › How it's tested",
+  "from": [
+   "E6-scn-02-f1"
+  ]
+ },
+ {
+  "id": "9.4-12",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c03",
+   "step": 1
+  },
+  "lead": "A data hall has tripped on EPO twice, both times when its control power blinked. Nobody touched a station.",
+  "q": "What is the cause?",
+  "opts": [
+   "Shunt-trip coils fed from an unsupervised control power supply",
+   "A damaged station cover that let a button be pressed",
+   "A transfer switch left in bypass after the last test",
+   "Undervoltage-release trip coils: the room trips on a blink"
+  ],
+  "a": 3,
+  "ex": "Undervoltage-release trip coils let go when control power blinks, so the room trips with nobody touching a station. The cover, the transfer switch and the supply type are other places to look, but only the trip principle explains a trip on every blink.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › What goes wrong",
+  "from": [
+   "E6-scn-03"
+  ]
+ },
+ {
+  "id": "9.4-13",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c03",
+   "step": 2
+  },
+  "q": "What is the fix?",
+  "opts": [
+   "Replace the control power supply and keep the same trip coils",
+   "Add a time delay to the undervoltage coils",
+   "Convert to shunt trip with supervised power",
+   "Add a cover to each station"
+  ],
+  "a": 2,
+  "ex": "Convert to shunt trip with supervised power. Fixing only the control power supply leaves the trip principle alone, so the next blink drops the room again.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › What goes wrong",
+  "from": [
+   "E6-scn-03"
+  ]
+ },
+ {
+  "id": "9.4-14",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c03",
+   "step": 3
+  },
+  "q": "What test proves the fix?",
+  "opts": [
+   "Remove EPO control power and confirm a trouble signal and no trip",
+   "Operate each station with IT load absent and confirm every breaker opens",
+   "Open the UPS input and confirm the load stays up on its battery",
+   "Transfer the room between sources and confirm the HVAC stops"
+  ],
+  "a": 0,
+  "ex": "The proof is to remove EPO control power and see a supervisory or trouble signal with no trip. Operating the stations proves the trip works, not that it holds off when it should.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › How it's tested",
+  "from": [
+   "E6-scn-03"
+  ]
+ },
+ {
+  "id": "9.4-15",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c03",
+   "step": 4
+  },
+  "q": "You find a fire alarm relay wired to the EPO circuit \"for future use\". What do you do?",
+  "opts": [
+   "Leave it, since it is not connected to anything yet",
+   "Leave it and label it as a spare",
+   "Test it on the next fire alarm test and keep it",
+   "Remove it, or define its sequence and test it"
+  ],
+  "a": 3,
+  "ex": "A relay on the EPO circuit with no defined sequence is an untested path to dropping the room, so remove it or define and test it. \"Future use\" is the tempting justification, and it hides an unintended output.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › What goes wrong",
+  "from": [
+   "E6-scn-03-f1"
+  ]
+ },
+ {
+  "id": "9.4-16",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "Someone proposes adding an automatic power-down on suppression release during commissioning. What is your call?",
+  "opts": [
+   "Add it: it reduces ignition energy and re-flash risk at no cost to the room",
+   "A design decision for the owner, insurer and AHJ, not for commissioning",
+   "Add it only if the fire alarm vendor agrees it can be wired in",
+   "Reject it: automatic power-down is never allowed on any data hall"
+  ],
+  "a": 1,
+  "ex": "An automatic power-down on release reduces ignition energy and re-flash risk but costs the room, so it is for the owner, the insurer and the AHJ. Commissioning proves a design; it does not add one.",
+  "ref": null,
+  "source": "EPO and IT equipment power-down › Judgment calls",
+  "from": [
+   "E6-scn-03-f2"
+  ]
+ },
+ {
+  "id": "9.4-17",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c04",
+   "step": 1
+  },
+  "lead": "The owner asks whether the new data hall needs an EPO at all, and whether remote buttons can be avoided.",
+  "q": "What decides whether an EPO is needed?",
+  "opts": [
+   "Whether the room is larger than the floor area that the code states for such rooms",
+   "Whether the room uses the code's alternative wiring methods for IT rooms",
+   "Whether the room has a clean agent suppression system protecting its equipment",
+   "Whether the owner's insurer asks for one in the loss prevention report"
+  ],
+  "a": 1,
+  "ex": "A disconnecting means is one of the conditions for using the electrical code's alternative wiring methods; a room wired entirely to the general rules does not invoke it. Settle the wiring basis in writing before arguing about buttons.",
+  "ref": "NFPA 70",
+  "cite": {
+   "book": "nfpa70",
+   "ch": "645",
+   "sec": null
+  },
+  "confirmInEdition": true,
+  "source": "EPO and IT equipment power-down › Key facts",
+  "from": [
+   "E6-scn-04"
+  ]
+ },
+ {
+  "id": "9.4-18",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "multi",
+  "chain": {
+   "id": "9.4-c04",
+   "step": 2
+  },
+  "q": "Under NFPA 75, select every condition for the alternative without remote controls.",
+  "opts": [
+   "An approved power-down procedure",
+   "Qualified staff continuously available to advise responders",
+   "Smoke detection",
+   "Compliant under-floor cabling",
+   "A written waiver from the insurer",
+   "Remote disconnect stations at the fire command location"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "ex": "The alternative needs an approved power-down procedure, qualified staff continuously available, smoke detection, approved fire protection and compliant under-floor cabling. An insurer waiver is not a condition, and remote stations are what the alternative does without.",
+  "ref": "NFPA 75-2024 §11.4.5.4.2",
+  "cite": {
+   "book": "nfpa75",
+   "ch": "11",
+   "sec": "11.4.5.4.2"
+  },
+  "source": "EPO and IT equipment power-down › Key facts",
+  "from": [
+   "E6-scn-04"
+  ]
+ },
+ {
+  "id": "9.4-19",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c04",
+   "step": 3
+  },
+  "q": "The EPO is split into zones. What does each zone need?",
+  "opts": [
+   "A separate generator and transfer switch for each zone of the hall",
+   "A shared trip bus so that every zone in the hall drops together",
+   "A separate fire alarm control unit for each zone of the hall",
+   "An approved means to confine fire and smoke to that zone"
+  ],
+  "a": 3,
+  "ex": "Each zone needs an approved means to confine fire and smoke to that zone, and one zone's button must not drop the neighbouring hall. A shared trip bus is the defect that does exactly that.",
+  "ref": "NFPA 75-2024 §11.4.5.4.1.4",
+  "cite": {
+   "book": "nfpa75",
+   "ch": "11",
+   "sec": "11.4.5.4.1.4"
+  },
+  "source": "EPO and IT equipment power-down › Key facts",
+  "from": [
+   "E6-scn-04-f2"
+  ]
+ },
+ {
+  "id": "9.4-20",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Under NFPA 75, a battery room is separated from the rest of the building by a fire barrier of at least how many hours?",
+  "a": 1,
+  "unit": "h",
+  "tol": 0,
+  "ex": "At least a 1 h fire barrier. It rises to 2 h where the building holds the listed sensitive occupancies. Battery systems may also sit in the same room as the equipment they support.",
+  "ref": "NFPA 75-2024 §11.5.2.1.3",
+  "cite": {
+   "book": "nfpa75",
+   "ch": "11",
+   "sec": "11.5.2.1.3"
+  },
+  "source": "UPS and battery interfaces with fire protection › Key facts",
+  "from": [
+   "E8-num-01"
+  ]
+ },
+ {
+  "id": "9.4-21",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Where the building has the listed sensitive occupancies, the battery room fire barrier rises to at least how many hours?",
+  "a": 2,
+  "unit": "h",
+  "tol": 0,
+  "ex": "At least a 2 h fire barrier where the building has the listed sensitive occupancies, up from 1 h. Battery cabinets added late can overload the room's separation basis.",
+  "ref": "NFPA 75-2024 §11.5.2.1.4",
+  "cite": {
+   "book": "nfpa75",
+   "ch": "11",
+   "sec": "11.5.2.1.4"
+  },
+  "source": "UPS and battery interfaces with fire protection › Key facts",
+  "from": [
+   "E8-num-01"
+  ]
+ },
+ {
+  "id": "9.4-22",
+  "task": "9.4",
+  "kind": "know",
+  "type": "multi",
+  "q": "Select every UPS or battery room input that gives a supervisory signal.",
+  "opts": [
+   "Hydrogen or off-gas detection, first level",
+   "Hydrogen or off-gas detection, second level",
+   "Battery room ventilation failure",
+   "Smoke detection alarm in the UPS room",
+   "Loss of utility"
+  ],
+  "a": [
+   0,
+   2
+  ],
+  "ex": "First-level gas detection gives a supervisory signal and takes ventilation to high rate, and a ventilation failure is a supervisory signal at a staffed location. The second level is an alarm and smoke detection is a fire alarm; loss of utility needs no fire protection action.",
+  "ref": null,
+  "source": "UPS and battery interfaces with fire protection › Cause and effect",
+  "from": [
+   "E8-mat-01"
+  ]
+ },
+ {
+  "id": "9.4-23",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "q": "One line in this UPS and battery room test record describes a wrong response. Which one?",
+  "opts": [
+   "EPO station operated: UPS output off, battery disconnected from load",
+   "EPO station operated: dedicated HVAC off, dampers closed",
+   "Clean agent release: room HVAC off and dampers closed to hold concentration",
+   "Hydrogen detection, first level: supervisory signal, ventilation to high rate",
+   "Battery room ventilation failure: supervisory signal at a staffed location",
+   "Loss of utility: fire alarm, UPS output off",
+   "Battery management system thermal alarm: signal to operations"
+  ],
+  "a": 5,
+  "ex": "On loss of utility the UPS carries the IT load on battery until the generators are on line, with no fire protection action; an alarm or UPS shutdown on a power loss is a sequence fault. The EPO line is the tempting one, but there the UPS output does drop.",
+  "ref": null,
+  "source": "UPS and battery interfaces with fire protection › Cause and effect",
+  "from": [
+   "E8-def-01"
+  ]
+ },
+ {
+  "id": "9.4-24",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c05",
+   "step": 1
+  },
+  "lead": "In the UPS room, a single smoke detector in alarm shuts down the room cooling, and the fire alarm vendor proposes to shut down the UPS as well \"to be safe\".",
+  "q": "How do you handle it?",
+  "opts": [
+   "Agree: shutting down the UPS removes the heat source",
+   "Reject it outright: a UPS must never be shut down by fire detection",
+   "Add the shutdown now and document it later",
+   "A design decision; the matrix states it and the test proves that"
+  ],
+  "a": 3,
+  "ex": "Whether fire detection should shut down a UPS is a design decision with real cost both ways. Commissioning makes sure the matrix states it and the test proves exactly that, not more.",
+  "ref": null,
+  "source": "UPS and battery interfaces with fire protection › Judgment calls",
+  "from": [
+   "E8-scn-01"
+  ]
+ },
+ {
+  "id": "9.4-25",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c05",
+   "step": 2
+  },
+  "q": "What is the known failure in this arrangement?",
+  "opts": [
+   "The UPS shuts down on the single detector and the IT load drops to battery",
+   "Cooling shuts on one detector and the UPS overheats; check what stops",
+   "The detector fails to reset after the cooling is restored by the operator",
+   "The cooling restarts too early and the dampers stay shut against the airflow"
+  ],
+  "a": 1,
+  "ex": "A fire alarm that shuts down room cooling on a single detector can overheat the UPS, so check what stops and what keeps running. Shutting down the UPS as well is the tempting extra that adds a second cost.",
+  "ref": null,
+  "source": "UPS and battery interfaces with fire protection › What goes wrong",
+  "from": [
+   "E8-scn-01"
+  ]
+ },
+ {
+  "id": "9.4-26",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c05",
+   "step": 3
+  },
+  "q": "The room has clean agent protection and a continuously running hydrogen exhaust. What is the risk?",
+  "opts": [
+   "The exhaust will push the agent into the hallway and trip the hall alarm",
+   "The agent will corrode the exhaust fan motor",
+   "Without a shut or dampered exhaust the agent concentration is lost",
+   "The hydrogen detector will be fooled by the agent"
+  ],
+  "a": 2,
+  "ex": "A continuously running exhaust that is not shut or dampered on release loses the agent concentration, while hydrogen ventilation still matters. The two needs must be reconciled in the design.",
+  "ref": null,
+  "source": "UPS and battery interfaces with fire protection › What goes wrong",
+  "from": [
+   "E8-scn-01-f1"
+  ]
+ },
+ {
+  "id": "9.4-27",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c05",
+   "step": 4
+  },
+  "q": "An EPO trips the UPS output breaker, yet the IT load stays energized. What is the likely defect?",
+  "opts": [
+   "The EPO resets itself after a short delay and restores the load",
+   "The battery breaker has no trip coil, so the battery still feeds the load",
+   "The UPS input breaker is not on the trip list",
+   "The dedicated HVAC stays on, so the cooling keeps the load alive"
+  ],
+  "a": 1,
+  "ex": "The classic defect is an EPO that trips the UPS output while the battery breaker has no trip coil, so the load stays energized from the battery. Opening the UPS input alone leaves the load on battery too; check on every EPO test which UPS breakers open.",
+  "ref": null,
+  "source": "UPS and battery interfaces with fire protection › What goes wrong",
+  "from": [
+   "E8-scn-01-f2",
+   "E6-scn-02-f2"
+  ]
+ },
+ {
+  "id": "9.4-28",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c06",
+   "step": 1
+  },
+  "lead": "Reviewing the battery room, you learn the gas detection panel is fed from the same circuit as the battery charger it monitors, and nobody can say where an exhaust fan failure would be seen.",
+  "q": "What do you raise?",
+  "opts": [
+   "Two findings: detector power and unmonitored fan failure",
+   "One finding: the detector is mounted too close to the charger",
+   "No finding: the detector tested well and the fan runs",
+   "One finding: the charger needs its own breaker"
+  ],
+  "a": 0,
+  "ex": "Gas detection powered from the circuit it is meant to protect, or not on backed-up power, is a finding, and so is a fan failure monitored nowhere. Testing the detector and never asking what powers it is the mistake.",
+  "ref": null,
+  "source": "UPS and battery interfaces with fire protection › What goes wrong",
+  "from": [
+   "E8-scn-02"
+  ]
+ },
+ {
+  "id": "9.4-29",
+  "task": "9.4",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c06",
+   "step": 2
+  },
+  "q": "Where should a battery room ventilation failure be seen?",
+  "opts": [
+   "As an alarm at the fire alarm panel",
+   "As a trouble signal at the charger only",
+   "As a supervisory signal at a staffed location",
+   "In the maintenance log at the next inspection"
+  ],
+  "a": 2,
+  "ex": "A ventilation failure gives a supervisory signal at a staffed location. An alarm would sound evacuation for a condition that is not a fire, and a local-only trouble leaves nobody to act.",
+  "ref": null,
+  "source": "UPS and battery interfaces with fire protection › Cause and effect",
+  "from": [
+   "E8-scn-02"
+  ]
+ },
+ {
+  "id": "9.4-30",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "In the NFPA 111 annual test, a stored-energy system at 100% of rated load must run for what percentage of the class duration?",
+  "a": 60,
+  "unit": "%",
+  "tol": 0,
+  "ex": "Either 100% of rated load for 60% of the class duration, or 60% of rated load for 100% of the class duration. The usual defect is an annual test done at whatever load is connected, for a short time.",
+  "ref": "NFPA 111-2025 §8.4.4",
+  "cite": {
+   "book": "nfpa111",
+   "ch": "8",
+   "sec": "8.4.4"
+  },
+  "source": "Stored-energy emergency and standby power › Key facts",
+  "from": [
+   "E9-num-01"
+  ]
+ },
+ {
+  "id": "9.4-31",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "In NFPA 111 acceptance with batteries fully charged and a load bank at rated load, normal power is failed. The first test runs for the class time or how many minutes, whichever is shorter?",
+  "a": 15,
+  "unit": "min",
+  "tol": 0,
+  "ex": "The first discharge test is 15 min or the class time, whichever is shorter, then 24 h on normal power, then a load test for 100% of the class duration.",
+  "ref": "NFPA 111-2025 §7.6.2.1",
+  "cite": {
+   "book": "nfpa111",
+   "ch": "7",
+   "sec": "7.6.2.1"
+  },
+  "source": "Stored-energy emergency and standby power › Key facts",
+  "from": [
+   "E9-num-02"
+  ]
+ },
+ {
+  "id": "9.4-32",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "After the first discharge test, the system recharges on normal power for how many hours before the system load test?",
+  "a": 24,
+  "unit": "h",
+  "tol": 0,
+  "ex": "The recharge is 24 h on normal power before the system load test. The mistake is to run the load test straight after the first discharge without it.",
+  "ref": "NFPA 111-2025 §7.6.2.2",
+  "cite": {
+   "book": "nfpa111",
+   "ch": "7",
+   "sec": "7.6.2.2"
+  },
+  "source": "Stored-energy emergency and standby power › Key facts",
+  "from": [
+   "E9-num-02"
+  ]
+ },
+ {
+  "id": "9.4-33",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c07",
+   "step": 1
+  },
+  "lead": "A central lighting inverter feeding egress lighting was \"tested for a few minutes and it held\". The same site has a large generator-backed UPS plant.",
+  "q": "Is the inverter test enough?",
+  "opts": [
+   "Yes: a few minutes at rated load is enough to prove an inverter that held",
+   "Yes, if the first discharge test was passed and the batteries recovered",
+   "No: the acceptance load test runs the full class, after a 24 h recharge",
+   "No: the test must be run twice, a week apart, with a recharge each time"
+  ],
+  "a": 2,
+  "ex": "The acceptance load test runs 100% of the class duration after a 24 h recharge, so a few minutes proves nothing. Passing the first discharge test is the tempting stopping point.",
+  "ref": "NFPA 111-2025 §7.6.2.3",
+  "cite": {
+   "book": "nfpa111",
+   "ch": "7",
+   "sec": "7.6.2.3"
+  },
+  "source": "Stored-energy emergency and standby power › What goes wrong",
+  "from": [
+   "E9-scn-01"
+  ]
+ },
+ {
+  "id": "9.4-34",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "num",
+  "chain": {
+   "id": "9.4-c07",
+   "step": 2
+  },
+  "q": "For a Class 1.5 inverter, how many minutes does the acceptance load test run?",
+  "a": 90,
+  "unit": "min",
+  "tol": 0,
+  "ex": "Class 1.5 is 90 min, and the acceptance load test runs the full class. The first 15 min discharge is only the opening step.",
+  "ref": "NFPA 111-2025 §7.6.2.3.3",
+  "cite": {
+   "book": "nfpa111",
+   "ch": "7",
+   "sec": "7.6.2.3.3"
+  },
+  "source": "Stored-energy emergency and standby power › What goes wrong",
+  "from": [
+   "E9-scn-01"
+  ]
+ },
+ {
+  "id": "9.4-35",
+  "task": "9.4",
+  "kind": "lookup",
+  "type": "mc",
+  "chain": {
+   "id": "9.4-c07",
+   "step": 3
+  },
+  "q": "Does the large generator-backed UPS plant need the same test?",
+  "opts": [
+   "Normally no: generators back it, so it falls outside",
+   "Yes: every UPS on the site is inside the standard",
+   "Yes: the UPS plant needs the test because it is larger",
+   "No: neither the plant nor the inverter is inside the standard"
+  ],
+  "a": 0,
+  "ex": "The big UPS plant is normally outside NFPA 111 because generators back it, and a small central inverter feeding egress lighting is inside. Identify which is which before writing the test scripts.",
+  "ref": "NFPA 111-2025 §1.1.4.1",
+  "cite": {
+   "book": "nfpa111",
+   "ch": "1",
+   "sec": "1.1.4.1"
+  },
+  "source": "Stored-energy emergency and standby power › Judgment calls",
+  "from": [
+   "E9-scn-01",
+   "E8-scn-02-f1"
+  ]
+ }
+]
