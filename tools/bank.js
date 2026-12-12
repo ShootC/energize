@@ -70,3 +70,44 @@ export function readJson(root, p, fallback) {
   if (!existsSync(f)) return fallback;
   return JSON.parse(readFileSync(f, 'utf8'));
 }
+
+// ---------- ENERGIZE 3: the outline, the question bank and the lookup tables ----------
+export const OUTLINE_FILE = 'content/outline.json';
+export const QUESTIONS_DIR = 'src/data/questions';
+export const LOOKUPS_DIR = 'src/data/lookups';
+export const SAMPLE_QUESTIONS = 'src/data/sample-questions.json';
+export const SAMPLE_LOOKUPS = 'src/data/sample-lookups.json';
+export const EVIDENCE_DIR = 'content/evidence';
+
+// [{ file, data }] for every .json in a directory, by file name; [] if the directory isn't there.
+export function jsonFiles(root, dir) {
+  const d = join(root, dir);
+  if (!existsSync(d)) return [];
+  return readdirSync(d)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => {
+      const file = `${dir}/${f}`;
+      try {
+        return { file, name: f.replace(/\.json$/, ''), data: JSON.parse(readFileSync(join(root, file), 'utf8')) };
+      } catch (e) {
+        throw new Error(`${file}: not valid JSON (${e.message})`);
+      }
+    });
+}
+
+// The citation in the first cell of every evidence row (content/evidence/*.md), backticks
+// stripped: what a lookup entry's `evidence` must match.
+export function evidenceCitations(root) {
+  const out = new Set();
+  const d = join(root, EVIDENCE_DIR);
+  if (!existsSync(d)) return out;
+  for (const f of readdirSync(d).filter((x) => x.endsWith('.md') && x !== 'README.md')) {
+    for (const line of readFileSync(join(d, f), 'utf8').split(/\r?\n/)) {
+      if (!/^\|/.test(line) || /^\|\s*-+/.test(line)) continue;
+      const cell = line.replace(/^\|/, '').split('|')[0].replace(/`/g, '').trim();
+      if (cell && cell !== 'Citation') out.add(cell);
+    }
+  }
+  return out;
+}

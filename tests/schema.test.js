@@ -10,7 +10,7 @@ const opts = () => ({ topicIds: new Set(ref.topics.map((t) => t.id)), headings: 
 
 test('everything the build reads validates clean: the card bank, the sample deck and the practice exam', () => {
   const all = validateAll(ROOT);
-  assert.deepEqual(all.map((r) => r.kind), ['cards', 'cards', 'exam']);
+  assert.deepEqual(all.map((r) => r.kind), ['cards', 'cards', 'exam', 'outline', 'questions', 'lookups']);
   for (const r of all) assert.deepEqual(r.errors, [], r.label);
   const sample = validateFile(join(ROOT, 'src/data/sample.json'), ROOT);
   assert.equal(sample.kind, 'cards');

@@ -1,0 +1,221 @@
+[
+ {
+  "id": "1.1-01",
+  "task": "1.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.1-c01",
+   "step": 1
+  },
+  "lead": "A contractor tells you a functional test is already done: \"L4 passed, we tested it last week.\" You were not there.",
+  "q": "What do you do first?",
+  "opts": [
+   "Close L4 on the schedule and note that the contractor reported it passed",
+   "Ask for the signed script and the test data",
+   "Re-run the whole functional test before anything else",
+   "Ask the installer's start-up technician to confirm it passed"
+  ],
+  "a": 1,
+  "ex": "Ask for the signed script and the data: the record decides what happens next. Re-running everything first is the tempting overreaction; if the record is missing you re-witness, and at least a sample may do. Closing it on the contractor's word is the real mistake.",
+  "ref": null,
+  "source": "Commissioning levels L1–L5 and who does what › Judgment calls",
+  "from": "C1-scn-01"
+ },
+ {
+  "id": "1.1-02",
+  "task": "1.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.1-c01",
+   "step": 2
+  },
+  "q": "The contractor can't produce a signed script or any test data. What now?",
+  "opts": [
+   "Close L4 with a note that the contractor says it passed",
+   "Accept a signed letter from the contractor instead",
+   "Leave it for the AHJ acceptance test to catch",
+   "Treat the test as not done and re-witness at least a sample"
+  ],
+  "a": 3,
+  "ex": "If the record does not exist, the test did not happen: re-witness at least a sample. A signed letter is tempting because it looks like paperwork, but it is still someone's word, not a witnessed result with data.",
+  "ref": null,
+  "source": "Commissioning levels L1–L5 and who does what › Judgment calls",
+  "from": "C1-scn-01"
+ },
+ {
+  "id": "1.1-03",
+  "task": "1.1",
+  "kind": "know",
+  "type": "mc",
+  "chain": {
+   "id": "1.1-c01",
+   "step": 3
+  },
+  "q": "What closes a commissioning level?",
+  "opts": [
+   "The date the schedule shows for it",
+   "The contractor's completion letter",
+   "Signed checklists and a clean (or accepted) issues log",
+   "The owner's verbal approval at the weekly meeting"
+  ],
+  "a": 2,
+  "ex": "Signed checklists and a clean (or accepted) issues log close a level. The schedule date is the tempting answer because that is how progress gets reported, but a date says when the work was planned, not that it passed.",
+  "ref": null,
+  "source": "Commissioning levels L1–L5 and who does what › The usual meaning of each level",
+  "from": "C1-scn-01-f2"
+ },
+ {
+  "id": "1.3-01",
+  "task": "1.3",
+  "kind": "know",
+  "type": "order",
+  "q": "Put the steps of a test script in order, from before the test up to running it.",
+  "steps": [
+   "Confirm prerequisites",
+   "Confirm test equipment",
+   "Hold a pre-test briefing",
+   "Notify the supervising station, operations, occupants and the AHJ where required",
+   "Open an impairment if any protection will be out of service",
+   "Isolate only what the script lists",
+   "Verify each isolation is effective",
+   "Run the test one step at a time"
+  ],
+  "ex": "Prerequisites, instruments, briefing, notifications, impairment, isolation, verification of the isolation, then the test. The usual slip is isolating first and telling people afterwards: the impairment is opened before anything is isolated, and each isolation is verified before the test.",
+  "ref": null,
+  "source": "Test scripts: prerequisites, isolation and return to normal › Sequence",
+  "from": "C3-ord-01"
+ },
+ {
+  "id": "2.4-01",
+  "task": "2.4",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Semiannual ohmic test on a fire alarm battery: by what percentage must conductance fall from the baseline before the battery is replaced?",
+  "a": 30,
+  "unit": "%",
+  "tol": 0,
+  "ex": "Replace the battery when conductance falls 30% from the baseline, or resistance or impedance rises 40%. The tempting 40% is the rise in resistance or impedance, not the fall in conductance. No baseline, no test: take the ohmic and float-voltage readings at acceptance.",
+  "ref": "NFPA 72-2025 Table 14.4.3.2",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "14",
+   "sec": "Table 14.4.3.2"
+  },
+  "source": "Secondary power and battery calculations › Key facts",
+  "from": "A4-num-03"
+ },
+ {
+  "id": "2.4-02",
+  "task": "2.4",
+  "kind": "lookup",
+  "type": "mc",
+  "q": "On the semiannual ohmic test, what rise in resistance or impedance from the baseline means a fire alarm battery is replaced?",
+  "opts": [
+   "20%",
+   "30%",
+   "40%",
+   "50%"
+  ],
+  "a": 2,
+  "ex": "A 40% rise in resistance or impedance, or a 30% fall in conductance, means the battery is replaced. The tempting 30% is the conductance figure: the two limits differ because they measure the same ageing from opposite directions.",
+  "ref": "NFPA 72-2025 Table 14.4.3.2",
+  "cite": {
+   "book": "nfpa72",
+   "ch": "14",
+   "sec": "Table 14.4.3.2"
+  },
+  "source": "Secondary power and battery calculations › Key facts",
+  "from": "A4-num-03"
+ },
+ {
+  "id": "4.2-01",
+  "task": "4.2",
+  "kind": "lookup",
+  "type": "num",
+  "q": "Under the volume rule, a double-interlock pre-action system larger than 500 gal must be shown to deliver water within how many seconds?",
+  "a": 60,
+  "unit": "s",
+  "tol": 0,
+  "ex": "Over 500 gal, a double-interlock system must be shown to deliver water within 60 s; the other route is a delivery time by hazard from the dry-pipe delivery table. The tempting slip is putting a delivery limit on single- or non-interlock systems: NFPA 13 sets none for them.",
+  "ref": "NFPA 13-2025 §8.3.2.3.1.2",
+  "cite": {
+   "book": "nfpa13",
+   "ch": "8",
+   "sec": "8.3.2.3.1.2"
+  },
+  "source": "Trip test and water delivery time › Key facts",
+  "from": "P3-num-01"
+ },
+ {
+  "id": "5.1-01",
+  "task": "5.1",
+  "kind": "lookup",
+  "type": "mc",
+  "confirmInEdition": true,
+  "q": "One line in this electric fire pump acceptance test summary is wrong. Which one?",
+  "opts": [
+   "Flow points: churn (no flow), 100% and 150% of rated flow",
+   "Starts: at least 6 automatic and 6 manual",
+   "Each electric start run at least 5 min at full speed",
+   "Total pump running time not less than 1 h",
+   "Motor voltage not more than 10% below or 5% above rated voltage",
+   "Motor current not above full-load amperes times the service factor at any flow point",
+   "Alternate power transfer made with the pump at peak (150%) load"
+  ],
+  "a": 4,
+  "ex": "The voltage limits are reversed: motor voltage must be not more than 5% below or 10% above rated voltage. The line about current is the tempting pick, but it is right; low voltage at the controller is one reason a motor draws more than full-load amperes times service factor at 150%.",
+  "ref": "NFPA 20",
+  "cite": {
+   "book": "nfpa20",
+   "ch": "14",
+   "sec": null
+  },
+  "source": "Fire pump acceptance test › Key facts",
+  "from": "F1-def-01"
+ },
+ {
+  "id": "6.1-01",
+  "task": "6.1",
+  "kind": "lookup",
+  "type": "num",
+  "confirmInEdition": true,
+  "q": "Clean agent design concentration for a Class C hazard (energized electrical equipment): what minimum safety factor is applied to the Class A extinguishing concentration?",
+  "a": 1.35,
+  "unit": "×",
+  "tol": 0,
+  "ex": "Class C takes the Class A extinguishing concentration × 1.35 as a minimum; Class A is × 1.2 and Class B (cup-burner) × 1.3. The tempting 1.2 is the Class A factor: in a room full of energized gear, confirm the Class C factor was used.",
+  "ref": "NFPA 2001",
+  "cite": {
+   "book": "nfpa2001",
+   "ch": "7",
+   "sec": null
+  },
+  "source": "Clean agent design concentration and safety limits › Key facts",
+  "from": "G1-num-01"
+ },
+ {
+  "id": "7.2-01",
+  "task": "7.2",
+  "kind": "know",
+  "type": "multi",
+  "q": "A duct detector on a general air handler (not part of smoke control) goes into alarm. Select everything that happens.",
+  "opts": [
+   "A supervisory signal at the fire alarm control unit",
+   "That air handler stops",
+   "Its smoke dampers close",
+   "The general evacuation signal sounds",
+   "A trouble signal at the fire alarm control unit"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "ex": "A supervisory signal, that unit stops and its smoke dampers close, with no general evacuation signal. The tempting extra is the evacuation signal: a duct detector here is supervisory. A trouble signal is what a dirty or low-flow detector gives, and then the unit keeps running.",
+  "ref": null,
+  "source": "Duct smoke detectors and HVAC shutdown › Cause and effect",
+  "from": "K4-mat-01"
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "nfpa72-Table-14.4.3.2",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "Table 14.4.3.2",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4 Testing",
+   "Table 14.4.3.2"
+  ],
+  "topic": "Test methods by component, including the battery ohmic test",
+  "value": "Battery replaced at a 30% fall in conductance or a 40% rise in resistance or impedance from the baseline",
+  "find": "Chapter 14, the test methods table; the battery rows",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 Table 14.4.3.2",
+  "tasks": [
+   "2.4",
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.3.1.2",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.3.1.2",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.3",
+   "8.3.2.3.1.2"
+  ],
+  "topic": "Double-interlock pre-action: water delivery by volume",
+  "value": "Over 500 gal: water delivered within 60 s",
+  "find": "Chapter 8, the pre-action system size rules",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.3.2.3.1.2",
+  "tasks": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa2001-4.3.2.4",
+  "book": "nfpa2001",
+  "ch": "4",
+  "sec": "4.3.2.4",
+  "path": [
+   "Chapter 4",
+   "4.3.2.4"
+  ],
+  "topic": "Halocarbon agents in occupied spaces: NOAEL, LOAEL and exposure time",
+  "value": "Up to the NOAEL in occupied spaces; above it only with exposure limited (5 min at most); above the LOAEL only in normally unoccupied spaces",
+  "find": "Chapter 4, the personnel safety rules for halocarbon agents",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §4.3.2.4",
+  "tasks": [
+   "6.1"
+  ]
+ }
+]

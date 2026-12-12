@@ -1,0 +1,585 @@
+{
+ "note": "The job-task outline for ENERGIZE 3 (PLAN_V3 step 1). Domains and tasks are the job of commissioning fire and life safety systems in a data center. weight: % of Today and of your level. depth: process, deep (fire and life safety) or working (other disciplines). size (deep tasks): core or small. codeDriven: at least a third of the task's questions are look-it-up. topics: the guide topics whose content feeds the task. adds: new guide content the task needs. Exam tracks are separate from the job outline.",
+ "domains": [
+  {
+   "id": 1,
+   "name": "Cx process and project delivery",
+   "weight": 15,
+   "depth": "process",
+   "tasks": [
+    {
+     "id": "1.1",
+     "name": "Cx levels L1–L5, roles, OPR, BOD and the Cx plan",
+     "codeDriven": false,
+     "topics": [
+      "C1",
+      "C2"
+     ]
+    },
+    {
+     "id": "1.2",
+     "name": "Design review and submittal review",
+     "codeDriven": false,
+     "adds": "What to check in a design review and a submittal review, and listings and approvals",
+     "topics": []
+    },
+    {
+     "id": "1.3",
+     "name": "Test scripts: prerequisites, isolation and return to normal",
+     "codeDriven": false,
+     "topics": [
+      "C3"
+     ]
+    },
+    {
+     "id": "1.4",
+     "name": "Issues log, reports, punch list and the turnover package",
+     "codeDriven": false,
+     "topics": [
+      "C7"
+     ]
+    },
+    {
+     "id": "1.5",
+     "name": "Codes, editions, the AHJ, acceptance testing and special inspections",
+     "codeDriven": true,
+     "topics": [
+      "C5",
+      "C6"
+     ]
+    },
+    {
+     "id": "1.6",
+     "name": "FM Global: approvals, data sheets, plan review and witness tests",
+     "codeDriven": true,
+     "topics": [
+      "C10"
+     ]
+    },
+    {
+     "id": "1.7",
+     "name": "Site safety: impairments, fire watch, hot work, LOTO and NFPA 70E",
+     "codeDriven": true,
+     "adds": "Lockout/tagout and NFPA 70E electrical safety on a live site",
+     "topics": [
+      "C8",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Fire alarm and emergency communications",
+   "weight": 15,
+   "depth": "deep",
+   "tasks": [
+    {
+     "id": "2.1",
+     "name": "Control units, circuits, pathway classes and survivability",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "A1"
+     ]
+    },
+    {
+     "id": "2.2",
+     "name": "Detector selection, spacing and placement",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "A2"
+     ]
+    },
+    {
+     "id": "2.3",
+     "name": "Notification and emergency communications",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "A3",
+      "A8"
+     ]
+    },
+    {
+     "id": "2.4",
+     "name": "Secondary power and battery calculations; fire alarm power",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "A4",
+      "E7"
+     ]
+    },
+    {
+     "id": "2.5",
+     "name": "Signals, supervising stations and transmission",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "A5"
+     ]
+    },
+    {
+     "id": "2.6",
+     "name": "Fire safety functions and releasing service",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "A9",
+      "A10"
+     ]
+    },
+    {
+     "id": "2.7",
+     "name": "Acceptance testing, the record of completion and ITM",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "A6",
+      "A7"
+     ]
+    },
+    {
+     "id": "2.8",
+     "name": "ERRCS, the fire command center and responder access",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "A11",
+      "A12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Sprinklers, standpipes and water supply",
+   "weight": 12,
+   "depth": "deep",
+   "tasks": [
+    {
+     "id": "3.1",
+     "name": "Underground mains, hydrants, flow tests and water storage tanks",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "S1",
+      "S2",
+      "F7"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "Design basis, hydraulics, sprinkler selection and spacing",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "S5",
+      "S6"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Wet and dry system acceptance",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "S3",
+      "S4"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Standpipes, the FDC, valves, supervision and backflow",
+     "size": "small",
+     "codeDriven": true,
+     "topics": [
+      "S7",
+      "S8"
+     ]
+    },
+    {
+     "id": "3.5",
+     "name": "Water-based ITM",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "S9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Pre-action and the data hall",
+   "weight": 10,
+   "depth": "deep",
+   "tasks": [
+    {
+     "id": "4.1",
+     "name": "Pre-action types and the double-interlock trade-offs",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "P1",
+      "P4"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "Supervisory gas, trip test and water delivery time",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "P2",
+      "P3"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "Containment, cable trays, raised floors and IT rooms",
+     "size": "small",
+     "codeDriven": true,
+     "topics": [
+      "P6",
+      "P7"
+     ]
+    },
+    {
+     "id": "4.4",
+     "name": "Data centers under FM Global, and preventing false trips",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "P5",
+      "P8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Fire pumps",
+   "weight": 8,
+   "depth": "deep",
+   "tasks": [
+    {
+     "id": "5.1",
+     "name": "Acceptance test, pump curves and the affinity laws",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Controllers, the jockey pump and pressure settings",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "F3",
+      "F4"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Diesel drivers, the pump room and power supply",
+     "size": "small",
+     "codeDriven": true,
+     "topics": [
+      "F5",
+      "F6"
+     ]
+    },
+    {
+     "id": "5.4",
+     "name": "Fire pump ITM and troubleshooting a failed test",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "F8",
+      "F9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Special hazards: clean agent, water mist and aspirating detection",
+   "weight": 10,
+   "depth": "deep",
+   "tasks": [
+    {
+     "id": "6.1",
+     "name": "Clean agent design concentration, safety limits, CO₂, inert gas and venting",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "G1",
+      "G4",
+      "G5"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "Clean agent acceptance and enclosure integrity",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "G2",
+      "G3"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "Water mist",
+     "size": "small",
+     "codeDriven": true,
+     "topics": [
+      "G6"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "Aspirating smoke detection: classes, transport time and acceptance",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "G7",
+      "G8"
+     ]
+    },
+    {
+     "id": "6.5",
+     "name": "Special hazards under FM Global",
+     "size": "small",
+     "codeDriven": true,
+     "topics": [
+      "G9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Smoke control, HVAC shutdown and passive protection",
+   "weight": 8,
+   "depth": "deep",
+   "tasks": [
+    {
+     "id": "7.1",
+     "name": "Smoke control, stair pressurization and the firefighter's panel",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "K1",
+      "K2",
+      "K3"
+     ]
+    },
+    {
+     "id": "7.2",
+     "name": "Duct detectors, HVAC shutdown and fire, smoke and combination dampers",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "K4",
+      "K5"
+     ]
+    },
+    {
+     "id": "7.3",
+     "name": "Fire doors, firestopping and fire-resistance ratings",
+     "size": "small",
+     "codeDriven": true,
+     "topics": [
+      "K6",
+      "K7",
+      "K9"
+     ]
+    },
+    {
+     "id": "7.4",
+     "name": "Emergency lighting and exit signs",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "K8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Energy storage and other hazards",
+   "weight": 8,
+   "depth": "deep",
+   "tasks": [
+    {
+     "id": "8.1",
+     "name": "BESS listing, large-scale fire testing and protection",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "B1",
+      "B2"
+     ]
+    },
+    {
+     "id": "8.2",
+     "name": "BESS commissioning and emergency response",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "B3"
+     ]
+    },
+    {
+     "id": "8.3",
+     "name": "Battery rooms, gas detection and refrigerant detection",
+     "size": "small",
+     "codeDriven": true,
+     "topics": [
+      "B4",
+      "B5",
+      "B6"
+     ]
+    },
+    {
+     "id": "8.4",
+     "name": "Fuel storage, and lithium-ion under FM Global",
+     "size": "small",
+     "codeDriven": true,
+     "topics": [
+      "B7",
+      "B8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Emergency power and integrated systems testing",
+   "weight": 10,
+   "depth": "deep",
+   "tasks": [
+    {
+     "id": "9.1",
+     "name": "EPSS level, type and class; emergency, legally required and optional standby",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "E1",
+      "E2"
+     ]
+    },
+    {
+     "id": "9.2",
+     "name": "Transfer switches, and generator acceptance and periodic testing",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "E3",
+      "E5"
+     ]
+    },
+    {
+     "id": "9.3",
+     "name": "The cause-and-effect matrix and the utility-failure IST",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "C4",
+      "E4"
+     ]
+    },
+    {
+     "id": "9.4",
+     "name": "EPO, IT power-down, and the UPS and stored-energy interfaces",
+     "size": "core",
+     "codeDriven": true,
+     "topics": [
+      "E6",
+      "E8",
+      "E9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Other disciplines at working level",
+   "weight": 4,
+   "depth": "working",
+   "tasks": [
+    {
+     "id": "10.1",
+     "name": "Electrical distribution: switchgear, UPS topologies, redundancy, ATS and STS, load banks",
+     "codeDriven": false,
+     "adds": "Data-center electrical distribution at working level",
+     "topics": []
+    },
+    {
+     "id": "10.2",
+     "name": "Cooling: CRAH and CRAC units, chillers and economizers, liquid cooling, and what fire and life safety shuts down",
+     "codeDriven": false,
+     "adds": "Data-center cooling at working level",
+     "topics": []
+    },
+    {
+     "id": "10.3",
+     "name": "Controls and monitoring: BMS and EPMS, point-to-point checks, alarms and trends",
+     "codeDriven": false,
+     "adds": "BMS and EPMS at working level",
+     "topics": []
+    },
+    {
+     "id": "10.4",
+     "name": "Data-center Cx across disciplines: L1–L5, load-bank and integrated test scripts, redundancy and maintainability",
+     "codeDriven": false,
+     "adds": "How electrical and mechanical commissioning runs alongside fire and life safety",
+     "topics": []
+    }
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "id": "bcxp",
+   "name": "ASHRAE BCxP",
+   "status": "ready",
+   "file": "src/data/exam.json",
+   "topics": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "X8",
+    "X9",
+    "X10",
+    "X11",
+    "X12",
+    "X13"
+   ]
+  },
+  {
+   "id": "cxa",
+   "name": "ACG CxA",
+   "status": "planned",
+   "topics": []
+  },
+  {
+   "id": "ccp",
+   "name": "BCA CCP",
+   "status": "planned",
+   "topics": []
+  }
+ ]
+}

@@ -1,8 +1,75 @@
 # ENERGIZE — PROGRESS
 
-Hand-off file for ENERGIZE 2 (field fire and life safety commissioning + the BCxP exam). Every session starts by reading this. Keep it current. The repository is public: **no company, client, site or personal information goes in any file**, only generic industry content.
+Hand-off file for ENERGIZE (field fire and life safety commissioning + the BCxP exam). Every session starts by reading this. Keep it current. The repository is public: **no company, client, site or personal information goes in any file**, only generic industry content.
 
-## Where it stands
+## ENERGIZE 3: the Cx engineer trainer (in progress)
+
+ENERGIZE 2.0 is live. ENERGIZE 3 rebuilds it as a question trainer for the data-center fire and life safety commissioning job. A job-task outline sits at the center, and every question is graded by the app: **know it** (in your head on site) or **look it up** (find it in the standard, then Cite-it: the chapter, then the exact section). There are lookup drills per book, spaced Review of misses, XP, levels and badges, and exam tracks: BCxP, then ACG CxA and BCA CCP. The work happens on the `v3` branch; `main` stays the live v2 until step 6 ships.
+
+| Step | What | Status |
+| --- | --- | --- |
+| 1 | Outline and schema: `content/outline.json`, the question and lookup schemas, the validator, tests | **Done** (Dec 11, 2026) |
+| 2 | Engine and screens: four question types and chains, Cite-it, lookup drills, Review, XP / levels / badges, the outline home, Today, a general exam engine (BCxP first); campus, talk-it-through and self-grading removed | Next |
+| 3 | Lookup tables (`src/data/lookups/<book>.json`) built from the evidence rows | |
+| 4 | Convert the 664 cards into questions, one writer per domain, then a review pass | |
+| 5 | Fill the gaps: new guide content (design and submittal review, LOTO and NFPA 70E, all of domain 10), then questions up to every task's target | |
+| 6 | Audit, `VERIFY.md`, QA on both phone sizes, ship (normal push to main, same URL) | |
+| 7 | ACG CxA track, from ACG's published candidate handbook | |
+| 8 | BCA CCP track, once the official outline is in hand | |
+
+Checks at the end of v3 step 1: `npm run check` (143 tests, all pass; validate clean: outline 10 domains and 49 tasks, sample 10 questions and 3 lookups; audit 0 findings; build unchanged) · `node tools/smoke.js` 97/97 (the v2 app, unchanged).
+
+### v3 step 1 · Outline and schema (Dec 11)
+
+**The outline** (`content/outline.json`). It has 10 domains and 49 tasks. Each domain has a weight (its share of Today and of your level) and a depth:
+- process: domain 1, the Cx process and project delivery;
+- deep: domains 2–9, fire and life safety;
+- working: domain 10, other disciplines.
+
+Each task carries:
+- its size: core or small, for deep tasks only;
+- whether it is code-driven: at least a third of its questions look-it-up;
+- the guide topics whose content feeds it;
+- for new material, `adds`: the guide content it still needs.
+
+Every topic in `content/topics.json` feeds exactly one task or the BCxP exam track, and the validator enforces it. Five tasks need new guide content before questions: 1.2 (design and submittal review) and 10.1–10.4. Task 1.7 also adds LOTO and NFPA 70E to C8 and C9. Targets (`taskTarget`):
+- fire and life safety core tasks: 15 questions; small tasks: 8;
+- Cx process tasks: 12; other-discipline tasks: 8;
+- at least two question types per task;
+- a chain in every task outside domain 10.
+
+**Questions** (`src/engine/qschema.js`; the bank goes in `src/data/questions/<NN>.json`, one file per domain). The id is `<task>-NN`. Each question has a `kind` (know or lookup) and a `type`:
+- `mc`: 3–8 options;
+- `multi`: 4–6 options, answer indices ascending;
+- `num`: `unit` and `tol`;
+- `order`: `steps` in the right order.
+
+Every question needs:
+- `ex`: why the answer is right and why the tempting wrong one is wrong;
+- `source`: a guide heading.
+
+Look-it-up questions also need:
+- `ref`: it names the book and includes the section;
+- `cite { book, ch, sec }`: the section must sit in the chapter. NEC uses articles. IBC and IFC chapters come from the section number. FM data sheets are left to the writer.
+
+A question on a ⚑ fact is `confirmInEdition`: `cite.sec` is null, and `ref` names the standard only. A chain is 2–4 linked questions (`chain { id: '<task>-cNN', step }`), with the situation in `lead` on step 1. `from` names the v2 card ids a question was converted from. The registry (`BOOKS`) lists 30 books; 19 of them have drills.
+
+**Lookups** (`src/data/lookups/<book>.json`). Each entry has:
+- id `<book>-<sec>`, ch, sec, and a path from chapter to section;
+- topic, value and a find-it hint;
+- edition and status: confirmed, draft or flag;
+- `evidence`: the citation of the evidence row it rests on, which must exist;
+- tasks.
+
+Drills ask for the exact section on confirmed and draft entries, and for the chapter only on flag entries. Draft-report sections are drilled like the cards print them, and they stay listed in `VERIFY.md`.
+
+**Sample** (`src/data/sample-questions.json`, `src/data/sample-lookups.json`). It has ten questions converted from real v2 cards: all four types, a three-step chain from the "L4 passed last week" scenario, and two confirm-in-edition questions (the fire pump acceptance summary and the clean agent Class C factor). There are also three lookup entries: one confirmed, one draft and one flag. Step 2 builds the screens on it.
+
+**Original work:** the mechanics follow the open-book code-trainer pattern (task outline, Cite-it, lookup drills, Review, levels); every line of code, question and lookup here is written for ENERGIZE.
+
+## ENERGIZE 2
+
+### Where it stood at ship
 
 | Step | What | Status |
 | --- | --- | --- |
@@ -25,7 +92,7 @@ Checks at the end of step 2: everything as below, plus `node scripts/lint-guide.
 
 Checks at the end of step 1: `npm test` 128 tests (127 pass, 1 to-do: "all ten areas have a card file", which step 4 closes) · `node validate.js` clean · `node scripts/audit.js` 0 findings (no cards yet) · `node tools/smoke.js` 99/99 in headless Edge.
 
-## Step 1 · Retarget the app (Dec 11)
+### Step 1 · Retarget the app (Dec 11)
 
 **Removed.** The interview area and every story card, the mock interviews and rounds, the story scripts, the interview playbook and day-of material, the 14-day plan, the round specs and prompts, the original kit, and the old question bank. The old content is archived outside the repository.
 
@@ -62,7 +129,7 @@ Each building's quote is the opening sentence of its area in the guide (the BCxP
 
 **Tests.** The hand-computed scheduler and readiness tests run on `tests/fixtures/topics-fixture.json` (65 scrubbed topics with ratings, mapped to the new areas), and the grader tests on `tests/fixtures/cards-fixture.json` (one card per type), so they don't move when content changes. New: `tests/exam.test.js`. `tests/bank.test.js` checks each area as soon as its card file exists.
 
-## Step 2 · Field guide (Dec 11)
+### Step 2 · Field guide (Dec 11)
 
 Nine writers, one per area, in parallel, from one shared brief (structure, citation and evidence rules, baseline editions, every area's topics). About 82,000 words: every topic has Key facts with citations; most have a test sequence, what goes wrong, judgment calls, FM Global points, questions to ask on site and edition notes. Each area has one two-minute **Walk me through it** (C4 integrated test, A6 fire alarm acceptance, S3 wet-pipe acceptance, P3 pre-action trip test, F1 fire pump acceptance, E4 utility-failure test, K1 smoke control acceptance, G2 clean agent acceptance, B3 BESS safety systems).
 
@@ -84,7 +151,7 @@ Nine writers, one per area, in parallel, from one shared brief (structure, citat
 
 **Known gaps.** IFC §907 beyond 907.2 and IBC §911 (fire alarm), NFPA 1225 Ch. 18 (ERRCS) values, NFPA 24 and most NFPA 14 numbers, FM DS 5-32 and 5-33 specifics: all chapter-level ⚑. Areas run longer than the brief's targets (mostly Key facts tables); left as is.
 
-## Step 3 · BCxP guide and practice exam (Dec 11)
+### Step 3 · BCxP guide and practice exam (Dec 11)
 
 The BCxP guide is now written in parts, `content/bcxp/00-about.md` … `09-standards.md` and `99-sources.md`, joined by `scripts/join-guide.js` into `content/bcxp-guide.md` (the build refuses a stale one, as for the field guide). Three writers in parallel from one brief; each then wrote twice the blueprint's question count for every task in its domains, from its own guide text.
 
@@ -109,7 +176,7 @@ Each domain has one `###` per blueprint task (`### 3F. Witness commissioning tes
 
 **Tooling.** `scripts/join-guide.js` joins both guides; `scripts/lint-guide.js` now lints the BCxP parts too (title, the exam room's quote, task headings from the blueprint, To verify, citations and evidence in `content/evidence/bcxp-NN-*.md`). `tests/exam.test.js` checks the shipped bank holds twice the blueprint per task; the smoke test runs a Quick exam of 30.
 
-## Step 4 · Cards (Dec 11)
+### Step 4 · Cards (Dec 11)
 
 **664 cards** in ten area files, every one of the 96 topics inside its range (Core 6–10 with ≥ 3 types, Support 4–6, Light 2–3), one walkthrough per area, 445 follow-ups. 206 cards are `confirmInEdition` (they rest on a ⚑ fact; their codeRef is the standard's name only, and Core scenarios among them carry a find-out follow-up).
 
@@ -134,7 +201,7 @@ Each domain has one `###` per blueprint task (`### 3F. Witness commissioning tes
 
 **Left for step 5:** see the audit rework items (v1 leftovers in `scripts/audit.js`; tables without a citation column; settling the rows behind "no hedge found" notes; second-draft-only citations and exam items resting on ⚑ facts for `VERIFY.md`).
 
-## Step 5 · Audit and VERIFY.md (Dec 11)
+### Step 5 · Audit and VERIFY.md (Dec 11)
 
 **The audit, reworked.** `scripts/audit.js` lost the interview-prep machinery (mock decks, the story-script and debrief tracing, the round-2 report, three count nouns from the old campus) and now checks the practice exam as well as the cards. Coverage per topic and per exam task is part of the main report. The card and exam rules it enforces are now written down in `src/data/cards/README.md`.
 
@@ -146,7 +213,7 @@ Each domain has one `###` per blueprint task (`### 3F. Witness commissioning tes
 
 **VERIFY.md** (written by the audit beside its report): 279 To verify items from the guides, by area, each a checkbox (ticks survive a rewrite); under each area the cards marked confirmInEdition (205), by topic, and the practice items whose key rests on a ⚑ line (2: BX-2J-01 and BX-5D-01, the ten-month warranty review); then 212 printed citations checked only against an NFPA draft report (NFPA 110 and 111 in emergency power, NFPA 72, 20, 25 and 2001 elsewhere). Its header says how to close an item. A test keeps it in step with the guides.
 
-## Step 6 · Ship (Dec 11)
+### Step 6 · Ship (Dec 11)
 
 **QA on both phone sizes.** The smoke screenshots at 390 × 844, 430 × 932 and landscape 844 × 390, and the real bank in a phone-sized browser (home, a field scenario, the practice exam, matrices, both guides in Browse). Two fixes. Guide tables broke words anywhere, so narrow columns split words ("Weig / ht"); their cells now break at hyphenation points, and the five widest cause-and-effect tables scroll sideways inside their own box (the page itself never scrolls sideways). The matrix hint "a '—' is a test step too" now shows on field cause-and-effect matrices only, not on the BCxP matrices.
 
@@ -192,6 +259,17 @@ node tools/smoke.js    # headless Edge/Chrome, ~3 minutes
 ```
 
 ## Decisions
+
+ENERGIZE 3 (Dec 11, 2026, after v2 shipped):
+- **Question style:** graded questions, not talk-it-out. Interview-style speaking and self-graded ticks don't prepare you for an exam or the job.
+- **Hosting:** public and generic, same URL.
+- **Scope:** fire and life safety in depth, plus the Cx process, plus electrical, cooling and controls at working level.
+- **Exams:** BCxP, then ACG CxA, then BCA CCP, each from its published outline.
+- **v2 content:** both guides stay as the reference, the cards convert into questions, and the 240 BCxP questions carry over.
+- **Mechanics:** the open-book code-trainer pattern (outline, Cite-it, lookup drills, Review, levels), with all code and content written fresh.
+- **Progress:** starts fresh (v3 tracks questions, not topics); the v2 record stays downloadable.
+
+ENERGIZE 2:
 
 1. Facts: written now and reviewed by the owner; every fact carries its standard, section and edition; unverifiable items get ⚑ and go into `VERIFY.md`.
 2. Editions: current, with older editions noted where they differ.

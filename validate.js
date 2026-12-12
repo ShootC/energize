@@ -12,6 +12,11 @@
 // confirmInEdition cards), walkthrough, answer.dontSay. Exam: blueprint arithmetic, ids
 // BX-<domain><task>-<nn>, four options, answer index, rationale, a bcxp-guide.md source.
 //
+// ENERGIZE 3 (src/engine/qschema.js): content/outline.json (domains, tasks, weights, every
+// topic mapped once), the question bank (src/data/questions/*.json, one file per domain, plus
+// src/data/sample-questions.json) and the lookup tables (src/data/lookups/<book>.json, plus
+// src/data/sample-lookups.json), each lookup tied to an evidence row.
+//
 // Exit code 0 = clean (warnings allowed unless --strict), 1 = errors.
 
 import { readFileSync } from 'node:fs';
@@ -19,7 +24,8 @@ import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateBank, validateExam, EXTRA_SOURCES } from './src/engine/schema.js';
 import { extractHeadings } from './tools/markdown.js';
-import { cardFiles, cardFileProblems, loadCards, readJson, EXAM_FILE, SAMPLE_FILE } from './tools/bank.js';
+import { validateOutline, validateQuestions, validateLookups } from './src/engine/qschema.js';
+import { cardFiles, cardFileProblems, loadCards, readJson, EXAM_FILE, SAMPLE_FILE, OUTLINE_FILE, QUESTIONS_DIR, LOOKUPS_DIR, SAMPLE_QUESTIONS, SAMPLE_LOOKUPS, jsonFiles, evidenceCitations } from './tools/bank.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 export const DOCS = ['content/study-guide.md', 'content/bcxp-guide.md'];
@@ -34,10 +40,17 @@ export function loadReference(root = ROOT) {
       if (f.endsWith('bcxp-guide.md')) bcxpHeadings.add(h.text);
     }
   }
-  return { topics, headings, bcxpHeadings };
+  const outline = readJson(root, OUTLINE_FILE, null);
+  return { topics, headings, bcxpHeadings, outline, evidence: evidenceCitations(root) };
 }
 
+const isQuestions = (data) => Array.isArray(data) && data.length > 0 && data.every((x) => x && typeof x === 'object' && 'task' in x && 'kind' in x);
+const isLookups = (data) => Array.isArray(data) && data.length > 0 && data.every((x) => x && typeof x === 'object' && 'book' in x && 'sec' in x);
+
 function check(data, ref, label) {
+  if (data && Array.isArray(data.domains)) return { label, kind: 'outline', ...validateOutline(data, { topics: ref.topics }), outline: data };
+  if (isQuestions(data)) return { label, kind: 'questions', ...validateQuestions(data, { outline: ref.outline, headings: ref.headings, targets: !label.endsWith(SAMPLE_QUESTIONS) }), questions: data };
+  if (isLookups(data)) return { label, kind: 'lookups', ...validateLookups(data, { book: label.startsWith(LOOKUPS_DIR) ? label.split('/').pop().replace(/\.json$/, '') : null, outline: ref.outline, evidence: ref.evidence }), lookups: data };
   if (Array.isArray(data)) return { label, kind: 'cards', ...validateBank(data, label.endsWith('sample.json') ? { headings: ref.headings } : ref), cards: data };
   if (data && Array.isArray(data.items) && data.blueprint) return { label, kind: 'exam', ...validateExam(data, { headings: ref.bcxpHeadings }), items: data.items };
   return { label, kind: 'unknown', errors: [`${label}: expected a JSON array of cards or the exam ({ blueprint, items })`], warnings: [] };
@@ -65,6 +78,24 @@ export function validateAll(root = ROOT) {
   const out = [bank, check(readJson(root, SAMPLE_FILE, []), ref, SAMPLE_FILE)];
   const exam = readJson(root, EXAM_FILE, null);
   if (exam) out.push(check(exam, ref, EXAM_FILE));
+  if (ref.outline) out.push(check(ref.outline, ref, OUTLINE_FILE));
+  else out.push({ label: OUTLINE_FILE, kind: 'outline', errors: [`${OUTLINE_FILE} is missing`], warnings: [] });
+  const sampleQ = readJson(root, SAMPLE_QUESTIONS, null);
+  if (sampleQ) out.push(check(sampleQ, ref, SAMPLE_QUESTIONS));
+  const qFiles = jsonFiles(root, QUESTIONS_DIR);
+  if (qFiles.length) {
+    const bank = qFiles.flatMap((f) => (Array.isArray(f.data) ? f.data : []));
+    const r = { label: 'question bank', kind: 'questions', ...validateQuestions(bank, { outline: ref.outline, headings: ref.headings }), questions: bank };
+    for (const f of qFiles) {
+      if (!Array.isArray(f.data)) r.errors.unshift(`${f.file}: must be a JSON array of questions`);
+      else for (const q of f.data) if (q && typeof q.task === 'string' && String(Number(f.name)) !== q.task.split('.')[0]) r.errors.unshift(`${f.file}: ${q.id || '(no id)'} is in task ${q.task}, which belongs in ${QUESTIONS_DIR}/${q.task.split('.')[0].padStart(2, '0')}.json`);
+    }
+    r.files = qFiles.map((f) => `${f.name} ${Array.isArray(f.data) ? f.data.length : '?'}`);
+    out.push(r);
+  }
+  const sampleL = readJson(root, SAMPLE_LOOKUPS, null);
+  if (sampleL) out.push(check(sampleL, ref, SAMPLE_LOOKUPS));
+  for (const f of jsonFiles(root, LOOKUPS_DIR)) out.push(check(f.data, ref, f.file));
   return out;
 }
 
@@ -83,6 +114,18 @@ function report(r, strict) {
     for (const q of r.items) byDomain[q.domain] = (byDomain[q.domain] || 0) + 1;
     console.log(`  ${r.items.length} questions · ${Object.entries(byDomain).map(([d, n]) => `D${d} ${n}`).join(' · ') || 'empty'}`);
   }
+  if (r.kind === 'outline') {
+    const d = r.outline.domains;
+    console.log(`  ${d.length} domains · ${d.reduce((n, x) => n + x.tasks.length, 0)} tasks · exams: ${(r.outline.exams || []).map((x) => `${x.name} (${x.status})`).join(', ')}`);
+  }
+  if (r.kind === 'questions') {
+    const by = (k) => Object.entries(r.questions.reduce((m, q) => ({ ...m, [q[k]]: (m[q[k]] || 0) + 1 }), {})).map(([x, n]) => `${x} ${n}`).join(' · ');
+    if (r.files) console.log(`  files: ${r.files.join(' · ')}`);
+    console.log(`  ${r.questions.length} questions · ${by('type')} · ${by('kind')}`);
+    const tasks = Object.keys(r.counts || {}).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    if (tasks.length) console.log(`  tasks with questions (${tasks.length}): ${tasks.map((t) => `${t}:${r.counts[t].total}`).join(' ')}`);
+  }
+  if (r.kind === 'lookups') console.log(`  ${r.lookups.length} lookup entries · ${[...new Set(r.lookups.map((x) => x.book))].join(', ')}`);
   for (const e of r.errors) console.log(`  ERROR   ${e}`);
   for (const w of r.warnings) console.log(`  warning ${w}`);
   const bad = r.errors.length > 0 || (strict && r.warnings.length > 0);
