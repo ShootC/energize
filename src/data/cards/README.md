@@ -1,4 +1,6 @@
-# Card bank
+# Card bank (ENERGIZE 2, kept as the source of the questions)
+
+ENERGIZE 3 converted these cards into the questions in `src/data/questions/`; each question's `from` names the cards it came from. The app no longer ships the cards, and the audit no longer checks them (it checks the questions). `node validate.js` still validates them, and `tests/convert.test.js` checks every card is accounted for. The rest of this file describes them as they were in ENERGIZE 2.
 
 One file per area, named by the area letter: `C.json`, `A.json`, `S.json`, `P.json`, `F.json`, `E.json`, `K.json`, `G.json`, `B.json`, `X.json`. Each is a JSON array of cards for that area's topics (topic ids start with the letter). The build joins them in topic order. Check with `node validate.js`.
 

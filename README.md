@@ -14,7 +14,7 @@ A question trainer for commissioning engineers on data-center projects, built on
 - Every fact comes from `content/study-guide.md` (the field guide) or `content/bcxp-guide.md`, and names its standard, edition and section. Items not yet confirmed from a public source carry ⚑ and are listed in [`VERIFY.md`](VERIFY.md).
 - One file, no server, no accounts, no network. Installs to a phone's home screen and runs offline.
 
-> **Version 3, in progress.** The trainer runs end to end with 1,628 graded questions across all ten domains, every task at its target, and the full lookup tables (853 entries in 20 books, FM Approvals class standards included). Next: the audit, `VERIFY.md` and the ship pass. The live site still runs version 2.0 until version 3 ships. How it is being built: `PROGRESS.md`.
+> **Version 3.0.** 1,628 graded questions across all ten domains, every task at its target, and the full lookup tables (853 entries in 20 books, FM Approvals class standards included). The audit checks every question against the guides and the lookups; the 374 that rest on an unconfirmed (⚑) fact say "confirm in your edition" and are listed in `VERIFY.md`. Next: the ACG CxA track. How it was built: `PROGRESS.md`.
 
 ## Get it on your phone
 
@@ -32,7 +32,7 @@ Progress lives in that browser's storage. When a newer build is published, the n
 ## A day with it
 
 1. Open the app: your level and streak, then **Today** with how many questions are due.
-2. **Today** is about 10 questions (Settings: 10, 20 or 30): due questions first, then new ones weighted toward the heavier domains and the tasks you know least. After each answer: right or wrong, the right answer, why, the code reference, a link into the guide, and Cite it on look-it-up questions.
+2. **Today** is about 10 questions (Settings: 10, 20 or 30): due questions first, then new ones weighted toward the heavier domains and the tasks you know least. After each answer: right or wrong, the right answer, why, the code reference, a link into the guide, ⚑ *confirm in your edition* where the fact is not yet confirmed, and Cite it on look-it-up questions.
 3. The summary shows what you got right, the XP, any level-up or new badge, and the misses, which are now in Review.
 4. Any time: **Review** (everything due), a task from the outline, **Drills**, **Exams**, **Browse** (both guides, searchable), **Progress** (mastery by domain and task, badges).
 
@@ -53,7 +53,7 @@ npm run guide        # join content/field-guide/*.md → content/study-guide.md
 npm run lint:guide   # both guides' structure and citation rules; every printed section has its source in content/evidence/
 npm run validate     # schema: the outline, questions and lookups, the v2 card files, the practice exam
 npm run lookups      # the lookup tables against the evidence rows and the guides (--write rebuilds them, --stats counts)
-npm run audit        # every fact on every card and practice question against the guides → audit-report.md, VERIFY.md
+npm run audit        # every fact in every question and practice item against the guides and lookups → audit-report.md, VERIFY.md
 npm test             # engine, bank, build and audit tests
 npm run build        # → dist/
 npm run check        # all of the above in order

@@ -158,7 +158,9 @@ function answerLine(q, answer) {
 
 // A question with Cite-it shows its reference only in the Cite-it panel's citation, once
 // Cite-it is done or skipped: printed here, it would answer Cite-it before it is asked.
+// A question resting on a ⚑ fact says so here, unless its chapter-only Cite-it already does.
 function resultPanel(q, answer, onSource, cites = false) {
+  const confirm = q.confirmInEdition && !(cites && q.cite && q.cite.sec == null);
   return h(
     'section',
     { class: `result ${answer.ok ? 'is-right' : 'is-wrong'}`, id: 'q-result', 'aria-labelledby': 'q-result-head' },
@@ -166,6 +168,7 @@ function resultPanel(q, answer, onSource, cites = false) {
     answerLine(q, answer),
     h('p', { class: 'explanation' }, q.ex),
     q.ref && !cites ? h('p', { class: 'q-ref' }, h('span', { class: 'label' }, 'Reference'), q.ref) : null,
+    confirm ? h('p', { class: 'flag-note', id: 'q-confirm' }, '⚑ Confirm this in your edition of the standard.') : null,
     sourceLink(q.source, onSource),
   );
 }

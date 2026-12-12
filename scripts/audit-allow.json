@@ -1,12 +1,5 @@
 [
  {
-  "card": "P2-scn-01",
-  "where": "prompt",
-  "token": "38 psi",
-  "kind": "facts",
-  "why": "Hypothetical gauge reading in the scenario (a 24 h air test that started at 40 psi); the card tests the judgment call, not the reading."
- },
- {
   "card": "BX-6A-01",
   "why": "Worked EUI calculation: the floor area, energy use and results are the item's own givens and arithmetic (800,000 kWh × 3.412 + 12,704 therms × 100 = 4,000,000 kBtu; ÷ 80,000 ft² = 50). The method and both conversion factors are in 6A."
  },
@@ -41,5 +34,75 @@
  {
   "card": "BX-2K-01",
   "why": "\"One part\" is wording in the key (O&M manuals are one part of a systems manual), not a count the guide states."
+ },
+ {
+  "card": "2.3-03",
+  "token": "90",
+  "kind": "facts",
+  "why": "Worked audibility calculation: the ambient values are the question's givens, and 85 + 5 = 90 dBA by the public mode rule (5 dB above the 60 s maximum, or 15 dB above average, whichever is greater) in the section's Key facts."
+ },
+ {
+  "card": "3.1-09",
+  "token": "225",
+  "kind": "facts",
+  "why": "Worked hydrostatic test pressure: 175 psi working pressure + 50 psi = 225 psi, which exceeds 200 psi; the rule (200 psi, or 50 psi above working pressure where that is over 150 psi) is in the section's Key facts."
+ },
+ {
+  "card": "3.2-01",
+  "token": "0.433",
+  "kind": "facts",
+  "why": "The guide writes the same value as \"0.433 psi per ft\"; the question's unit is psi/ft."
+ },
+ {
+  "card": "4.2-13",
+  "where": "lead",
+  "token": "38",
+  "kind": "facts",
+  "why": "Hypothetical gauge reading in the situation (a 24 h air test that started at 40 psi); the question tests the 1.5 psi acceptance limit and the judgment call, not the reading."
+ },
+ {
+  "card": "7.3-06",
+  "token": "0.125",
+  "kind": "facts",
+  "why": "The guide writes the clearance as a fraction, \"1/8 in.\"; the number answer is its decimal."
+ },
+ {
+  "card": "7.3-07",
+  "token": "0.75",
+  "kind": "facts",
+  "why": "The guide writes the undercut as a fraction, \"3/4 in.\"; the number answer is its decimal."
+ },
+ {
+  "card": "7.3-12",
+  "token": "5",
+  "kind": "facts",
+  "why": "The guide writes the L rating as \"5.0 cfm per sq ft of opening\" (IBC-2024 §714.5.4); the question's unit is cfm/ft²."
+ },
+ {
+  "card": "10.3-02",
+  "kind": "facts",
+  "why": "Worked 4–20 mA scaling: (16 − 4) ÷ 16 × 100 psi = 75 psi, and 80 psi is the 0–20 mA slip the explanation names; the method and the guide's own example (12 mA = 50 psi) are in the controls section."
+ },
+ {
+  "card": "3.1-35",
+  "token": "7",
+  "kind": "outside",
+  "why": "Worked validity check: 10% of a 70 psi static is a 7 psi drop; the 10% rule is in the section's Key facts."
+ },
+ {
+  "card": "9.3-21",
+  "token": "NFPA 3",
+  "kind": "outside",
+  "why": "NFPA 3 is named as NFPA 4's companion standard; its own facts are in the Cx process area, and the question tests checking the contract documents and edition before quoting either."
+ },
+ {
+  "card": "1.4-31",
+  "kind": "order",
+  "why": "The CxP reviews the contractor's training plan before the contractor delivers it (the approved training plan in How it's done); the Who and when bullets name the parties, not this sequence, so the locator matches \"Reviewed by the CxP\" to the later verification bullet."
+ },
+ {
+  "card": "10.1-05",
+  "kind": "order",
+  "why": "The guide's power path gives the UPS and its output switchboard on one line (\"The UPS feeds a UPS output switchboard, the critical bus\"); \"UPS carries the load\" is that line's first half, which the locator matches to a later line."
  }
 ]

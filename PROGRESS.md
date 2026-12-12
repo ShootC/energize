@@ -2,9 +2,9 @@
 
 Hand-off file for ENERGIZE (field fire and life safety commissioning + the BCxP exam). Every session starts by reading this. Keep it current. The repository is public: **no company, client, site or personal information goes in any file**, only generic industry content.
 
-## ENERGIZE 3: the Cx engineer trainer (in progress)
+## ENERGIZE 3: the Cx engineer trainer
 
-ENERGIZE 2.0 is live. ENERGIZE 3 rebuilds it as a question trainer for the data-center fire and life safety commissioning job. A job-task outline sits at the center, and every question is graded by the app: **know it** (in your head on site) or **look it up** (find it in the standard, then Cite-it: the chapter, then the exact section). There are lookup drills per book, spaced Review of misses, XP, levels and badges, and exam tracks: BCxP, then ACG CxA and BCA CCP. The work happens on the `v3` branch; `main` stays the live v2 until step 6 ships.
+ENERGIZE 3.0 is live (Dec 12, 2026). ENERGIZE 3 rebuilt version 2 as a question trainer for the data-center fire and life safety commissioning job. A job-task outline sits at the center, and every question is graded by the app: **know it** (in your head on site) or **look it up** (find it in the standard, then Cite-it: the chapter, then the exact section). There are lookup drills per book, spaced Review of misses, XP, levels and badges, and exam tracks: BCxP, then ACG CxA and BCA CCP. Steps 1–5 were built on the `v3` branch; step 6 merged it into `main` and shipped it. Steps 7 and 8 add the CxA and CCP tracks.
 
 | Step | What | Status |
 | --- | --- | --- |
@@ -13,15 +13,70 @@ ENERGIZE 2.0 is live. ENERGIZE 3 rebuilds it as a question trainer for the data-
 | 3 | Lookup tables (`src/data/lookups/<book>.json`) built from the evidence rows | **Done** (Dec 11, 2026) |
 | 4 | Convert the 664 cards into questions, one writer per domain, then a review pass | **Done** (Dec 12, 2026) |
 | 5 | Fill the gaps: new guide content (design and submittal review, LOTO and NFPA 70E, all of domain 10), then questions up to every task's target | **Done** (Dec 12, 2026) |
-| 6 | Audit, `VERIFY.md`, QA on both phone sizes, ship (normal push to main, same URL) | Next |
-| 7 | ACG CxA track, from ACG's published candidate handbook | |
+| 6 | Audit, `VERIFY.md`, QA on both phone sizes, ship (normal push to main, same URL) | **Done** (Dec 12, 2026) |
+| 7 | ACG CxA track, from ACG's published candidate handbook | Next |
 | 8 | BCA CCP track, once the official outline is in hand | |
+
+Checks at the end of v3 step 6: `npm run check` (138 tests, all pass; validate clean, 1,628 questions, no coverage warnings; lookups 853 entries in 20 books, 0 errors; audit 0 findings on the question bank, 48 items allowlisted, 162 review notes; build: 15 modules, 3,015 KB) · `node tools/smoke.js` 113/113 (every question graded Right with its key; Cite-it on all 621 look-it-up questions; new: the confirm-in-edition note shows on exactly the questions that rest on a ⚑ fact).
 
 Checks at the end of v3 step 5: `npm run check` (138 tests, all pass; lint clean on all 10 areas; validate clean, 1,628 questions, no coverage warnings on any of the 50 tasks; lookups 853 entries in 20 books, 0 errors, 0 blank fields; audit 0 findings; build: 15 modules, 3,014 KB) · `node tools/smoke.js` 112/112 (every question in the bank graded Right with its key; Cite-it on all 621 look-it-up questions; the new FM Approvals drill round).
 
 Checks at the end of v3 step 4: `npm run check` (138 tests, all pass; validate clean, 1,507 questions with 7 coverage warnings for step 5; lookups 807 entries, 0 errors; audit 0 findings; build: 15 modules, 2,830 KB, full question bank, real lookups) · `node tools/smoke.js` 111/111 (every question in the bank answered with its key and graded Right; Cite-it on all 570 look-it-up questions).
 
 Checks at the end of v3 step 3: `npm run check` (137 tests, all pass; validate clean; lookups 807 entries, 0 errors, 0 blank fields; audit 0 findings; build: 15 modules, 1,669 KB, sample questions, real lookups) · `node tools/smoke.js` 106/106 (the upgrade-from-v1.1 check skips without its tag).
+
+### v3 step 6 · The audit, VERIFY.md and the ship (Dec 12)
+
+**The audit checks the questions now.** `scripts/audit.js` was rebuilt around the question bank. The v2 cards are no longer audited; they stay only as the source of the questions' `from` ids. For every question:
+- What it grades (the right option or options, the number with its unit, the order steps) must be in the guide section its `source` names. In a "one line is wrong" question the key is the planted error, so the other options, the true lines, are checked instead.
+- The situation and the explanation must be in the guides somewhere. The explanation may repeat a number the options or the situation state.
+- A number question may not state its own answer.
+- An order question's steps must follow the guide's sequence. Where a section gives the steps twice (*How it's tested* and *Walk me through it*), either one counts.
+- A graded number found only on ⚑ lines needs `confirmInEdition`, unless the question is look-it-up and rests on a confirmed lookup entry.
+- A look-it-up question needs a lookup entry for its section, its `ref` must be that entry's citation, and nothing shown before Cite-it may give the section, class or data sheet away.
+- Across the bank: answer positions and the only-longest share (each at most 35%), duplicates, and every task's targets. `audit-report.md` now ends with a coverage table per task.
+
+The practice-exam checks are unchanged. A test run with a planted wrong number answer and a section shown before Cite-it caught both.
+
+**What it found.**
+- 5.1-02, 5.4-07 and 5.4-12 graded facts that sit only on ⚑ lines: `confirmInEdition` set.
+- 1.3-19 put "mark the seasonal tests" before the draft review; the guide reviews the draft first. Reordered.
+- 9.4-25's key now uses the guide's words, "a single detector".
+- Allowlisted with reasons (`scripts/audit-allow.json`, 21 entries covering 48 items, 9 of them practice-exam entries carried from v2):
+  - worked calculations: 2.3-03, 3.1-09, 3.1-35 and 10.3-02;
+  - a hypothetical gauge reading: 4.2-13;
+  - fractions and "per" units the parser reads differently from the guide: 3.2-01, 7.3-06, 7.3-07 and 7.3-12;
+  - NFPA 3 named beside NFPA 4: 9.3-21;
+  - two order steps the guide words across two lines: 1.4-31 and 10.1-05.
+- The v2 card entry was removed from the allowlist.
+
+**App change.** A question resting on a ⚑ fact now says "⚑ Confirm this in your edition of the standard." under its explanation. That covers 130 know-it questions; the other 244 already say it in their chapter-only Cite-it. The v2 cards said this, and the v3 screen had dropped it.
+
+**Guides.** Five lines in the guides still spoke of cards; they now speak of questions.
+
+**`VERIFY.md`** was regenerated:
+- 289 To verify items;
+- the 374 `confirmInEdition` questions, grouped by task;
+- 2 practice items on ⚑ facts;
+- 240 citations checked only against a draft report.
+
+**QA** was run at 390×844 and 430×932 from a cleared browser. It covered:
+- a Today set through to its summary (misses and badges);
+- an order question with a miss, and a look-it-up question;
+- the new confirm note (5.4-07), and the changed 1.3-19 and 9.4-25;
+- Drills, Exams (a quick BCxP exam started), Browse (the new intro), Progress and Settings.
+
+Nothing scrolled sideways.
+
+**Ship.** `v3` was merged into `main` (a fast-forward), tagged `v3.0` and pushed, and the live site was checked online and offline.
+
+**Left open.**
+- `VERIFY.md` is the list to work through with the standards in hand. The NFPA 70E 2027 numbers come from the second-draft ballot.
+- 10.3-14 stays know-it with confirm-in-edition until an NFPA 72 entry holds the rule.
+- NFPA 4 and NFPA 750 have no section-level entries yet.
+- `node scripts/audit.js --review` lists 162 fuzzy notes to read by eye; none blocks.
+
+**Next (step 7):** the ACG CxA track, from ACG's published candidate handbook.
 
 ### v3 step 5 · Filling the gaps (Dec 12)
 
@@ -428,7 +483,7 @@ Each domain has one `###` per blueprint task (`### 3F. Witness commissioning tes
 
 - Schema: `src/engine/schema.js` (`node validate.js` checks it; `node validate.js --headings` lists valid sources). Ids `<topic>-<num|ord|mat|scn|sty|def>-NN`; every card has a hook, a guide source and a par.
 - Per topic: Core 6–10 cards with ≥ 3 types, Support 4–6, Light 2–3. Field scenarios carry follow-up chains (`why-not`, `what-if`, `number`, `own-it` shown as *Your call*, `find-out` on `confirmInEdition` cards only); about one walkthrough per area (`walkthrough: true`, par 120).
-- Every number, section, step and beat must be found in the guide (`npm run audit`); a deliberate exception goes in `scripts/audit-allow.json` with a reason.
+- Every number, section, step and beat must be found in the guide (`npm run audit`; in ENERGIZE 3 it checks the questions, not the cards); a deliberate exception goes in `scripts/audit-allow.json` with a reason.
 - A card on a ⚑ fact sets `confirmInEdition: true` and names the standard only (or null) in codeRef. A matrix has one defensible answer per cell, and a "—" only where the guide says so. A number card grades the section its prompt asks about. A BCxP card may teach a practice-exam item's principle but never reuse its situation.
 - In the guides, ⚑ goes at the end of a sentence or in a table's citation cell, never inside a value cell (cards quote cells and lines).
 

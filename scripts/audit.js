@@ -1,20 +1,19 @@
 #!/usr/bin/env node
 // scripts/audit.js — accuracy audit for ENERGIZE.
 //
-//   node scripts/audit.js                   → audit-report.md and VERIFY.md in the repo root; exit 1 if there are findings
-//   node scripts/audit.js --review          → also append the fuzzy review notes (paraphrased beats, etc.)
-//   node scripts/audit.js --card P2-num-01  → print every fact the audit extracted from one card and where it found it
-//   node scripts/audit.js --cards <file>    → audit only the cards in that file (one area's draft), not the bank or the exam
-//   node scripts/audit.js --out <file>      → write the report there (VERIFY.md goes beside it, or to --verify-out <file>)
+//   node scripts/audit.js                       → audit-report.md and VERIFY.md in the repo root; exit 1 if there are findings
+//   node scripts/audit.js --review              → also append the fuzzy review notes (paraphrased steps, etc.)
+//   node scripts/audit.js --question 5.4-07     → print every fact the audit extracted from one question and where it found it
+//   node scripts/audit.js --out <file>          → write the report there (VERIFY.md goes beside it, or to --verify-out <file>)
 //
-// For every card in the bank (src/data/cards/*.json) the audit extracts the facts the card teaches
-// — numbers with their units, section references, identifiers (L4, 9540A), word answers, order
-// steps, beats, defect lines and matrix cells — and looks for each one, verbatim or trivially
-// reformatted (1,560 = 1560, 24-hour = 24 h, "sixteen" = 16, "annually" = every 1 yr / 12 mo, a
-// table cell's unit taken from its column header), first in the section the card's `source` names
-// (in content/study-guide.md or content/bcxp-guide.md), then in the whole file. Follow-ups are
-// checked the same way against their own source. The card rules are listed in
-// src/data/cards/README.md.
+// For every question in the bank (src/data/questions/NN.json) the audit extracts the facts it
+// states (numbers with their units, section references, identifiers) and looks for each one,
+// verbatim or trivially reformatted (1,560 = 1560, 24-hour = 24 h, "annually" = every 1 yr / 12 mo,
+// a table cell's unit taken from its column header), first in the section the question's `source`
+// names (in content/study-guide.md or content/bcxp-guide.md), then in the whole file. What a
+// question grades must be in its own section; the rules are under "The question bank" below.
+// Look-it-up questions are checked against the lookup tables (src/data/lookups/), whose entries
+// scripts/lookups.js checks against the evidence rows.
 //
 // Every practice item in src/data/exam.json is checked against the BCxP guide: its source
 // resolves; the numbers, references and identifiers in its stem, key and rationale are in the
@@ -22,28 +21,23 @@
 // position and no "longest option" habit gives the key away. Items whose key rests on a ⚑ line
 // are listed.
 //
-// The report lists: facts that could not be located; graded facts found only outside the card's
-// section; hedged references (⚑ or "confirm in your edition") on cards without confirmInEdition;
-// order cards whose step order differs from the guide; matrix cells that differ from the guide's
-// table; prompts that read as multiple choice or give the answer away; topics under the per-weight
-// card minimum or short of their follow-up targets; source labels that do not resolve; practice
-// exam findings; coverage per topic and per exam task. Softer signals go to the review appendix
-// (--review) for the reading pass.
+// The v2 cards (src/data/cards/) are no longer audited: the questions were converted from them, and
+// they stay only as the source the questions' `from` ids name.
 //
-// VERIFY.md gathers everything still to be confirmed: the guides' "To verify" lists, the cards
+// VERIFY.md gathers everything still to be confirmed: the guides' "To verify" lists, the questions
 // marked confirmInEdition, the practice items resting on ⚑ facts, and the citations checked only
 // against an NFPA draft report.
 //
 // scripts/audit-allow.json lists the items that are deliberately not guide facts (hypothetical
-// readings in scenario prompts, a worked calculation's givens and results), each with a reason.
+// readings in a situation, a worked calculation's givens and results), each with a reason.
 // They are counted in the report, never hidden.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { plainText } from '../tools/markdown.js';
-import { validateBank, SOURCE_SEP } from '../src/engine/schema.js';
-import { loadCards, EXAM_FILE } from '../tools/bank.js';
+import { SOURCE_SEP, BOOKS, lookupId, taskTarget, validateOutline, validateQuestions } from '../src/engine/qschema.js';
+import { EXAM_FILE } from '../tools/bank.js';
 import { normalizeText } from '../src/engine/grader.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -415,30 +409,6 @@ function unitInText(text) {
   return best ? { unit: best.unit, kind: best.kind } : null;
 }
 
-// The unit a number field's label carries: "max loss psi" → psi; "dedicated, months" → mo;
-// "150% flow, min % of rated pressure" → % (unambiguous); "STI (min)" → none (min = minimum);
-// "second threshold, sprinklers" → none (a count noun; "second" is an ordinal here).
-function unitInLabel(label) {
-  let t = String(label || '')
-    .replace(/\((?:min|max|minimum|maximum)\)/gi, ' ')
-    .replace(/^\s*(?:min|max|minimum|maximum)\s+/i, '')
-    .replace(/\$\s*([kKMB])\b/g, ' $$$1 ')
-    .trim();
-  const money = t.match(/\$([kKMB])/);
-  if (money) return { unit: money[1].toUpperCase(), kind: 'measure' };
-  const words = t.replace(/[()]/g, ' ').trim().split(/\s+/).filter(Boolean);
-  for (let k = Math.min(3, words.length); k >= 1; k--) {
-    const tail = words.slice(words.length - k).join(' ').replace(/[,;:]+$/, '');
-    for (const [, canon, kind, src] of UNITS) {
-      if (kind === 'measure' && new RegExp(`^(?:${src})$`).test(tail)) return { unit: canon, kind };
-    }
-  }
-  for (const [, canon, kind, src] of UNITS) {
-    if (UNAMBIGUOUS.has(canon) && new RegExp(`(^|[^A-Za-z])(?:${src})(?![A-Za-z])`).test(t)) return { unit: canon, kind };
-  }
-  return null;
-}
-
 export function canon(n) {
   const v = Number(String(n).replace(/,/g, ''));
   return Number.isFinite(v) ? String(v) : null;
@@ -610,11 +580,6 @@ function findRefPhrase(scope, toks) {
   return lines;
 }
 
-function findWords(scope, value) {
-  const v = normalizeText(value);
-  return !!v && (scope.norm.includes(v) || scope.normPlain.includes(v));
-}
-
 // normalizeText keeps ".", "%" and "/" (for 29.2.2, 95%, ft/s); for word matching a period that
 // is not inside a number is punctuation.
 const normWords = (s) => normalizeText(s).replace(/(?<!\d)\.|\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim();
@@ -754,101 +719,6 @@ const findVerbatimText = (text, tok) => tokenRe(tok).test(text);
 const hedgedLineAt = (file, abs) => (HEDGES.get(file) || []).some((s) => s.line === abs);
 
 // ---------------------------------------------------------------------------
-// Matrix tables
-// ---------------------------------------------------------------------------
-
-function parseTables(scope) {
-  const tables = [];
-  let cur = null;
-  scope.lines.forEach((l) => {
-    if (isTableRow(l.raw)) {
-      const cells = splitCells(l.plain);
-      if (isSeparatorRow(l.raw)) return;
-      if (!cur) cur = { header: cells, rows: [] };
-      else cur.rows.push(cells);
-    } else if (cur) {
-      tables.push(cur);
-      cur = null;
-    }
-  });
-  if (cur) tables.push(cur);
-  return tables;
-}
-
-function labelScore(a, b) {
-  const x = normalizeText(a);
-  const y = normalizeText(b);
-  if (!x || !y) return 0;
-  if (x === y) return 3;
-  if (x.includes(y) || y.includes(x)) return 2 + Math.min(x.length, y.length) / Math.max(x.length, y.length);
-  const xs = new Set(x.split(' '));
-  const ys = y.split(' ');
-  const overlap = ys.filter((w) => xs.has(w)).length / Math.max(xs.size, ys.length);
-  return overlap >= 0.6 ? 1 + overlap : 0;
-}
-
-function bestIndex(label, candidates) {
-  let best = -1;
-  let bestScore = 0;
-  candidates.forEach((c, i) => {
-    const s = labelScore(c, label);
-    if (s > bestScore) {
-      bestScore = s;
-      best = i;
-    }
-  });
-  return best;
-}
-
-function cellState(cell) {
-  const c = String(cell ?? '').trim();
-  if (c === '' || c === '—' || c === '-' || c === '–') return '—';
-  if (c === '●' || c === '•') return '●';
-  if (/per bod/i.test(c)) return 'per BOD';
-  if (/^supervisory/i.test(c)) return 'Supervisory';
-  if (/^trouble/i.test(c)) return 'Trouble';
-  return '●';
-}
-
-function checkMatrix(card, scopes) {
-  const g = card.answer.grid;
-  const out = [];
-  let table = null;
-  let colMap = null;
-  let rowMap = null;
-  for (const scope of scopes) {
-    for (const t of parseTables(scope)) {
-      const cm = g.outputs.map((o) => {
-        const i = bestIndex(o, t.header.slice(1));
-        return i < 0 ? -1 : i + 1;
-      });
-      const rm = g.inputs.map((inp) => bestIndex(inp, t.rows.map((r) => r[0])));
-      if (cm.every((i) => i >= 0) && rm.every((i) => i >= 0) && new Set(rm).size === rm.length && new Set(cm).size === cm.length) {
-        table = t;
-        colMap = cm;
-        rowMap = rm;
-        break;
-      }
-    }
-    if (table) break;
-  }
-  if (!table) {
-    review.push({ kind: 'matrix', card: card.id, where: 'grid', token: `${g.inputs.length}×${g.outputs.length}`, detail: 'no table in the source has these inputs and outputs — built from prose, check by eye' });
-    return out;
-  }
-  const defaultStates = new Set(['●', '—', 'per BOD', 'Supervisory', 'Trouble']);
-  g.inputs.forEach((inp, r) => {
-    g.outputs.forEach((o, c) => {
-      const want = String(g.cells[r][c]).trim();
-      const have = table.rows[rowMap[r]][colMap[c]] ?? '';
-      const ok = defaultStates.has(want) ? cellState(have) === want : normalizeText(have).includes(normalizeText(want)) || normalizeText(want).includes(normalizeText(have));
-      if (!ok) out.push({ kind: 'matrix', card: card.id, where: `grid[${inp} × ${o}]`, token: want, detail: `guide cell reads "${have}" (row "${table.rows[rowMap[r]][0]}", column "${table.header[colMap[c]]}")` });
-    });
-  });
-  return out;
-}
-
-// ---------------------------------------------------------------------------
 // Allowlist
 // ---------------------------------------------------------------------------
 
@@ -885,8 +755,10 @@ const stripNumbering = (s) => String(s).replace(/^\s*\d{1,2}[.)]\s+/, '');
 
 // Check every token in a piece of text against the scope chain [sub?, section, file].
 //   mnemonic: hooks — hyphens and slashes split, only numbers and acronym identifiers are checked, in both files
-//   outsideHard: a fact found only outside the card's section is a finding (graded facts); otherwise a review note
-function checkText(card, where, text, chain, { mnemonic = false, outsideHard = false } = {}) {
+//   outsideHard: a fact found only outside its own section is a finding (graded facts); otherwise a review note
+//   givens: a situation's hypothetical readings — a number need only exist somewhere in the guides, unit or not
+//   skip: number values to leave alone (an explanation quoting an option's wrong value)
+function checkText(card, where, text, chain, { mnemonic = false, outsideHard = false, givens = false, skip = null } = {}) {
   const fileOnly = mnemonic;
   // Hooks: "200-for-2", "buck-50", "13/24" split at letters and slashes; "5-32" and "29.2.2" stay references;
   // number words are mnemonic wording, not facts ("a quarter-thousand gallons a minute" = 250 gpm).
@@ -899,11 +771,18 @@ function checkText(card, where, text, chain, { mnemonic = false, outsideHard = f
     const res = locateRef(p.tokens, chain, fileOnly);
     trace.push({ card: card.id, where, token: p.text, result: res.level, at: res.at });
     if (res.level === 'none') report({ kind: 'facts', card: card.id, where, token: p.text, detail: `reference not found in ${chain[chain.length - 1].label}` });
-    else if (res.level === 'file') outside({ kind: 'outside', card: card.id, where, token: p.text, detail: `reference found only outside the card's section (${res.at})` });
+    else if (res.level === 'file') outside({ kind: 'outside', card: card.id, where, token: p.text, detail: `reference found only outside its own section (${res.at})` });
     for (const t of toks) if (t.index >= p.index && t.index < p.index + p.text.length) covered.add(t);
   }
   for (const t of toks) {
     if (covered.has(t)) continue;
+    if (t.kind === 'num' && skip && skip.has(t.value)) continue;
+    if (t.kind === 'num' && givens) {
+      const res = locateNumber(t.value, null, chain, true);
+      trace.push({ card: card.id, where, token: t.text, result: res.level, at: res.at });
+      if (res.level === 'none') report({ kind: 'facts', card: card.id, where, token: t.text, detail: 'number not found anywhere in the guides' });
+      continue;
+    }
     if (t.kind === 'num') {
       const res = locateNumber(t.value, t.unit, chain, fileOnly);
       trace.push({ card: card.id, where, token: `${t.text}${t.unit ? ` [${t.unit}]` : ''}`, result: res.level, at: res.at });
@@ -912,7 +791,7 @@ function checkText(card, where, text, chain, { mnemonic = false, outsideHard = f
       else if (res.level === 'value-only') {
         if (t.unitKind === 'measure') report({ kind: 'facts', card: card.id, where, token: label, detail: `${t.value} is in ${res.at} but never with the unit "${t.unit}"` });
         else review.push({ kind: 'unit', card: card.id, where, token: label, detail: `${t.value} is in ${res.at}, the count noun "${t.unit}" is not on the same line` });
-      } else if (res.level === 'file') outside({ kind: 'outside', card: card.id, where, token: label, detail: `found only outside the card's section (${res.at})` });
+      } else if (res.level === 'file') outside({ kind: 'outside', card: card.id, where, token: label, detail: `found only outside its own section (${res.at})` });
     } else if (t.kind === 'ref' || t.kind === 'ident') {
       if (mnemonic && t.kind === 'ident' && !/^[A-Z]{2,}\d|^\d+[A-Z]$/.test(t.text)) continue;
       // Single-letter identifiers (L4, Q11, I3) are checked in the whole file.
@@ -927,7 +806,7 @@ function checkText(card, where, text, chain, { mnemonic = false, outsideHard = f
       if (res.level === 'none') {
         if (t.kind === 'ident' && single) review.push({ kind: 'ident', card: card.id, where, token: t.text, detail: 'identifier not in either source file' });
         else report({ kind: 'facts', card: card.id, where, token: t.text, detail: `${t.kind === 'ref' ? 'section reference' : 'identifier'} not found in ${chain[chain.length - 1].label}` });
-      } else if (res.level === 'file' && !single) outside({ kind: 'outside', card: card.id, where, token: t.text, detail: `found only outside the card's section (${res.at})` });
+      } else if (res.level === 'file' && !single) outside({ kind: 'outside', card: card.id, where, token: t.text, detail: `found only outside its own section (${res.at})` });
     }
   }
 }
@@ -963,435 +842,228 @@ function locateRef(toks, chain, fileOnly) {
   return { level: 'none', at: null };
 }
 
-const MC_RE = /(^|\s)[A-Da-d][).]\s[^\n]{1,80}?\s[A-Da-d][).]\s|\(a\)\s[^\n]{1,80}?\(b\)\s|which of (?:the following|these)|\btrue or false\b|\byes or no\b|\bmultiple choice\b|\bpick one\b|\bchoose (?:one|from)\b/i;
+// ---------------------------------------------------------------------------
+// The question bank (src/data/questions/NN.json) and the lookup tables it cites
+// ---------------------------------------------------------------------------
+// Every question names its guide section in `source`. What it grades (the right option or options,
+// the order steps, a number answer with its unit) must be found in that section, or in the
+// sub-label the source names; found only elsewhere in the guides is a finding. In a "one line is
+// wrong" question the key is the planted error, so the other options (the true lines) are checked. The situation and
+// the question may carry hypothetical readings, so their numbers need only exist somewhere in the
+// guides (section references and identifiers must be found). The explanation's facts must be in
+// the guides, or be a number one of the options states (the tempting wrong value it explains).
+// Distractors are wrong on purpose and are not checked as fact.
+//
+// A question whose graded fact sits only on a hedged (⚑) line carries confirmInEdition. A
+// look-it-up question's section rests on a lookup entry that is not ⚑, its ref is that entry's
+// citation, and nothing it shows before Cite-it (the situation, question, options, steps and
+// explanation) names the section, or the FM data sheet or class. A number question never states
+// its own answer. Across the bank: no answer position above 35% of the four-option questions, the
+// right answer the only longest (or only shortest) option in at most 35% of mc questions, no
+// question repeated, and every task at its targets (src/engine/qschema.js taskTarget).
 
-function auditCard(card) {
-  const { section, sub, missing } = resolveSource(card.source);
+const QUESTIONS_DIR = join(ROOT, 'src/data/questions');
+const LOOKUPS_DIR = join(ROOT, 'src/data/lookups');
+const readDir = (dir, re) => (existsSync(dir) ? readdirSync(dir).filter((f) => re.test(f)).sort() : []);
+const loadQuestions = () => readDir(QUESTIONS_DIR, /^\d{2}\.json$/).flatMap((f) => JSON.parse(readFileSync(join(QUESTIONS_DIR, f), 'utf8')));
+const loadLookups = () => readDir(LOOKUPS_DIR, /\.json$/).flatMap((f) => JSON.parse(readFileSync(join(LOOKUPS_DIR, f), 'utf8')));
+const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const CITE_UNIT_RE = { chapter: '(?:Chapter|Ch\\.)', article: '(?:Article|Art\\.)', 'data sheet': '(?:Data Sheet|DS)', class: 'Class' };
+
+// "One line in this record is wrong. Which one?": the key is the planted wrong line, and the other
+// options are the true lines the student reads past, so those are what the question asserts.
+const PLANTED_RE = /\b(line|entry|step|item|setting|reading)\b[^?]*\b(wrong|not acceptable|incorrect|does not belong|is off)\b/i;
+const isPlanted = (q) => q.type === 'mc' && PLANTED_RE.test(q.q);
+
+// The texts a question grades: [where, text].
+function gradedTexts(q) {
+  if (isPlanted(q)) return q.opts.map((o, i) => [`opts[${i}] (a true line)`, o]).filter((_, i) => i !== q.a);
+  if (q.type === 'mc' && Array.isArray(q.opts)) return [['key', q.opts[q.a]]];
+  if (q.type === 'multi' && Array.isArray(q.opts) && Array.isArray(q.a)) return q.a.map((i) => [`key[${i}]`, q.opts[i]]);
+  if (q.type === 'order' && Array.isArray(q.steps)) return q.steps.map((s, i) => [`steps[${i}]`, s]);
+  if (q.type === 'num') return [['answer', `${q.a}${q.unit ? ` ${q.unit}` : ''}`]];
+  return [];
+}
+
+function auditQuestion(q, lookups) {
+  const item = { id: q.id };
+  const { section, sub, missing } = resolveSource(q.source);
   if (!section) {
-    report({ kind: 'source', card: card.id, where: 'source', token: card.source, detail: 'first segment is not a heading in either source file' });
+    report({ kind: 'source', card: q.id, where: 'source', token: q.source, detail: 'first segment is not a heading in either guide' });
     return;
   }
-  for (const m of missing) report({ kind: 'source', card: card.id, where: 'source', token: m, detail: `label not found under "${section.text}"` });
+  for (const m of missing) report({ kind: 'source', card: q.id, where: 'source', token: m, detail: `label not found under "${section.text}"` });
   const sec = sectionScope(section);
   const fil = fileScope(section.file);
-  // sub-label → section → its file → both files (a fact in the other file is "outside", not missing)
   const chain = sub ? [sub, sec, fil, allScope()] : [sec, fil, allScope()];
-  const a = card.answer;
+  const home = sub || sec;
 
-  // Prompt and field phrasing (hypothetical numbers live in the allowlist).
-  checkText(card, 'prompt', card.prompt, chain);
-  if (card.fieldPhrasing) checkText(card, 'fieldPhrasing', card.fieldPhrasing, chain);
+  // The situation and the question: hypothetical readings allowed, but every number exists somewhere.
+  if (q.lead) checkText(item, 'lead', q.lead, chain, { givens: true });
+  checkText(item, 'q', q.q, chain, { givens: true });
 
-  // Explanation — the correction the player reads ("Line 6 — …" on a defect card is a line number, not a fact).
-  checkText(card, 'explanation', card.type === 'defect' ? a.explanation.replace(/\blines? \d+(?:(?:,| and| or) \d+)*\b/gi, 'line') : a.explanation, chain);
+  // What is graded: in the question's own section.
+  const graded = gradedTexts(q);
+  for (const [where, text] of graded) checkText(item, where, text, chain, { outsideHard: !isPlanted(q) });
 
-  // Hook — mnemonic; its numbers must at least exist somewhere in the two files.
-  checkText(card, 'hook', card.hook, [allScope()], { mnemonic: true });
+  // The explanation: guide facts, or a number an option or the situation states.
+  const optionValues = new Set([...(q.opts || []), q.lead || '', q.q].flatMap((o) => extractTokens(stripNumbering(o)).filter((t) => t.kind === 'num').map((t) => t.value)));
+  checkText(item, 'ex', q.ex, chain, { skip: optionValues });
 
-  // codeRef — the standard and section must co-occur on one line of the source.
-  // hedged: a graded fact found only on hedged lines (the card must carry confirmInEdition);
-  // touchesHedge: some line the card's graded facts come from is hedged (else confirmInEdition is worth a look).
-  let hedged = false;
-  let touchesHedge = false;
-  const noteHedge = (scope, lines) => {
-    if ((lines || []).some((li) => hedgedLineAt(scope.file, scope.lines[li].i))) touchesHedge = true;
+  // A number question never states its own answer.
+  if (q.type === 'num' && typeof q.a === 'number') {
+    const ans = extractTokens(`${q.a}${q.unit ? ` ${q.unit}` : ''}`).find((t) => t.kind === 'num');
+    for (const [where, text] of [['lead', q.lead], ['q', q.q]]) {
+      if (ans && text && extractTokens(text).some((t) => t.kind === 'num' && t.value === ans.value && (!t.unit || !ans.unit || t.unit === ans.unit))) report({ kind: 'giveaway', card: q.id, where, token: String(q.a), detail: 'the question states its own answer' });
+    }
+  }
+
+  // Order: the steps follow the guide's sequence (where the guide lists them in one place).
+  if (q.type === 'order' && Array.isArray(q.steps)) checkOrder(q, home, sec);
+
+  // Hedges: a graded number found only on ⚑ lines → confirmInEdition.
+  let hedged = null;
+  let touches = false;
+  // Digits only (number words such as "one" are prose), not inside a standard's name ("NFPA 51B"), and
+  // hedged only if every line of the section that carries the value is ⚑.
+  for (const [, text] of graded) {
+    const plainKey = stripNumbering(text);
+    const refs = extractRefPhrases(plainKey);
+    for (const t of extractTokens(plainKey, { words: false })) {
+      if (t.kind !== 'num' || isYear(t.value) || refs.some((r) => t.index >= r.index && t.index < r.index + r.text.length)) continue;
+      const lines = findNumber(sec, t.value, t.unit).lines;
+      if (!lines.length) continue;
+      if (lines.some((li) => hedgedLineAt(sec.file, sec.lines[li].i))) touches = true;
+      if (!hedged && hedgedIn(sec, lines, t.value)) hedged = { token: t.text, line: sec.lines[lines[0]].plain.trim() };
+    }
+    // A phrase drawn from a ⚑ line counts as touching the hedge (for the review note), not as resting on it:
+    // the ⚑ marks a value or a section number still to confirm, which the number check above catches.
+    const loc = locatePhrase(text, home);
+    if (loc.ratio >= 0.75 && loc.best >= 0 && hedgedLineAt(home.file, home.lines[loc.best].i)) touches = true;
+  }
+  // A look-it-up question whose section rests on a checked (not ⚑) lookup entry is confirmed for that
+  // edition, even where the guide's row also carries a ⚑ for another edition's number.
+  const restsOnEntry = q.kind === 'lookup' && q.cite && q.cite.sec && lookups.has(lookupId(q.cite.book, q.cite.sec, q.cite.ch)) && lookups.get(lookupId(q.cite.book, q.cite.sec, q.cite.ch)).status !== 'flag';
+  if (hedged && !q.confirmInEdition && !restsOnEntry) report({ kind: 'hedge', card: q.id, where: 'confirmInEdition', token: hedged.token, detail: `graded, and only on ⚑ lines ("${hedged.line.slice(0, 100)}"); set confirmInEdition (a look-it-up question then cites the chapter only)` });
+  if (q.confirmInEdition && !touches) review.push({ kind: 'hedge', card: q.id, where: 'confirmInEdition', token: q.ref || '', detail: 'confirmInEdition is set, but no line this question draws from carries ⚑' });
+
+  // A know-it question's ref: the standard and section are on one line of the guide.
+  if (q.kind === 'know' && q.ref && /§|\bTable\b/.test(q.ref)) {
+    const res = locateRef(refTokens(q.ref), chain, false);
+    if (res.level === 'none') report({ kind: 'facts', card: q.id, where: 'ref', token: q.ref, detail: 'standard and section never on one line of the guides' });
+    else if (res.level === 'file') review.push({ kind: 'outside', card: q.id, where: 'ref', token: q.ref, detail: `found only outside the question's section (${res.at})` });
+  }
+
+  // Look-it-up: the cite rests on a lookup entry, and nothing shown before Cite-it gives it away.
+  if (q.kind === 'lookup' && q.cite && BOOKS[q.cite.book]) {
+    const c = q.cite;
+    const book = BOOKS[c.book];
+    if (c.sec) {
+      const e = lookups.get(lookupId(c.book, c.sec, c.ch));
+      if (!e) report({ kind: 'lookup', card: q.id, where: 'cite', token: `${c.book} ${c.sec}`, detail: 'no lookup entry for this section' });
+      else {
+        if (e.status === 'flag') report({ kind: 'lookup', card: q.id, where: 'cite', token: e.id, detail: 'the entry is ⚑ (chapter level only): cite the chapter and set confirmInEdition' });
+        if (q.ref !== e.evidence) report({ kind: 'lookup', card: q.id, where: 'ref', token: q.ref, detail: `the ref is the entry's citation: "${e.evidence}"` });
+      }
+    } else if (c.ch != null && ![...lookups.values()].some((e) => e.book === c.book && e.ch === c.ch)) review.push({ kind: 'lookup', card: q.id, where: 'cite', token: `${c.book} ${c.ch}`, detail: `no lookup entry in ${book.unit} ${c.ch}` });
+    const shown = [q.lead, q.q, ...(q.opts || []), ...(q.steps || []), q.ex].filter(Boolean).join(' \n ');
+    if (c.sec) {
+      const bare = c.sec.replace(/^(Table|Figure)\s+/, '');
+      if (new RegExp(`(^|[^\\d.])${escRe(bare)}(?![\\d])`).test(shown)) report({ kind: 'lookup', card: q.id, where: 'shown', token: c.sec, detail: 'the question, options or explanation show the section, which answers Cite-it before it asks' });
+    }
+    if (c.ch) {
+      if (new RegExp(`${CITE_UNIT_RE[book.unit] || CITE_UNIT_RE.chapter}\\s*${escRe(c.ch)}\\b`, 'i').test(shown)) report({ kind: 'lookup', card: q.id, where: 'shown', token: `${book.unit} ${c.ch}`, detail: `the question, options or explanation name the ${book.unit}` });
+      else if (['class', 'data sheet'].includes(book.unit) && new RegExp(`(^|[^\\d.-])${escRe(c.ch)}(?![\\d-])`).test(shown)) report({ kind: 'lookup', card: q.id, where: 'shown', token: c.ch, detail: `the question, options or explanation show the ${book.unit} number` });
+    }
+  }
+}
+
+// Order steps: located in one scope, positions must rise. A step not located is a review note
+// (questions paraphrase); a located step that comes before the one listed ahead of it is a finding.
+function checkOrder(q, home, sec) {
+  let scope = home;
+  let located = q.steps.map((s) => locatePhrase(stripNumbering(s), scope));
+  if (home !== sec && located.some((l) => l.ratio < 0.5)) {
+    const inSec = q.steps.map((s) => locatePhrase(stripNumbering(s), sec));
+    if (inSec.filter((l) => l.ratio >= 0.5).length > located.filter((l) => l.ratio >= 0.5).length) {
+      scope = sec;
+      located = inSec;
+    }
+  }
+  located.forEach((l, i) => {
+    if (l.ratio < 0.5) review.push({ kind: 'paraphrase', card: q.id, where: `steps[${i}]`, token: q.steps[i], detail: `step not located in "${scope.label}" (${Math.round(l.ratio * 100)}% of its words on the best line)` });
+  });
+  // Every line that holds at least half a step's words is a candidate: a section often gives the
+  // same sequence twice (How it's tested, Walk me through it), and a step may be worded closer to one.
+  const positions = (phrase) => {
+    const words = contentWords(phrase);
+    return scope.lines
+      .map((l, li) => ({ li, set: new Set(contentWords(l.text)) }))
+      .filter(({ set }) => words.length && words.filter((w) => wordHit(w, set)).length / words.length >= 0.5)
+      .map(({ li }) => li * 1e6 + (longestWindow(phrase, normWords(scope.lines[li].text)).positions[0] ?? 0))
+      .sort((x, y) => x - y);
   };
-  if (a.codeRef) {
-    const toks = refTokens(a.codeRef);
-    const res = locateRef(toks, chain, false);
-    trace.push({ card: card.id, where: 'codeRef', token: a.codeRef, result: res.level, at: res.at });
-    if (res.level === 'none') report({ kind: 'facts', card: card.id, where: 'codeRef', token: a.codeRef, detail: `standard and section never on one line of ${section.file}` });
-    else if (res.level === 'file') report({ kind: 'outside', card: card.id, where: 'codeRef', token: a.codeRef, detail: `found only outside the card's section (${res.at})` });
-    else {
-      noteHedge(res.scope, res.lines);
-      if (/\d\.\d|chapter|table|annex|§/i.test(a.codeRef) && hedgedIn(res.scope, res.lines, toks[toks.length - 1])) hedged = true;
-    }
-  }
-
-  // Facts by type.
-  switch (card.type) {
-    case 'number': {
-      a.fields.forEach((f, i) => {
-        const where = `fields[${i}] "${f.label}"`;
-        if (typeof f.value === 'number') {
-          let u = unitInLabel(f.label);
-          const value = canon(f.value);
-          if (u && u.unit === 'yr' && isYear(value)) u = null;
-          let res = locateNumber(value, u ? u.unit : null, chain, false);
-          // "design-review level, L" = 0 → the identifier L0
-          if (res.level !== 'ok') {
-            const pre = f.label.match(/\b([A-Z])$/);
-            if (pre && locateVerbatim(`${pre[1]}${f.value}`, chain, false).level === 'ok') res = { level: 'ok', at: `identifier ${pre[1]}${f.value}`, lines: [], scope: sec };
-          }
-          trace.push({ card: card.id, where, token: `${value}${u ? ` [${u.unit}]` : ''}`, result: res.level, at: res.at });
-          const label = `${f.value}${u ? ` ${u.unit}` : ''}`;
-          if (res.level === 'none') report({ kind: 'facts', card: card.id, where, token: label, detail: `number not found in ${section.file}` });
-          else if (res.level === 'value-only') report({ kind: 'facts', card: card.id, where, token: label, detail: `${value} is in ${res.at} but never with the unit "${u.unit}"` });
-          else if (res.level === 'file') report({ kind: 'outside', card: card.id, where, token: label, detail: `found only outside the card's section (${res.at})` });
-          else if (res.lines.length) {
-            noteHedge(res.scope, res.lines);
-            if (hedgedIn(res.scope, res.lines, value)) hedged = true;
-          }
-          // Prompt gives the answer away? (the same number with no unit, or with this field's unit — "10 in." is not "10 ft/s")
-          if (extractTokens(card.prompt).some((t) => t.kind === 'num' && t.value === value && (!t.unit || !u || t.unit === u.unit)) && !/^[0-5]$/.test(value)) {
-            report({ kind: 'mc', card: card.id, where: 'prompt', token: String(f.value), detail: `the prompt contains the answer to "${f.label}"` });
-          }
-        } else {
-          const inSec = findWords(sec, f.value) || (sub && findWords(sub, f.value));
-          const ok = inSec || findWords(fil, f.value);
-          trace.push({ card: card.id, where, token: f.value, result: ok ? (inSec ? 'ok' : 'file') : 'none', at: ok ? (inSec ? section.text : section.file) : null });
-          if (!ok) report({ kind: 'facts', card: card.id, where, token: f.value, detail: `word answer not found in ${section.file}` });
-          else if (!inSec) report({ kind: 'outside', card: card.id, where, token: f.value, detail: `word answer found only outside the card's section` });
-          for (const sc of [sub, sec].filter(Boolean)) noteHedge(sc, sc.lines.map((l, li) => (normalizeText(l.text).includes(normalizeText(f.value)) ? li : -1)).filter((li) => li >= 0));
-          // Secretly multiple choice: the word answer (or an alias) is offered in the prompt.
-          const p = normalizeText(card.prompt);
-          const offered = [f.value, ...(f.aliases || [])].filter((v) => normalizeText(v).length > 2 && new RegExp(`(^| )${normalizeText(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}( |$)`).test(p));
-          if (offered.length && /\bor\b|\//.test(card.prompt)) report({ kind: 'mc', card: card.id, where: 'prompt', token: offered[0], detail: `the prompt offers the word answer as an option` });
-        }
-      });
-      break;
-    }
-    case 'order': {
-      // Locate every step in one scope (positions are only comparable within a scope): the
-      // sub-label block if it holds all the steps, otherwise the whole section.
-      const phrases = a.steps.map(stripNumbering);
-      let scope = sub || sec;
-      let located = phrases.map((p) => locatePhrase(p, scope));
-      if (sub && located.some((l) => l.ratio < 0.5)) {
-        const inSec = phrases.map((p) => locatePhrase(p, sec));
-        if (inSec.filter((l) => l.ratio >= 0.5).length > located.filter((l) => l.ratio >= 0.5).length) {
-          scope = sec;
-          located = inSec;
-        }
-      }
-      a.steps.forEach((s, i) => {
-        checkText(card, `steps[${i}]`, s, chain, { outsideHard: true });
-        const loc = located[i];
-        trace.push({ card: card.id, where: `steps[${i}]`, token: s, result: `${Math.round(loc.ratio * 100)}% of words`, at: `${loc.candidates.map((c) => c.pos).join('/')} · ${loc.best >= 0 ? scope.lines[loc.best]?.text?.slice(0, 60) : ''}` });
-        if (loc.ratio < 0.5) report({ kind: 'order', card: card.id, where: `steps[${i}]`, token: s, detail: `step not located in "${scope.label}" (${Math.round(loc.ratio * 100)}% of its words on the best line: "${loc.snippet}")` });
-        else if (loc.ratio < 0.75) review.push({ kind: 'paraphrase', card: card.id, where: `steps[${i}]`, token: s, detail: `paraphrased (${Math.round(loc.ratio * 100)}% of words on one line of "${scope.label}")` });
-      });
-      // Monotone selection of positions across candidate lines.
-      let prev = -1;
-      let broke = null;
-      for (let i = 0; i < located.length; i++) {
-        const cands = located[i].candidates.map((c) => c.pos).sort((x, y) => x - y);
-        if (!cands.length || located[i].ratio < 0.5) continue; // unlocated: skip (already reported)
-        const next = cands.find((p) => p > prev);
-        if (next == null) {
-          broke = i;
-          break;
-        }
-        prev = next;
-      }
-      if (broke != null) report({ kind: 'order', card: card.id, where: `steps[${broke}]`, token: a.steps[broke], detail: `comes before "${a.steps[broke - 1] ?? ''}" in the guide — order differs from "${scope.label}"` });
-      break;
-    }
-    case 'matrix': {
-      for (const f of checkMatrix(card, chain)) report(f);
-      break;
-    }
-    case 'scenario': {
-      a.beats.forEach((b, i) => {
-        if (typeof b !== 'string' && b.fillIn) return;
-        const label = typeof b === 'string' ? b : b.label || b.text;
-        checkText(card, `beats[${i}]`, label, chain);
-        const loc = locatePhrase(label, sec);
-        if (loc.ratio < 0.5 && (loc.words || 0) >= 3) review.push({ kind: 'paraphrase', card: card.id, where: `beats[${i}]`, token: label, detail: `paraphrased (${Math.round(loc.ratio * 100)}% of words on one line of "${sec.label}")` });
-      });
-      if (card.walkthrough) checkWalkthroughOrder(card, sec, sub);
-      break;
-    }
-    case 'story': {
-      for (const para of a.script.split(/\n\n+/)) {
-        const p = para.trim();
-        if (!p) continue;
-        if (!sec.plainText.includes(p) && !fil.plainText.includes(p)) {
-          const best = bestParagraph(p, fil.plainText);
-          report({ kind: 'story', card: card.id, where: 'script', token: p.slice(0, 70), detail: `paragraph is not verbatim; it diverges from the source at "${best}"` });
-        } else if (!sec.plainText.includes(p)) report({ kind: 'outside', card: card.id, where: 'script', token: p.slice(0, 70), detail: "paragraph is verbatim but not in the card's section" });
-      }
-      a.beats.forEach((b, i) => {
-        if (b.quote && !a.script.includes(b.quote) && !fil.plainText.includes(b.quote)) report({ kind: 'story', card: card.id, where: `beats[${i}]`, token: b.quote.slice(0, 70), detail: 'quote not in the script or the source' });
-        if (b.quote && /\[/.test(b.quote) && !b.fillIn) report({ kind: 'story', card: card.id, where: `beats[${i}]`, token: b.label, detail: 'a graded beat quotes a bracketed (open) line' });
-        if (!b.fillIn) checkText(card, `beats[${i}]`, b.label, chain);
-      });
-      if (a.beats.filter((b) => !b.fillIn && b.kind === 'lesson').length !== 1) report({ kind: 'story', card: card.id, where: 'beats', token: 'lesson', detail: 'needs exactly one lesson beat' });
-      break;
-    }
-    case 'defect': {
-      a.lines.forEach((l, i) => {
-        if (i === a.defectIndex) {
-          // Informational: does the planted line carry a number the guide does not? (a wrong-number defect)
-          const toks = extractTokens(stripNumbering(l)).filter((t) => t.kind === 'num');
-          const allFound = toks.every((t) => locateNumber(t.value, t.unit, chain, false).level !== 'none');
-          if (toks.length && allFound) review.push({ kind: 'defect', card: card.id, where: `lines[${i}] (planted)`, token: l, detail: 'every number in the planted line exists in the source — the defect must be non-numeric' });
-          return;
-        }
-        checkText(card, `lines[${i}]`, l, chain);
-      });
-      break;
-    }
-    default:
-      break;
-  }
-
-  // Hedges.
-  if (hedged && !card.confirmInEdition) report({ kind: 'hedge', card: card.id, where: 'confirmInEdition', token: a.codeRef || '(no codeRef)', detail: 'the guide hedges this fact (⚑, or "confirm in your edition"); set confirmInEdition: true and codeRef to the standard name only' });
-  if (card.confirmInEdition && a.codeRef && /§|\d+\.\d+|chapter|table/i.test(a.codeRef)) report({ kind: 'hedge', card: card.id, where: 'codeRef', token: a.codeRef, detail: 'confirmInEdition cards carry the standard name only' });
-  if (card.confirmInEdition && !touchesHedge && card.type === 'number') review.push({ kind: 'hedge', card: card.id, where: 'confirmInEdition', token: a.codeRef || '', detail: 'confirmInEdition is set but none of the lines this card draws from carries a hedge' });
-
-  // Multiple choice.
-  for (const [where, text] of [['prompt', card.prompt], ['fieldPhrasing', card.fieldPhrasing || '']]) {
-    if (card.type !== 'matrix' && card.type !== 'defect' && MC_RE.test(text)) report({ kind: 'mc', card: card.id, where, token: text.match(MC_RE)[0].trim(), detail: 'prompt reads as multiple choice' });
-  }
-
-  // The follow-up chain and the "Don't say" note.
-  auditFollowUps(card, sec, sub);
-  if (a.dontSay != null) checkDontSay(card, chain);
-}
-
-function bestParagraph(p, hay) {
-  // Longest prefix of p that occurs in hay, then the next few words.
-  let lo = 0;
-  let hi = p.length;
-  while (lo < hi) {
-    const mid = Math.ceil((lo + hi) / 2);
-    if (hay.includes(p.slice(0, mid))) lo = mid;
-    else hi = mid - 1;
-  }
-  const prefix = p.slice(Math.max(0, lo - 25), lo);
-  return `…${prefix}‹›${p.slice(lo, lo + 40)}`;
-}
-
-// ---------------------------------------------------------------------------
-// Follow-up chains, walkthroughs, coverage per topic
-// ---------------------------------------------------------------------------
-
-// Bracketed [open] items in the sources: a graded beat must never restate one.
-const BRACKETS = [];
-for (const d of [...DOCS, ...EXTRA_DOCS]) {
-  d.lines.forEach((l, i) => {
-    for (const m of l.matchAll(/\[([^\]]+)\]/g)) {
-      const words = contentWords(m[1]);
-      if (words.length >= 3) BRACKETS.push({ file: d.file.replace(/^content\//, ''), line: i + 1, text: m[1].trim(), words: new Set(words) });
-    }
-  });
-}
-function bracketHit(text) {
-  const words = contentWords(text);
-  if (words.length < 3) return null;
-  let best = null;
-  for (const b of BRACKETS) {
-    const hit = words.filter((w) => wordHit(w, b.words)).length / words.length;
-    if (hit >= 0.6 && (!best || hit > best.hit)) best = { ...b, hit };
-  }
-  return best;
-}
-
-// A follow-up's `source`: a heading path (as a card's), or one of the whole-document sources the
-// validator accepts (EXTRA_SOURCES). Returns section-level scopes, narrowest first.
-function resolveFollowUpSource(source) {
-  const first = String(source || '').split(SOURCE_SEP)[0].trim();
-  if (first === 'bcxp-guide.md' || first === 'study-guide.md') {
-    const file = `content/${first}`;
-    const doc = docOf(file);
-    return { scopes: [makeScope(file, doc.lines.map((_, i) => i), `${first} (whole file)`)], file, missing: [], label: first };
-  }
-  const { section, sub, missing } = resolveSource(source);
-  if (!section) return { scopes: [], file: null, missing: [first], label: source, unresolved: true };
-  return { scopes: sub ? [sub, sectionScope(section)] : [sectionScope(section)], file: section.file, missing, label: sub ? sub.label : section.text, section };
-}
-
-const FOLLOW_UP_PAR = { drill: 20 };
-const DEFAULT_FOLLOW_UP_PAR = 45;
-// "Pass, or punch item?" — a prompt that ends by naming two outcomes (not multiple choice, but
-// worth a look: the beats, not the choice, are what is graded).
-const TWO_OPTION_RE = /[.!]\s+([A-Za-z][\w' -]{1,30},? or [A-Za-z][\w' -]{1,30}\?)\s*$/;
-
-// A card's "Don't say" note (the wrong answer a peer would hear) must be a line of the guide.
-function checkDontSay(card, chain) {
-  const list = Array.isArray(card.answer.dontSay) ? card.answer.dontSay : [card.answer.dontSay];
-  list.forEach((d, i) => {
-    const found = chain.some((s) => findWords(s, d));
-    trace.push({ card: card.id, where: `dontSay[${i}]`, token: d, result: found ? 'ok' : 'none', at: found ? 'verbatim' : null });
-    if (!found) report({ kind: 'followup-source', card: card.id, where: `dontSay[${i}]`, token: d, detail: 'not a verbatim line of the guide' });
-  });
-}
-
-const beatLabel = (b) => (typeof b === 'string' ? b : b.label || b.text);
-const isFillIn = (b) => typeof b !== 'string' && !!b.fillIn;
-
-// One graded follow-up beat: facts in the chain, no bracketed (open) item.
-// `graded`: a `number` follow-up's beats are its criterion and section — graded facts, like a
-// number card's fields — so a number or reference found only outside the follow-up's source and
-// the card's section is a finding, not a note (a wrong value that happens to exist elsewhere in
-// the guide, "loss ≤ 2.5 psi", must not pass).
-function checkFollowUpBeat(card, where, label, chain, { home, cardScope, graded = false }) {
-  if (/\[[^\]]*\]/.test(label)) report({ kind: 'bracket', card: card.id, where, token: label, detail: 'a graded beat carries a bracketed (open) item — make it a fill-in' });
-  const bh = bracketHit(label);
-  if (bh) report({ kind: 'bracket', card: card.id, where, token: label, detail: `restates a bracketed (open) line of ${bh.file} line ${bh.line}: "[${bh.text}]" — make it a fill-in` });
-  checkText(card, where, label, chain, { outsideHard: graded });
-  const loc = locatePhrase(label, home);
-  if (loc.ratio < 0.5 && (loc.words || 0) >= 3) {
-    const inCard = cardScope && cardScope !== home ? locatePhrase(label, cardScope) : { ratio: 0 };
-    if (inCard.ratio >= 0.5) review.push({ kind: 'outside', card: card.id, where, token: label, detail: `the beat's words sit in the card's section "${cardScope.label}", not in the follow-up's source "${home.label}"` });
-    else review.push({ kind: 'paraphrase', card: card.id, where, token: label, detail: `paraphrased (${Math.round(loc.ratio * 100)}% of words on one line of "${home.label}")` });
-  }
-  return 'ok';
-}
-
-// A number follow-up's prompt must not hand over the criterion it asks for. Numbers inside a
-// reference ("NFPA 92") are the standard's name, not a criterion.
-function checkNumberLeak(card, where, prompt, beats) {
-  const nums = (t) => {
-    const refs = extractRefPhrases(t);
-    return extractTokens(t)
-      .filter((x) => x.kind === 'num' && !isYear(x.value) && !refs.some((r) => x.index >= r.index && x.index < r.index + r.text.length))
-      .map((x) => x.value);
-  };
-  const beatNums = new Set(beats.flatMap(nums));
-  const leaked = [...new Set(nums(prompt).filter((v) => beatNums.has(v)))];
-  if (!leaked.length) return;
-  if (leaked.length >= beatNums.size) report({ kind: 'followup-mc', card: card.id, where, token: leaked.join(', '), detail: 'the prompt contains every number the beats teach' });
-  else review.push({ kind: 'leak', card: card.id, where, token: leaked.join(', '), detail: `the prompt repeats ${leaked.join(', ')} from the beats — a setup number or the answer? (check by eye)` });
-}
-
-function auditFollowUps(card, sec, sub) {
-  const list = card.answer.followUps;
-  if (!Array.isArray(list) || !list.length) return;
-  const cardScopes = sub ? [sub, sec] : [sec];
-  const guideFile = fileScope('content/study-guide.md');
-  const bcxpFile = fileScope('content/bcxp-guide.md');
-  list.forEach((f, k) => {
-    const fid = f.id || `${card.id}-f${k + 1}`;
-    const fk = fid.startsWith(`${card.id}-`) ? fid.slice(card.id.length + 1) : fid;
-    const r = resolveFollowUpSource(f.source);
-    if (r.unresolved) report({ kind: 'followup-source', card: card.id, where: `${fk}.source`, token: f.source, detail: 'first segment is neither a heading in the source files nor a whole-document source' });
-    for (const m of r.missing) report({ kind: 'followup-source', card: card.id, where: `${fk}.source`, token: m, detail: `label not found under "${r.label}"` });
-    // Scope chain: the follow-up's own source → the card's section → the files (a hit there is a
-    // review note, as for scenario beats) → both files.
-    const sectionScopes = [...r.scopes, ...cardScopes.filter((s) => !r.scopes.includes(s))];
-    const files = r.file === 'content/bcxp-guide.md' ? [bcxpFile, guideFile] : [guideFile, bcxpFile];
-    const chain = [...sectionScopes, ...files, allScope()];
-    const home = r.scopes[r.scopes.length - 1] || sec;
-
-    // Kind rules.
-    if (f.kind === 'find-out' && !card.confirmInEdition) report({ kind: 'followup-kind', card: card.id, where: `${fk}.kind`, token: f.kind, detail: 'find-out follow-ups belong only on confirmInEdition: true cards' });
-    const wantPar = FOLLOW_UP_PAR[f.kind] ?? DEFAULT_FOLLOW_UP_PAR;
-    if (f.par !== wantPar) review.push({ kind: 'par', card: card.id, where: `${fk}.par`, token: String(f.par), detail: `${f.kind} follow-ups run ${wantPar} s elsewhere` });
-
-    // Prompt: open recall in a peer's voice; its numbers are facts too (hypotheticals go in the allowlist).
-    checkText(card, `${fk}.prompt`, f.prompt, chain);
-    if (MC_RE.test(f.prompt)) report({ kind: 'followup-mc', card: card.id, where: `${fk}.prompt`, token: f.prompt.match(MC_RE)[0].trim(), detail: 'prompt reads as multiple choice' });
-    else if (TWO_OPTION_RE.test(f.prompt)) review.push({ kind: 'options', card: card.id, where: `${fk}.prompt`, token: f.prompt.match(TWO_OPTION_RE)[1].trim(), detail: 'ends by naming two outcomes — the beats are the grade, not the choice; kept as peer speech (check by eye)' });
-
-    // Beats: fill-ins are open items (shown, never graded, never checked as fact).
-    const graded = [];
-    f.beats.forEach((b, i) => {
-      const where = `${fk}.beats[${i}]`;
-      const label = beatLabel(b);
-      if (isFillIn(b)) {
-        trace.push({ card: card.id, where, token: label, result: 'fill-in (not graded)', at: null });
-        return;
-      }
-      graded.push(label);
-      checkFollowUpBeat(card, where, label, chain, { home, cardScope: sec, graded: f.kind === 'number' });
-    });
-    if (!graded.length) review.push({ kind: 'fillin', card: card.id, where: `${fk}.beats`, token: `${f.beats.length} fill-in${f.beats.length === 1 ? '' : 's'}`, detail: 'every beat is a fill-in — the layer is shown and not graded' });
-    if (f.kind === 'number') checkNumberLeak(card, `${fk}.prompt`, f.prompt, graded);
-  });
-}
-
-// Walkthrough cards: the beats are the guide's steps in order. Each beat opens with the step
-// ("Main drain baseline — record static and residual…"), then may carry that step's numbers from
-// elsewhere in the section, so the step names — not the whole beats — must sit in
-// the guide's order: monotone positions in the sub-label block (the list or line the source names),
-// else in the section. A matrix row turned into steps has no line order to check (one table row).
-function checkWalkthroughOrder(card, sec, sub) {
-  const beats = card.answer.beats.filter((b) => !isFillIn(b)).map(beatLabel);
-  const names = beats.map((b) => {
-    const head = b.split(/\s[—–]\s|:\s|;\s/)[0];
-    const n = contentWords(head).length;
-    return n >= 2 || (n === 1 && head.split(/\s+/).length <= 4) ? head : b;
-  });
-  const scope = sub || sec;
-  const located = names.map((p) => locatePhrase(p, scope));
-  const rows = new Set(located.filter((l) => l.ratio >= 0.5).map((l) => l.best));
-  if (rows.size === 1 && scope.lines.length && isTableRow(scope.lines[[...rows][0]].raw)) {
-    review.push({ kind: 'coverage', card: card.id, where: 'beats', token: scope.label, detail: 'walkthrough built from one table row — cell order cannot be checked by line position, read it by eye' });
-    return;
-  }
   let prev = -1;
   for (let i = 0; i < located.length; i++) {
-    const cands = located[i].candidates.map((c) => c.pos).sort((x, y) => x - y);
-    trace.push({ card: card.id, where: `walkthrough step ${i}`, token: names[i], result: `${Math.round(located[i].ratio * 100)}% of words`, at: `positions ${cands.join('/') || '—'} in "${scope.label}"` });
-    if (!cands.length || located[i].ratio < 0.5) {
-      review.push({ kind: 'paraphrase', card: card.id, where: `beats[${i}]`, token: beats[i], detail: `walkthrough step "${names[i]}" not located in "${scope.label}" (${Math.round(located[i].ratio * 100)}% of its words) — order not checked for this beat` });
-      continue;
-    }
-    const next = cands.find((p) => p > prev);
+    if (located[i].ratio < 0.5) continue;
+    const next = positions(stripNumbering(q.steps[i])).find((p) => p > prev);
     if (next == null) {
-      report({ kind: 'walkthrough', card: card.id, where: `beats[${i}]`, token: beats[i], detail: `step "${names[i]}" comes before "${names[i - 1] ?? ''}" in "${scope.label}" — a walkthrough's beats are the guide's steps in order` });
+      report({ kind: 'order', card: q.id, where: `steps[${i}]`, token: q.steps[i], detail: `comes before an earlier step in "${scope.label}": the order differs from the guide` });
       return;
     }
     prev = next;
   }
 }
 
-// Coverage per topic. Card counts per weight (Core 6–10 cards and ≥ 3 types, Support 4–6, Light
-// 2–3) come from the validator's warnings; the follow-up targets are checked here (both are listed
-// in src/data/cards/README.md): every Core scenario card (walkthroughs aside) has 2 follow-ups with
-// a why-not or what-if, and a find-out when it is confirmInEdition; every Core topic has ≥ 2
-// scenario cards with follow-ups; every Support topic has a scenario card with 1–2; a walkthrough
-// is a scenario card at par 120 with 1–2 follow-ups. Returns one row per topic for the report.
-function checkCoverage(cards, topics) {
-  const rows = [];
-  const problem = (id, text) => report({ kind: 'followup-target', card: id, where: 'coverage', token: text, detail: 'follow-up target (src/data/cards/README.md)' });
-  const fus = (c) => (Array.isArray(c.answer.followUps) ? c.answer.followUps : []);
-  for (const t of topics) {
-    const mine = cards.filter((c) => c.topicId === t.id);
-    const scn = mine.filter((c) => c.type === 'scenario');
-    const walk = mine.filter((c) => c.walkthrough);
-    const kinds = {};
-    for (const c of mine) for (const f of fus(c)) kinds[f.kind] = (kinds[f.kind] || 0) + 1;
-    const types = {};
-    for (const c of mine) types[c.type] = (types[c.type] || 0) + 1;
-    if (mine.length) {
-      for (const c of walk) {
-        if (c.type !== 'scenario') problem(c.id, 'walkthrough is not a scenario card');
-        if (c.par !== 120) problem(c.id, `walkthrough par is ${c.par}, not 120`);
-        if (fus(c).length < 1 || fus(c).length > 2) problem(c.id, `walkthrough wants 1–2 follow-ups (has ${fus(c).length})`);
-      }
-      if (t.weight === 'Core') {
-        for (const c of scn) {
-          if (c.walkthrough) continue;
-          const n = fus(c).length;
-          if (n < 2) problem(c.id, `Core scenario card wants 2 follow-ups (has ${n})`);
-          if (n && !fus(c).some((f) => f.kind === 'why-not' || f.kind === 'what-if')) problem(c.id, 'no why-not or what-if follow-up');
-          if (c.confirmInEdition && !fus(c).some((f) => f.kind === 'find-out')) problem(c.id, 'Core confirmInEdition scenario without a find-out follow-up');
-        }
-        if (scn.filter((c) => fus(c).length).length < 2) problem(t.id, `Core topic wants ≥ 2 scenario cards with follow-ups (has ${scn.filter((c) => fus(c).length).length})`);
-      } else if (t.weight === 'Support') {
-        if (!scn.some((c) => fus(c).length >= 1 && fus(c).length <= 2)) problem(t.id, 'Support topic wants at least one scenario card with 1–2 follow-ups');
-        for (const c of scn) if (fus(c).length > 2) review.push({ kind: 'coverage', card: c.id, where: 'coverage', token: `${fus(c).length} follow-ups`, detail: 'more than the 1–2 a Support scenario carries' });
-      }
-    }
-    rows.push({
-      topic: t.id,
-      name: t.topic,
-      weight: t.weight,
-      cards: mine.length,
-      types,
-      withFu: mine.filter((c) => fus(c).length).length,
-      followUps: mine.reduce((n, c) => n + fus(c).length, 0),
-      kinds,
-      confirm: mine.filter((c) => c.confirmInEdition).length,
-      walkthroughs: walk.map((c) => c.id),
-    });
+// Bank-level: answer positions, the length tells, repeats, and the task targets.
+function auditBank(questions, outline) {
+  const mc = questions.filter((q) => q.type === 'mc' && Array.isArray(q.opts) && Number.isInteger(q.a));
+  const four = mc.filter((q) => q.opts.length === 4);
+  const positions = [0, 0, 0, 0];
+  for (const q of four) positions[q.a]++;
+  positions.forEach((n, i) => {
+    if (four.length && n / four.length > 0.35) report({ kind: 'balance', card: 'bank', where: 'positions', token: 'ABCD'[i], detail: `option ${'ABCD'[i]} is right in ${n} of ${four.length} four-option questions (keep each position at or under 35%)` });
+  });
+  const only = (q, f) => {
+    const l = q.opts.map((o) => o.length);
+    const m = f(...l);
+    return l[q.a] === m && l.filter((x) => x === m).length === 1;
+  };
+  const longest = mc.filter((q) => only(q, Math.max)).length;
+  const shortest = mc.filter((q) => only(q, Math.min)).length;
+  if (mc.length && longest / mc.length > 0.35) report({ kind: 'balance', card: 'bank', where: 'options', token: `${longest} of ${mc.length}`, detail: 'the right answer is the only longest option in more than 35% of mc questions' });
+  if (mc.length && shortest / mc.length > 0.35) report({ kind: 'balance', card: 'bank', where: 'options', token: `${shortest} of ${mc.length}`, detail: 'the right answer is the only shortest option in more than 35% of mc questions' });
+  // Repeats: the same situation and question with the same options or steps.
+  const seen = new Map();
+  for (const q of questions) {
+    const key = normalizeText(`${q.lead || ''} ${q.q} ${[...(q.opts || [])].sort().join(' ')} ${(q.steps || []).join(' ')}`);
+    if (seen.has(key)) report({ kind: 'duplicate', card: q.id, where: 'q', token: q.q, detail: `repeats ${seen.get(key)}` });
+    else seen.set(key, q.id);
   }
-  return rows;
+  // Targets per task (the validator's coverage warnings, which the audit treats as findings).
+  const v = validateQuestions(questions, { outline });
+  for (const w of v.warnings) if (/^task /.test(w)) report({ kind: 'coverage', card: w.split(':')[0], where: 'targets', token: w.split(': ')[1] || w, detail: w });
+  for (const e of v.errors) report({ kind: 'coverage', card: 'bank', where: 'schema', token: e, detail: 'schema error' });
+  const tasks = [];
+  for (const t of validateOutline(outline).tasks.values()) {
+    {
+      const qs = questions.filter((q) => q.task === t.id);
+      const goal = taskTarget(t);
+      tasks.push({
+        id: t.id,
+        name: t.name,
+        target: goal,
+        total: qs.length,
+        lookup: qs.filter((q) => q.kind === 'lookup').length,
+        types: [...new Set(qs.map((q) => q.type))],
+        chains: new Set(qs.filter((q) => q.chain).map((q) => q.chain.id)).size,
+        confirm: qs.filter((q) => q.confirmInEdition).length,
+      });
+    }
+  }
+  return { positions, four: four.length, mc: mc.length, longest, shortest, tasks };
 }
+
 
 // ---------------------------------------------------------------------------
 // The BCxP practice exam (src/data/exam.json)
@@ -1478,24 +1150,10 @@ function auditExam(exam) {
   return { tasks, answers, longestKey, total: exam.items.length };
 }
 
-// Card prompts that share most of their words with a practice item's stem.
-function checkExamOverlap(cards, exam) {
-  const stems = exam.items.map((q) => ({ id: q.id, words: new Set(contentWords(q.stem)) }));
-  for (const c of cards) {
-    if (!c.topicId.startsWith('X')) continue;
-    const words = new Set(contentWords(`${c.prompt} ${c.fieldPhrasing || ''}`));
-    for (const s of stems) {
-      const shared = [...words].filter((w) => s.words.has(w)).length;
-      const r = shared / Math.min(words.size, s.words.size);
-      if (shared >= 6 && r >= 0.5) review.push({ kind: 'exam-overlap', card: c.id, where: 'prompt', token: s.id, detail: `shares ${shared} words (${Math.round(r * 100)}% of the shorter) with ${s.id}'s stem — a card may teach an item's principle, never reuse its situation` });
-    }
-  }
-}
-
 // ---------------------------------------------------------------------------
 // VERIFY.md — everything still to be confirmed, for the reader with the standards in hand
 // ---------------------------------------------------------------------------
-// Built from the guides' "To verify" lists, the cards marked confirmInEdition, the practice items
+// Built from the guides' "To verify" lists, the questions marked confirmInEdition, the practice items
 // whose key rests on a ⚑ line, and the evidence rows that show only an NFPA draft report. Ticks the
 // reader puts in VERIFY.md are kept when it is rewritten (matched by the item's text).
 
@@ -1515,14 +1173,14 @@ function draftRows() {
   return out;
 }
 
-function writeVerify(path, { cards, topics, examResult, stamp }) {
+function writeVerify(path, { questions, outline, examResult, stamp }) {
   const ticked = new Set();
   if (existsSync(path)) for (const l of readFileSync(path, 'utf8').split(/\r?\n/)) {
     const m = l.match(/^\s*- \[[xX]\] (.*?)\s*$/);
     if (m) ticked.add(m[1]);
   }
   const box = (text) => `- [${ticked.has(text) ? 'x' : ' '}] ${text}`;
-  const topicName = new Map(topics.map((t) => [t.id, t.topic]));
+  const taskName = new Map(outline.domains.flatMap((d) => d.tasks.map((t) => [t.id, t.name])));
   const groups = [];
   for (const d of DOCS) {
     for (const v of d.sections.filter((s) => /^To verify\b/.test(s.text))) {
@@ -1536,28 +1194,28 @@ function writeVerify(path, { cards, topics, examResult, stamp }) {
         const r = resolveSource(source);
         return r.section && r.section.file === d.file && part && r.section.start >= part.start && r.section.end <= part.end;
       };
-      const flagged = cards.filter((c) => c.confirmInEdition && inPart(c.source));
-      const byTopic = new Map();
-      for (const c of flagged) byTopic.set(c.topicId, [...(byTopic.get(c.topicId) || []), c.id]);
+      const flagged = questions.filter((q) => q.confirmInEdition && inPart(q.source));
+      const byTask = new Map();
+      for (const q of flagged) byTask.set(q.task, [...(byTask.get(q.task) || []), q.id]);
       const exam = examOnFlag.filter((e) => inPart(e.source));
-      groups.push({ file: d.file, title: part ? part.text : v.text.replace(/^To verify:\s*/, ''), items, byTopic, exam });
+      groups.push({ file: d.file, title: part ? part.text : v.text.replace(/^To verify:\s*/, ''), items, byTask, exam });
     }
   }
   const drafts = draftRows();
   const nItems = groups.reduce((n, g) => n + g.items.length, 0);
   const nTicked = groups.reduce((n, g) => n + g.items.filter((t) => ticked.has(t)).length, 0);
-  const nCards = cards.filter((c) => c.confirmInEdition).length;
+  const nQuestions = questions.filter((q) => q.confirmInEdition).length;
   const out = [];
   out.push('# VERIFY — facts to confirm against your copies of the standards');
   out.push('');
-  out.push(`Generated by \`node scripts/audit.js\` (${stamp}) from the guides' *To verify* lists. **${nItems} items** (${nTicked} ticked), **${nCards} cards** marked "confirm in your edition", **${examResult ? examOnFlag.length : 0} practice-exam items** whose answer rests on an unconfirmed fact, and **${drafts.length} printed citations** checked only against an NFPA draft report.`);
+  out.push(`Generated by \`node scripts/audit.js\` (${stamp}) from the guides' *To verify* lists. **${nItems} items** (${nTicked} ticked), **${nQuestions} questions** marked "confirm in your edition", **${examResult ? examOnFlag.length : 0} practice-exam items** whose answer rests on an unconfirmed fact, and **${drafts.length} printed citations** checked only against an NFPA draft report.`);
   out.push('');
   out.push('Every fact in the guides is either cited to a section that was checked against a public source (listed in `content/evidence/`) or marked ⚑ and listed here. Most standards are behind a paywall or a login, so these are the ones that need your copy.');
   out.push('');
   out.push('**Closing an item.** Look it up in the edition named.');
   out.push('');
-  out.push('- **It matches.** In the part file (`content/field-guide/NN-*.md` or `content/bcxp/NN-*.md`), print the section where the guide cites only the chapter, remove the ⚑ (from every line that repeats the fact), add a row to the part\'s evidence file naming the published edition as the source, and delete the item from the part\'s *To verify* list. Then `npm run check`: the audit lists the cards still marked "confirm in your edition" that no longer need it (review notes, `npm run audit -- --review`).');
-  out.push('- **It differs.** Correct the guide (value, section, or both) and its evidence row, then `npm run check`. The audit lists every card and practice item whose fact no longer matches the guide; fix those and run it again.');
+  out.push('- **It matches.** In the part file (`content/field-guide/NN-*.md` or `content/bcxp/NN-*.md`), print the section where the guide cites only the chapter, remove the ⚑ (from every line that repeats the fact), add a row to the part\'s evidence file naming the published edition as the source, and delete the item from the part\'s *To verify* list. Then `npm run check`: the audit lists the questions still marked "confirm in your edition" that no longer need it (review notes, `npm run audit -- --review`); clear `confirmInEdition` on those, and give a look-it-up question its section (`cite.sec`, with the new lookup entry\'s citation as its `ref`).');
+  out.push('- **It differs.** Correct the guide (value, section, or both) and its evidence row, then `npm run check`. The audit lists every question and practice item whose fact no longer matches the guide; fix those and run it again.');
   out.push('- Tick it here as you go if you like; the audit keeps your ticks when it rewrites this file.');
   out.push('');
   for (const g of groups) {
@@ -1566,11 +1224,11 @@ function writeVerify(path, { cards, topics, examResult, stamp }) {
     if (!g.items.length) out.push('_Nothing to verify._');
     for (const t of g.items) out.push(box(t));
     out.push('');
-    if (g.byTopic.size) {
-      const n = [...g.byTopic.values()].reduce((k, l) => k + l.length, 0);
-      out.push(`<details><summary>${n} card${n === 1 ? '' : 's'} resting on these facts (confirmInEdition), by topic</summary>`);
+    if (g.byTask.size) {
+      const n = [...g.byTask.values()].reduce((k, l) => k + l.length, 0);
+      out.push(`<details><summary>${n} question${n === 1 ? '' : 's'} resting on these facts (confirmInEdition), by task</summary>`);
       out.push('');
-      for (const [tid, ids] of [...g.byTopic.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))) out.push(`- **${tid}** ${topicName.get(tid) || ''}: ${ids.join(', ')}`);
+      for (const [tid, ids] of [...g.byTask.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))) out.push(`- **${tid}** ${taskName.get(tid) || ''}: ${ids.join(', ')}`);
       out.push('');
       out.push('</details>');
       out.push('');
@@ -1599,7 +1257,7 @@ function writeVerify(path, { cards, topics, examResult, stamp }) {
   }
   out.push('');
   writeFileSync(path, out.join('\n'));
-  return { items: nItems, cards: nCards, exam: examOnFlag.length, drafts: drafts.length };
+  return { items: nItems, questions: nQuestions, exam: examOnFlag.length, drafts: drafts.length };
 }
 
 // ---------------------------------------------------------------------------
@@ -1608,38 +1266,26 @@ function writeVerify(path, { cards, topics, examResult, stamp }) {
 
 const SECTIONS = [
   ['facts', 'Facts that could not be located in the guides'],
-  ['outside', "Graded facts found only outside the card's section (fix the source label or the fact)"],
-  ['hedge', 'Hedged references (confirmInEdition)'],
-  ['order', "Order cards whose steps are not the guide's sequence"],
-  ['story', 'Story cards whose text differs from the guide'],
-  ['matrix', "Matrix cells that differ from the guide's table"],
-  ['mc', 'Prompts that read as multiple choice or give the answer away'],
-  ['coverage', 'Topics under (or over) the per-weight card minimum'],
+  ['outside', "Graded facts found only outside the question's section (fix the source label or the fact)"],
+  ['hedge', 'Graded facts on ⚑ lines without confirmInEdition'],
+  ['giveaway', 'Number questions that state their own answer'],
+  ['order', "Order questions whose steps are not the guide's sequence"],
+  ['lookup', 'Look-it-up questions: the lookup entry, the ref, and what Cite-it asks'],
+  ['duplicate', 'Repeated questions'],
+  ['balance', 'Answer positions and option-length tells across the bank'],
+  ['coverage', 'Tasks short of their targets, and schema errors'],
   ['source', 'Source labels that do not resolve'],
-  ['followup-kind', 'Follow-up kinds out of place (a find-out off a confirmInEdition card)'],
-  ['bracket', 'Bracketed (open) items presented as fact'],
-  ['followup-mc', 'Follow-up prompts that read as multiple choice or hand over the answer'],
-  ['followup-source', 'Follow-up sources and "Don\'t say" notes that do not resolve'],
-  ['walkthrough', "Walkthrough beats out of the guide's order"],
-  ['followup-target', 'Follow-up targets not met'],
   ['exam', 'Practice exam: facts not in the guide, sources that do not resolve, task counts'],
 ];
 
 const REVIEW_GROUPS = [
-  ['paraphrase', 'Beats and steps that paraphrase the guide (checked by eye)'],
-  ['outside', "Facts found only outside the card's section (prompts, explanations, beats, lines)"],
+  ['outside', "Facts found only outside the question's section (situations, explanations, refs)"],
+  ['paraphrase', 'Order steps that paraphrase the guide (checked by eye)'],
   ['unit', 'Counts whose noun is not on the same guide line'],
   ['ident', 'Identifiers not in either guide'],
-  ['matrix', 'Matrices built from prose (no matching table)'],
-  ['defect', 'Planted defect lines whose numbers all exist in the guide'],
-  ['hedge', 'confirmInEdition set without a hedge on the lines the card draws from'],
-  ['leak', 'Number follow-ups whose prompt repeats a beat number'],
-  ['options', 'Follow-up prompts that end by naming two outcomes'],
-  ['fillin', 'Follow-ups that are shown and not graded'],
-  ['par', 'Follow-ups whose par differs from the convention (45 s, drills 20 s)'],
-  ['coverage', 'Coverage notes'],
+  ['hedge', 'confirmInEdition set without a ⚑ on the lines the question draws from'],
+  ['lookup', 'Chapter-only cites with no lookup entry in that chapter'],
   ['exam', 'Practice exam: support, distractors and sources to read by eye'],
-  ['exam-overlap', 'BCxP cards whose prompt shares most of its words with a practice item'],
 ];
 
 function fmt(f) {
@@ -1648,37 +1294,31 @@ function fmt(f) {
 }
 
 function main() {
-  const topics = JSON.parse(readFileSync(join(ROOT, 'content/topics.json'), 'utf8'));
-  const cardsFile = opt('--cards');
-  const cards = cardsFile ? JSON.parse(readFileSync(resolve(cardsFile), 'utf8')) : loadCards(ROOT, topics);
+  const outline = JSON.parse(readFileSync(join(ROOT, 'content/outline.json'), 'utf8'));
+  const questions = loadQuestions();
+  const lookupList = loadLookups();
+  const lookups = new Map(lookupList.map((e) => [e.id, e]));
   const examPath = join(ROOT, EXAM_FILE);
-  const exam = !cardsFile && existsSync(examPath) ? JSON.parse(readFileSync(examPath, 'utf8')) : null;
-  const cardsById = new Map(cards.map((c) => [c.id, c]));
+  const exam = existsSync(examPath) ? JSON.parse(readFileSync(examPath, 'utf8')) : null;
 
-  const only = opt('--card');
-  for (const card of cards) if (!only || card.id === only) auditCard(card);
-  let rows = [];
+  const only = opt('--question');
+  for (const q of questions) if (!only || q.id === only) auditQuestion(q, lookups);
+  let bank = null;
   let examResult = null;
   if (!only) {
-    const v = validateBank(cards, { topics });
-    for (const w of v.warnings) if (/spec wants|card types|fieldPhrasing/.test(w)) findings.push({ kind: 'coverage', card: w.split(':')[0].split(' ')[0], where: 'bank', token: w.split(': ')[1] || w, detail: w });
-    for (const e of v.errors) findings.push({ kind: 'coverage', card: 'bank', where: 'schema', token: e, detail: 'schema error' });
-    rows = checkCoverage(cards, topics);
-    if (exam) {
-      examResult = auditExam(exam);
-      checkExamOverlap(cards, exam);
-    }
+    bank = auditBank(questions, outline);
+    if (exam) examResult = auditExam(exam);
   }
 
   if (only) {
-    const card = cardsById.get(only);
-    if (!card) {
-      console.error(`No card ${only}`);
+    const q = questions.find((x) => x.id === only);
+    if (!q) {
+      console.error(`No question ${only}`);
       process.exitCode = 2;
       return;
     }
-    const { section, sub, missing } = resolveSource(card.source);
-    console.log(`${card.id} (${card.type}) — source "${card.source}"`);
+    const { section, sub, missing } = resolveSource(q.source);
+    console.log(`${q.id} (${q.kind} ${q.type}) — source "${q.source}"`);
     console.log(`  section: ${section ? `${section.file} lines ${section.start + 1}–${section.end} "${section.text}"` : 'NOT FOUND'}${sub ? ` · sub-scope "${sub.label}" (${sub.lines.length} lines)` : ''}${missing.length ? ` · unresolved labels: ${missing.join(', ')}` : ''}`);
     for (const t of trace) console.log(`  ${t.result === 'ok' ? '✓' : t.result === 'none' ? '✗' : '·'} ${t.where} · ${String(t.token).slice(0, 80)} → ${t.result}${t.at ? ` (${String(t.at).slice(0, 70)})` : ''}`);
     const mine = findings.filter((f) => f.card === only);
@@ -1699,18 +1339,20 @@ function main() {
   const allowedList = findings.filter((f) => f.allowed && !f.allowed.decision);
   const unused = ALLOW.filter((a) => !allowUsed.get(a));
   const stamp = new Date().toLocaleDateString('en-CA');
+  const pct = (n, d) => `${Math.round((n / (d || 1)) * 100)}%`;
   const out = [];
   out.push(`# ENERGIZE accuracy audit — ${stamp}`);
   out.push('');
-  out.push(`Generated by \`node scripts/audit.js\`. ${cards.length} cards in \`src/data/cards/\`${examResult ? ` and ${examResult.total} practice-exam items in \`${EXAM_FILE}\`` : ''}, checked against \`content/study-guide.md\` and \`content/bcxp-guide.md\`.`);
+  out.push(`Generated by \`node scripts/audit.js\`. ${questions.length} questions in \`src/data/questions/\`${examResult ? ` and ${examResult.total} practice-exam items in \`${EXAM_FILE}\`` : ''}, checked against \`content/study-guide.md\` and \`content/bcxp-guide.md\`, and the look-it-up questions against the ${lookupList.length} entries in \`src/data/lookups/\`.`);
   out.push('');
-  out.push(`**${active.length} finding${active.length === 1 ? '' : 's'}.** ${decisions.length} item${decisions.length === 1 ? '' : 's'} need${decisions.length === 1 ? 's' : ''} your decision (next section). ${allowedList.length} item${allowedList.length === 1 ? '' : 's'} allowlisted in \`scripts/audit-allow.json\` (listed in the appendix).${unused.length ? ` ${unused.length} allowlist entr${unused.length === 1 ? 'y' : 'ies'} no longer match${unused.length === 1 ? 'es' : ''} anything.` : ''}${examResult ? ` ${examOnFlag.length} practice item${examOnFlag.length === 1 ? '' : 's'} rest${examOnFlag.length === 1 ? 's' : ''} on an unconfirmed (⚑) fact; with the confirmInEdition cards they are listed in \`VERIFY.md\`.` : ''}`);
+  out.push(`**${active.length} finding${active.length === 1 ? '' : 's'}.** ${decisions.length} item${decisions.length === 1 ? '' : 's'} need${decisions.length === 1 ? 's' : ''} your decision (next section). ${allowedList.length} item${allowedList.length === 1 ? '' : 's'} allowlisted in \`scripts/audit-allow.json\` (listed in the appendix).${unused.length ? ` ${unused.length} allowlist entr${unused.length === 1 ? 'y' : 'ies'} no longer match${unused.length === 1 ? 'es' : ''} anything.` : ''} The questions marked "confirm in your edition"${examResult ? ` and the ${examOnFlag.length} practice item${examOnFlag.length === 1 ? '' : 's'} resting on an unconfirmed (⚑) fact` : ''} are listed in \`VERIFY.md\`.`);
   out.push('');
   out.push('## What is checked');
   out.push('');
-  out.push("- **Cards.** Every number (with its unit), section reference, identifier, word answer, order step, beat, defect line and matrix cell must be found in the guide, first in the section the card's `source` names, then in the file. A graded fact (number field, codeRef, order step, a number follow-up's beats) found only outside the card's section is a finding. Order cards follow the guide's sequence; matrix cells match the guide's table; walkthrough beats follow the guide's steps. A card drawing on a ⚑ or \"confirm in your edition\" line carries `confirmInEdition: true` and names the standard only. Prompts are open recall (no options), and a number card's prompt never holds its answer.");
-  out.push('- **Follow-ups.** The same fact checks against the follow-up\'s own source, then the card\'s section; find-out follow-ups only on confirmInEdition cards; the per-weight targets in `src/data/cards/README.md`.');
-  out.push("- **Practice exam.** Each item's source resolves in the BCxP guide; the numbers, references and identifiers in its stem, key and rationale are in the guide (the key's in its own section); each blueprint task has twice its exam count. Items whose key or rationale rests on a ⚑ line are listed below and in `VERIFY.md`. Distractors are wrong on purpose and are not checked as fact; the review notes flag one the section supports as well as the key.");
+  out.push("- **Questions.** What a question grades (the right option or options, the order steps, a number answer with its unit) must be found in the guide section its `source` names; found only elsewhere is a finding. Numbers in the situation and the question may be hypothetical readings, so they need only exist somewhere in the guides; their section references and identifiers must be found. The explanation's facts must be in the guides, or be a number one of the options states. Distractors are wrong on purpose and are not checked as fact. A question grading a fact on a ⚑ line carries `confirmInEdition`. Order steps follow the guide's sequence. A number question never states its own answer.");
+  out.push("- **Look-it-up questions.** The cited section has a lookup entry, the entry is not ⚑ (a ⚑ fact is cited by chapter, with `confirmInEdition`), the ref is the entry's citation, and nothing shown before Cite-it names the section, or the FM data sheet or class. The entries themselves are checked against the evidence rows and the guides by `scripts/lookups.js`.");
+  out.push('- **The bank.** No answer position above 35% of four-option questions; the right answer the only longest, or only shortest, option in at most 35% of mc questions; no question repeated; every task at its targets.');
+  out.push("- **Practice exam.** Each item's source resolves in the BCxP guide; the numbers, references and identifiers in its stem, key and rationale are in the guide (the key's in its own section); each blueprint task has twice its exam count. Items whose key or rationale rests on a ⚑ line are listed below and in `VERIFY.md`.");
   out.push('');
   out.push(`## Needs your decision (${decisions.length})`);
   out.push('');
@@ -1725,14 +1367,15 @@ function main() {
     else for (const f of list) out.push(fmt(f));
     out.push('');
   }
-  const typeKeys = ['number', 'order', 'matrix', 'scenario', 'defect', 'story'];
-  out.push('## Coverage per topic');
+  out.push('## Coverage per task');
   out.push('');
-  out.push('| Topic | Weight | Cards | number / order / matrix / scenario / defect / story | With follow-ups (follow-ups) | Follow-ups by kind | confirmInEdition | Walkthrough |');
-  out.push('| --- | --- | --- | --- | --- | --- | --- | --- |');
-  for (const r of rows) {
-    const kinds = Object.entries(r.kinds).map(([k, n]) => `${k} ${n}`).join(' · ') || '—';
-    out.push(`| ${r.topic} ${r.name} | ${r.weight} | ${r.cards} | ${typeKeys.map((k) => r.types[k] || 0).join(' / ')} | ${r.withFu} (${r.followUps}) | ${kinds} | ${r.confirm || '—'} | ${r.walkthroughs.join(', ') || '—'} |`);
+  out.push(`**Answer positions** in the ${bank.four} four-option questions: ${bank.positions.map((k, i) => `${'ABCD'[i]} ${k} (${pct(k, bank.four)})`).join(' · ')}. **The right answer is the only longest option** in ${bank.longest} of ${bank.mc} mc questions (${pct(bank.longest, bank.mc)}), and the only shortest in ${bank.shortest} (${pct(bank.shortest, bank.mc)}).`);
+  out.push('');
+  out.push('| Task | Questions (target) | Look-it-up (target) | Types | Chains | confirmInEdition |');
+  out.push('| --- | --- | --- | --- | --- | --- |');
+  for (const t of bank.tasks) {
+    const needLookup = Math.ceil(t.total * t.target.lookupShare);
+    out.push(`| ${t.id} ${t.name} | ${t.total} (${t.target.min}) | ${t.lookup}${needLookup ? ` (${needLookup})` : ''} | ${t.types.join(', ') || '—'} | ${t.chains || (t.target.chain ? '0' : '—')} | ${t.confirm || '—'} |`);
   }
   out.push('');
   if (examResult) {
@@ -1745,7 +1388,7 @@ function main() {
     for (const t of examResult.tasks) out.push(`| ${t.key}. ${t.text.split(/,\s*e\.g\./)[0].trim()} | ${t.blueprint} | ${t.items.length} | ${flaggedBy.get(t.key) || '—'} |`);
     out.push('');
     const n = examResult.total;
-    out.push(`**Answer positions:** ${examResult.answers.map((k, i) => `${'ABCD'[i]} ${k} (${Math.round((k / n) * 100)}%)`).join(' · ')}. **The key is the longest option** in ${examResult.longestKey} of ${n} items (${Math.round((examResult.longestKey / n) * 100)}%; a quarter is chance).`);
+    out.push(`**Answer positions:** ${examResult.answers.map((k, i) => `${'ABCD'[i]} ${k} (${pct(k, n)})`).join(' · ')}. **The key is the longest option** in ${examResult.longestKey} of ${n} items (${pct(examResult.longestKey, n)}; a quarter is chance).`);
     out.push('');
     out.push(`## Practice items whose answer rests on a ⚑ fact (${examOnFlag.length})`);
     out.push('');
@@ -1779,11 +1422,9 @@ function main() {
   writeFileSync(outPath, out.join('\n'));
   console.log(`${active.length} finding(s), ${allowedList.length} allowlisted, ${review.length} review note(s) → ${outPath}`);
   // VERIFY.md sits beside the report (the repo root by default; a test's temp folder with --out).
-  if (!cardsFile) {
-    const vPath = resolve(opt('--verify-out', join(dirname(outPath), 'VERIFY.md')));
-    const v = writeVerify(vPath, { cards, topics, examResult, stamp });
-    console.log(`${v.items} to-verify items, ${v.cards} confirmInEdition cards, ${v.exam} practice items on ⚑, ${v.drafts} draft-report citations → ${vPath}`);
-  }
+  const vPath = resolve(opt('--verify-out', join(dirname(outPath), 'VERIFY.md')));
+  const v = writeVerify(vPath, { questions, outline, examResult, stamp });
+  console.log(`${v.items} to-verify items, ${v.questions} confirmInEdition questions, ${v.exam} practice items on ⚑, ${v.drafts} draft-report citations → ${vPath}`);
   for (const [kind, title] of SECTIONS) {
     const n = active.filter((f) => f.kind === kind).length;
     if (n) console.log(`  ${String(n).padStart(3)}  ${title}`);

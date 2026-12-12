@@ -49,6 +49,7 @@
   "ex": "Paper first: without the certified shop curve for this serial number there is nothing to judge the readings against. Readiness comes next (wiring, walk-down, signals on test, calibrated gauges), and only then water: churn, 100% and 150% of rated flow.",
   "ref": null,
   "source": "Fire pump acceptance test › How it's tested",
+  "confirmInEdition": true,
   "from": [
    "F1-ord-01",
    "F1-scn-01"
@@ -2283,6 +2284,7 @@
   "ex": "Notify, start by pressure drop, take the running readings, run the full time, stop, check the circulation relief valve has closed, then return to automatic and restore signals. Starting it with the start button is the usual slip: it never exercises the pressure switch, sensing line and automatic start.",
   "ref": null,
   "source": "Fire pump inspection, testing and maintenance › How it's tested",
+  "confirmInEdition": true,
   "from": [
    "F8-ord-01"
   ]
@@ -2415,6 +2417,7 @@
   "ex": "Comparing each year with the one before hides the drift: 3% a year for four years is a 12% loss nobody flagged. Every annual test is plotted on the acceptance curve, and the nameplate curve is only the fallback when there is none.",
   "ref": null,
   "source": "Fire pump inspection, testing and maintenance › What goes wrong",
+  "confirmInEdition": true,
   "from": [
    "F8-scn-02"
   ]

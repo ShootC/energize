@@ -1,6 +1,6 @@
 # ENERGIZE BCxP guide
 
-Study notes for the ASHRAE Building Commissioning Professional (BCxP) certification exam, organized by the exam blueprint's domains and tasks. Every card in the BCxP exam area and every practice-exam question comes from this guide.
+Study notes for the ASHRAE Building Commissioning Professional (BCxP) certification exam, organized by the exam blueprint's domains and tasks. Every practice-exam question comes from this guide, and so do the trainer's questions on the commissioning process.
 
 ## About the exam
 

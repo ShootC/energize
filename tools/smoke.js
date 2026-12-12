@@ -862,11 +862,11 @@ async function main() {
     await open(`${DIST}?date=${DAY}`);
     const real = await evaluate('({ questions: energize.questions.length, sample: energize.data.sample.questions, today: document.getElementById("start-today")?.textContent || "", notes: document.getElementById("sample-note")?.textContent || "" })');
     await screenCheck('dist: the full bank loads with no sample notice', real.questions === bank.length && !real.sample && !/Sample bank/.test(real.notes) && /^Today · 10 questions/.test(real.today), JSON.stringify(real), '30-dist-home');
-    const sweep = { shown: 0, right: 0, wrong: [], cites: 0, citeBad: [], leaks: [], inches: 0, inchBad: [] };
+    const sweep = { shown: 0, right: 0, wrong: [], cites: 0, citeBad: [], leaks: [], inches: 0, inchBad: [], confirms: 0, confirmBad: [] };
     for (let i = 0; i < bank.length; i += 40) {
       const ids = bank.slice(i, i + 40).map((q) => q.id);
       const part = await evaluate(`(async () => {
-        const out = { shown: 0, right: 0, wrong: [], cites: 0, citeBad: [], leaks: [], inches: 0, inchBad: [] };
+        const out = { shown: 0, right: 0, wrong: [], cites: 0, citeBad: [], leaks: [], inches: 0, inchBad: [], confirms: 0, confirmBad: [] };
         // An inch answer in sixteenths is typed as a fraction ("1/8 in.") and shown as one.
         const inchFrac = (n) => { const w = Math.trunc(n), s16 = (n - w) * 16; if (!(n > 0) || Number.isInteger(n) || Math.abs(s16 - Math.round(s16)) > 1e-9) return null; let a = Math.round(s16), b = 16; while (a % 2 === 0) { a /= 2; b /= 2; } return (w ? w + ' ' : '') + a + '/' + b; };
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -888,6 +888,9 @@ async function main() {
           if (q.frac) { const shown = document.querySelector('.answer-line b')?.textContent || ''; if (!shown.startsWith(q.frac + ' ')) out.inchBad.push(id + ': ' + shown); delete q.frac; }
           const main = document.querySelector('main')?.innerText || '';
           if (/\\b(undefined|null|NaN)\\b/.test(main)) out.leaks.push(id);
+          const noted = !!document.getElementById('q-confirm');
+          if (noted) out.confirms++;
+          if (noted !== !!(q.confirmInEdition && !(document.getElementById('cite-ch') && q.cite && q.cite.sec == null))) out.confirmBad.push(id);
           if (document.getElementById('cite-ch')) {
             out.cites++;
             const step = async (k, typed) => { const f = document.getElementById('cite-' + k); if (!f) return false; f.value = typed; document.getElementById('cite-' + k + '-check').click(); await sleep(0); return true; };
@@ -907,12 +910,15 @@ async function main() {
       sweep.leaks.push(...part.leaks);
       sweep.inches += part.inches;
       sweep.inchBad.push(...part.inchBad);
+      sweep.confirms += part.confirms;
+      sweep.confirmBad.push(...part.confirmBad);
     }
     const lookupN = bank.filter((q) => q.kind === 'lookup' && q.cite && q.cite.ch != null).length;
     console.log(`  full bank: ${sweep.shown} shown · ${sweep.right} right · ${sweep.cites} Cite-its`);
     check('dist: every question in the bank shows and grades its own key as Right', sweep.shown === bank.length && sweep.right === bank.length, sweep.wrong.slice(0, 8).join(' | '));
     check('dist: Cite-it on every look-it-up question with a chapter; the right chapter and section are accepted', sweep.cites === lookupN && !sweep.citeBad.length, `${sweep.cites} of ${lookupN} · ${sweep.citeBad.slice(0, 6).join(' | ')}`);
     check('dist: no question shows null, undefined or NaN', !sweep.leaks.length, sweep.leaks.slice(0, 8).join(' '));
+    check('dist: a question resting on a ⚑ fact says "Confirm this in your edition" (or its chapter-only Cite-it does), and no other does', !sweep.confirmBad.length && sweep.confirms > 0, `${sweep.confirms} notes · ${sweep.confirmBad.slice(0, 8).join(' ')}`);
     check('dist: an inch answer in sixteenths is accepted typed as a fraction and shown as one', sweep.inches > 0 && !sweep.inchBad.length, `${sweep.inches} typed as fractions · ${sweep.inchBad.slice(0, 4).join(' | ')}`);
     await evaluate('localStorage.clear()');
   }

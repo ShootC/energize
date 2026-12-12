@@ -1,10 +1,10 @@
 # ENERGIZE field guide
 
-Commissioning the fire and life safety systems of a data center, and everything they tie into, to NFPA, ICC (IBC, IFC, IMC) and FM Global requirements. Every card in ENERGIZE's field areas comes from this guide.
+Commissioning the fire and life safety systems of a data center, and everything they tie into, to NFPA, ICC (IBC, IFC, IMC) and FM Global requirements. Every question in ENERGIZE's ten domains comes from this guide or the BCxP guide, and names the section it comes from.
 
 ## How to read this guide
 
-- **Citations.** A requirement names its standard, edition and section, e.g. *(NFPA 72-2025 §14.4.3)*. A section number is printed only once it has been checked against the standard or a reliable public source; otherwise the citation names the standard and chapter and carries ⚑, and the card says "confirm the section in your edition".
+- **Citations.** A requirement names its standard, edition and section, e.g. *(NFPA 72-2025 §14.4.3)*. A section number is printed only once it has been checked against the standard or a reliable public source; otherwise the citation names the standard and chapter and carries ⚑, and a question resting on it says "confirm in your edition".
 - **⚑ and To verify.** Each area ends with a *To verify* list: every ⚑ item, with what to check in the standard. The public source each printed section number was checked against is listed in the project's `content/evidence/` folder.
 - **Editions.** The current edition is the baseline. Where a commonly adopted older edition (for example NFPA 13 or NFPA 72 2022, IFC or IBC 2021) numbers or sets a requirement differently, the line says so. On a real project the edition is whatever the AHJ adopted: the IFC and IBC referenced-standards chapters (IFC Ch. 80, IBC Ch. 35) and local amendments decide it.
 - **Paraphrase only.** Requirements are summarized in plain words, never copied from a standard. Read the standard before you quote it to an AHJ.
@@ -232,7 +232,7 @@ Integrated testing proves the systems work together: a real input on one system 
 
 **Cause and effect**
 
-A matrix reads across: one input per row, and every output it must (and must not) cause. This is a typical data hall pattern for a card writer to learn the shape; the project's approved matrix always governs.
+A matrix reads across: one input per row, and every output it must (and must not) cause. This is a typical data hall pattern, to learn the shape from; the project's approved matrix always governs.
 
 | Input | Outputs |
 | --- | --- |
@@ -5857,7 +5857,7 @@ FM Global treats gaseous and mist systems as special protection: valuable for li
 - [ ] Where the air sampling provisions sit in the 2019 edition — NFPA 72, 2019 edition, Ch. 17 (edition difference; section number not confirmed)
 - [ ] ASD acceptance and annual test method (smoke at the most remote port of each pipe) and frequency — NFPA 72, 2025 edition, Ch. 14 test methods and frequency tables (table item not confirmed; look at the air sampling item under smoke detectors in the testing table, believed Table 14.4.3.2)
 - [ ] Very early warning and early warning values (0.2, 1.0, 1.5 %/ft; 60 s, 90 s; 200 ft², 400 ft²; 4 ft² of return grille) — NFPA 76, 2024 edition, Ch. 8 (sections and values not confirmed)
-- [ ] EN 54-20 class descriptions — EN 54-20 (not a baseline standard; confirm wording if cards use it)
+- [ ] EN 54-20 class descriptions — EN 54-20 (not a baseline standard; confirm wording if questions use it)
 - [ ] FM DS 4-9: approved-system requirement, reserve supply, integrity test and hold time — FM DS 4-9, current revision (revision date and sections not confirmed; look in the loss prevention recommendations, section 2 of the data sheet)
 - [ ] FM DS 5-32: sprinklers as primary protection, clean agent as supplement, shutdown and power-down on release; 2026 revision month — FM DS 5-32 (revision date and sections not confirmed; look in the loss prevention recommendations, section 2 of the data sheet, and its revision history)
 - [ ] FM DS 4-2, FM DS 5-48 and FM DS 4-11N titles and scope — FM data sheets (not confirmed)

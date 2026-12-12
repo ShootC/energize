@@ -210,7 +210,7 @@ Integrated testing proves the systems work together: a real input on one system 
 
 **Cause and effect**
 
-A matrix reads across: one input per row, and every output it must (and must not) cause. This is a typical data hall pattern for a card writer to learn the shape; the project's approved matrix always governs.
+A matrix reads across: one input per row, and every output it must (and must not) cause. This is a typical data hall pattern, to learn the shape from; the project's approved matrix always governs.
 
 | Input | Outputs |
 | --- | --- |

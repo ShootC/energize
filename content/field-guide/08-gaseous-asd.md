@@ -647,7 +647,7 @@ FM Global treats gaseous and mist systems as special protection: valuable for li
 - [ ] Where the air sampling provisions sit in the 2019 edition — NFPA 72, 2019 edition, Ch. 17 (edition difference; section number not confirmed)
 - [ ] ASD acceptance and annual test method (smoke at the most remote port of each pipe) and frequency — NFPA 72, 2025 edition, Ch. 14 test methods and frequency tables (table item not confirmed; look at the air sampling item under smoke detectors in the testing table, believed Table 14.4.3.2)
 - [ ] Very early warning and early warning values (0.2, 1.0, 1.5 %/ft; 60 s, 90 s; 200 ft², 400 ft²; 4 ft² of return grille) — NFPA 76, 2024 edition, Ch. 8 (sections and values not confirmed)
-- [ ] EN 54-20 class descriptions — EN 54-20 (not a baseline standard; confirm wording if cards use it)
+- [ ] EN 54-20 class descriptions — EN 54-20 (not a baseline standard; confirm wording if questions use it)
 - [ ] FM DS 4-9: approved-system requirement, reserve supply, integrity test and hold time — FM DS 4-9, current revision (revision date and sections not confirmed; look in the loss prevention recommendations, section 2 of the data sheet)
 - [ ] FM DS 5-32: sprinklers as primary protection, clean agent as supplement, shutdown and power-down on release; 2026 revision month — FM DS 5-32 (revision date and sections not confirmed; look in the loss prevention recommendations, section 2 of the data sheet, and its revision history)
 - [ ] FM DS 4-2, FM DS 5-48 and FM DS 4-11N titles and scope — FM data sheets (not confirmed)

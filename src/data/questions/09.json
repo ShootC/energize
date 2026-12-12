@@ -3919,8 +3919,8 @@
   },
   "q": "What is the known failure in this arrangement?",
   "opts": [
-   "The UPS shuts down on the single detector and the IT load drops to battery",
-   "Cooling shuts on one detector and the UPS overheats; check what stops",
+   "The UPS itself shuts down on that detector and the IT load drops to battery",
+   "Cooling shuts on a single detector and the UPS overheats; check what stops",
    "The detector fails to reset after the cooling is restored by the operator",
    "The cooling restarts too early and the dampers stay shut against the airflow"
   ],

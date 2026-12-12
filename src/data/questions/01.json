@@ -5389,10 +5389,10 @@
    "Write steps that force each mode, with the expected response",
    "Set the acceptance criteria for those steps from the OPR, BOD and contract documents, as numbers with tolerances",
    "Add integrated tests where systems depend on each other",
-   "Decide which tests need a season or a load and mark them seasonal",
-   "Send the complete draft to the designer and contractors for review, and revise"
+   "Send the draft to the designer and contractors for review, and revise",
+   "Decide which tests need a season or a load and mark them seasonal"
   ],
-  "ex": "A procedure is built from the sequence of operation: every mode, a step that forces it, and a measurable expected response drawn from the OPR, BOD and contract documents. Integrated tests build on the single-system steps, and the designer and contractors review the finished draft before use.",
+  "ex": "A procedure is built from the sequence of operation: every mode, a step that forces it, and a measurable expected response drawn from the OPR, BOD and contract documents. Integrated tests build on the single-system steps; the designer and contractors then review the draft, and the tests that need a season or a load are marked seasonal.",
   "ref": null,
   "source": "2H. Create commissioning test procedures › How it's done",
   "from": [

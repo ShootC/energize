@@ -1,8 +1,9 @@
 // The card bank on disk: one file per area, src/data/cards/<letter>.json (C.json, A.json, …),
 // each a JSON array of cards whose topic ids start with that letter. The bank is the files
 // joined in topic order (the order the area letters first appear in content/topics.json).
-// Used by validate.js, scripts/audit.js and the tests (the v2 cards are validated and audited
-// until ENERGIZE 3 replaces them; the app itself no longer ships them).
+// Used by validate.js and the tests. ENERGIZE 3's questions were converted from these v2 cards; the
+// cards stay as the source the questions' `from` ids name. They are still validated, but no longer
+// audited or shipped.
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
