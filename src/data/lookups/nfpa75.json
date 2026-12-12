@@ -1,0 +1,745 @@
+[
+ {
+  "id": "nfpa75-6.1.3.2",
+  "book": "nfpa75",
+  "ch": "6",
+  "sec": "6.1.3.2",
+  "path": [
+   "Chapter 6 Construction Requirements",
+   "6.1",
+   "6.1.3.2"
+  ],
+  "topic": "Fire resistance of the walls around an IT equipment room",
+  "value": "Separation rating is matched to the exposure and never less than 1 h",
+  "find": "Chapter 6: the IT room separation provisions; scan for the minimum fire resistance rating",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §6.1.3.2",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-6.1.3.4",
+  "book": "nfpa75",
+  "ch": "6",
+  "sec": "6.1.3.4",
+  "path": [
+   "Chapter 6 Construction Requirements",
+   "6.1",
+   "6.1.3.4"
+  ],
+  "topic": "Door ratings in rated IT room construction",
+  "value": "Doors are rated 1.5 h where the construction is 2 h, and 0.75 h where the construction is 1 h",
+  "find": "Chapter 6: the room separation provisions, just after the wall rating; look for the door pairing",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §6.1.3.4",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-6.5.2",
+  "book": "nfpa75",
+  "ch": "6",
+  "sec": "6.5.2",
+  "path": [
+   "Chapter 6 Construction Requirements",
+   "6.5",
+   "6.5.2"
+  ],
+  "topic": "Materials allowed for raised floor decking",
+  "value": "Noncombustible, fire-retardant-treated wood with flame spread 25 or less, or a core fully encased in metal with flame spread 25 or less",
+  "find": "Chapter 6: the raised floor provisions; scan for decking material options",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §6.5.2",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-6.7.1",
+  "book": "nfpa75",
+  "ch": "6",
+  "sec": "6.7.1",
+  "path": [
+   "Chapter 6 Construction Requirements",
+   "6.7",
+   "6.7.1"
+  ],
+  "topic": "Kinds of aisle or equipment containment recognized",
+  "value": "Factory-packaged or aftermarket units (per the manufacturer's instructions), and field-constructed containment",
+  "find": "Chapter 6: the containment provisions, at their start; look for the types of containment",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §6.7.1",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-6.7.8",
+  "book": "nfpa75",
+  "ch": "6",
+  "sec": "6.7.8",
+  "path": [
+   "Chapter 6 Construction Requirements",
+   "6.7",
+   "6.7.8"
+  ],
+  "topic": "Containment or hot-air collars that obstruct sprinklers",
+  "value": "Where they block sprinkler discharge, the sprinkler system must be modified to comply with NFPA 13",
+  "find": "Chapter 6: the containment provisions, near their end; look for obstruction of sprinklers",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §6.7.8",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-6.7.8.1",
+  "book": "nfpa75",
+  "ch": "6",
+  "sec": "6.7.8.1",
+  "path": [
+   "Chapter 6 Construction Requirements",
+   "6.7",
+   "6.7.8.1"
+  ],
+  "topic": "Exception for removable (drop-away) containment obstructions",
+  "value": "No sprinkler modification if all five conditions hold: smoke detection drops it before suppression, egress kept, protection level kept, listed releasing devices, all removed",
+  "find": "Chapter 6: the containment provisions, under the sprinkler obstruction rule; scan for the list of conditions",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §6.7.8.1",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-ch-9",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": null,
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment"
+  ],
+  "topic": "Disconnecting means supervision for IT equipment",
+  "value": "Power for the disconnecting means, interlocks and shutdown devices supervised by the fire alarm panel; underfloor space discharges with the room above",
+  "find": "Chapter 9: scan the disconnect, supervision and clean agent underfloor rules",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 Ch. 9",
+  "tasks": [
+   "4.3",
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-9.1.1",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.1.1",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.1",
+   "9.1.1"
+  ],
+  "topic": "Fire protection of an IT room within a sprinklered building",
+  "value": "The room must be sprinklered; a clean agent system alone, with no sprinklers, does not replace them",
+  "find": "Chapter 9: the opening general requirements for protection; look for sprinklered buildings",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.1.1",
+  "tasks": [
+   "4.3",
+   "4.4"
+  ]
+ },
+ {
+  "id": "nfpa75-9.1.1.1",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.1.1.1",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.1",
+   "9.1.1.1"
+  ],
+  "topic": "Suppression for an IT room in a building with no sprinklers",
+  "value": "Needs an automatic suppression system",
+  "find": "Chapter 9: the general requirements, after the sprinklered-building rule; look for nonsprinklered buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "NFPA 75-2024 §9.1.1.1",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.1.1.2",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.1.1.2",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.1",
+   "9.1.1.2"
+  ],
+  "topic": "Risk assessment review of the suppression requirement",
+  "value": "The need for automatic suppression in a nonsprinklered building may be evaluated through the fire risk assessment",
+  "find": "Chapter 9: the general requirements, following the nonsprinklered-building rule; scan for the risk assessment allowance",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.1.1.2",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.1.1.3",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.1.1.3",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.1",
+   "9.1.1.3"
+  ],
+  "topic": "Suppression below a raised floor or above a suspended ceiling",
+  "value": "Required when the space holds combustibles beyond those permitted, such as plenum cable, cords up to 15 ft, or cable in metal raceway",
+  "find": "Chapter 9: the general requirements; look for concealed spaces under floors and above ceilings",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.1.1.3",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.1.1.5",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.1.1.5",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.1",
+   "9.1.1.5"
+  ],
+  "topic": "Agent type for a gaseous system under the raised floor only",
+  "value": "Must be carbon dioxide or an inert gas",
+  "find": "Chapter 9: the general requirements, near the underfloor suppression items; look for gaseous agent type",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.1.1.5",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.1.2",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.1.2",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.1",
+   "9.1.2"
+  ],
+  "topic": "Standard governing sprinkler installation in IT areas",
+  "value": "Sprinkler systems are installed in accordance with NFPA 13",
+  "find": "Chapter 9: the sprinkler provisions, at their start; look for the installation standard",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.1.2",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.1.3",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.1.3",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.1",
+   "9.1.3"
+  ],
+  "topic": "Separate valving of sprinkler systems for IT areas",
+  "value": "Sprinkler systems serving IT areas are valved separately from other systems",
+  "find": "Chapter 9: the sprinkler provisions, after the installation standard; look for valving",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "NFPA 75-2024 §9.1.3",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.1.3.1",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.1.3.1",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.1",
+   "9.1.3.1"
+  ],
+  "topic": "Location and marking of the IT area sprinkler valve",
+  "value": "The valve sits outside the room, accessible and labeled",
+  "find": "Chapter 9: the sprinkler valving provisions; scan for where the valve is located",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.1.3.1",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.2.1.1",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.2.1.1",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.2",
+   "9.2.1.1"
+  ],
+  "topic": "Type of detection used in IT areas",
+  "value": "Listed smoke detection, installed per NFPA 72",
+  "find": "Chapter 9: the detection provisions, at their start; look for the detector type",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.2.1.1",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.2.2",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.2.2",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.2",
+   "9.2.2"
+  ],
+  "topic": "Where detection is located when containment is used",
+  "value": "Ceiling level throughout, below a raised floor holding cables, and in the exhaust or return air stream with containment",
+  "find": "Chapter 9: the detection provisions; scan for detector locations",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.2.2",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.2.2.1",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.2.2.1",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.2",
+   "9.2.2.1"
+  ],
+  "topic": "Area covered by a detector or sampling port at return air openings",
+  "value": "Each detector or sampling port covers no more than 4 ft²",
+  "find": "Chapter 9: the detection location provisions, under the return air stream rule; look for the coverage limit",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.2.2.1",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-9.8.1",
+  "book": "nfpa75",
+  "ch": "9",
+  "sec": "9.8.1",
+  "path": [
+   "Chapter 9 Fire Protection and Detection Equipment",
+   "9.8",
+   "9.8.1"
+  ],
+  "topic": "Evaluating room changes against detection and suppression",
+  "value": "After changes to partitions, air handling or layout, the effect on detection and suppression must be evaluated and corrected",
+  "find": "Chapter 9: the closing provisions on changes to the area; look for evaluation after alterations",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §9.8.1",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-11.1.3",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.1.3",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.1",
+   "11.1.3"
+  ],
+  "topic": "What operates the HVAC dampers serving IT areas",
+  "value": "Dampers operate on smoke detection and on operation of the disconnecting means",
+  "find": "Chapter 11: the opening HVAC provisions; look for dampers",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.1.3",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.3.5",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.3.5",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.3",
+   "11.3.5"
+  ],
+  "topic": "Emergency lighting in the IT equipment area",
+  "value": "Emergency lighting must be provided in the IT equipment area",
+  "find": "Chapter 11: the electrical provisions; scan for emergency lighting",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.3.5",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.3.7.1",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.3.7.1",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.3",
+   "11.3.7.1"
+  ],
+  "topic": "Signal cable types in a protected underfloor air space",
+  "value": "Plenum, riser or general-purpose listed cable is permitted",
+  "find": "Chapter 11: the cables and wiring provisions; look for the protected underfloor air space",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §11.3.7.1",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-11.3.7.2",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.3.7.2",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.3",
+   "11.3.7.2"
+  ],
+  "topic": "Signal cable in an unprotected underfloor air space",
+  "value": "Where the cable is exposed to airflow, only plenum-listed cable is permitted",
+  "find": "Chapter 11: the cables and wiring provisions, after the protected-space rule; look for unprotected spaces",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §11.3.7.2",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-11.3.8",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.3.8",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.3",
+   "11.3.8"
+  ],
+  "topic": "Length limit for power cords under a raised floor",
+  "value": "Power supply cords may be up to 15 ft",
+  "find": "Chapter 11: the cables and wiring provisions; scan for power cords under the floor",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §11.3.8",
+  "tasks": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa75-11.4.5.1",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.4.5.1",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.4",
+   "11.4.5.1"
+  ],
+  "topic": "What the IT room power disconnect must cut",
+  "value": "Power to all electronic equipment in the room or in designated zones",
+  "find": "Chapter 11: the power disconnect provisions; look for the electronic equipment item",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.4.5.1",
+  "tasks": [
+   "4.3",
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.4.5.2",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.4.5.2",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.4",
+   "11.4.5.2"
+  ],
+  "topic": "HVAC covered by the IT room power disconnect",
+  "value": "A similar means disconnects all dedicated HVAC serving the room or zones",
+  "find": "Chapter 11: the power disconnect provisions, after the equipment item; look for dedicated HVAC",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.4.5.2",
+  "tasks": [
+   "4.3",
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.4.5.3",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.4.5.3",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.4",
+   "11.4.5.3"
+  ],
+  "topic": "Damper closure when the HVAC disconnect operates",
+  "value": "Operating the HVAC disconnect closes all required fire and smoke dampers",
+  "find": "Chapter 11: the power disconnect provisions, after the HVAC item; look for damper closing",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 75-2024 §11.4.5.3",
+  "tasks": [
+   "4.3",
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.4.5.4.1.1",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.4.5.4.1.1",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.4",
+   "11.4.5.4.1.1"
+  ],
+  "topic": "Where the remote disconnect controls are placed",
+  "value": "Approved locations readily accessible to authorized personnel and emergency responders in a fire",
+  "find": "Chapter 11: the power disconnect provisions on remote controls; scan for their location",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.4.5.4.1.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.4.5.4.1.4",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.4.5.4.1.4",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.4",
+   "11.4.5.4.1.4"
+  ],
+  "topic": "Confining fire and smoke within disconnect zones",
+  "value": "Each zone needs an approved means to confine fire and smoke to that zone",
+  "find": "Chapter 11: the remote control provisions; look for the zone item",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.4.5.4.1.4",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.4.5.4.2",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.4.5.4.2",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.4",
+   "11.4.5.4.2"
+  ],
+  "topic": "Alternative to remote disconnect controls",
+  "value": "Allowed with an approved power-down procedure, qualified staff always available to advise responders, smoke detection, approved protection and compliant under-floor cabling",
+  "find": "Chapter 11: the remote control provisions, at their end; look for the alternative",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.4.5.4.2",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.5.1",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.5.1",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.5",
+   "11.5.1"
+  ],
+  "topic": "UPS inside the IT room and the room's disconnecting means",
+  "value": "The UPS comes under the room's disconnecting means",
+  "find": "Chapter 11: the UPS and battery provisions, at their start; look for the disconnecting means",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.5.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.5.1.1",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.5.1.1",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.5",
+   "11.5.1.1"
+  ],
+  "topic": "UPS disconnect also isolating the battery from its load",
+  "value": "The disconnecting means also disconnects the battery from its load",
+  "find": "Chapter 11: the UPS provisions, under the disconnecting means rule; look for the battery",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.5.1.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.5.2.1.1",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.5.2.1.1",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.5",
+   "11.5.2.1.1"
+  ],
+  "topic": "Whether batteries may share the equipment room",
+  "value": "Battery systems may be in the same room as the equipment they support",
+  "find": "Chapter 11: the battery provisions on location; look for the same-room allowance",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.5.2.1.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.5.2.1.2",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.5.2.1.2",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.5",
+   "11.5.2.1.2"
+  ],
+  "topic": "Securing battery systems against unauthorized access",
+  "value": "Kept in a locked noncombustible cabinet or enclosure unless the room is restricted to authorized personnel",
+  "find": "Chapter 11: the battery location provisions, after the same-room rule; look for locked cabinets",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.5.2.1.2",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.5.2.1.3",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.5.2.1.3",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.5",
+   "11.5.2.1.3"
+  ],
+  "topic": "Fire barrier rating around a battery room",
+  "value": "At least a 1 h fire barrier from the rest of the building",
+  "find": "Chapter 11: the battery location provisions; scan for battery room separation",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.5.2.1.3",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.5.2.1.4",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.5.2.1.4",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.5",
+   "11.5.2.1.4"
+  ],
+  "topic": "Battery room barrier where sensitive occupancies share the building",
+  "value": "At least a 2 h fire barrier when listed sensitive occupancies are in the building",
+  "find": "Chapter 11: the battery location provisions, after the basic rule; look for sensitive occupancies",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.5.2.1.4",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa75-11.5.2.2",
+  "book": "nfpa75",
+  "ch": "11",
+  "sec": "11.5.2.2",
+  "path": [
+   "Chapter 11 Utilities",
+   "11.5",
+   "11.5.2.2"
+  ],
+  "topic": "Temperature conditions for battery systems",
+  "value": "Temperature is controlled or analyzed to stay in the safe range for the battery technology",
+  "find": "Chapter 11: the battery provisions, after the location items; look for environment",
+  "edition": "2024",
+  "status": "draft",
+  "evidence": "NFPA 75-2024 §11.5.2.2",
+  "tasks": [
+   "9.4"
+  ]
+ }
+]

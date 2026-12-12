@@ -1,0 +1,567 @@
+[
+ {
+  "id": "fmds-ds-1-0",
+  "book": "fmds",
+  "ch": "1-0",
+  "sec": null,
+  "path": [
+   "Data Sheet 1-0"
+  ],
+  "topic": "Safeguards during construction, alteration and demolition",
+  "value": "Put permanent protection in service as early as practical and control combustible construction materials",
+  "find": "Data sheet 1-0: scan the early protection in service and combustible materials control",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 1-0",
+  "tasks": [
+   "1.6",
+   "1.7"
+  ]
+ },
+ {
+  "id": "fmds-ds-1-23",
+  "book": "fmds",
+  "ch": "1-23",
+  "sec": null,
+  "path": [
+   "Data Sheet 1-23"
+  ],
+  "topic": "Insurer firestopping of penetrations",
+  "value": "Penetrations in fire-rated data center walls and floors sealed with FM Approved firestop systems of matching rating, including raised floor cable openings",
+  "find": "Data sheet 1-23: scan the firestop system and rating recommendations",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 1-23",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "fmds-ds-2-0",
+  "book": "fmds",
+  "ch": "2-0",
+  "sec": null,
+  "path": [
+   "Data Sheet 2-0"
+  ],
+  "topic": "Installation rules for automatic sprinklers on insured sites",
+  "value": "Obstruction, spacing and test rules close to but not identical to the sprinkler standard; its own water delivery limits and design-area adjustments for dry systems",
+  "find": "Data sheet 2-0: scan the obstruction, spacing and dry system sections",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 2-0",
+  "tasks": [
+   "1.6",
+   "3.2",
+   "3.3"
+  ]
+ },
+ {
+  "id": "fmds-ds-2-81",
+  "book": "fmds",
+  "ch": "2-81",
+  "sec": null,
+  "path": [
+   "Data Sheet 2-81"
+  ],
+  "topic": "Insurer inspection, testing and maintenance and impairment tagging",
+  "value": "Red Tag Permit System: a permit and tag for each impairment, notice before a planned one and on restoration; valve inspections weekly or monthly",
+  "find": "Data sheet 2-81: scan the valve supervision and impairment permit parts",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 2-81",
+  "tasks": [
+   "1.6",
+   "1.7",
+   "3.4",
+   "3.5",
+   "5.4"
+  ]
+ },
+ {
+  "id": "fmds-ds-3-2",
+  "book": "fmds",
+  "ch": "3-2",
+  "sec": null,
+  "path": [
+   "Data Sheet 3-2"
+  ],
+  "topic": "Water tanks for fire protection on insured sites",
+  "value": "Insurer tank guidance with wind, seismic and foundation criteria that can govern the design",
+  "find": "Data sheet 3-2: scan the wind, seismic and foundation recommendations",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 3-2",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "fmds-ds-3-7",
+  "book": "fmds",
+  "ch": "3-7",
+  "sec": null,
+  "path": [
+   "Data Sheet 3-7"
+  ],
+  "topic": "Insurer rules for fire pumps and pump houses",
+  "value": "FM Approved pumps, drivers and controllers; witnessed acceptance test; curve limits 65% and 140%; manual stop favored; cut-off noncombustible pump house",
+  "find": "Data sheet 3-7: scan the approval, acceptance test and pump house parts",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 3-7",
+  "tasks": [
+   "1.6",
+   "5.1",
+   "5.2",
+   "5.3"
+  ]
+ },
+ {
+  "id": "fmds-ds-3-10",
+  "book": "fmds",
+  "ch": "3-10",
+  "sec": null,
+  "path": [
+   "Data Sheet 3-10"
+  ],
+  "topic": "Private fire service mains on insured sites",
+  "value": "FM Approved pipe, fittings, valves and hydrants; the main looped around the building with sectional valves so a break takes out one leg",
+  "find": "Data sheet 3-10: scan the loop, valve spacing and approved components parts",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 3-10",
+  "tasks": [
+   "1.6",
+   "3.1"
+  ]
+ },
+ {
+  "id": "fmds-ds-3-26",
+  "book": "fmds",
+  "ch": "3-26",
+  "sec": null,
+  "path": [
+   "Data Sheet 3-26"
+  ],
+  "topic": "Insurer sprinkler design for nonstorage occupancies",
+  "value": "Hazard categories HC-1, HC-2 and HC-3 replace light, ordinary and extra, with own hose allowances; HC-2 and HC-3 demand areas usually exceed 1,500 ft²",
+  "find": "Data sheet 3-26: scan the hazard category and demand area tables",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 3-26",
+  "tasks": [
+   "1.6",
+   "3.1",
+   "3.2"
+  ]
+ },
+ {
+  "id": "fmds-ds-4-2",
+  "book": "fmds",
+  "ch": "4-2",
+  "sec": null,
+  "path": [
+   "Data Sheet 4-2"
+  ],
+  "topic": "Insurer water mist system guidance",
+  "value": "An FM Approved system used for the occupancy it was approved for; confirm the approval listing matches the room",
+  "find": "Data sheet 4-2: scan the approval and occupancy recommendations",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 4-2",
+  "tasks": [
+   "6.3",
+   "6.5"
+  ]
+ },
+ {
+  "id": "fmds-ds-4-9",
+  "book": "fmds",
+  "ch": "4-9",
+  "sec": null,
+  "path": [
+   "Data Sheet 4-9"
+  ],
+  "topic": "Insurer rules for clean agent systems",
+  "value": "Equipment approved as a complete system with approved detection and releasing controls; reserve supply where refill is slow; enclosure integrity tested with hold time met",
+  "find": "Data sheet 4-9: scan the approvals, reserve supply and enclosure test parts",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 4-9",
+  "tasks": [
+   "1.6",
+   "6.5"
+  ]
+ },
+ {
+  "id": "fmds-ds-5-23",
+  "book": "fmds",
+  "ch": "5-23",
+  "sec": null,
+  "path": [
+   "Data Sheet 5-23"
+  ],
+  "topic": "Insurer emergency and standby power guidance",
+  "value": "The insurer may ask for load test evidence, fuel arrangements, fuel quality management and generator room protection beyond the standby power standard",
+  "find": "Data sheet 5-23: scan the testing, fuel and generator room recommendations",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 5-23",
+  "tasks": [
+   "9.2",
+   "9.3"
+  ]
+ },
+ {
+  "id": "fmds-ds-5-28",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": null,
+  "path": [
+   "Data Sheet 5-28"
+  ],
+  "topic": "Insurer battery and UPS room recommendations",
+  "value": "May add protection, separation and monitoring recommendations for battery and UPS rooms",
+  "find": "Data sheet 5-28: scan the protection, separation and monitoring recommendations",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 5-28",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.2.4",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.2.4",
+  "path": [
+   "Data Sheet 5-28",
+   "2.2",
+   "2.2.4"
+  ],
+  "topic": "Room rating for lead-acid and nickel-cadmium batteries",
+  "value": "A room of at least 1 h fire rating",
+  "find": "Data sheet 5-28: scan for the room construction guidance",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.2.4",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.2.5",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.2.5",
+  "path": [
+   "Data Sheet 5-28",
+   "2.2",
+   "2.2.5"
+  ],
+  "topic": "Sealing floor penetrations near flooded batteries",
+  "value": "On an upper floor, seal penetrations within 10 ft of the rack",
+  "find": "Data sheet 5-28: scan for upper-floor flooded batteries",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.2.5",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.3.2.1",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.3.2.1",
+  "path": [
+   "Data Sheet 5-28",
+   "2.3",
+   "2.3.2.1"
+  ],
+  "topic": "Temperature limits for battery rooms",
+  "value": "Keep as near 77°F as possible; lithium-ion not where over 158°F is expected",
+  "find": "Data sheet 5-28: scan for temperature",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.3.2.1",
+  "tasks": [
+   "8.3",
+   "8.4"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.3.2.1.1",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.3.2.1.1",
+  "path": [
+   "Data Sheet 5-28",
+   "2.3",
+   "2.3.2.1.1"
+  ],
+  "topic": "HVAC and temperature alarm for data center UPS battery rooms",
+  "value": "HVAC separate from equipment areas, with a temperature alarm to a constantly attended location",
+  "find": "Data sheet 5-28: scan for data center UPS rooms",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.3.2.1.1",
+  "tasks": [
+   "8.3",
+   "8.4"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.3.2.3",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.3.2.3",
+  "path": [
+   "Data Sheet 5-28",
+   "2.3",
+   "2.3.2.3"
+  ],
+  "topic": "Hydrogen ventilation in battery rooms",
+  "value": "Keep hydrogen below 1% of room volume with continuous exhaust of at least 1 cfm/ft² from roof level, or an IEEE 1635 design",
+  "find": "Data sheet 5-28: scan for hydrogen limits",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.3.2.3",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.3.2.4",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.3.2.4",
+  "path": [
+   "Data Sheet 5-28",
+   "2.3",
+   "2.3.2.4"
+  ],
+  "topic": "Hydrogen detection alarms in battery rooms",
+  "value": "Roof-level detection or a ventilation-failure monitor alarms at a constantly attended place, hydrogen alarm below 1%",
+  "find": "Data sheet 5-28: scan for hydrogen detection",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.3.2.4",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.3.2.5",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.3.2.5",
+  "path": [
+   "Data Sheet 5-28",
+   "2.3",
+   "2.3.2.5"
+  ],
+  "topic": "Where lithium-ion batteries are sent for room conditions",
+  "value": "Detection, ventilation and fire protection come from the lithium-ion data sheet instead",
+  "find": "Data sheet 5-28: scan for the lithium-ion referral",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.3.2.5",
+  "tasks": [
+   "8.3",
+   "8.4"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.3.3.1",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.3.3.1",
+  "path": [
+   "Data Sheet 5-28",
+   "2.3",
+   "2.3.3.1"
+  ],
+  "topic": "Acid spill protection with absorbent pillows",
+  "value": "Pillows are not accepted as permanent spill protection unless the local authority requires them",
+  "find": "Data sheet 5-28: scan for acid pillows",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.3.3.1",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.4.1",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.4.1",
+  "path": [
+   "Data Sheet 5-28",
+   "2.4",
+   "2.4.1"
+  ],
+  "topic": "Where lithium-ion fire protection is sent",
+  "value": "Fire protection for lithium-ion batteries comes from the lithium-ion data sheet, not this one",
+  "find": "Data sheet 5-28: scan for the lithium-ion referral",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.4.1",
+  "tasks": [
+   "8.3",
+   "8.4"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.4.2",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.4.2",
+  "path": [
+   "Data Sheet 5-28",
+   "2.4",
+   "2.4.2"
+  ],
+  "topic": "Sprinklers for non-lithium battery rooms",
+  "value": "Designed as an HC-2 occupancy with quick-response sprinklers; clean agent is supplementary only",
+  "find": "Data sheet 5-28: scan for sprinkler design and clean agent",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.4.2",
+  "tasks": [
+   "8.3",
+   "8.4"
+  ]
+ },
+ {
+  "id": "fmds-5-28-2.6.2",
+  "book": "fmds",
+  "ch": "5-28",
+  "sec": "2.6.2",
+  "path": [
+   "Data Sheet 5-28",
+   "2.6",
+   "2.6.2"
+  ],
+  "topic": "Training and emergency planning for battery hazards",
+  "value": "Staff trained on runaway, fire and explosion hazards, plus an emergency response plan",
+  "find": "Data sheet 5-28: scan for training and planning",
+  "edition": "2025-10",
+  "status": "confirmed",
+  "evidence": "FM DS 5-28 (Oct 2025) §2.6.2",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "fmds-ds-5-32",
+  "book": "fmds",
+  "ch": "5-32",
+  "sec": null,
+  "path": [
+   "Data Sheet 5-32"
+  ],
+  "topic": "Insurer guidance for data centers and data halls",
+  "value": "Sprinklers stay the base protection with clean agent only an addition; wet or pre-action accepted; very early warning detection; power-down and air handling shutdown tested",
+  "find": "Data sheet 5-32: scan the sprinkler, detection, power-down, cable and containment recommendations",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 5-32",
+  "tasks": [
+   "1.6",
+   "2.2",
+   "4.1",
+   "4.3",
+   "4.4",
+   "6.5",
+   "7.2",
+   "7.3",
+   "8.4",
+   "9.3",
+   "9.4"
+  ]
+ },
+ {
+  "id": "fmds-ds-5-33",
+  "book": "fmds",
+  "ch": "5-33",
+  "sec": null,
+  "path": [
+   "Data Sheet 5-33"
+  ],
+  "topic": "Lithium-ion battery energy storage protection by the insurer",
+  "value": "Outdoor enclosures preferred, about 20 ft separation, sprinklers at 0.3 gpm/ft² over 2,500 ft² without test data; gaseous agents not accepted alone",
+  "find": "Data sheet 5-33: scan the location, separation, sprinkler design and detection rows",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 5-33",
+  "tasks": [
+   "1.6",
+   "8.3",
+   "8.4"
+  ]
+ },
+ {
+  "id": "fmds-ds-5-40",
+  "book": "fmds",
+  "ch": "5-40",
+  "sec": null,
+  "path": [
+   "Data Sheet 5-40"
+  ],
+  "topic": "Insurer fire alarm system expectations",
+  "value": "FM Approved control equipment, devices and releasing panels with compatible solenoids; up to 90 h standby may be required for pre-action and deluge releasing",
+  "find": "Data sheet 5-40: scan the approved equipment and standby power recommendations",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 5-40",
+  "tasks": [
+   "2.1",
+   "2.4",
+   "2.6",
+   "2.7"
+  ]
+ },
+ {
+  "id": "fmds-ds-5-48",
+  "book": "fmds",
+  "ch": "5-48",
+  "sec": null,
+  "path": [
+   "Data Sheet 5-48"
+  ],
+  "topic": "Insurer automatic fire detection rules",
+  "value": "Its own spacing adjustments for air changes; confirm which table the insurer wants applied",
+  "find": "Data sheet 5-48: scan the detector spacing and air change adjustments",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 5-48",
+  "tasks": [
+   "1.6",
+   "2.2",
+   "6.5"
+  ]
+ },
+ {
+  "id": "fmds-ds-10-3",
+  "book": "fmds",
+  "ch": "10-3",
+  "sec": null,
+  "path": [
+   "Data Sheet 10-3"
+  ],
+  "topic": "Hot work management and fire watch",
+  "value": "Fire watch during the work and for 1 h after, then area monitoring for up to 3 more hours, depending on construction and occupancy",
+  "find": "Data sheet 10-3: scan the permit, fire watch and post-work monitoring recommendations",
+  "edition": null,
+  "status": "flag",
+  "evidence": "FM DS 10-3",
+  "tasks": [
+   "1.6",
+   "1.7"
+  ]
+ }
+]

@@ -10,14 +10,51 @@ ENERGIZE 2.0 is live. ENERGIZE 3 rebuilds it as a question trainer for the data-
 | --- | --- | --- |
 | 1 | Outline and schema: `content/outline.json`, the question and lookup schemas, the validator, tests | **Done** (Dec 11, 2026) |
 | 2 | Engine and screens: four question types and chains, Cite-it, lookup drills, Review, XP / levels / badges, the outline home, Today, a general exam engine (BCxP first); campus, talk-it-through and self-grading removed | **Done** (Dec 11, 2026) |
-| 3 | Lookup tables (`src/data/lookups/<book>.json`) built from the evidence rows | Next |
-| 4 | Convert the 664 cards into questions, one writer per domain, then a review pass | |
+| 3 | Lookup tables (`src/data/lookups/<book>.json`) built from the evidence rows | **Done** (Dec 11, 2026) |
+| 4 | Convert the 664 cards into questions, one writer per domain, then a review pass | Next |
 | 5 | Fill the gaps: new guide content (design and submittal review, LOTO and NFPA 70E, all of domain 10), then questions up to every task's target | |
 | 6 | Audit, `VERIFY.md`, QA on both phone sizes, ship (normal push to main, same URL) | |
 | 7 | ACG CxA track, from ACG's published candidate handbook | |
 | 8 | BCA CCP track, once the official outline is in hand | |
 
-Checks at the end of v3 step 2: `npm run check` (128 tests, all pass; validate clean; audit 0 findings; build: 15 modules, 1,318 KB, sample bank) · `node tools/smoke.js` 105/105 (the v3 app; the upgrade-from-v1.1 check skips without its tag).
+Checks at the end of v3 step 3: `npm run check` (137 tests, all pass; validate clean; lookups 807 entries, 0 errors, 0 blank fields; audit 0 findings; build: 15 modules, 1,669 KB, sample questions, real lookups) · `node tools/smoke.js` 106/106 (the upgrade-from-v1.1 check skips without its tag).
+
+### v3 step 3 · Lookup tables (Dec 11)
+
+**What there is.** 807 entries in 19 books, one file per book in `src/data/lookups/`, covering 44 of the 49 tasks:
+
+| Book | Entries | Book | Entries | Book | Entries |
+| --- | --- | --- | --- | --- | --- |
+| IFC | 228 | NFPA 70 (NEC) | 44 | NFPA 14 | 8 |
+| IBC | 111 | NFPA 75 | 37 | NFPA 855 | 4 |
+| NFPA 110 | 106 | FM data sheets (17) | 28 | NFPA 24, 92, 80 | 3, 3, 3 |
+| NFPA 72 | 69 | NFPA 2001 | 21 | NFPA 101 | 2 |
+| NFPA 13 | 66 | NFPA 20, 111 | 16, 16 | NFPA 76 | 1 |
+| NFPA 25 | 46 | | | | |
+
+By status: 467 confirmed and 156 draft section entries (drilled at section level), 92 flag section entries and 92 chapter entries (chapter level only).
+
+**How they are made** (`scripts/lookups.js`; `npm run lookups`, `--write`, `--stats`). The script owns every derived field and the writers own three:
+- **Derived:** id, book, ch, sec, path, edition, status, evidence, tasks.
+  - A **section entry** is made for each evidence row (`content/evidence/*.md`) whose citation the guides print.
+  - A **chapter entry** (`sec` null; id `<book>-ch-<n>`, `-art-` for NEC, `-ds-` for FM) is made for each chapter, article or data sheet the guides cite with no section. It is always flag, and its evidence is the citation as printed (e.g. "NFPA 13-2025 Ch. 8", "FM DS 5-32").
+  - Where the guide prints the same section from two editions, the newer wins; older ones are listed as skipped.
+  - FM sections carry their data sheet in the id (`fmds-5-28-2.3.2.1`) and their revision as the edition (`2025-10`); an undated data sheet has edition null ("current revision").
+  - **Status:** flag when the guide prints ⚑ beside it or only a first draft was checked; draft when the source column is a second draft, public input or other working text; confirmed otherwise.
+  - **Paths** run chapter (with its title where checked) › first-level section › section. Titles are in `content/lookups/chapters.json`: 68 titles, each checked against a public table of contents for that exact edition (the ICC table-of-contents PDFs for IFC and IBC; retailer and reference pages reproducing NFPA's contents for NFPA 13, 14, 25, 72 and 75; a 2026 NEC guide for the articles). A chapter with no checked title shows its number only: NFPA 20, 110, 111, 2001, 855, 101, 76, 92, 80, 24, NEC 645 and all FM data sheets.
+- **Written:** topic (what to look for, never the number), value (the rule or number), find (how to find it in the book, starting with the chapter, article or data sheet).
+- **The check** (in `npm run check`): derived fields match the facts; no topic or value gives away the section, chapter, article or data sheet; every number in topic and value appears in the evidence row or the guide lines; length limits; no repeated topic in a book.
+- `--write` keeps written fields, adds blank entries for new facts and drops entries whose fact is gone, so the tables follow the guides and evidence as they change.
+
+**Left out on purpose** (`NOT_DRILLED` in the script): the evidence rows that record where a rule sat in an older edition (NFPA 24-2019 §10.10.2.2; NFPA 13-2022 §19.2.3.2 and 2019 §19.3.3.2; IFC-2021 Table 1207.1.1 and §1207.1.4). The NFPA 13-2016 dry-system rows stay in, because they are real numbers in editions still adopted.
+
+**Who wrote them.** Eight writer agents, one per batch, from the evidence row and the guide lines only, each self-checked to 0 problems, then my review. I rewrote two NFPA 110 entries that hold the older numbering (7.13.4.3, 8.4.2.3) to say so, and three chapter entries (NFPA 13 Ch. 6 is underground piping and Ch. 13 is CMSA only, per their checked titles; NFPA 92 Ch. 8). Thin entries the writers noted, worth a look when the guide grows: NFPA 72 Ch. 11 and NEC 700.32(B)/(C) share guide lines; several IBC 909.18.x; IFC 105.6.x share one row; NFPA 110 sibling sections; NFPA 20 14.1.2/14.1.3; IFC 901.7.4/901.7.6; the NFPA 855 chapters and NEC 645 rest on edition notes.
+
+**App changes.** The FM section question names the data sheet ("Which section of data sheet 5-28?") and the chapter question is "Which FM Global data sheet?". The edition line reads "2025 edition", "October 2025 revision" or "current revision". A chapter entry is marked "⚑ cited by chapter (article, data sheet) only; confirm in your edition". The home notice now names only the questions as sample. The smoke test drives the real tables: a chapter-only book (NFPA 92) to cleared, a full NFPA 72 exact-section round, and an FM data-sheet round.
+
+**QA:** the drill books, an IFC section miss, an FM data-sheet round (typed "ds 1-0", "Data sheet 1-23" and "2-0" all right) and an NEC article round to its summary, at 390×844 and 430×932, no sideways scroll.
+
+**Next (step 4):** convert the 664 v2 cards into questions, one writer per domain, then a review pass.
 
 ### v3 step 2 · Engine and screens (Dec 11)
 

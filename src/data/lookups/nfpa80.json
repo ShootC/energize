@@ -1,0 +1,56 @@
+[
+ {
+  "id": "nfpa80-ch-5",
+  "book": "nfpa80",
+  "ch": "5",
+  "sec": null,
+  "path": [
+   "Chapter 5"
+  ],
+  "topic": "Fire door inspection and testing",
+  "value": "Swinging fire doors inspected after installation, after maintenance work and annually, with written records of each door",
+  "find": "Chapter 5: scan the frequency and record paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 80-2025 Ch. 5",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "nfpa80-ch-6",
+  "book": "nfpa80",
+  "ch": "6",
+  "sec": null,
+  "path": [
+   "Chapter 6"
+  ],
+  "topic": "Fire door installation clearances",
+  "value": "About 1/8 in. at head, jambs and meeting edges; 3/4 in. maximum under the door",
+  "find": "Chapter 6: scan the clearance dimensions for swinging doors",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 80-2025 Ch. 6",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "nfpa80-ch-19",
+  "book": "nfpa80",
+  "ch": "19",
+  "sec": null,
+  "path": [
+   "Chapter 19"
+  ],
+  "topic": "Damper acceptance and periodic testing",
+  "value": "Every damper operated at acceptance, not a 10% sample; first periodic test 1 year after installation, then every 4 years or 6 in hospitals",
+  "find": "Chapter 19: scan the acceptance and periodic test paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 80-2025 Ch. 19",
+  "tasks": [
+   "7.2"
+  ]
+ }
+]

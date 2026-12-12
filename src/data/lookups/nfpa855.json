@@ -1,0 +1,76 @@
+[
+ {
+  "id": "nfpa855-ch-4",
+  "book": "nfpa855",
+  "ch": "4",
+  "sec": null,
+  "path": [
+   "Chapter 4"
+  ],
+  "topic": "Energy storage emergency response plan and large-scale testing",
+  "value": "Emergency response plan and staff training; the 2026 edition reported to require large-scale fire testing more broadly",
+  "find": "Chapter 4: scan the plan, training and large-scale fire test provisions",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 855-2026 Ch. 4",
+  "tasks": [
+   "8.1",
+   "8.2"
+  ]
+ },
+ {
+  "id": "nfpa855-4.4",
+  "book": "nfpa855",
+  "ch": "4",
+  "sec": "4.4",
+  "path": [
+   "Chapter 4",
+   "4.4"
+  ],
+  "topic": "Hazard mitigation analysis in the battery storage standard",
+  "value": "Treated as the default for most installations, not only a trigger-based extra",
+  "find": "Chapter 4: scan for hazard mitigation analysis",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 855-2026 §4.4",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "nfpa855-ch-6",
+  "book": "nfpa855",
+  "ch": "6",
+  "sec": null,
+  "path": [
+   "Chapter 6"
+  ],
+  "topic": "Energy storage commissioning, operation and maintenance",
+  "value": "Own chapters for commissioning, operation and maintenance, and decommissioning in the 2026 edition",
+  "find": "Chapter 6: scan the report content and commissioning requirements",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 855-2026 Ch. 6",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "nfpa855-ch-9",
+  "book": "nfpa855",
+  "ch": "9",
+  "sec": null,
+  "path": [
+   "Chapter 9"
+  ],
+  "topic": "Energy storage explosion control and venting",
+  "value": "Reported 2026 changes favor a prevention system or tested performance-based design over venting alone",
+  "find": "Chapter 9: scan the prevention and deflagration venting provisions",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 855-2026 Ch. 9",
+  "tasks": [
+   "8.1"
+  ]
+ }
+]

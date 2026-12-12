@@ -4,13 +4,17 @@ import { validateBank, validateCard, validateExam, sourceHeading, EXAM_ID_RE } f
 import { loadReference, validateFile, validateAll } from '../validate.js';
 import { ROOT, sampleCards, examBank } from './helpers.js';
 import { join } from 'node:path';
+import { readdirSync } from 'node:fs';
 
 const ref = loadReference(ROOT);
 const opts = () => ({ topicIds: new Set(ref.topics.map((t) => t.id)), headings: ref.headings });
 
 test('everything the build reads validates clean: the card bank, the sample deck and the practice exam', () => {
   const all = validateAll(ROOT);
-  assert.deepEqual(all.map((r) => r.kind), ['cards', 'cards', 'exam', 'outline', 'questions', 'lookups']);
+  // The sample lookups, then one lookups result per book file in src/data/lookups/.
+  const books = readdirSync(join(ROOT, 'src/data/lookups')).filter((n) => n.endsWith('.json')).length;
+  assert.deepEqual(all.map((r) => r.kind), ['cards', 'cards', 'exam', 'outline', 'questions', 'lookups', ...Array(books).fill('lookups')]);
+  assert.deepEqual(all.slice(6).map((r) => r.label.split('/').pop()), readdirSync(join(ROOT, 'src/data/lookups')).filter((n) => n.endsWith('.json')).sort());
   for (const r of all) assert.deepEqual(r.errors, [], r.label);
   const sample = validateFile(join(ROOT, 'src/data/sample.json'), ROOT);
   assert.equal(sample.kind, 'cards');

@@ -1,0 +1,39 @@
+[
+ {
+  "id": "nfpa101-ch-7",
+  "book": "nfpa101",
+  "ch": "7",
+  "sec": null,
+  "path": [
+   "Chapter 7"
+  ],
+  "topic": "Means of egress door forces and emergency lighting tests",
+  "value": "Door limits of 30 lbf and 15 lbf; emergency lighting monthly 30 s functional test and annual 1.5 h test with written records",
+  "find": "Chapter 7: scan the door force limits and the emergency lighting test rows",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 101-2024 Ch. 7",
+  "tasks": [
+   "7.1",
+   "7.4"
+  ]
+ },
+ {
+  "id": "nfpa101-ch-9",
+  "book": "nfpa101",
+  "ch": "9",
+  "sec": null,
+  "path": [
+   "Chapter 9"
+  ],
+  "topic": "Life safety code building service and protection equipment",
+  "value": "Sets duration thresholds for fire alarm and sprinkler outages where the life safety code is adopted, alongside the fire alarm code's impairment notices",
+  "find": "Chapter 9: scan the fire alarm and sprinkler impairment provisions",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 101-2024 Ch. 9",
+  "tasks": [
+   "1.7"
+  ]
+ }
+]

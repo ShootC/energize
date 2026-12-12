@@ -1,0 +1,56 @@
+[
+ {
+  "id": "nfpa92-ch-3",
+  "book": "nfpa92",
+  "ch": "3",
+  "sec": null,
+  "path": [
+   "Chapter 3"
+  ],
+  "topic": "Dedicated and nondedicated smoke control systems",
+  "value": "Dedicated systems use fans and dampers only for smoke control, such as stair pressurization; nondedicated ones share HVAC that changes mode on a fire signal",
+  "find": "Chapter 3: scan the dedicated and nondedicated system definitions",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 92-2024 Ch. 3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "nfpa92-ch-6",
+  "book": "nfpa92",
+  "ch": "6",
+  "sec": null,
+  "path": [
+   "Chapter 6"
+  ],
+  "topic": "Smoke control design and zoned sequences",
+  "value": "A manual pull station alone cannot drive a zoned smoke control sequence, because it does not tell the system where the fire is",
+  "find": "Chapter 6: scan the activation and sequence of operation rules",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 92-2024 Ch. 6",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "nfpa92-ch-8",
+  "book": "nfpa92",
+  "ch": "8",
+  "sec": null,
+  "path": [
+   "Chapter 8"
+  ],
+  "topic": "Smoke control testing schedule",
+  "value": "Semiannual and annual periodic tests, the same pattern the fire code sets, so the schedule holds whichever document the AHJ cites",
+  "find": "Chapter 8: scan the periodic test frequency paragraphs",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 92-2024 Ch. 8",
+  "tasks": [
+   "7.1"
+  ]
+ }
+]

@@ -1,0 +1,4553 @@
+[
+ {
+  "id": "ifc-ch-1",
+  "book": "ifc",
+  "ch": "1",
+  "sec": null,
+  "path": [
+   "Chapter 1 Scope and Administration"
+  ],
+  "topic": "Fire code administration, inspections, maintenance and records",
+  "value": "The administrative part of the fire code: who inspects, how maintenance and records are handled; section numbers differ between the 2024, 2021 and 2018 editions",
+  "find": "Chapter 1: scan the inspection and the maintenance and record sections; confirm numbers in the adopted edition",
+  "edition": "2021",
+  "status": "flag",
+  "evidence": "IFC-2021 Ch. 1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-102.7.1",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "102.7.1",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "102",
+   "102.7.1"
+  ],
+  "topic": "Conflict between the fire code and a referenced standard",
+  "value": "The fire code wins over the standard; a stricter insurer requirement is still allowed",
+  "find": "Chapter 1: the applicability and referenced-standards part; scan for conflicts",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §102.7.1",
+  "tasks": [
+   "1.1",
+   "1.6"
+  ]
+ },
+ {
+  "id": "ifc-104.2.3",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "104.2.3",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "104",
+   "104.2.3"
+  ],
+  "topic": "Alternative materials, designs and methods",
+  "value": "Allowed when approved and at least equivalent to what the code prescribes",
+  "find": "Chapter 1: the fire code official's powers; scan for alternatives",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §104.2.3",
+  "tasks": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ifc-104.2.4.1",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "104.2.4.1",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "104",
+   "104.2.4.1"
+  ],
+  "topic": "Case-by-case modifications by the official",
+  "value": "The official may grant them for practical difficulty where intent is met and safety is not reduced",
+  "find": "Chapter 1: the official's powers; scan for modifications",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §104.2.4.1",
+  "tasks": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ifc-105.3.4",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.3.4",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.3.4"
+  ],
+  "topic": "Conditional (partial) occupancy under a permit",
+  "value": "The official may allow a portion to be occupied before the whole permit is complete if safe, with written limits",
+  "find": "Chapter 1: the permits part; scan for conditional permits",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.3.4",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.5.25",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.5.25",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.5.25"
+  ],
+  "topic": "Operational permit for hot work",
+  "value": "An operational permit (or an approved hot work program) is required",
+  "find": "Chapter 1: the operational permits list; scan alphabetically for hot work",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.5.25",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-105.6.1",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.1",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.1"
+  ],
+  "topic": "Construction permit for alternative extinguishing systems",
+  "value": "Needed to install or modify an automatic fire-extinguishing system other than sprinklers",
+  "find": "Chapter 1: the construction permits list; scan for fire-extinguishing systems",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.6.2",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.2",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.2"
+  ],
+  "topic": "Construction permit for sprinkler systems",
+  "value": "Needed to install or modify an automatic sprinkler system",
+  "find": "Chapter 1: the construction permits list; scan for sprinkler systems",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.2",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.6.5",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.5",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.5"
+  ],
+  "topic": "Construction permit for responder radio coverage",
+  "value": "Needed to install or modify an emergency responder communication coverage system",
+  "find": "Chapter 1: the construction permits list; scan for responder communication",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.5",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.6.6",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.6",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.6"
+  ],
+  "topic": "Construction permit for energy storage systems",
+  "value": "Needed to install or modify an energy storage system",
+  "find": "Chapter 1: the construction permits list; scan for energy storage",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.6",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.6.7",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.7",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.7"
+  ],
+  "topic": "Construction permit for fire alarm systems",
+  "value": "Needed to install or modify a fire alarm or detection system",
+  "find": "Chapter 1: the construction permits list; scan for fire alarm and detection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.7",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.6.8",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.8",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.8"
+  ],
+  "topic": "Construction permit for fire pumps",
+  "value": "Needed to install or modify a fire pump and its related equipment",
+  "find": "Chapter 1: the construction permits list; scan for fire pumps",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.8",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.6.11",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.11",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.11"
+  ],
+  "topic": "Construction permit for gas detection systems",
+  "value": "Needed to install or modify a gas detection system",
+  "find": "Chapter 1: the construction permits list; scan for gas detection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.11",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.6.20",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.20",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.20"
+  ],
+  "topic": "Construction permit for smoke control systems",
+  "value": "Needed to install or modify a smoke control or smoke exhaust system",
+  "find": "Chapter 1: the construction permits list; scan for smoke control",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.20",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-105.6.24",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "105.6.24",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "105",
+   "105.6.24"
+  ],
+  "topic": "Construction permit for standpipe systems",
+  "value": "Needed to install or modify a standpipe system",
+  "find": "Chapter 1: the construction permits list; scan for standpipes",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §105.6.24",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-109.2.1",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "109.2.1",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "109",
+   "109.2.1"
+  ],
+  "topic": "Who requests inspections",
+  "value": "The permit holder tells the official when work is ready and gives access",
+  "find": "Chapter 1: the inspections part; scan for inspection requests",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §109.2.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-109.2.2",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "109.2.2",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "109",
+   "109.2.2"
+  ],
+  "topic": "Work that may not proceed or be concealed unapproved",
+  "value": "Work must not go past an inspection point or be concealed without approval",
+  "find": "Chapter 1: the inspections part; scan for approval required before proceeding",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §109.2.2",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-109.3",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "109.3",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "109",
+   "109.3"
+  ],
+  "topic": "Ordering concealed work exposed",
+  "value": "The official can require work that was covered to be uncovered for inspection",
+  "find": "Chapter 1: the inspections part, after the approval-before-concealing rule",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §109.3",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-110.2.1",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "110.2.1",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "110",
+   "110.2.1"
+  ],
+  "topic": "Handling work that fails inspection",
+  "value": "Corrected, then resubmitted for inspection and test",
+  "find": "Chapter 1: the part on unsafe conditions and corrections; scan for failed work",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §110.2.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-110.3",
+  "book": "ifc",
+  "ch": "1",
+  "sec": "110.3",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "110",
+   "110.3"
+  ],
+  "topic": "Retention of inspection, test and maintenance records",
+  "value": "Kept on site or at an approved location for at least 3 years and available to the fire code official",
+  "find": "Chapter 1: the part on maintenance and records; scan for retention",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §110.3",
+  "tasks": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ifc-ch-5",
+  "book": "ifc",
+  "ch": "5",
+  "sec": null,
+  "path": [
+   "Chapter 5 Fire Service Features"
+  ],
+  "topic": "Emergency access and fire service features",
+  "value": "The command center trigger was extended to very large F-1 and S-1 buildings; confirm how local amendments treat large single-story buildings",
+  "find": "Chapter 5: scan the fire command center requirements and the building size triggers",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "IFC-2024 Ch. 5",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-503.1.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "503.1.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "503",
+   "503.1.1"
+  ],
+  "topic": "How far an access road may be from the building",
+  "value": "Within 150 ft of all portions of the first-story exterior walls, measured along an approved route",
+  "find": "Chapter 5: fire apparatus access roads; scan for the building-reach rule",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §503.1.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-503.2.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "503.2.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "503",
+   "503.2.1"
+  ],
+  "topic": "Fire apparatus road width and overhead clearance",
+  "value": "20 ft of unobstructed width, not counting shoulders, and 13 ft 6 in. of vertical clearance",
+  "find": "Chapter 5: fire apparatus access roads; scan for dimensions",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §503.2.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-503.2.3",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "503.2.3",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "503",
+   "503.2.3"
+  ],
+  "topic": "Access road surface",
+  "value": "All-weather surface able to carry fire apparatus loads",
+  "find": "Chapter 5: fire apparatus access roads; scan for surface",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §503.2.3",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-503.2.5",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "503.2.5",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "503",
+   "503.2.5"
+  ],
+  "topic": "Dead-end access roads",
+  "value": "Dead ends longer than 150 ft need an approved turnaround",
+  "find": "Chapter 5: fire apparatus access roads; scan for dead ends",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §503.2.5",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-503.6",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "503.6",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "503",
+   "503.6"
+  ],
+  "topic": "Security gates on access roads",
+  "value": "Approved by the fire code official, with an approved emergency means of operation kept working at all times",
+  "find": "Chapter 5: fire apparatus access roads; scan for security gates",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §503.6",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-505.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "505.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "505",
+   "505.1"
+  ],
+  "topic": "Street or road address number size",
+  "value": "At least 4 in. high with a 1/2 in. stroke, contrasting with the background",
+  "find": "Chapter 5: premises identification; scan for address numbers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §505.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-506.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "506.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "506",
+   "506.1"
+  ],
+  "topic": "Key box for emergency access",
+  "value": "Required where access is restricted; listed to UL 1037; contents as the official directs",
+  "find": "Chapter 5: key boxes; scan the first section",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §506.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-506.1.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "506.1.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "506",
+   "506.1.1"
+  ],
+  "topic": "Locks on gates and barriers for responders",
+  "value": "Approved locks on gates and barriers where required",
+  "find": "Chapter 5: key boxes; scan for gates and barriers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §506.1.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-506.1.2",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "506.1.2",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "506",
+   "506.1.2"
+  ],
+  "topic": "Elevator keys and their key box location",
+  "value": "Standardized key, with a key box where keys are nonstandard; box at the lowest fire department access level lobby, 5 ft 6 in. above floor",
+  "find": "Chapter 5: key boxes; scan for fire service elevator keys",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §506.1.2",
+  "tasks": [
+   "2.6",
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-506.2",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "506.2",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "506",
+   "506.2"
+  ],
+  "topic": "Rekeying and key box contents",
+  "value": "Tell the fire code official and put the new key in the box immediately",
+  "find": "Chapter 5: key boxes; scan for rekeying",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §506.2",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-507.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.1"
+  ],
+  "topic": "Water supply required for fire flow in new buildings",
+  "value": "An approved supply able to deliver the required fire flow",
+  "find": "Chapter 5: fire protection water supplies; scan the first section",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.1",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ifc-507.2.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.2.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.2.1"
+  ],
+  "topic": "Standard for private fire service mains",
+  "value": "Private fire service mains are installed to NFPA 24",
+  "find": "Chapter 5: fire protection water supplies; scan types of water supply",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.2.1",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ifc-507.3",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.3",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.3"
+  ],
+  "topic": "How required fire flow is determined",
+  "value": "By an approved method (commonly Appendix B, only where the jurisdiction adopted it)",
+  "find": "Chapter 5: fire protection water supplies; scan for fire flow",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.3",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ifc-507.4",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.4",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.4"
+  ],
+  "topic": "Water supply test witnessed by the official",
+  "value": "Official notified beforehand; test witnessed or documented before final approval",
+  "find": "Chapter 5: fire protection water supplies; scan for water supply test",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.4",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ifc-507.5.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.5.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.5.1"
+  ],
+  "topic": "When on-site hydrants are required",
+  "value": "Where part of the building is over 400 ft from a hydrant, or 600 ft if sprinklered throughout",
+  "find": "Chapter 5: fire protection water supplies; scan hydrant spacing from the building",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.5.1",
+  "tasks": [
+   "2.8",
+   "3.1"
+  ]
+ },
+ {
+  "id": "ifc-507.5.1.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.5.1.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.5.1.1"
+  ],
+  "topic": "Hydrant distance to the FDC of a standpipe building",
+  "value": "Within 100 ft",
+  "find": "Chapter 5: fire protection water supplies; scan hydrant requirements for standpipes",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.5.1.1",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ifc-507.5.3",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.5.3",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.5.3"
+  ],
+  "topic": "Inspection and flow testing of private hydrants and mains",
+  "value": "Hydrants inspected annually and after use, flow tested annually; exposed main piping inspected annually, flow tested every 5 years",
+  "find": "Chapter 5: fire protection water supplies; scan hydrant maintenance",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.5.3",
+  "tasks": [
+   "3.1",
+   "3.5"
+  ]
+ },
+ {
+  "id": "ifc-507.5.5",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.5.5",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.5.5"
+  ],
+  "topic": "Clear space around a fire hydrant",
+  "value": "3 ft",
+  "find": "Chapter 5: fire protection water supplies; scan hydrant clearance",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.5.5",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ifc-507.5.6",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "507.5.6",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "507",
+   "507.5.6"
+  ],
+  "topic": "Protection of hydrants from vehicle impact",
+  "value": "Hydrants exposed to vehicle traffic need physical protection against impact",
+  "find": "Chapter 5: fire protection water supplies; scan hydrant sub-items for physical protection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §507.5.6",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ifc-508.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "508.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "508",
+   "508.1"
+  ],
+  "topic": "Which buildings must have a fire command center",
+  "value": "High-rise buildings, and F-1 and S-1 buildings with a footprint over 500,000 sq ft, where other sections call for it",
+  "find": "Chapter 5: fire command centers; scan the first section",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §508.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-508.1.2",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "508.1.2",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "508",
+   "508.1.2"
+  ],
+  "topic": "Fire rating of the command center enclosure",
+  "value": "1 h fire barrier or horizontal assembly",
+  "find": "Chapter 5: fire command centers; scan for separation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §508.1.2",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-508.1.3",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "508.1.3",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "508",
+   "508.1.3"
+  ],
+  "topic": "Minimum size of the command center",
+  "value": "0.015% of building area or 200 sq ft, whichever is greater; least dimension 10 ft or 0.7 times the square root of the room area, whichever is greater",
+  "find": "Chapter 5: fire command centers; scan for size",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §508.1.3",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-508.1.4",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "508.1.4",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "508",
+   "508.1.4"
+  ],
+  "topic": "Command center layout approval",
+  "value": "Layout approved before installation",
+  "find": "Chapter 5: fire command centers; scan for layout",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §508.1.4",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-508.1.5",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "508.1.5",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "508",
+   "508.1.5"
+  ],
+  "topic": "Storage inside the command center",
+  "value": "None unrelated to the room's function",
+  "find": "Chapter 5: fire command centers; scan for storage",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §508.1.5",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-508.1.6",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "508.1.6",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "508",
+   "508.1.6"
+  ],
+  "topic": "Equipment the command center must hold",
+  "value": "Voice system control, fire department communications, annunciators, valve and waterflow display, pump and power status, plans, and stair door unlock controls",
+  "find": "Chapter 5: fire command centers; scan the required features list",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §508.1.6",
+  "tasks": [
+   "2.3",
+   "2.6",
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-508.1.7",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "508.1.7",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "508",
+   "508.1.7"
+  ],
+  "topic": "Door marking for the command center",
+  "value": "Marked as the fire command center on the door",
+  "find": "Chapter 5: fire command centers; scan for the door sign",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §508.1.7",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-509.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "509.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "509",
+   "509.1"
+  ],
+  "topic": "Signs on fire protection and HVAC equipment rooms",
+  "value": "Rooms holding fire protection or air-conditioning controls are identified with durable signs",
+  "find": "Chapter 5: equipment identification; scan the first section",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §509.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.1"
+  ],
+  "topic": "Where emergency responder radio coverage is required",
+  "value": "All new buildings need approved coverage, judged from existing signal at the exterior; exception for one-story buildings of 12,000 sq ft or less with no below-grade area",
+  "find": "Chapter 5: responder radio coverage; scan where required and the exceptions",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.3",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.3",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.3"
+  ],
+  "topic": "Permit for a responder radio coverage system",
+  "value": "Construction permit to install or modify",
+  "find": "Chapter 5: responder radio coverage; scan for permits",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.3",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.4",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.4",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.4"
+  ],
+  "topic": "Equipment listing and design standard for responder radio",
+  "value": "Listed to UL 2524 and designed to NFPA 1225",
+  "find": "Chapter 5: responder radio coverage; scan technical requirements",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.4",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.4.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.4.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.4.1"
+  ],
+  "topic": "Required percentage of floor area with radio coverage",
+  "value": "95% of all areas and 99% of critical areas on each floor",
+  "find": "Chapter 5: responder radio coverage; scan technical requirements for coverage",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.4.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.4.1.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.4.1.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.4.1.1"
+  ],
+  "topic": "Inbound radio signal quality",
+  "value": "Delivered audio quality (DAQ) of 3.0 or better",
+  "find": "Chapter 5: responder radio coverage; scan coverage sub-items for the downlink",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.4.1.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.4.1.2",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.4.1.2",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.4.1.2"
+  ],
+  "topic": "Outbound radio signal quality",
+  "value": "DAQ of 3.0 or better",
+  "find": "Chapter 5: responder radio coverage; scan coverage sub-items for the uplink",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.4.1.2",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.4.2.3",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.4.2.3",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.4.2.3"
+  ],
+  "topic": "Standby power for the responder radio system",
+  "value": "Dedicated batteries, or 2 h batteries plus generator, running the system at 100% capacity for 12 h",
+  "find": "Chapter 5: responder radio coverage; scan system components for standby power",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.4.2.3",
+  "tasks": [
+   "2.4",
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.4.2.4",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.4.2.4",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.4.2.4"
+  ],
+  "topic": "Enclosure ratings and antenna isolation for boosters",
+  "value": "Booster components in NEMA 4 enclosures; batteries in NEMA 3R or better; donor to indoor antenna isolation at least 20 dB above system gain",
+  "find": "Chapter 5: responder radio coverage; scan system components for enclosures",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.4.2.4",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.4.2.5",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.4.2.5",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.4.2.5"
+  ],
+  "topic": "Monitoring of the responder radio system",
+  "value": "Monitored by a listed fire alarm control unit or an approved attended location; supervisory signals include low battery at 70% depletion of the 12 h capacity",
+  "find": "Chapter 5: responder radio coverage; scan system components for monitoring",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.4.2.5",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.4.2.5.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.4.2.5.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.4.2.5.1"
+  ],
+  "topic": "Single supervisory input for the radio system",
+  "value": "One supervisory input may be accepted where approved",
+  "find": "Chapter 5: responder radio coverage; scan monitoring sub-items",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.4.2.5.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.5.3",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.5.3",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.5.3"
+  ],
+  "topic": "Qualifications of responder radio designer and installer",
+  "value": "Designer and lead installer hold an FCC general radio operator license and in-building system training certification",
+  "find": "Chapter 5: responder radio coverage; scan installation and commissioning for personnel",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.5.3",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.5.4",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.5.4",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.5.4"
+  ],
+  "topic": "Acceptance testing of responder radio coverage",
+  "value": "Floor divided into 20 test areas; more than 1 failed area fails the floor; 40-area re-grid allowed; near-far check within 10 ft of an indoor antenna",
+  "find": "Chapter 5: responder radio coverage; scan installation and commissioning for acceptance test",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.5.4",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.5.5",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.5.5",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.5.5"
+  ],
+  "topic": "Federal rule for signal boosters",
+  "value": "Complies with the FCC signal booster rule (47 CFR 90.219)",
+  "find": "Chapter 5: responder radio coverage; scan installation and commissioning for FCC",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.5.5",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.6.1",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.6.1",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.6.1"
+  ],
+  "topic": "Annual test of the responder radio system",
+  "value": "Coverage test, gain check, 1 h battery load test, active components within specification",
+  "find": "Chapter 5: responder radio coverage; scan maintenance for the annual test",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.6.1",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-510.6.4",
+  "book": "ifc",
+  "ch": "5",
+  "sec": "510.6.4",
+  "path": [
+   "Chapter 5 Fire Service Features",
+   "510",
+   "510.6.4"
+  ],
+  "topic": "Agency field verification of radio coverage",
+  "value": "Agency personnel may enter to verify coverage",
+  "find": "Chapter 5: responder radio coverage; scan maintenance for field checks",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §510.6.4",
+  "tasks": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ifc-605.4.1",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "605.4.1",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "605",
+   "605.4.1"
+  ],
+  "topic": "Outdoor above-ground fuel oil tank limit",
+  "value": "660 gal without additional protection",
+  "find": "Chapter 6: fuel-fired equipment; scan fuel oil storage outside buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §605.4.1",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-605.4.2.2",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "605.4.2.2",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "605",
+   "605.4.2.2"
+  ],
+  "topic": "Fuel oil quantity limits for tanks inside buildings",
+  "value": "Unsprinklered building: 660 gal total; sprinklered with listed secondary containment: 1,320 gal; protected (UL 2085) tanks: 3,000 gal",
+  "find": "Chapter 6: fuel-fired equipment; scan fuel oil storage inside buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §605.4.2.2",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-605.4.2.3",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "605.4.2.3",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "605",
+   "605.4.2.3"
+  ],
+  "topic": "What inside fuel oil tanks may supply",
+  "value": "Fuel-burning equipment, generators and fire pumps, through closed piping",
+  "find": "Chapter 6: fuel-fired equipment; scan fuel oil storage inside buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §605.4.2.3",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-605.4.2.4",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "605.4.2.4",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "605",
+   "605.4.2.4"
+  ],
+  "topic": "Fuel oil tanks and hazardous-materials control area counts",
+  "value": "Tanks that comply with these limits are not counted",
+  "find": "Chapter 6: fuel-fired equipment; scan fuel oil storage inside buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §605.4.2.4",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-605.4.2.6",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "605.4.2.6",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "605",
+   "605.4.2.6"
+  ],
+  "topic": "Fire rating of rooms holding engine fuel oil tanks",
+  "value": "1 h fire barriers with 1 h opening protectives",
+  "find": "Chapter 6: fuel-fired equipment; scan fuel oil storage inside buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §605.4.2.6",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-605.4.2.7",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "605.4.2.7",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "605",
+   "605.4.2.7"
+  ],
+  "topic": "Spill containment for fuel oil tanks",
+  "value": "Sized for the largest tank, for tanks over 60 gal or 1,000 gal aggregate, without integral secondary containment",
+  "find": "Chapter 6: fuel-fired equipment; scan fuel oil storage inside buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §605.4.2.7",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-605.4.2.8",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "605.4.2.8",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "605",
+   "605.4.2.8"
+  ],
+  "topic": "Fuel oil tanks in basements",
+  "value": "Not more than two stories below grade plane",
+  "find": "Chapter 6: fuel-fired equipment; scan fuel oil storage inside buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §605.4.2.8",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-608.7.1",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "608.7.1",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "608",
+   "608.7.1"
+  ],
+  "topic": "Periodic testing of refrigerant detection and ventilation",
+  "value": "To the manufacturer's instructions and as the fire code official requires",
+  "find": "Chapter 6: refrigeration; scan for periodic testing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §608.7.1",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-608.8",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "608.8",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "608",
+   "608.8"
+  ],
+  "topic": "Hazard signs on refrigeration systems (NFPA 704)",
+  "value": "Systems with more than 220 lb of Group A1 or 30 lb of any other group",
+  "find": "Chapter 6: refrigeration; scan for emergency signs",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §608.8",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-608.9",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "608.9",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "608",
+   "608.9"
+  ],
+  "topic": "Refrigerant detector in machinery rooms",
+  "value": "Required in machinery rooms, with audible and visible alarm",
+  "find": "Chapter 6: refrigeration; scan machinery room detection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §608.9",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-608.9.1",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "608.9.1",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "608",
+   "608.9.1"
+  ],
+  "topic": "Refrigerant detector placement and alarm setpoint",
+  "value": "Located where leaks collect; alarm at the lesser of the exposure value (TLV-TWA) and 25% LFL; devices inside and outside; equipment shutdown",
+  "find": "Chapter 6: refrigeration; scan machinery room detection details",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §608.9.1",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-608.18.2",
+  "book": "ifc",
+  "ch": "6",
+  "sec": "608.18.2",
+  "path": [
+   "Chapter 6 Building Services and Systems",
+   "608",
+   "608.18.2"
+  ],
+  "topic": "A2L and B2L refrigerant detector response rules",
+  "value": "Two-level detector response table for A2L and B2L refrigerants also appears in the fire code",
+  "find": "Chapter 6: refrigeration; scan the A2L and B2L provisions",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §608.18.2",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-701.5",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "701.5",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "701",
+   "701.5"
+  ],
+  "topic": "Maintaining rated assemblies after turnover",
+  "value": "Rated assemblies and their penetration protection maintained; damaged or new openings repaired with a matching system",
+  "find": "Chapter 7: general rules; scan for maintenance of fire-resistance construction",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §701.5",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ifc-703.2",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "703.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "703",
+   "703.2"
+  ],
+  "topic": "Repairing penetrations in rated assemblies",
+  "value": "Damaged or new openings repaired with a matching system",
+  "find": "Chapter 7: fire-resistance-rated construction; scan for penetrations and repair",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §703.2",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ifc-705.2",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "705.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "705",
+   "705.2"
+  ],
+  "topic": "Periodic inspection of opening protectives",
+  "value": "Opening protectives inspected and maintained to NFPA 80 (smoke barriers: NFPA 105 as well)",
+  "find": "Chapter 7: opening protectives; scan for inspection and maintenance",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §705.2",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ifc-705.2.1",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "705.2.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "705",
+   "705.2.1"
+  ],
+  "topic": "Field modification of fire doors",
+  "value": "Changes beyond the standard need the label service or a field-labeling program approved by the fire official",
+  "find": "Chapter 7: opening protectives; scan for field modifications",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §705.2.1",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ifc-705.2.3",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "705.2.3",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "705",
+   "705.2.3"
+  ],
+  "topic": "Fire door with a failed hold-open or closer",
+  "value": "Door stays closed until repaired",
+  "find": "Chapter 7: opening protectives; scan for hold-open devices",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §705.2.3",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ifc-705.2.4",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "705.2.4",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "705",
+   "705.2.4"
+  ],
+  "topic": "Self-closing and latching of swinging fire doors",
+  "value": "Swinging fire doors close from full open and latch automatically",
+  "find": "Chapter 7: opening protectives; scan door operation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §705.2.4",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ifc-705.2.6",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "705.2.6",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "705",
+   "705.2.6"
+  ],
+  "topic": "Annual drop test of sliding and rolling fire doors, inspection",
+  "value": "Inspected and drop-tested annually, with records",
+  "find": "Chapter 7: opening protectives; scan for sliding and rolling doors",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §705.2.6",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ifc-705.2.7",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "705.2.7",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "705",
+   "705.2.7"
+  ],
+  "topic": "Records for sliding and rolling fire door tests",
+  "value": "Annual drop-test results kept as records",
+  "find": "Chapter 7: opening protectives; scan sliding and rolling doors, after the inspection item",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §705.2.7",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ifc-706.1",
+  "book": "ifc",
+  "ch": "7",
+  "sec": "706.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "706",
+   "706.1"
+  ],
+  "topic": "Upkeep standards for fire door and smoke barrier assemblies",
+  "value": "Inspected and maintained to NFPA 80 and NFPA 105",
+  "find": "Chapter 7: opening protectives; scan the maintenance part",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §706.1",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ifc-ch-9",
+  "book": "ifc",
+  "ch": "9",
+  "sec": null,
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems"
+  ],
+  "topic": "Fire protection and life safety systems in the fire code",
+  "value": "Fire alarm audibility 15 dBA over ambient, supervising station monitoring, fire pump room separation and 40°F minimum, and CO2 systems sent to the CO2 standard",
+  "find": "Chapter 9: scan the fire alarm, monitoring and fire pump sections",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "IFC-2024 Ch. 9",
+  "tasks": [
+   "2.3",
+   "2.5",
+   "2.7",
+   "5.3",
+   "6.1"
+  ]
+ },
+ {
+  "id": "ifc-901.2.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.2.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.2.1"
+  ],
+  "topic": "Installer's statement of compliance",
+  "value": "The official may ask for the installer's written statement that the system matches the approved plans and was tested, with any deviations noted",
+  "find": "Chapter 9: the general section on permits and plans; scan for the statement",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.2.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ifc-901.5",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.5",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.5"
+  ],
+  "topic": "Acceptance tests and notice before testing",
+  "value": "Each system is tested to its installation standard and approved by the fire code official, who must be told before any required acceptance test",
+  "find": "Chapter 9: the general section; look for acceptance tests",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.5",
+  "tasks": [
+   "1.1",
+   "1.5",
+   "2.7",
+   "3.1",
+   "3.3"
+  ]
+ },
+ {
+  "id": "ifc-901.5.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.5.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.5.1"
+  ],
+  "topic": "No occupancy until systems are tested and approved",
+  "value": "A building or part of it is not occupied until its required fire protection systems have been tested and approved",
+  "find": "Chapter 9: the general section, right after acceptance tests; look for occupancy",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.5.1",
+  "tasks": [
+   "1.5",
+   "2.7",
+   "3.3"
+  ]
+ },
+ {
+  "id": "ifc-901.6",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.6",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.6"
+  ],
+  "topic": "Keeping fire protection systems operative",
+  "value": "Systems are kept operative and are inspected, tested and maintained; fire alarm systems follow NFPA 72",
+  "find": "Chapter 9: the general section on inspection, testing and maintenance; scan the opening text",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.6",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ifc-Table-901.6.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "Table 901.6.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "Table 901.6.1"
+  ],
+  "topic": "Standards for inspecting and maintaining each system type",
+  "value": "A table pairing system types with the standard that governs their inspection and upkeep; for fire alarm systems it is NFPA 72",
+  "find": "Chapter 9: the maintenance standards table; scan for fire alarm",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 Table 901.6.1",
+  "tasks": [
+   "2.7",
+   "3.5"
+  ]
+ },
+ {
+  "id": "ifc-901.6.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.6.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.6.2"
+  ],
+  "topic": "Interconnected systems and subordinate responses",
+  "value": "When the initiating system gets its required test, the intended response of each subordinate system it triggers must be verified too",
+  "find": "Chapter 9: the general section on inspection and testing; look for integrated testing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.6.2",
+  "tasks": [
+   "9.3"
+  ]
+ },
+ {
+  "id": "ifc-901.6.2.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.6.2.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.6.2.1"
+  ],
+  "topic": "Integrated testing for high-rise buildings",
+  "value": "High-rise buildings are integrated-tested to NFPA 4 before the certificate of occupancy, repeated at not more than 10 years; after a failure, retest only the affected functions",
+  "find": "Chapter 9: the integrated testing part of the general section; scan for high-rise",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.6.2.1",
+  "tasks": [
+   "1.1",
+   "9.3"
+  ]
+ },
+ {
+  "id": "ifc-901.6.2.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.6.2.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.6.2.2"
+  ],
+  "topic": "Integrated testing for fire alarm tied to smoke control",
+  "value": "Fire alarm systems integrated with smoke control are tested to NFPA 4 before the certificate of occupancy, with a repeat at not more than 10 years unless the test plan sets another",
+  "find": "Chapter 9: the integrated testing part of the general section; scan for smoke control",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.6.2.2",
+  "tasks": [
+   "1.1",
+   "9.3"
+  ]
+ },
+ {
+  "id": "ifc-901.6.3",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.6.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.6.3"
+  ],
+  "topic": "Inspection, testing and maintenance records, general",
+  "value": "Inspection, testing and maintenance records are kept as the code's recordkeeping section requires",
+  "find": "Chapter 9: the general section, recordkeeping; look for records",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.6.3",
+  "tasks": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ifc-901.6.3.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.6.3.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.6.3.1"
+  ],
+  "topic": "Initial records of an installed system",
+  "value": "Installer, component types, manufacturers, locations and manuals are recorded and kept for the life of the installation",
+  "find": "Chapter 9: the recordkeeping part of the general section; look for initial records",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.6.3.1",
+  "tasks": [
+   "1.4",
+   "2.7"
+  ]
+ },
+ {
+  "id": "ifc-901.7",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.7",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.7"
+  ],
+  "topic": "Required system out of service: notice and fire watch",
+  "value": "Notify the fire department and fire code official at once; where required, evacuate or post an approved fire watch whose only duties are constant patrols and watching for fire",
+  "find": "Chapter 9: the general section on systems out of service; scan for fire watch and the exception",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.7",
+  "tasks": [
+   "1.7",
+   "2.7"
+  ]
+ },
+ {
+  "id": "ifc-901.7.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.7.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.7.1"
+  ],
+  "topic": "Who is the impairment coordinator",
+  "value": "The owner assigns the impairment coordinator; if nobody is named, the owner is the coordinator",
+  "find": "Chapter 9: the out-of-service part of the general section; look for coordinator",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.7.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-901.7.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.7.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.7.2"
+  ],
+  "topic": "Tag on a system that is out of service",
+  "value": "A tag is required wherever a system or part of one is out of service",
+  "find": "Chapter 9: the out-of-service part of the general section; look for tag",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.7.2",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-901.7.3",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.7.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.7.3"
+  ],
+  "topic": "Where impairment tags are placed",
+  "value": "Tag each fire department connection, system control valve, fire alarm control unit, fire alarm annunciator and fire command center, saying what is out of service",
+  "find": "Chapter 9: the out-of-service part of the general section; scan for tag locations",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.7.3",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-901.7.4",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.7.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.7.4"
+  ],
+  "topic": "Planned impairment and the checks before it",
+  "value": "Authorized by the impairment coordinator after 8 checks; the steps also include notifying the insurance carrier before the work starts",
+  "find": "Chapter 9: the out-of-service part of the general section; look for preplanned impairments",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.7.4",
+  "tasks": [
+   "1.3",
+   "1.6",
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-901.7.5",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.7.5",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.7.5"
+  ],
+  "topic": "Emergency impairment",
+  "value": "Act to limit the risk first, then carry out the same steps as for a planned impairment",
+  "find": "Chapter 9: the out-of-service part of the general section; look for emergency impairments",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.7.5",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-901.7.6",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "901.7.6",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "901",
+   "901.7.6"
+  ],
+  "topic": "Restoring a system after an impairment",
+  "value": "5 steps before the coordinator confirms the system is back in service; the insurance carrier is told on restoration as well",
+  "find": "Chapter 9: the out-of-service part of the general section; look for restoring systems",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §901.7.6",
+  "tasks": [
+   "1.3",
+   "1.6",
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-903.3.5",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "903.3.5",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "903",
+   "903.3.5"
+  ],
+  "topic": "Water supply data adjusted for fluctuation",
+  "value": "Supply test data used for design is adjusted for seasonal and daily fluctuation as the water authority and official approve",
+  "find": "Chapter 9: the automatic sprinkler section; look for water supplies",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §903.3.5",
+  "tasks": [
+   "3.1",
+   "3.2"
+  ]
+ },
+ {
+  "id": "ifc-903.3.9",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "903.3.9",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "903",
+   "903.3.9"
+  ],
+  "topic": "Floor control valves in a high-rise",
+  "value": "A supervised indicating valve at the riser connection on each floor",
+  "find": "Chapter 9: the automatic sprinkler section; look for floor control valves",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §903.3.9",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-903.4.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "903.4.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "903",
+   "903.4.1"
+  ],
+  "topic": "What sprinkler supervision must cover",
+  "value": "Water supply control valves, pumps, tanks, water levels and temperatures, critical air pressures and waterflow switches, monitored by a listed fire alarm control unit",
+  "find": "Chapter 9: the sprinkler section, valves and supervision; look for electrical supervision",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §903.4.1",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-903.4.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "903.4.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "903",
+   "903.4.2"
+  ],
+  "topic": "Alarm, supervisory and trouble signals from sprinklers",
+  "value": "Alarm, supervisory and trouble signals are distinct from each other and sent to an approved supervising station",
+  "find": "Chapter 9: the sprinkler section, supervision; look for signals",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §903.4.2",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-903.4.3",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "903.4.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "903",
+   "903.4.3"
+  ],
+  "topic": "Waterflow alarm sensitivity and exterior device",
+  "value": "Flow of one sprinkler of the smallest orifice installed must operate the alarm; an audible and visual device outside for each system",
+  "find": "Chapter 9: the sprinkler section, supervision; look for waterflow alarm",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §903.4.3",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ifc-905.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "905.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "905",
+   "905.2"
+  ],
+  "topic": "Standpipe installation standard",
+  "value": "Standpipes are installed to NFPA 14",
+  "find": "Chapter 9: the standpipe section; look for installation standard",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §905.2",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-905.3.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "905.3.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "905",
+   "905.3.1"
+  ],
+  "topic": "Height trigger for standpipes",
+  "value": "Required in buildings of 4 or more stories, or with a floor more than 30 ft above or below fire department vehicle access",
+  "find": "Chapter 9: the standpipe section; look for where standpipes are required",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §905.3.1",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-905.4",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "905.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "905",
+   "905.4"
+  ],
+  "topic": "Where Class I hose connections go",
+  "value": "Each story in every required exit stairway, at the main floor landing unless approved otherwise, plus other listed locations",
+  "find": "Chapter 9: the standpipe section; look for hose connection locations",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §905.4",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-905.9",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "905.9",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "905",
+   "905.9"
+  ],
+  "topic": "Valve supervision on standpipe water supply",
+  "value": "Standpipe water supply valves are supervised open, with a supervisory signal",
+  "find": "Chapter 9: the standpipe section; look for valve supervision",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §905.9",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-907.1.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "907.1.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "907",
+   "907.1.2"
+  ],
+  "topic": "Fire alarm shop drawings",
+  "value": "Shop drawings are submitted and approved before installation",
+  "find": "Chapter 9: the fire alarm section, general part; look for shop drawings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §907.1.2",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ifc-907.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "907.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "907",
+   "907.2"
+  ],
+  "topic": "Manual fire alarm box in sprinklered buildings",
+  "value": "At least 1 manual fire alarm box is still needed even where boxes are otherwise omitted in a sprinklered building",
+  "find": "Chapter 9: the fire alarm section; look for the manual box requirement",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §907.2",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ifc-907.3.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "907.3.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "907",
+   "907.3.1"
+  ],
+  "topic": "Duct smoke detector listing and signal",
+  "value": "Listed to UL 268A and for the duct's air velocity, temperature and humidity; signals supervisory, not alarm, where monitored; no substitute for open-area detection",
+  "find": "Chapter 9: the fire alarm section, duct detectors; look for listing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §907.3.1",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ifc-909.22.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "909.22.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.22.1"
+  ],
+  "topic": "Smoke control maintenance program",
+  "value": "A written maintenance schedule starts right after acceptance",
+  "find": "Chapter 9: the smoke control section, maintenance part; look for the program",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §909.22.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ifc-909.22.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "909.22.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.22.2"
+  ],
+  "topic": "Smoke control maintenance records",
+  "value": "Date, who did the work, any unsatisfactory condition and the correction",
+  "find": "Chapter 9: the smoke control section, maintenance part; look for records",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §909.22.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ifc-909.22.3",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "909.22.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.22.3"
+  ],
+  "topic": "What periodic smoke control testing covers",
+  "value": "Initiating devices, fans, dampers, controls, doors and windows",
+  "find": "Chapter 9: the smoke control section, maintenance part; look for what is tested",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §909.22.3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ifc-909.22.4",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "909.22.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.22.4"
+  ],
+  "topic": "Operational test, dedicated smoke control systems",
+  "value": "Every sequence is tested semiannually, including on standby power",
+  "find": "Chapter 9: the smoke control section, maintenance part; look for dedicated systems",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §909.22.4",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ifc-909.22.5",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "909.22.5",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.22.5"
+  ],
+  "topic": "Operational test, non-dedicated smoke control systems",
+  "value": "Every sequence is tested annually, including on standby power",
+  "find": "Chapter 9: the smoke control section, maintenance part; look for non-dedicated systems",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §909.22.5",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ifc-909.22.6",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "909.22.6",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.22.6"
+  ],
+  "topic": "Smoke control components bypassed from the weekly self-test",
+  "value": "Components bypassed from the weekly self-test are tested semiannually, on standby power",
+  "find": "Chapter 9: the smoke control section, maintenance part; look for the weekly self-test",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §909.22.6",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ifc-911.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "911.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "911",
+   "911.1"
+  ],
+  "topic": "Explosion control methods",
+  "value": "Deflagration venting per NFPA 68 or deflagration prevention per NFPA 69",
+  "find": "Chapter 9: the explosion control section; look for the two methods",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §911.1",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-912.2.1",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "912.2.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "912",
+   "912.2.1"
+  ],
+  "topic": "Fire department connection location",
+  "value": "On the street side or facing the fire apparatus access road, fully visible",
+  "find": "Chapter 9: the fire department connection section; look for location",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §912.2.1",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-912.4",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "912.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "912",
+   "912.4"
+  ],
+  "topic": "Keeping the fire department connection accessible",
+  "value": "Kept clear of fences, plants, walls and other obstructions; a gate with a sign and emergency operation may be approved",
+  "find": "Chapter 9: the fire department connection section; look for access",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §912.4",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-912.4.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "912.4.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "912",
+   "912.4.2"
+  ],
+  "topic": "Working space around a fire department connection",
+  "value": "36 in. wide, 36 in. deep and 78 in. high",
+  "find": "Chapter 9: the fire department connection section; look for clear working space",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §912.4.2",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-912.5",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "912.5",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "912",
+   "912.5"
+  ],
+  "topic": "Fire department connection sign",
+  "value": "Metal sign with raised letters at least 1 in. high naming the service: sprinklers, standpipes or both",
+  "find": "Chapter 9: the fire department connection section; look for signs",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §912.5",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-912.5.2",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "912.5.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "912",
+   "912.5.2"
+  ],
+  "topic": "Sign for a connection serving several buildings or part of one",
+  "value": "The sign must tell the fire department which building or part of a building the connection serves",
+  "find": "Chapter 9: the fire department connection section, signs; look for multiple buildings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §912.5.2",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-912.5.4",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "912.5.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "912",
+   "912.5.4"
+  ],
+  "topic": "Pressure shown on a fire department connection sign",
+  "value": "Shows the pressure needed to deliver the standpipe system demand, where that is over 150 psi",
+  "find": "Chapter 9: the fire department connection section, signs; look for pressure",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §912.5.4",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-912.6",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "912.6",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "912",
+   "912.6"
+  ],
+  "topic": "Backflow protection of the potable supply",
+  "value": "The potable supply to sprinkler and standpipe systems has backflow protection per the plumbing code",
+  "find": "Chapter 9: the fire department connection section; look for backflow",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §912.6",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-912.7",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "912.7",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "912",
+   "912.7"
+  ],
+  "topic": "Upkeep of fire department connections",
+  "value": "Inspected, tested and maintained per NFPA 25, with records",
+  "find": "Chapter 9: the fire department connection section; look for inspection and maintenance",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §912.7",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-913.4",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "913.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "913",
+   "913.4"
+  ],
+  "topic": "Supervising fire pump and backflow isolation valves",
+  "value": "Suction, discharge, bypass and backflow isolation valves are supervised open by one of four methods, such as a supervising station signal or locking open",
+  "find": "Chapter 9: the fire pump section; look for valve supervision",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §913.4",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ifc-916.4",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "916.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "916",
+   "916.4"
+  ],
+  "topic": "Power connection of gas detection equipment",
+  "value": "Permanently connected, or cord connected to an unswitched receptacle with the plug restrained",
+  "find": "Chapter 9: the gas detection section; look for power",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §916.4",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-916.5",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "916.5",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "916",
+   "916.5"
+  ],
+  "topic": "Gas detection on loss of power",
+  "value": "Standby or emergency power, or a trouble signal at an approved location",
+  "find": "Chapter 9: the gas detection section; look for loss of power",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §916.5",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-916.6",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "916.6",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "916",
+   "916.6"
+  ],
+  "topic": "Gas sensor location",
+  "value": "Sensors go in approved locations where leaking gas is expected to collect",
+  "find": "Chapter 9: the gas detection section; look for sensor location",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §916.6",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-916.7",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "916.7",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "916",
+   "916.7"
+  ],
+  "topic": "Gas detection sampling",
+  "value": "Sampling is continuous, with immediate analysis",
+  "find": "Chapter 9: the gas detection section; look for sampling",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §916.7",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-916.8",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "916.8",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "916",
+   "916.8"
+  ],
+  "topic": "Gas detection alarm thresholds and signals",
+  "value": "Flammable gas alarms above 25% LFL, nonflammable above one-half of IDLH; signals audible and visible, distinct from fire alarm and carbon monoxide signals",
+  "find": "Chapter 9: the gas detection section; look for alarms",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §916.8",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-916.9",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "916.9",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "916",
+   "916.9"
+  ],
+  "topic": "Signs at gas detection alarm devices",
+  "value": "Signs beside the alarm devices explain the signal and what to do",
+  "find": "Chapter 9: the gas detection section; look for signs",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §916.9",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-916.10",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "916.10",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "916",
+   "916.10"
+  ],
+  "topic": "Connecting gas detection to the fire alarm system",
+  "value": "Only where approved and done to the fire alarm manufacturer's instructions",
+  "find": "Chapter 9: the gas detection section; look for fire alarm connection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §916.10",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-916.11",
+  "book": "ifc",
+  "ch": "9",
+  "sec": "916.11",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "916",
+   "916.11"
+  ],
+  "topic": "Gas detection inspection and test frequency",
+  "value": "At least annually, with calibration confirmed at installation and then at the sensor manufacturer's frequency",
+  "find": "Chapter 9: the gas detection system section; look for inspection and testing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §916.11",
+  "tasks": [
+   "8.2",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1032.10.1",
+  "book": "ifc",
+  "ch": "10",
+  "sec": "1032.10.1",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1032",
+   "1032.10.1"
+  ],
+  "topic": "Monthly test of exit sign and emergency lighting",
+  "value": "30 s minimum, manual or by self-testing equipment with a monthly visual check",
+  "find": "Chapter 10: the section on emergency and exit lighting maintenance; look for the monthly test",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1032.10.1",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ifc-1032.10.2",
+  "book": "ifc",
+  "ch": "10",
+  "sec": "1032.10.2",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1032",
+   "1032.10.2"
+  ],
+  "topic": "Annual test of exit sign and emergency lighting",
+  "value": "Battery-powered equipment is run on battery for 90 min",
+  "find": "Chapter 10: the section on emergency and exit lighting maintenance; look for the annual test",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1032.10.2",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ifc-ch-12",
+  "book": "ifc",
+  "ch": "12",
+  "sec": null,
+  "path": [
+   "Chapter 12 Energy Systems"
+  ],
+  "topic": "Emergency and standby power classes in the fire code",
+  "value": "The class follows the required run time set by the adopted code for each load, and the fuel tank is sized from the class",
+  "find": "Chapter 12: scan the emergency and standby power system provisions",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "IFC-2024 Ch. 12",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "ifc-1203.1.5",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1203.1.5",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1203",
+   "1203.1.5"
+  ],
+  "topic": "Minimum run time for emergency and standby power",
+  "value": "2 h without refueling unless the code says otherwise",
+  "find": "Chapter 12: the general section on emergency and standby power; look for run time",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1203.1.5",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-Table-1207.1.3",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "Table 1207.1.3",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "Table 1207.1.3"
+  ],
+  "topic": "Energy storage size thresholds by technology",
+  "value": "Capacity above which the ESS rules apply: lithium-ion more than 20 kWh, lead-acid more than 70 kWh, capacitor ESS more than 3 kWh; 50 gal of electrolyte counts as 70 kWh",
+  "find": "Chapter 12: the energy storage scope; the threshold table by technology; scan for lithium-ion",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 Table 1207.1.3",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.1.5",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.1.5",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.1.5"
+  ],
+  "topic": "Commissioning and decommissioning plans in the permit set",
+  "value": "Commissioning and decommissioning plans are submitted with the construction permit documents, along with a fire safety and evacuation plan",
+  "find": "Chapter 12: the energy storage general section; look for permit documents",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.1.5",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.1.6",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.1.6",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.1.6"
+  ],
+  "topic": "When a hazard mitigation analysis is required",
+  "value": "For a technology not in the threshold table, mixed technologies that could interact, going over the maximum quantity, or when the official asks",
+  "find": "Chapter 12: the energy storage general section; look for hazard mitigation analysis",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.1.6",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.1.6.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.1.6.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.1.6.1"
+  ],
+  "topic": "What the hazard mitigation analysis evaluates",
+  "value": "Single failures only: runaway in one unit, failure of the management system, and failure of an external protection system such as ventilation or suppression",
+  "find": "Chapter 12: the hazard mitigation analysis part; look for failure modes",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.1.6.1",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.1.6.2",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.1.6.2",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.1.6.2"
+  ],
+  "topic": "What approval of the hazard mitigation analysis rests on",
+  "value": "Two outcomes: the fire stays inside the rated ESS room for the rating period, and people can get out",
+  "find": "Chapter 12: the hazard mitigation analysis part; look for the approval basis",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.1.6.2",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.1.6.3",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.1.6.3",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.1.6.3"
+  ],
+  "topic": "Protection systems credited by the analysis",
+  "value": "Any system the analysis credits is installed, tested and maintained to a recognized standard and its design parameters, so it joins the commissioning list",
+  "find": "Chapter 12: the hazard mitigation analysis part; look for protection systems",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.1.6.3",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.1.7",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.1.7",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.1.7"
+  ],
+  "topic": "Large-scale fire test method",
+  "value": "UL 9540A, run or witnessed and reported by an approved laboratory; fire must not spread to the next unit and indoors stays in the room, area or walk-in unit",
+  "find": "Chapter 12: the energy storage general section; look for large-scale fire testing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.1.7",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.1.8.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.1.8.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.1.8.1"
+  ],
+  "topic": "Fire mitigation personnel after energy storage damage",
+  "value": "Where the official requires them, dispatched within 15 minutes and staying until the damaged equipment is removed or the hazard is declared over",
+  "find": "Chapter 12: the energy storage general section; look for fire mitigation personnel",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.1.8.1",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.2.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.2.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.2.1"
+  ],
+  "topic": "Commissioning of energy storage",
+  "value": "Required for new ESS and for existing ESS that was retrofitted, replaced or returned to service; the plan is approved before commissioning starts",
+  "find": "Chapter 12: the energy storage commissioning part; look for when it is required",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.2.1",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.2.1.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.2.1.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.2.1.1"
+  ],
+  "topic": "Initial acceptance test of energy storage",
+  "value": "Proper operation is shown to the manufacturer's instructions and the plan before final approval",
+  "find": "Chapter 12: the energy storage commissioning part; look for the acceptance test",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.2.1.1",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.2.1.2",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.2.1.2",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.2.1.2"
+  ],
+  "topic": "Commissioning report for energy storage",
+  "value": "Goes to the fire code official before final inspection and is kept on site",
+  "find": "Chapter 12: the energy storage commissioning part; look for the report",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.2.1.2",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.2.2",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.2.2",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.2.2"
+  ],
+  "topic": "Operation and maintenance manual for energy storage",
+  "value": "Given to the owner and the operator before the ESS operates, with a copy kept on site",
+  "find": "Chapter 12: the energy storage part on operation and maintenance; look for the manual",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.2.2",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.2.2.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.2.2.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.2.2.1"
+  ],
+  "topic": "Ongoing testing of energy storage monitoring and protection",
+  "value": "Done to the manufacturer's instructions and the manual, with records kept in the manual",
+  "find": "Chapter 12: the energy storage operation and maintenance part; look for inspection and testing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.2.2.1",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.2.3",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.2.3",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.2.3"
+  ],
+  "topic": "Decommissioning energy storage",
+  "value": "Notify the code official first, then follow the decommissioning plan",
+  "find": "Chapter 12: the energy storage commissioning part; look for decommissioning",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.2.3",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.3.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.3.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.3.1"
+  ],
+  "topic": "Listing required for an energy storage system",
+  "value": "The system must be listed to UL 9540; a lead-acid UPS listed to UL 1778 and used for standby power is exempt",
+  "find": "Chapter 12: the energy storage part, equipment listings; look for the system listing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.3.1",
+  "tasks": [
+   "8.1",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.3.2",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.3.2",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.3.2"
+  ],
+  "topic": "Listing of chargers, inverters and management system",
+  "value": "Chargers, inverters and the energy storage management system are covered by the system listing or listed separately",
+  "find": "Chapter 12: the energy storage part, equipment listings; look for chargers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.3.2",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.3.4",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.3.4",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.3.4"
+  ],
+  "topic": "What the battery management system must do",
+  "value": "Monitor and balance cell voltage, current and temperature, and disconnect or make safe on a hazardous condition",
+  "find": "Chapter 12: the energy storage part, equipment listings; look for the management system",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.3.4",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.3.6",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.3.6",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.3.6"
+  ],
+  "topic": "Repair of an energy storage system with non-identical parts",
+  "value": "Non-identical parts make it a retrofit, needing a permit, listed components and re-commissioning",
+  "find": "Chapter 12: the energy storage part, equipment; look for repairs",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.3.6",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.3.7",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.3.7",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.3.7"
+  ],
+  "topic": "Retrofit of an energy storage system",
+  "value": "A retrofit needs a permit, listed components and re-commissioning",
+  "find": "Chapter 12: the energy storage part, equipment; look for retrofits",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.3.7",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.3.8",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.3.8",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.3.8"
+  ],
+  "topic": "Replacing an energy storage system",
+  "value": "Replacement is treated as a new installation, and the old system is decommissioned to the plan",
+  "find": "Chapter 12: the energy storage part, equipment; look for replacement",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.3.8",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.3.9",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.3.9",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.3.9"
+  ],
+  "topic": "Second-life vehicle batteries",
+  "value": "Not allowed unless approved and refurbished under UL 1974",
+  "find": "Chapter 12: the energy storage part, equipment; look for second-life batteries",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.3.9",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.4.3",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.4.3",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.4.3"
+  ],
+  "topic": "Separating energy storage rooms from the building",
+  "value": "ESS rooms and indoor areas are separated from the rest of the building, though ESS may share a room with the equipment it supports",
+  "find": "Chapter 12: the energy storage part, construction; look for room separation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.4.3",
+  "tasks": [
+   "8.1",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.4.6",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.4.6",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.4.6"
+  ],
+  "topic": "Storing combustibles near energy storage",
+  "value": "None in ESS rooms, areas or walk-in units; in occupied work centers keep combustibles at least 3 ft from cabinets",
+  "find": "Chapter 12: the energy storage part, construction; look for combustible storage",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.4.6",
+  "tasks": [
+   "8.1",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.4.8",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.4.8",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.4.8"
+  ],
+  "topic": "Entry signs at energy storage",
+  "value": "At every ESS room or area door and on outdoor cabinets and walk-in units, naming the technology and warning of energized circuits",
+  "find": "Chapter 12: the energy storage part, construction; look for signs",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.4.8",
+  "tasks": [
+   "8.2",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.4.10",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.4.10",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.4.10"
+  ],
+  "topic": "Energy storage cabinets in occupied work centers",
+  "value": "Cabinets are locked, noncombustible and within 10 ft of the equipment served",
+  "find": "Chapter 12: the energy storage part, construction; look for occupied work centers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.4.10",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-Table-1207.5",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "Table 1207.5",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "Table 1207.5"
+  ],
+  "topic": "Maximum energy per fire area",
+  "value": "Lithium-ion up to 600 kWh in one fire area without analysis and testing; lead-acid or nickel-cadmium is unlimited",
+  "find": "Chapter 12: the energy storage part, protection; the maximum quantity table; scan for lithium-ion",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 Table 1207.5",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.1"
+  ],
+  "topic": "Grouping and spacing of battery units",
+  "value": "Maximum 50 kWh per group, with 3 ft between groups and to walls; larger groups or less spacing need large-scale fire testing approved by the official",
+  "find": "Chapter 12: the energy storage part, protection; look for group size and separation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.1",
+  "tasks": [
+   "8.1",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.2",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.2",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.2"
+  ],
+  "topic": "Exceeding the maximum energy quantity",
+  "value": "Needs a hazard mitigation analysis plus large-scale fire testing, approved by the fire code official",
+  "find": "Chapter 12: the energy storage part, protection; look for the maximum quantity and how to exceed it",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.2",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.3",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.3",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.3"
+  ],
+  "topic": "Floors where energy storage may be installed",
+  "value": "Not more than 75 ft above the lowest fire department vehicle access, and not below the lowest level of exit discharge",
+  "find": "Chapter 12: the energy storage part, protection; look for floor location",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.3",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.4",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.4",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.4"
+  ],
+  "topic": "Fire detection in energy storage rooms",
+  "value": "Automatic smoke or radiant-energy detection, with alarms going to a supervising station or, where approved, a constantly attended location",
+  "find": "Chapter 12: the energy storage part, protection; look for fire detection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.4",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.5",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.5",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.5"
+  ],
+  "topic": "Sprinkler protection for energy storage",
+  "value": "Density 0.3 gpm/ft² for groups up to 50 kWh over the room area or 2,500 ft², whichever is smaller; over 50 kWh set by large-scale fire testing",
+  "find": "Chapter 12: the energy storage part, protection; look for suppression",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.5",
+  "tasks": [
+   "8.1",
+   "8.3",
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.5.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.5.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.5.1"
+  ],
+  "topic": "Extinguishing for water-reactive batteries",
+  "value": "An approved alternative extinguishing system based on large-scale fire testing",
+  "find": "Chapter 12: the energy storage part, suppression; look for water-reactive technologies",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.5.1",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.6",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.6",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.6"
+  ],
+  "topic": "Largest outdoor walk-in unit",
+  "value": "53 ft × 8 ft × 9.5 ft high; larger counts as an indoor installation",
+  "find": "Chapter 12: the energy storage part, protection; look for walk-in units",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.6",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.7",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.7",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.7"
+  ],
+  "topic": "Vegetation control around outdoor energy storage",
+  "value": "10 ft on each side",
+  "find": "Chapter 12: the energy storage part, protection; look for vegetation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.7",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.5.8",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.5.8",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.5.8"
+  ],
+  "topic": "Outdoor energy storage and means of egress",
+  "value": "Outdoor ESS must be at least 10 ft from any means of egress",
+  "find": "Chapter 12: the energy storage part, protection; look for means of egress",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.5.8",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-Table-1207.6",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "Table 1207.6",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "Table 1207.6"
+  ],
+  "topic": "Technology-specific energy storage safeguards",
+  "value": "By technology: exhaust, explosion control, spill control, safety caps, thermal runaway; lithium-ion needs explosion control but no exhaust ventilation",
+  "find": "Chapter 12: the energy storage safety requirements table by technology; scan the lithium-ion column",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 Table 1207.6",
+  "tasks": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.1.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.1.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.1.1"
+  ],
+  "topic": "Battery room ventilation, gas-limit option",
+  "value": "Hold flammable gas to 25% LFL of the room volume at worst-case simultaneous charging at the maximum rate",
+  "find": "Chapter 12: the energy storage safety requirements, ventilation; look for the first option",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.1.1",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.1.2",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.1.2",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.1.2"
+  ],
+  "topic": "Battery room ventilation, mechanical exhaust option",
+  "value": "Mechanical exhaust of at least 1 cfm/ft² of floor area, continuous or started by gas detection",
+  "find": "Chapter 12: the energy storage safety requirements, ventilation; look for the second option",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.1.2",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.1.2.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.1.2.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.1.2.1"
+  ],
+  "topic": "Standby power for battery room exhaust",
+  "value": "The mechanical exhaust has 2 h of standby power",
+  "find": "Chapter 12: the energy storage safety requirements, ventilation; look for standby power",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.1.2.1",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.1.2.3",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.1.2.3",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.1.2.3"
+  ],
+  "topic": "Supervision of battery room exhaust",
+  "value": "Supervised by a supervising station, or by an audible and visible signal at a constantly attended location",
+  "find": "Chapter 12: the energy storage safety requirements, ventilation; look for supervision",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.1.2.3",
+  "tasks": [
+   "8.2",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.1.2.4",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.1.2.4",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.1.2.4"
+  ],
+  "topic": "Gas detection that starts battery room exhaust",
+  "value": "Exhaust starts when flammable gas exceeds 25% LFL and runs until it is below 25% LFL; gas detection has 2 h standby power",
+  "find": "Chapter 12: the energy storage safety requirements, ventilation; look for gas detection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.1.2.4",
+  "tasks": [
+   "8.2"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.2.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.2.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.2.1"
+  ],
+  "topic": "Spill control capacity for batteries",
+  "value": "Holds a spill from the single largest battery or vessel and keeps it out of adjoining rooms",
+  "find": "Chapter 12: the energy storage safety requirements, spill control; look for capacity",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.2.1",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.2.2",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.2.2",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.2.2"
+  ],
+  "topic": "Neutralizing a battery spill",
+  "value": "Able to bring the spill from the largest battery to pH 5.0 to 9.0",
+  "find": "Chapter 12: the energy storage safety requirements, spill control; look for neutralization",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.2.2",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.3",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.3",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.3"
+  ],
+  "topic": "Waiving explosion control",
+  "value": "Allowed if gas cannot exceed 25% LFL anywhere in the space under runaway or fault; a cabinet alternative must eject no debris in fire testing",
+  "find": "Chapter 12: the energy storage safety requirements; look for explosion control",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.3",
+  "tasks": [
+   "8.1",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.6.4",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.6.4",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.6.4"
+  ],
+  "topic": "Safety caps on vented batteries",
+  "value": "Vented batteries have flame-arresting safety caps",
+  "find": "Chapter 12: the energy storage safety requirements; look for safety caps",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.6.4",
+  "tasks": [
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-1207.7.4",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.7.4",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.7.4"
+  ],
+  "topic": "Fire-resistance rating of energy storage rooms",
+  "value": "2 h fire barriers and horizontal assemblies around the room",
+  "find": "Chapter 12: the energy storage part, construction rules; look for room separation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.7.4",
+  "tasks": [
+   "7.3",
+   "8.1",
+   "8.3"
+  ]
+ },
+ {
+  "id": "ifc-Table-1207.8",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "Table 1207.8",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "Table 1207.8"
+  ],
+  "topic": "Outdoor energy storage protection exceptions",
+  "value": "Remote outdoor units may omit suppression where approved; walk-in units need no spacing between units and walls",
+  "find": "Chapter 12: the outdoor energy storage table; scan for suppression and spacing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 Table 1207.8",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.8.1",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.8.1",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.8.1"
+  ],
+  "topic": "Remote outdoor energy storage",
+  "value": "More than 100 ft from buildings, lot lines and other exposures",
+  "find": "Chapter 12: the outdoor energy storage part; look for remote installations",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.8.1",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.8.3",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.8.3",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.8.3"
+  ],
+  "topic": "Outdoor energy storage clearances",
+  "value": "10 ft to buildings, lot lines, public ways, stored combustibles and hazardous materials; 3 ft with a 1 h free-standing barrier extending 5 ft above and beyond",
+  "find": "Chapter 12: the outdoor energy storage part; look for separation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.8.3",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-1207.9.5",
+  "book": "ifc",
+  "ch": "12",
+  "sec": "1207.9.5",
+  "path": [
+   "Chapter 12 Energy Systems",
+   "1207",
+   "1207.9.5"
+  ],
+  "topic": "Rooftop energy storage",
+  "value": "Roof-edge setback equal to the equipment height and not less than 5 ft; a Class I standpipe outlet at roof level or in the top of the stair",
+  "find": "Chapter 12: the rooftop and other energy storage installations part; look for rooftop",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §1207.9.5",
+  "tasks": [
+   "8.1"
+  ]
+ },
+ {
+  "id": "ifc-ch-33",
+  "book": "ifc",
+  "ch": "33",
+  "sec": null,
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition"
+  ],
+  "topic": "Fire safety during construction and demolition",
+  "value": "The fire code's construction chapter was reorganized for 2024; earlier editions put the requirements under different section numbers",
+  "find": "Chapter 33: scan for the construction-phase protection rules",
+  "edition": "2021",
+  "status": "flag",
+  "evidence": "IFC-2021 Ch. 33",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3301.1",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3301.1",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3301",
+   "3301.1"
+  ],
+  "topic": "Scope of the construction safety rules",
+  "value": "Covers buildings under construction, alteration or demolition; NFPA 241 applies to whatever the chapter does not cover",
+  "find": "Chapter 33: the opening scope section",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3301.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3303.1",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3303.1",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3303",
+   "3303.1"
+  ],
+  "topic": "Site safety plan before the building permit",
+  "value": "A written, approved site safety plan must be in place before the building permit is issued; changes are resubmitted",
+  "find": "Chapter 33: the section on site safety; look for the plan",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3303.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3303.1.1",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3303.1.1",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3303",
+   "3303.1.1"
+  ],
+  "topic": "What a site safety plan must contain",
+  "value": "13 listed items, including the hot work permit plan, fire department vehicle access, waste control, and site security and fire watch",
+  "find": "Chapter 33: the site safety plan part; scan the list of contents",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3303.1.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3303.2",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3303.2",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3303",
+   "3303.2"
+  ],
+  "topic": "Site safety director",
+  "value": "The owner names a site safety director, who is responsible for compliance with the site safety plan",
+  "find": "Chapter 33: the site safety section; look for the director",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3303.2",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3303.3",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3303.3",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3303",
+   "3303.3"
+  ],
+  "topic": "Daily fire safety inspection on site",
+  "value": "The site safety director inspects the site daily and keeps records of the inspections",
+  "find": "Chapter 33: the site safety section; look for daily inspection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3303.3",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3303.5.1",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3303.5.1",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3303",
+   "3303.5.1"
+  ],
+  "topic": "Fire watch outside working hours",
+  "value": "Required for new construction over 40 ft above lowest adjacent grade, or multistory with more than 50,000 sq ft per story, or where the official requires it",
+  "find": "Chapter 33: the site safety section; look for the fire watch in nonworking hours",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3303.5.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3304.1.2",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3304.1.2",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3304",
+   "3304.1.2"
+  ],
+  "topic": "Combustible waste removal during construction",
+  "value": "Combustible waste is removed from the building at the end of each shift",
+  "find": "Chapter 33: the section on precautions against fire; look for combustible waste",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3304.1.2",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3305.9",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3305.9",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3305",
+   "3305.9"
+  ],
+  "topic": "Hot work on a construction site",
+  "value": "The site safety director makes sure hot work and its permits follow the code's hot work chapter",
+  "find": "Chapter 33: the section on temporary heating and hot work; look for hot work",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3305.9",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3306.2",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3306.2",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3306",
+   "3306.2"
+  ],
+  "topic": "Impairments to systems during construction",
+  "value": "Impairments during construction follow the same fire code rules that apply to systems out of service in general",
+  "find": "Chapter 33: the section on fire protection systems during construction; look for impairments",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3306.2",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3306.3",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3306.3",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3306",
+   "3306.3"
+  ],
+  "topic": "Smoke detectors during dusty work",
+  "value": "Detectors are covered or removed during dusty work, then cleaned or replaced afterward",
+  "find": "Chapter 33: the fire protection systems section; look for smoke detectors",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3306.3",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3306.4",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3306.4",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3306",
+   "3306.4"
+  ],
+  "topic": "Temporary covers on protection devices",
+  "value": "Temporary covers on fire protection devices come off as soon as work in that room or area is finished",
+  "find": "Chapter 33: the fire protection systems section; look for covers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3306.4",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3306.5",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3306.5",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3306",
+   "3306.5"
+  ],
+  "topic": "Sprinklers tested before occupancy",
+  "value": "No occupancy until the sprinkler system is tested and approved, conditional permits aside",
+  "find": "Chapter 33: the fire protection systems section; look for sprinklers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3306.5",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3306.5.1",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3306.5.1",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3306",
+   "3306.5.1"
+  ],
+  "topic": "Sprinkler valve operation during construction",
+  "value": "Valves are operated only by authorized people with notice, and checked at the end of each work period when protection is turned off and on",
+  "find": "Chapter 33: the sprinkler part of the fire protection systems section; look for valves",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3306.5.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3306.6",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3306.6",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3306",
+   "3306.6"
+  ],
+  "topic": "Portable extinguishers on a construction site",
+  "value": "At each stairway on floors with combustibles, in every storage and construction shed, and at special hazards",
+  "find": "Chapter 33: the fire protection systems section; look for portable extinguishers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3306.6",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3307.1",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3307.1",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3307",
+   "3307.1"
+  ],
+  "topic": "Fire department vehicle access on site",
+  "value": "Vehicle access must reach to within 100 ft of temporary or permanent fire department connections",
+  "find": "Chapter 33: the section on water supply and access for firefighting; look for access",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3307.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3307.2",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3307.2",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3307",
+   "3307.2"
+  ],
+  "topic": "When the construction water supply must be ready",
+  "value": "Available when combustible materials arrive, when vertical combustible construction starts, or when a standpipe is installed",
+  "find": "Chapter 33: the water supply and access section; look for timing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3307.2",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3307.2.1",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3307.2.1",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3307",
+   "3307.2.1"
+  ],
+  "topic": "Water supply where combustibles are on site",
+  "value": "At least 500 gpm, from a hydrant within 500 ft",
+  "find": "Chapter 33: the water supply and access section; look for the flow and hydrant distance",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3307.2.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3307.4",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3307.4",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3307",
+   "3307.4"
+  ],
+  "topic": "Hydrant and flow for the construction standpipe",
+  "value": "At least 500 gpm, with a hydrant within 100 ft of the fire department connection",
+  "find": "Chapter 33: the water supply and access section; look for standpipe supply",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3307.4",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3307.5",
+  "book": "ifc",
+  "ch": "33",
+  "sec": "3307.5",
+  "path": [
+   "Chapter 33 Fire Safety during Construction and Demolition",
+   "3307",
+   "3307.5"
+  ],
+  "topic": "Standpipe in a building under construction",
+  "value": "A building that will need standpipes gets at least 1 in service before construction passes 40 ft above the lowest vehicle access, extended to within one floor of the highest secured decking",
+  "find": "Chapter 33: the water supply and access section; look for the construction standpipe",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3307.5",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3503.3",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3503.3",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3503",
+   "3503.3"
+  ],
+  "topic": "Hot work permit availability",
+  "value": "The hot work permit is available during the work and records are kept for 48 h after",
+  "find": "Chapter 35: the permit section; look for permit records",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3503.3",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3503.5",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3503.5",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3503",
+   "3503.5"
+  ],
+  "topic": "Pre-work check records for hot work",
+  "value": "Records of the pre-work check are kept for 48 h",
+  "find": "Chapter 35: the section on permit and check records; look for how long to keep them",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3503.5",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3504.1.1",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3504.1.1",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3504",
+   "3504.1.1"
+  ],
+  "topic": "Combustibles near hot work",
+  "value": "Combustibles in the work area are removed, or shielded from sparks, slag and heat",
+  "find": "Chapter 35: the section on general precautions; look for combustibles",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3504.1.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3504.1.2",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3504.1.2",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3504",
+   "3504.1.2"
+  ],
+  "topic": "Openings near hot work",
+  "value": "Wall, floor, duct and shaft openings are covered or guarded so sparks cannot pass",
+  "find": "Chapter 35: the general precautions section; look for openings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3504.1.2",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3504.1.8",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3504.1.8",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3504",
+   "3504.1.8"
+  ],
+  "topic": "Sprinklers during hot work",
+  "value": "Sprinklers must not be shut off for the work; nearby heads may be shielded temporarily and the shields removed afterward",
+  "find": "Chapter 35: the general precautions section; look for sprinkler protection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3504.1.8",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3504.1.9",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3504.1.9",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3504",
+   "3504.1.9"
+  ],
+  "topic": "Detection precautions during hot work",
+  "value": "Take approved precautions against unwanted detection activation and alarms",
+  "find": "Chapter 35: the general precautions section; look for detection",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3504.1.9",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3504.2.1",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3504.2.1",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3504",
+   "3504.2.1"
+  ],
+  "topic": "Fire watch duration after hot work",
+  "value": "Fire watch during the work and at least 30 min after it ends; the official or the responsible manager can extend it",
+  "find": "Chapter 35: the section on fire watch; look for the duration",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3504.2.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3504.2.6",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3504.2.6",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3504",
+   "3504.2.6"
+  ],
+  "topic": "Extinguisher rating and distance at hot work",
+  "value": "At least one extinguisher rated 2-A:20-B:C within 30 ft of the work",
+  "find": "Chapter 35: the fire watch section; look for the extinguisher",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3504.2.6",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-3504.3.1",
+  "book": "ifc",
+  "ch": "35",
+  "sec": "3504.3.1",
+  "path": [
+   "Chapter 35 Welding and Other Hot Work",
+   "3504",
+   "3504.3.1"
+  ],
+  "topic": "Check before hot work starts",
+  "value": "The check is done before the work starts and the report is kept on site",
+  "find": "Chapter 35: the section on responsibilities; look for the pre-work check",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §3504.3.1",
+  "tasks": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ifc-5704.2.3.2",
+  "book": "ifc",
+  "ch": "57",
+  "sec": "5704.2.3.2",
+  "path": [
+   "Chapter 57 Flammable and Combustible Liquids",
+   "5704",
+   "5704.2.3.2"
+  ],
+  "topic": "Hazard placard on tanks",
+  "value": "An NFPA 704 placard on permanently installed tanks over 100 gal",
+  "find": "Chapter 57: the tank storage section; look for signs",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §5704.2.3.2",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-5704.2.7.5.8",
+  "book": "ifc",
+  "ch": "57",
+  "sec": "5704.2.7.5.8",
+  "path": [
+   "Chapter 57 Flammable and Combustible Liquids",
+   "5704",
+   "5704.2.7.5.8"
+  ],
+  "topic": "Overfill prevention for diesel and similar tanks",
+  "value": "Required for Class I, II and IIIA liquid tanks, with an exception for outside above-ground tanks of 1,320 gal or less",
+  "find": "Chapter 57: the tank storage section; look for overfill prevention",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §5704.2.7.5.8",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-5704.2.7.10",
+  "book": "ifc",
+  "ch": "57",
+  "sec": "5704.2.7.10",
+  "path": [
+   "Chapter 57 Flammable and Combustible Liquids",
+   "5704",
+   "5704.2.7.10"
+  ],
+  "topic": "Reporting leaks from tanks",
+  "value": "Leaks are reported immediately to the fire department and the fire code official",
+  "find": "Chapter 57: the tank storage section; look for leaks",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §5704.2.7.10",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-5704.2.9.7.5",
+  "book": "ifc",
+  "ch": "57",
+  "sec": "5704.2.9.7.5",
+  "path": [
+   "Chapter 57 Flammable and Combustible Liquids",
+   "5704",
+   "5704.2.9.7.5"
+  ],
+  "topic": "Tank fill limit and overfill signals",
+  "value": "Protected tank maximum fill 95% of capacity; overfill alarm to the person filling at 90%, automatic fill shutoff at 95%",
+  "find": "Chapter 57: the tank storage section; look for filling and overfill",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §5704.2.9.7.5",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "ifc-5704.2.10",
+  "book": "ifc",
+  "ch": "57",
+  "sec": "5704.2.10",
+  "path": [
+   "Chapter 57 Flammable and Combustible Liquids",
+   "5704",
+   "5704.2.10"
+  ],
+  "topic": "Diking and drainage around tanks",
+  "value": "Diking or drainage control is required, except for listed secondary containment tanks",
+  "find": "Chapter 57: the tank storage section; look for diking",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IFC-2024 §5704.2.10",
+  "tasks": [
+   "8.4"
+  ]
+ }
+]

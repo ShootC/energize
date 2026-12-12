@@ -1,0 +1,864 @@
+[
+ {
+  "id": "nfpa70-art-645",
+  "book": "nfpa70",
+  "ch": "645",
+  "sec": null,
+  "path": [
+   "Article 645"
+  ],
+  "topic": "Information technology equipment rooms in the electrical code",
+  "value": "Special requirements list, disconnecting means and the UPS rule; numbers shifted between the 2023 and 2026 editions",
+  "find": "Article 645: scan the special requirements, disconnect and UPS paragraphs",
+  "edition": "2023",
+  "status": "flag",
+  "evidence": "NEC-2023 Art. 645",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa70-645.5",
+  "book": "nfpa70",
+  "ch": "645",
+  "sec": "645.5",
+  "path": [
+   "Article 645",
+   "645.5"
+  ],
+  "topic": "When a disconnecting means is required for an information technology room",
+  "value": "A disconnecting means is one condition for using the alternative wiring methods; a room wired entirely to the general rules does not invoke it",
+  "find": "Article 645: the supply circuits and interconnecting cables part; scan for conditions",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §645.5",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa70-645.10(A)(2)",
+  "book": "nfpa70",
+  "ch": "645",
+  "sec": "645.10(A)(2)",
+  "path": [
+   "Article 645",
+   "645.10",
+   "645.10(A)(2)"
+  ],
+  "topic": "Grouping of disconnect controls",
+  "value": "Controls for electronic equipment power and for HVAC are grouped and marked; one control for both is allowed",
+  "find": "Article 645: the disconnecting means section; scan for grouping",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §645.10(A)(2)",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa70-645.10(A)(4)",
+  "book": "nfpa70",
+  "ch": "645",
+  "sec": "645.10(A)(4)",
+  "path": [
+   "Article 645",
+   "645.10",
+   "645.10(A)(4)"
+  ],
+  "topic": "Preventing accidental operation of the disconnect",
+  "value": "Extra means to prevent unintentional operation are permitted",
+  "find": "Article 645: the disconnecting means section; scan for accidental operation",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §645.10(A)(4)",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa70-645.10(B)",
+  "book": "nfpa70",
+  "ch": "645",
+  "sec": "645.10(B)",
+  "path": [
+   "Article 645",
+   "645.10",
+   "645.10(B)"
+  ],
+  "topic": "Remote disconnect for critical operations data systems",
+  "value": "Remote disconnect controls are not required when the listed conditions are met",
+  "find": "Article 645: the disconnecting means section; scan for critical operations",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §645.10(B)",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa70-645.11",
+  "book": "nfpa70",
+  "ch": "645",
+  "sec": "645.11",
+  "path": [
+   "Article 645",
+   "645.11"
+  ],
+  "topic": "UPS inside an information technology room",
+  "value": "The UPS and its supply and output circuits come under the disconnecting means, which must also disconnect the battery from its load; sources of 750 VA or less are excepted",
+  "find": "Article 645: the section after the disconnecting means; scan for UPS",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §645.11",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa70-art-695",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": null,
+  "path": [
+   "Article 695 Fire Pumps"
+  ],
+  "topic": "Fire pump power supply and disconnect rules in the electrical code",
+  "value": "Supply conductors routed outside the building or fire-protected inside; disconnect identified, lockable closed, and kept apart from other building disconnects",
+  "find": "Article 695: scan the power source, supply conductor protection and disconnecting means",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 Art. 695",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.3(A)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.3(A)",
+  "path": [
+   "Article 695",
+   "695.3",
+   "695.3(A)"
+  ],
+  "topic": "Fire pump power source capacity",
+  "value": "The source carries the locked-rotor current of the fire pump and jockey motors plus full-load current of accessories",
+  "find": "Article 695: the power source requirements near the start; scan for capacity",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.3(A)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.3(F)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.3(F)",
+  "path": [
+   "Article 695",
+   "695.3",
+   "695.3(F)"
+  ],
+  "topic": "Where fire pump power transfer takes place",
+  "value": "Transfer of power takes place in the pump room",
+  "find": "Article 695: the power source requirements; scan for transfer location",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.3(F)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.4(B)(2)(a)(1)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.4(B)(2)(a)(1)",
+  "path": [
+   "Article 695",
+   "695.4",
+   "695.4(B)(2)(a)(1)"
+  ],
+  "topic": "Fire pump supply overcurrent device sizing",
+  "value": "Sized to carry the locked-rotor current of the largest pump motor plus the other loads indefinitely",
+  "find": "Article 695: the continuity of power part; scan for overcurrent device in the supply",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.4(B)(2)(a)(1)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.4(B)(2)(a)(2)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.4(B)(2)(a)(2)",
+  "path": [
+   "Article 695",
+   "695.4",
+   "695.4(B)(2)(a)(2)"
+  ],
+  "topic": "Alternative fire pump overcurrent device",
+  "value": "Listed for fire pump service, not field adjustable, holds 600% of full-load current for 2 min and 300% for 10 min",
+  "find": "Article 695: the continuity of power part; scan for the alternative device",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.4(B)(2)(a)(2)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.5(A)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.5(A)",
+  "path": [
+   "Article 695",
+   "695.5",
+   "695.5(A)"
+  ],
+  "topic": "Sizing a transformer dedicated to the fire pump",
+  "value": "At least 125% of pump and jockey motor loads plus 100% of accessories",
+  "find": "Article 695: the transformer part; scan for sizing",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.5(A)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.5(B)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.5(B)",
+  "path": [
+   "Article 695",
+   "695.5",
+   "695.5(B)"
+  ],
+  "topic": "Fire pump transformer protection",
+  "value": "Primary protection carries the locked-rotor current; no secondary overcurrent protection",
+  "find": "Article 695: the transformer part; scan for primary and secondary protection",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.5(B)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.6(B)(1)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.6(B)(1)",
+  "path": [
+   "Article 695",
+   "695.6",
+   "695.6(B)(1)"
+  ],
+  "topic": "Fire pump supply conductor ampacity",
+  "value": "125% of pump and jockey motor full-load current plus 100% of accessories",
+  "find": "Article 695: the power wiring part; scan for conductor sizing",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.6(B)(1)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.6(C)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.6(C)",
+  "path": [
+   "Article 695",
+   "695.6",
+   "695.6(C)"
+  ],
+  "topic": "Overload protection on fire pump circuits",
+  "value": "None: the power circuits have short-circuit protection only",
+  "find": "Article 695: the power wiring part; scan for overload protection",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.6(C)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.6(G)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.6(G)",
+  "path": [
+   "Article 695",
+   "695.6",
+   "695.6(G)"
+  ],
+  "topic": "Ground-fault protection on fire pump circuits",
+  "value": "Not permitted on equipment in the fire pump power circuit",
+  "find": "Article 695: the power wiring part; scan for ground-fault protection",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.6(G)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.7(A)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.7(A)",
+  "path": [
+   "Article 695",
+   "695.7",
+   "695.7(A)"
+  ],
+  "topic": "Fire pump voltage drop while starting",
+  "value": "Not more than 15% below rated voltage at the controller line terminals",
+  "find": "Article 695: the voltage drop part; scan for starting",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.7(A)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.7(D)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.7(D)",
+  "path": [
+   "Article 695",
+   "695.7",
+   "695.7(D)"
+  ],
+  "topic": "Fire pump voltage drop while running",
+  "value": "Not more than 5% below motor rated voltage at 115% of full-load current",
+  "find": "Article 695: the voltage drop part; scan for running",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.7(D)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.10",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.10",
+  "path": [
+   "Article 695",
+   "695.10"
+  ],
+  "topic": "Listing of fire pump electrical equipment",
+  "value": "Controllers, motors and transfer switches must be listed for fire pump service",
+  "find": "Article 695: the listed equipment section",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.10",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.12(E)",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.12(E)",
+  "path": [
+   "Article 695",
+   "695.12",
+   "695.12(E)"
+  ],
+  "topic": "Protecting fire pump controllers from water",
+  "value": "Controllers and transfer switches are located or shielded so escaping water cannot reach them",
+  "find": "Article 695: the controller location and protection part; scan for water",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.12(E)",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-695.15",
+  "book": "nfpa70",
+  "ch": "695",
+  "sec": "695.15",
+  "path": [
+   "Article 695",
+   "695.15"
+  ],
+  "topic": "Surge protection at the fire pump controller",
+  "value": "A listed surge-protective device in or on the controller",
+  "find": "Article 695: the later sections; scan for surge protection",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NEC-2023 §695.15",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa70-art-700",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": null,
+  "path": [
+   "Article 700 Emergency Systems"
+  ],
+  "topic": "Emergency systems in the electrical code",
+  "value": "Emergency lighting must be on within 10 s of losing normal power",
+  "find": "Article 700: scan the transfer time and equipment rules",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 Art. 700",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "nfpa70-700.3(D)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.3(D)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.3",
+   "700.3(D)"
+  ],
+  "topic": "Emergency system test and maintenance records",
+  "value": "A written record of tests and maintenance is kept and made available",
+  "find": "Article 700: the general part; scan for records",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.3(D)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.3(F)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.3(F)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.3",
+   "700.3(F)"
+  ],
+  "topic": "Emergency system with a single alternate source out of service",
+  "value": "Permanent switching means to connect a portable or temporary source are required, unless a listed exception applies",
+  "find": "Article 700: the general part; scan for a single alternate source",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.3(F)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.4",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.4",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.4"
+  ],
+  "topic": "Load priority when one source serves all three system types",
+  "value": "1 emergency, 2 legally required standby, 3 optional standby, with automatic load pickup and shedding where capacity is short",
+  "find": "Article 700: the general part; scan for the load priority",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.4",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.5",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.5",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.5"
+  ],
+  "topic": "Emergency transfer equipment requirements",
+  "value": "Automatic, listed and marked for emergency use, and built so normal and emergency sources cannot be tied together by accident; feeds emergency loads only",
+  "find": "Article 700: the transfer equipment section",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.5",
+  "tasks": [
+   "9.1",
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa70-700.10(A)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.10(A)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.10",
+   "700.10(A)"
+  ],
+  "topic": "Marking of emergency circuits",
+  "value": "Boxes and enclosures permanently marked; exposed cable or raceway marked at intervals of 25 ft or less",
+  "find": "Article 700: the wiring section; scan for identification",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.10(A)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.10(B)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.10(B)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.10",
+   "700.10(B)"
+  ],
+  "topic": "Separation of emergency wiring",
+  "value": "Kept entirely independent of all other wiring and equipment, with a short list of exceptions such as inside transfer equipment",
+  "find": "Article 700: the wiring section; scan for independence",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.10(B)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.10(D)(1)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.10(D)(1)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.10",
+   "700.10(D)(1)"
+  ],
+  "topic": "Occupancies needing extra fire protection of emergency feeders",
+  "value": "Assembly occupancies for 1000 or more people, buildings with an occupiable floor more than 75 ft above fire department access, educational occupancies over 300 occupants",
+  "find": "Article 700: the wiring section, fire protection of feeders; scan for which occupancies",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.10(D)(1)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.10(D)(2)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.10(D)(2)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.10",
+   "700.10(D)(2)"
+  ],
+  "topic": "Methods of fire protecting emergency feeders",
+  "value": "In fully sprinklered spaces, or a listed 2 h protective system, 2 h fire-resistive cable, a 2 h rated assembly, or concrete encasement",
+  "find": "Article 700: the wiring section, fire protection of feeders; scan for the methods",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.10(D)(2)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.10(D)(3)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.10(D)(3)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.10",
+   "700.10(D)(3)"
+  ],
+  "topic": "Emergency feeder equipment location",
+  "value": "In sprinklered spaces or in 2 h rated rooms",
+  "find": "Article 700: the wiring section, fire protection of feeders; scan for equipment",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.10(D)(3)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.10(D)(4)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.10(D)(4)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.10",
+   "700.10(D)(4)"
+  ],
+  "topic": "Generator start control wiring",
+  "value": "Independent of other wiring and monitored; loss of integrity starts the generator",
+  "find": "Article 700: the wiring section, fire protection of feeders; scan for source control wiring",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.10(D)(4)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.12",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.12",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.12"
+  ],
+  "topic": "Emergency system restoration time",
+  "value": "Power or lighting available within the time the application needs, never more than 10 s",
+  "find": "Article 700: the sources of power part; scan for time to restore",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.12",
+  "tasks": [
+   "9.1",
+   "9.3"
+  ]
+ },
+ {
+  "id": "nfpa70-700.32(A)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.32(A)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.32",
+   "700.32(A)"
+  ],
+  "topic": "Selective coordination for emergency systems",
+  "value": "Emergency overcurrent devices coordinate with every supply-side and load-side device; an engineer or other qualified person documents the study",
+  "find": "Article 700: the overcurrent protection part; scan for coordination",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.32(A)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.32(B)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.32(B)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.32",
+   "700.32(B)"
+  ],
+  "topic": "Coordination review when breakers are replaced",
+  "value": "Coordination is re-evaluated whenever devices are replaced or the system is modified",
+  "find": "Article 700: the overcurrent protection part; scan for the first review provision",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.32(B)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-700.32(C)",
+  "book": "nfpa70",
+  "ch": "700",
+  "sec": "700.32(C)",
+  "path": [
+   "Article 700 Emergency Systems",
+   "700.32",
+   "700.32(C)"
+  ],
+  "topic": "Coordination review when the system is modified",
+  "value": "Coordination is re-evaluated whenever the system is modified or devices are replaced",
+  "find": "Article 700: the overcurrent protection part; scan for the later review provision",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §700.32(C)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-701.12",
+  "book": "nfpa70",
+  "ch": "701",
+  "sec": "701.12",
+  "path": [
+   "Article 701 Legally Required Standby Systems",
+   "701.12"
+  ],
+  "topic": "Legally required standby restoration time",
+  "value": "Power restored in not more than 60 s",
+  "find": "Article 701: the sources of power part; scan for time to restore",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §701.12",
+  "tasks": [
+   "9.1",
+   "9.3"
+  ]
+ },
+ {
+  "id": "nfpa70-701.32",
+  "book": "nfpa70",
+  "ch": "701",
+  "sec": "701.32",
+  "path": [
+   "Article 701 Legally Required Standby Systems",
+   "701.32"
+  ],
+  "topic": "Selective coordination for legally required standby",
+  "value": "Coordination is required here as well",
+  "find": "Article 701: the overcurrent protection part; scan for coordination",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §701.32",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-art-702",
+  "book": "nfpa70",
+  "ch": "702",
+  "sec": null,
+  "path": [
+   "Article 702 Optional Standby Systems"
+  ],
+  "topic": "Optional standby systems in the electrical code",
+  "value": "No restoration time set and manual transfer allowed; selective coordination not required",
+  "find": "Article 702: scan the transfer and coordination rules",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 Art. 702",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa70-art-760",
+  "book": "nfpa70",
+  "ch": "760",
+  "sec": null,
+  "path": [
+   "Article 760 Fire Alarm Systems"
+  ],
+  "topic": "Fire alarm wiring in the electrical code",
+  "value": "Fire alarm keeps its own article for wiring methods and cable rules in power-limited circuits after the limited-energy reorganization",
+  "find": "Article 760: scan the power-limited circuit cable and wiring method rules",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 Art. 760",
+  "tasks": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "nfpa70-760.33",
+  "book": "nfpa70",
+  "ch": "760",
+  "sec": "760.33",
+  "path": [
+   "Article 760 Fire Alarm Systems",
+   "760.33"
+  ],
+  "topic": "Surge protection for fire alarm control panels",
+  "value": "A listed surge-protective device on the supply side of the control panel, as close as practicable",
+  "find": "Article 760: the general part; scan for surge protection",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §760.33",
+  "tasks": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "nfpa70-760.41(B)",
+  "book": "nfpa70",
+  "ch": "760",
+  "sec": "760.41(B)",
+  "path": [
+   "Article 760 Fire Alarm Systems",
+   "760.41",
+   "760.41(B)"
+  ],
+  "topic": "Branch circuit for fire alarm equipment",
+  "value": "Supplies no other loads; its overcurrent device is identified at the control unit; the disconnect is red, restricted and marked; no GFCI or AFCI; not multiwire",
+  "find": "Article 760: the non-power-limited part; scan for the branch circuit",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §760.41(B)",
+  "tasks": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "nfpa70-760.43",
+  "book": "nfpa70",
+  "ch": "760",
+  "sec": "760.43",
+  "path": [
+   "Article 760 Fire Alarm Systems",
+   "760.43"
+  ],
+  "topic": "Overcurrent protection for non-power-limited circuits",
+  "value": "Not over 7 A for 18 AWG and 10 A for 16 AWG conductors",
+  "find": "Article 760: the non-power-limited part; scan for overcurrent protection",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §760.43",
+  "tasks": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "nfpa70-760.121(B)",
+  "book": "nfpa70",
+  "ch": "760",
+  "sec": "760.121(B)",
+  "path": [
+   "Article 760 Fire Alarm Systems",
+   "760.121",
+   "760.121(B)"
+  ],
+  "topic": "Branch circuit rules for power-limited fire alarm systems",
+  "value": "The same branch-circuit rules apply to the supply of power-limited fire alarm equipment",
+  "find": "Article 760: the power-limited part; scan for the power supply",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NEC-2026 §760.121(B)",
+  "tasks": [
+   "2.4"
+  ]
+ }
+]

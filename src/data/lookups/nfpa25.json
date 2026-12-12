@@ -1,0 +1,914 @@
+[
+ {
+  "id": "nfpa25-ch-3",
+  "book": "nfpa25",
+  "ch": "3",
+  "sec": null,
+  "path": [
+   "Chapter 3 Definitions"
+  ],
+  "topic": "Definitions of impairments and deficiencies in system maintenance",
+  "value": "Separates impairments, critical deficiencies and noncritical deficiencies, which governs whether a finding can be deferred",
+  "find": "Chapter 3: scan the impairment, critical deficiency and noncritical deficiency definitions",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 3",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-ch-4",
+  "book": "nfpa25",
+  "ch": "4",
+  "sec": null,
+  "path": [
+   "Chapter 4 General Requirements"
+  ],
+  "topic": "Maintenance program general requirements and system information sign",
+  "value": "The information sign records the original double-interlock trip test result and auxiliary and low-point drain locations; corrosion-mitigation notes",
+  "find": "Chapter 4: scan the information sign contents and the record requirements",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 4",
+  "tasks": [
+   "4.2",
+   "4.4"
+  ]
+ },
+ {
+  "id": "nfpa25-4.1.1.3",
+  "book": "nfpa25",
+  "ch": "4",
+  "sec": "4.1.1.3",
+  "path": [
+   "Chapter 4 General Requirements",
+   "4.1",
+   "4.1.1.3"
+  ],
+  "topic": "Qualification of ITM personnel",
+  "value": "Inspection, testing and maintenance is done by people qualified for the specific task; the older list of ways to qualify was removed",
+  "find": "Chapter 4: the opening rules on who does the work; look for qualified personnel",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §4.1.1.3",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-4.1.2.6",
+  "book": "nfpa25",
+  "ch": "4",
+  "sec": "4.1.2.6",
+  "path": [
+   "Chapter 4 General Requirements",
+   "4.1",
+   "4.1.2.6"
+  ],
+  "topic": "Ice in sprinkler piping as an impairment",
+  "value": "Ice between the supply and the sprinklers is an impairment; frozen parts are thawed or replaced before restoring the system",
+  "find": "Chapter 4: the impairment rules; scan for ice and freezing",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §4.1.2.6",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-4.1.4.1",
+  "book": "nfpa25",
+  "ch": "4",
+  "sec": "4.1.4.1",
+  "path": [
+   "Chapter 4 General Requirements",
+   "4.1",
+   "4.1.4.1"
+  ],
+  "topic": "Notification of impairments",
+  "value": "The owner and the AHJ are notified for planned and emergency impairments alike",
+  "find": "Chapter 4: the impairment rules; scan for who is notified",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §4.1.4.1",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-4.1.5.1",
+  "book": "nfpa25",
+  "ch": "4",
+  "sec": "4.1.5.1",
+  "path": [
+   "Chapter 4 General Requirements",
+   "4.1",
+   "4.1.5.1"
+  ],
+  "topic": "ITM of corrosion-mitigation equipment",
+  "value": "Equipment behind a C-factor of 120 (nitrogen, vapor corrosion inhibitor, vacuum) is inspected, tested and maintained per its manufacturer",
+  "find": "Chapter 4: the corrosion mitigation rules; look for nitrogen and vapor inhibitor equipment",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §4.1.5.1",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-4.1.6.2",
+  "book": "nfpa25",
+  "ch": "4",
+  "sec": "4.1.6.2",
+  "path": [
+   "Chapter 4 General Requirements",
+   "4.1",
+   "4.1.6.2"
+  ],
+  "topic": "Timeline for correcting impairments and deficiencies",
+  "value": "Corrections follow a schedule the AHJ approves",
+  "find": "Chapter 4: the rules on correcting problems; look for the approving authority",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §4.1.6.2",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-4.1.13",
+  "book": "nfpa25",
+  "ch": "4",
+  "sec": "4.1.13",
+  "path": [
+   "Chapter 4 General Requirements",
+   "4.1",
+   "4.1.13"
+  ],
+  "topic": "Abandoned systems",
+  "value": "Sprinklers, hose valves and alarm devices are removed and the pipe is marked",
+  "find": "Chapter 4: the later general rules; look for abandoned systems",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §4.1.13",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-4.7.4.2",
+  "book": "nfpa25",
+  "ch": "4",
+  "sec": "4.7.4.2",
+  "path": [
+   "Chapter 4 General Requirements",
+   "4.7",
+   "4.7.4.2"
+  ],
+  "topic": "Water-flow testing with automated test equipment",
+  "value": "Automated equipment that does not flow water still needs a real water-flow test every 3 years",
+  "find": "Chapter 4: the automated testing rules; look for the real flow test interval",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §4.7.4.2",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-ch-5",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": null,
+  "path": [
+   "Chapter 5 Sprinkler Systems"
+  ],
+  "topic": "Sprinkler system inspection and sprinkler sample testing",
+  "value": "Gauges quarterly; storage 18 in. below deflectors; sample tests at 50 years standard-response, 25 fast-response, 20 ESFR and dry; corrosive sites every 5 years",
+  "find": "Chapter 5: scan the inspection frequency rows and the sample test age rows",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 5",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.2.1.1.5",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.2.1.1.5",
+  "path": [
+   "Chapter 5 Sprinkler Systems",
+   "5.2",
+   "5.2.1.1.5"
+  ],
+  "topic": "Replacing escutcheons and cover plates",
+  "value": "Recessed, flush or concealed parts are replaced with listed ones when missing, damaged, corroded, loaded or field painted",
+  "find": "Chapter 5: the inspection rules for sprinklers; look for escutcheons and cover plates",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §5.2.1.1.5",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.2.1.2.1",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.2.1.2.1",
+  "path": [
+   "Chapter 5",
+   "5.2",
+   "5.2.1.2.1"
+  ],
+  "topic": "Clearance below sprinkler deflectors to storage",
+  "value": "18 in. minimum from the deflector to the top of storage",
+  "find": "Chapter 5: the inspection rules for sprinklers; look for storage clearance",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §5.2.1.2.1",
+  "tasks": [
+   "3.2",
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.1.1",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.1.1",
+  "path": [
+   "Chapter 5",
+   "5.3",
+   "5.3.1.1.1"
+  ],
+  "topic": "Test age for standard-response sprinklers",
+  "value": "Sample tested at 50 years, then every 10 years",
+  "find": "Chapter 5: the sprinkler testing rules; scan for standard-response sprinklers",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §5.3.1.1.1",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.1.1.1",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.1.1.1",
+  "path": [
+   "Chapter 5",
+   "5.3",
+   "5.3.1.1.1.1"
+  ],
+  "topic": "Test age for fast-response sprinklers",
+  "value": "Sample tested at 25 years, then every 10 years (not ESFR or CMSA)",
+  "find": "Chapter 5: the sprinkler testing rules; scan for fast-response sprinklers",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §5.3.1.1.1.1",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.1.1.2",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.1.1.2",
+  "path": [
+   "Chapter 5",
+   "5.3",
+   "5.3.1.1.1.2"
+  ],
+  "topic": "Test age for ESFR and CMSA sprinklers",
+  "value": "Sample tested at 20 years, then every 10 years",
+  "find": "Chapter 5: the sprinkler testing rules; scan for ESFR and CMSA",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §5.3.1.1.1.2",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.1.1.4",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.1.1.4",
+  "path": [
+   "Chapter 5",
+   "5.3",
+   "5.3.1.1.1.4"
+  ],
+  "topic": "Retest interval for old standard-response sprinklers",
+  "value": "At 75 years, tested every 5 years or replaced",
+  "find": "Chapter 5: the sprinkler testing rules; scan for very old sprinklers",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §5.3.1.1.1.4",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.1.1.5",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.1.1.5",
+  "path": [
+   "Chapter 5",
+   "5.3",
+   "5.3.1.1.1.5"
+  ],
+  "topic": "Test age for dry sprinklers",
+  "value": "Sample tested at 20 years, then every 10 years",
+  "find": "Chapter 5: the sprinkler testing rules; scan for dry sprinklers",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §5.3.1.1.1.5",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.1.1.7",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.1.1.7",
+  "path": [
+   "Chapter 5 Sprinkler Systems",
+   "5.3",
+   "5.3.1.1.1.7"
+  ],
+  "topic": "Age limit for dwelling-unit sprinklers",
+  "value": "At 50 years, replace with fast-response sprinklers or sample test",
+  "find": "Chapter 5: the sprinkler testing rules; scan for dwelling-unit sprinklers",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §5.3.1.1.1.7",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.1.2",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.1.2",
+  "path": [
+   "Chapter 5",
+   "5.3",
+   "5.3.1.1.2"
+  ],
+  "topic": "Sprinklers in harsh or corrosive environments",
+  "value": "Sample tested every 5 years, or replaced",
+  "find": "Chapter 5: the sprinkler testing rules; scan for harsh environments",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §5.3.1.1.2",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.2",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.2",
+  "path": [
+   "Chapter 5 Sprinkler Systems",
+   "5.3",
+   "5.3.1.2"
+  ],
+  "topic": "Sprinkler test sample size",
+  "value": "4 sprinklers or 1% of those in the sample area, whichever is more",
+  "find": "Chapter 5: the sprinkler testing rules; look for the number sampled",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §5.3.1.2",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.3.1.3",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.3.1.3",
+  "path": [
+   "Chapter 5 Sprinkler Systems",
+   "5.3",
+   "5.3.1.3"
+  ],
+  "topic": "Result of one failed sample sprinkler",
+  "value": "Every sprinkler the sample represents is replaced",
+  "find": "Chapter 5: the sprinkler testing rules; look for sample failure",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §5.3.1.3",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.4.1.1",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.4.1.1",
+  "path": [
+   "Chapter 5",
+   "5.4",
+   "5.4.1.1"
+  ],
+  "topic": "Sprinklers made before 1920",
+  "value": "Replaced; there is no testing option",
+  "find": "Chapter 5: the maintenance rules for sprinklers; look for very old sprinklers",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §5.4.1.1",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-5.4.1.6.6.1",
+  "book": "nfpa25",
+  "ch": "5",
+  "sec": "5.4.1.6.6.1",
+  "path": [
+   "Chapter 5 Sprinkler Systems",
+   "5.4",
+   "5.4.1.6.6.1"
+  ],
+  "topic": "Contents of the spare sprinkler cabinet list",
+  "value": "Each sprinkler by identification number with K-factor and temperature rating, the wrench model, and quantity installed",
+  "find": "Chapter 5: the spare sprinkler rules; look for the cabinet list",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §5.4.1.6.6.1",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-ch-6",
+  "book": "nfpa25",
+  "ch": "6",
+  "sec": null,
+  "path": [
+   "Chapter 6 Standpipe and Hose Systems"
+  ],
+  "topic": "Standpipe and hose system periodic tests",
+  "value": "Manual and semiautomatic dry standpipes hydrostatically tested at 200 psi for 2 h every 5 years; standpipe flow test every 5 years",
+  "find": "Chapter 6: scan the test frequency table for hydrostatic and flow tests",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 6",
+  "tasks": [
+   "3.4",
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-6.3.2.1",
+  "book": "nfpa25",
+  "ch": "6",
+  "sec": "6.3.2.1",
+  "path": [
+   "Chapter 6",
+   "6.3",
+   "6.3.2.1"
+  ],
+  "topic": "Hydrostatic test of manual and semiautomatic dry standpipes",
+  "value": "Every 5 years at 200 psi for 2 h",
+  "find": "Chapter 6: the testing rules; look for manual and semiautomatic dry standpipes",
+  "edition": "2023",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2023 §6.3.2.1",
+  "tasks": [
+   "3.4",
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-ch-8",
+  "book": "nfpa25",
+  "ch": "8",
+  "sec": null,
+  "path": [
+   "Chapter 8 Fire Pumps"
+  ],
+  "topic": "Fire pump periodic testing and run times",
+  "value": "Weekly no-flow run 30 min diesel, 10 min electric; fuel at least two-thirds of tank; full discharge test every 3 years for a recirculating loop",
+  "find": "Chapter 8: scan the weekly or monthly no-flow run, fuel level and annual flow test rows",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 8",
+  "tasks": [
+   "5.2",
+   "5.3",
+   "5.4"
+  ]
+ },
+ {
+  "id": "nfpa25-Table-8.1.1.2",
+  "book": "nfpa25",
+  "ch": "8",
+  "sec": "Table 8.1.1.2",
+  "path": [
+   "Chapter 8 Fire Pumps",
+   "8.1",
+   "Table 8.1.1.2"
+  ],
+  "topic": "Fire pump ITM frequency summary",
+  "value": "Weekly visual and diesel no-flow tests, annual flow test, alarm signals, relief valve and fuel tests; electric no-flow weekly or monthly",
+  "find": "Chapter 8: the summary table of frequencies; scan the item column against its frequency",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Table 8.1.1.2",
+  "tasks": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "nfpa25-8.2.3.1",
+  "book": "nfpa25",
+  "ch": "8",
+  "sec": "8.2.3.1",
+  "path": [
+   "Chapter 8 Fire Pumps",
+   "8.2",
+   "8.2.3.1"
+  ],
+  "topic": "Circulation relief valve inspection frequency",
+  "value": "Inspected at each no-flow test, the same frequency as the no-flow test",
+  "find": "Chapter 8: the pump inspection rules; look for the circulation relief valve",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 §8.2.3.1",
+  "tasks": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "nfpa25-8.2.3.2",
+  "book": "nfpa25",
+  "ch": "8",
+  "sec": "8.2.3.2",
+  "path": [
+   "Chapter 8 Fire Pumps",
+   "8.2",
+   "8.2.3.2"
+  ],
+  "topic": "Circulation relief valve flow check",
+  "value": "The inspection verifies that water flows through the valve at churn",
+  "find": "Chapter 8: the pump inspection rules; look for the circulation relief valve flow",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 §8.2.3.2",
+  "tasks": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "nfpa25-8.3.7.2.3",
+  "book": "nfpa25",
+  "ch": "8",
+  "sec": "8.3.7.2.3",
+  "path": [
+   "Chapter 8 Fire Pumps",
+   "8.3",
+   "8.3.7.2.3"
+  ],
+  "topic": "Fire pump annual test pass criteria",
+  "value": "Meets system demand, supplies 100% of rated flow, net pressure at least 95% of the reference curve at each point",
+  "find": "Chapter 8: the annual flow test acceptance rules; scan for percent of the curve",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 §8.3.7.2.3",
+  "tasks": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "nfpa25-8.3.7.2.3.1",
+  "book": "nfpa25",
+  "ch": "8",
+  "sec": "8.3.7.2.3.1",
+  "path": [
+   "Chapter 8 Fire Pumps",
+   "8.3",
+   "8.3.7.2.3.1"
+  ],
+  "topic": "Annual test where the supply cannot flow beyond rated",
+  "value": "Acceptable if the pump meets system demand and 95% of the reference curve at rated flow",
+  "find": "Chapter 8: the annual flow test acceptance rules; scan for limited supply flow",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 §8.3.7.2.3.1",
+  "tasks": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "nfpa25-ch-9",
+  "book": "nfpa25",
+  "ch": "9",
+  "sec": null,
+  "path": [
+   "Chapter 9 Water Storage Tanks"
+  ],
+  "topic": "Water storage tank inspection and testing",
+  "value": "Low water temperature signal 40°F; level checked monthly, quarterly if supervised; interior inspection every 3 or 5 years; signals tested annually",
+  "find": "Chapter 9: scan the level, temperature and interior inspection frequency rows",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 9",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "nfpa25-ch-13",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": null,
+  "path": [
+   "Chapter 13 Common Components and Valves"
+  ],
+  "topic": "Valves, gauges, alarms and drain test frequencies",
+  "value": "Control valves weekly if sealed, monthly if locked; gong quarterly, vane semiannually; main drain yearly; dry valve trip yearly, full-flow every 3 years",
+  "find": "Chapter 13: scan the control valve, alarm, drain, backflow and dry valve test rows",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 13",
+  "tasks": [
+   "3.4",
+   "3.5",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa25-13.2.3.6",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": "13.2.3.6",
+  "path": [
+   "Chapter 13 Common Components and Valves",
+   "13.2",
+   "13.2.3.6"
+  ],
+  "topic": "Waterflow alarm test method for dry and pre-action systems",
+  "value": "Through the bypass, the inspector's test connection or automated testing",
+  "find": "Chapter 13: the waterflow alarm test rules; look for dry and pre-action systems",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §13.2.3.6",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-13.2.5",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": "13.2.5",
+  "path": [
+   "Chapter 13",
+   "13.2",
+   "13.2.5"
+  ],
+  "topic": "Main drain test frequency",
+  "value": "Every year at each water supply lead-in; quarterly on one system downstream where supply is only through a backflow preventer or pressure-reducing valve",
+  "find": "Chapter 13: the main drain test rules; scan for the frequency",
+  "edition": "2017",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2017 §13.2.5",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-13.2.5.3",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": "13.2.5.3",
+  "path": [
+   "Chapter 13",
+   "13.2",
+   "13.2.5.3"
+  ],
+  "topic": "Main drain test pressure drop trigger",
+  "value": "A 10% drop in full-flow pressure from acceptance or earlier tests is investigated",
+  "find": "Chapter 13: the main drain test rules; look for comparing results to earlier tests",
+  "edition": "2017",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2017 §13.2.5.3",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-13.4.5.2.2",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": "13.4.5.2.2",
+  "path": [
+   "Chapter 13",
+   "13.4",
+   "13.4.5.2.2"
+  ],
+  "topic": "Dry-pipe valve trip test frequency",
+  "value": "Every year, in warm weather",
+  "find": "Chapter 13: the dry-pipe valve testing rules; scan for the trip test",
+  "edition": "2017",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2017 §13.4.5.2.2",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-13.4.5.2.2.2",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": "13.4.5.2.2.2",
+  "path": [
+   "Chapter 13",
+   "13.4",
+   "13.4.5.2.2.2"
+  ],
+  "topic": "Dry-pipe full-flow trip test",
+  "value": "Every 3 years, with the control valve fully open",
+  "find": "Chapter 13: the dry-pipe valve testing rules; scan for the full-flow trip test",
+  "edition": "2017",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2017 §13.4.5.2.2.2",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-13.4.5.2.4",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": "13.4.5.2.4",
+  "path": [
+   "Chapter 13",
+   "13.4",
+   "13.4.5.2.4"
+  ],
+  "topic": "Quick-opening device test frequency",
+  "value": "Tested quarterly",
+  "find": "Chapter 13: the dry-pipe valve testing rules; scan for quick-opening devices",
+  "edition": "2017",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2017 §13.4.5.2.4",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-13.7.2.1",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": "13.7.2.1",
+  "path": [
+   "Chapter 13",
+   "13.7",
+   "13.7.2.1"
+  ],
+  "topic": "Periodic backflow preventer test",
+  "value": "Forward-flow test at system demand every year",
+  "find": "Chapter 13: the backflow preventer rules; look for the testing frequency",
+  "edition": "2017",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2017 §13.7.2.1",
+  "tasks": [
+   "3.4",
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-13.8.5.2",
+  "book": "nfpa25",
+  "ch": "13",
+  "sec": "13.8.5.2",
+  "path": [
+   "Chapter 13 Common Components and Valves",
+   "13.8",
+   "13.8.5.2"
+  ],
+  "topic": "Hydrostatic test exemption for short FDC piping",
+  "value": "Fire department connection piping 10 ft or less is exempt if it can be inspected inside and out",
+  "find": "Chapter 13: the fire department connection rules; scan for the length exemption",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §13.8.5.2",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "nfpa25-ch-14",
+  "book": "nfpa25",
+  "ch": "14",
+  "sec": null,
+  "path": [
+   "Chapter 14 Internal Piping Condition and Obstruction Investigation"
+  ],
+  "topic": "Obstruction investigation and internal pipe assessment",
+  "value": "Internal assessment every 5 years; investigation examines at least 4 points, with a 25% growth in delivery time a trigger; flushing follows",
+  "find": "Chapter 14: scan the assessment, triggers and flushing parts",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 14",
+  "tasks": [
+   "3.5",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa25-14.3.1",
+  "book": "nfpa25",
+  "ch": "14",
+  "sec": "14.3.1",
+  "path": [
+   "Chapter 14 Internal Piping Condition and Obstruction Investigation",
+   "14.3",
+   "14.3.1"
+  ],
+  "topic": "Trigger for an obstruction investigation: lost nitrogen",
+  "value": "Failing to keep the nitrogen supply in service, other than as a planned impairment, triggers an investigation",
+  "find": "Chapter 14: the obstruction investigation triggers; scan the list for nitrogen",
+  "edition": "2026",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2026 §14.3.1",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-14.3.2.2",
+  "book": "nfpa25",
+  "ch": "14",
+  "sec": "14.3.2.2",
+  "path": [
+   "Chapter 14",
+   "14.3",
+   "14.3.2.2"
+  ],
+  "topic": "Points examined in an obstruction investigation",
+  "value": "At least 4 points: the system valve, the riser, a cross main and a branch line",
+  "find": "Chapter 14: the obstruction investigation procedure; scan for points examined",
+  "edition": "2017",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2017 §14.3.2.2",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-14.3.3",
+  "book": "nfpa25",
+  "ch": "14",
+  "sec": "14.3.3",
+  "path": [
+   "Chapter 14",
+   "14.3",
+   "14.3.3"
+  ],
+  "topic": "Flushing program after an obstruction finding",
+  "value": "If enough material to obstruct pipe or sprinklers is found, a full flushing program follows",
+  "find": "Chapter 14: the rules after an investigation; look for the flushing program",
+  "edition": "2017",
+  "status": "confirmed",
+  "evidence": "NFPA 25-2017 §14.3.3",
+  "tasks": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "nfpa25-ch-15",
+  "book": "nfpa25",
+  "ch": "15",
+  "sec": null,
+  "path": [
+   "Chapter 15 Impairments"
+  ],
+  "topic": "Impairments to water-based systems",
+  "value": "A system out for more than 10 h in a 24 h period needs evacuation, a fire watch, a temporary water supply, or removal of ignition sources and fuel",
+  "find": "Chapter 15: scan the coordinator duties and the list of required measures",
+  "edition": "2026",
+  "status": "flag",
+  "evidence": "NFPA 25-2026 Ch. 15",
+  "tasks": [
+   "1.7"
+  ]
+ }
+]

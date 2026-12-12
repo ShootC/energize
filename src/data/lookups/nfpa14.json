@@ -1,0 +1,156 @@
+[
+ {
+  "id": "nfpa14-ch-3",
+  "book": "nfpa14",
+  "ch": "3",
+  "sec": null,
+  "path": [
+   "Chapter 3 Definitions"
+  ],
+  "topic": "Standpipe classes and hose connection sizes",
+  "value": "Class I 2½ in. connections for the fire department; Class II 1½ in. hose stations for occupants; Class III both",
+  "find": "Chapter 3: scan the standpipe system class definitions",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 14-2024 Ch. 3",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "nfpa14-ch-7",
+  "book": "nfpa14",
+  "ch": "7",
+  "sec": null,
+  "path": [
+   "Chapter 7 System Components and Hardware"
+  ],
+  "topic": "Standpipe design flow and residual pressure",
+  "value": "First standpipe 500 gpm, 250 gpm each additional; 1,000 gpm cap sprinklered, 1,250 gpm otherwise; residual 100 psi at 2½ in. outlets, 65 psi at 1½ in.",
+  "find": "Chapter 7: scan the flow rate and minimum pressure rows",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 14-2024 Ch. 7",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "nfpa14-ch-11",
+  "book": "nfpa14",
+  "ch": "11",
+  "sec": null,
+  "path": [
+   "Chapter 11 Plans and Calculations"
+  ],
+  "topic": "Standpipe acceptance tests",
+  "value": "Hydrostatic 200 psi for 2 h; flow test with calculated outlets; automatic dry standpipes over 750 gal deliver 250 gpm within 3 min; backflow preventer forward-flow",
+  "find": "Chapter 11: scan the hydrostatic, flow and dry standpipe test paragraphs",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 14-2024 Ch. 11",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "nfpa14-11.4.1",
+  "book": "nfpa14",
+  "ch": "11",
+  "sec": "11.4.1",
+  "path": [
+   "Chapter 11",
+   "11.4",
+   "11.4.1"
+  ],
+  "topic": "Standpipe hydrostatic test",
+  "value": "200 psi, or 50 psi above working pressure if greater, held for 2 h",
+  "find": "Chapter 11: the hydrostatic test rules; scan for test pressure and duration",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 14-2016 §11.4.1",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "nfpa14-11.5.1",
+  "book": "nfpa14",
+  "ch": "11",
+  "sec": "11.5.1",
+  "path": [
+   "Chapter 11",
+   "11.5",
+   "11.5.1"
+  ],
+  "topic": "Standpipe flow test",
+  "value": "Flow the calculated outlets together and verify design flow and pressure",
+  "find": "Chapter 11: the flow test rules; look for the opening flow test requirement",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 14-2016 §11.5.1",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "nfpa14-11.5.2",
+  "book": "nfpa14",
+  "ch": "11",
+  "sec": "11.5.2",
+  "path": [
+   "Chapter 11",
+   "11.5",
+   "11.5.2"
+  ],
+  "topic": "Manual standpipe flow test supply",
+  "value": "A pumper or portable pump is connected to the fire department connection",
+  "find": "Chapter 11: the flow test rules; look for manual standpipes",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 14-2016 §11.5.2",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "nfpa14-11.5.3.1",
+  "book": "nfpa14",
+  "ch": "11",
+  "sec": "11.5.3.1",
+  "path": [
+   "Chapter 11",
+   "11.5",
+   "11.5.3.1"
+  ],
+  "topic": "Backflow preventer on a standpipe supply",
+  "value": "Forward-flow tested at system demand",
+  "find": "Chapter 11: the flow test rules; look for backflow preventers",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 14-2016 §11.5.3.1",
+  "tasks": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "nfpa14-11.5.7.2",
+  "book": "nfpa14",
+  "ch": "11",
+  "sec": "11.5.7.2",
+  "path": [
+   "Chapter 11",
+   "11.5",
+   "11.5.7.2"
+  ],
+  "topic": "Automatic dry standpipe water delivery",
+  "value": "For volumes over 750 gal, 250 gpm at the most remote outlet within 3 min of opening it",
+  "find": "Chapter 11: the flow test rules; scan for automatic dry standpipes",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 14-2016 §11.5.7.2",
+  "tasks": [
+   "3.4"
+  ]
+ }
+]

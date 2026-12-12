@@ -6,6 +6,18 @@
 import { h, plural } from './dom.js';
 
 const FLAG = '⚑ confirm in your edition';
+// A chapter entry (sec null): the guide names only the chapter (article, data sheet).
+const flagText = (e, unit = 'chapter') => (e.sec === null ? `⚑ cited by ${unit} only; confirm in your edition` : FLAG);
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// "2025" → "2025 edition"; an FM data sheet: "2025-10" → "October 2025 revision", null → "current revision".
+export function editionText(entry) {
+  if (entry.edition == null) return 'current revision';
+  const m = String(entry.edition).match(/^(\d{4})-(\d{2})$/);
+  return m ? `${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]} revision` : `${entry.edition} edition`;
+}
+// What the section question asks: a book whose numbering doesn't name the unit (an FM data
+// sheet) is asked by its unit: "Which section of data sheet 5-28?".
+export const sectionAsk = (book, entry) => (book.unit === 'data sheet' ? `Which section of data sheet ${entry.ch}?` : `Which section of ${book.name}?`);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const modeLabel = (mode, unit = 'chapter') => (mode === 'sec' ? 'Exact section' : `Which ${unit}?`);
 
@@ -85,7 +97,7 @@ export function drillQuestionScreen({ book, mode, entry, k, n, answer, onCheck, 
     }
   });
   const flag = entry.status === 'flag';
-  const ask = mode === 'sec' ? `Which section of ${book.name}?` : `Which ${book.unit} of ${book.name}?`;
+  const ask = mode === 'sec' ? sectionAsk(book, entry) : book.unit === 'data sheet' ? 'Which FM Global data sheet?' : `Which ${book.unit} of ${book.name}?`;
   const expected = mode === 'sec' ? entry.sec : entry.ch;
   return h(
     'main',
@@ -99,7 +111,7 @@ export function drillQuestionScreen({ book, mode, entry, k, n, answer, onCheck, 
     h(
       'div',
       { class: 'q-card' },
-      flag ? h('p', { class: 'flag-note', id: 'd-flag' }, FLAG) : null,
+      flag ? h('p', { class: 'flag-note', id: 'd-flag' }, flagText(entry, book.unit)) : null,
       h('p', { class: 'd-topic' }, entry.topic),
       h('p', { class: 'd-value' }, entry.value),
       h('label', { class: 'prompt d-ask', for: 'd-answer' }, ask),
@@ -114,7 +126,7 @@ export function drillQuestionScreen({ book, mode, entry, k, n, answer, onCheck, 
           h('p', { class: 'answer-line' }, h('span', { class: 'label' }, 'Answer'), h('b', {}, mode === 'sec' ? expected : `${cap(book.unit)} ${expected}`), answer.ok ? '' : h('span', { class: 'yours' }, ` · yours: ${answer.typed.trim()}`)),
           h('p', { class: 'd-path', id: 'd-path' }, h('span', { class: 'label' }, 'Where'), entry.path.join(' › ')),
           h('p', { class: 'd-find' }, h('span', { class: 'label' }, 'Find it'), entry.find),
-          h('p', { class: 'tiny' }, `${book.name}, ${entry.edition} edition${entry.status === 'draft' ? ' · section checked against a draft report' : ''}`, flag ? h('span', { class: 'flag' }, ` · ${FLAG}`) : null),
+          h('p', { class: 'tiny' }, `${book.name}, ${editionText(entry)}${entry.status === 'draft' ? ' · section checked against a draft report' : ''}`, flag ? h('span', { class: 'flag' }, ` · ${flagText(entry, book.unit)}`) : null),
           h('div', { class: 'actions stack' }, h('button', { class: 'btn primary big', type: 'button', id: 'd-next', onclick: onNext }, k === n ? 'Finish' : 'Next')),
         )
       : null,
@@ -132,7 +144,7 @@ export function drillSummaryScreen({ book, mode, right, total, xp, misses, clear
     h('p', { class: 'center' }, `+${xp} XP`),
     cleared ? h('p', { class: 'level-up' }, `${book.name} cleared: every entry right in its hardest mode.`) : null,
     misses.length
-      ? h('section', { class: 'panel' }, h('h2', { class: 'section-title' }, 'Missed'), h('ul', { class: 'miss-list' }, misses.map((e) => h('li', {}, h('p', { class: 'miss-q' }, e.topic), h('p', { class: 'tiny' }, e.path.join(' › '), e.status === 'flag' ? ` · ${FLAG}` : '')))))
+      ? h('section', { class: 'panel' }, h('h2', { class: 'section-title' }, 'Missed'), h('ul', { class: 'miss-list' }, misses.map((e) => h('li', {}, h('p', { class: 'miss-q' }, e.topic), h('p', { class: 'tiny' }, e.path.join(' › '), e.status === 'flag' ? ` · ${flagText(e, book.unit)}` : '')))))
       : null,
     h(
       'div',

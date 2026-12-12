@@ -14,7 +14,7 @@ A question trainer for commissioning engineers on data-center projects, built on
 - Every fact comes from `content/study-guide.md` (the field guide) or `content/bcxp-guide.md`, and names its standard, edition and section. Items not yet confirmed from a public source carry ⚑ and are listed in [`VERIFY.md`](VERIFY.md).
 - One file, no server, no accounts, no network. Installs to a phone's home screen and runs offline.
 
-> **Version 3, in progress.** The trainer runs end to end on a 10-question sample bank; the full question bank and lookup tables come next. The live site still runs version 2.0 until version 3 ships. How it is being built: `PROGRESS.md`.
+> **Version 3, in progress.** The trainer runs end to end with the full lookup tables (807 entries in 19 books) and a 10-question sample bank; the full question bank comes next. The live site still runs version 2.0 until version 3 ships. How it is being built: `PROGRESS.md`.
 
 ## Get it on your phone
 
@@ -52,6 +52,7 @@ Facts live in `content/`: the field guide is written one area per file in `conte
 npm run guide        # join content/field-guide/*.md → content/study-guide.md
 npm run lint:guide   # both guides' structure and citation rules; every printed section has its source in content/evidence/
 npm run validate     # schema: the outline, questions and lookups, the v2 card files, the practice exam
+npm run lookups      # the lookup tables against the evidence rows and the guides (--write rebuilds them, --stats counts)
 npm run audit        # every fact on every card and practice question against the guides → audit-report.md, VERIFY.md
 npm test             # engine, bank, build and audit tests
 npm run build        # → dist/

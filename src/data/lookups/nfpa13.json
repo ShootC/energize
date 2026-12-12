@@ -1,0 +1,1281 @@
+[
+ {
+  "id": "nfpa13-ch-3",
+  "book": "nfpa13",
+  "ch": "3",
+  "sec": null,
+  "path": [
+   "Chapter 3 Definitions"
+  ],
+  "topic": "Response time index and sprinkler element definitions",
+  "value": "Quick-response element has an RTI of 50 (m·s)^½ or less; standard-response is 80 or more",
+  "find": "Chapter 3: scan the quick-response and standard-response element definitions",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 3",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-5",
+  "book": "nfpa13",
+  "ch": "5",
+  "sec": null,
+  "path": [
+   "Chapter 5 Water Supplies"
+  ],
+  "topic": "Water supply information and flow test age for sprinkler design",
+  "value": "Flow test taken within 12 months before the working plans are submitted, unless the AHJ approves otherwise",
+  "find": "Chapter 5: scan the water supply information needed for the working plans",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 5",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-6",
+  "book": "nfpa13",
+  "ch": "6",
+  "sec": null,
+  "path": [
+   "Chapter 6 Installation of Underground Piping"
+  ],
+  "topic": "Hydrostatic test of underground piping in the sprinkler standard",
+  "value": "Test at 200 psi, or 50 psi above working pressure if greater, held 2 h within 5 psi; passes with a gauge loss under 5 psi or no visible leakage",
+  "find": "Chapter 6: scan the hydrostatic test paragraphs for test pressure, duration and pass criterion",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 6",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "nfpa13-6.10.2.2.1",
+  "book": "nfpa13",
+  "ch": "6",
+  "sec": "6.10.2.2.1",
+  "path": [
+   "Chapter 6",
+   "6.10",
+   "6.10.2.2.1"
+  ],
+  "topic": "Underground piping hydrostatic test pressure and time",
+  "value": "200 psi or 50 psi above working pressure, whichever is greater, for 2 h with pressure held within 5 psi",
+  "find": "Chapter 6: the testing rules; scan for hydrostatic test pressure and duration",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §6.10.2.2.1",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "nfpa13-6.10.2.2.2",
+  "book": "nfpa13",
+  "ch": "6",
+  "sec": "6.10.2.2.2",
+  "path": [
+   "Chapter 6",
+   "6.10",
+   "6.10.2.2.2"
+  ],
+  "topic": "Underground piping test pass criterion",
+  "value": "Passes with a gauge loss under 5 psi or no visible leakage",
+  "find": "Chapter 6: the testing rules; scan for how the hydrostatic test is judged",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §6.10.2.2.2",
+  "tasks": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-7",
+  "book": "nfpa13",
+  "ch": "7",
+  "sec": null,
+  "path": [
+   "Chapter 7 Requirements for System Components and Hardware"
+  ],
+  "topic": "Sprinkler temperature ratings and bulb colors",
+  "value": "Ordinary 135°F to 170°F, intermediate 175°F to 225°F, high 250°F to 300°F; bulb colors from orange at 135°F to blue at 286°F",
+  "find": "Chapter 7: scan the temperature rating classification and glass bulb color rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 7",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-7.2.3.3",
+  "book": "nfpa13",
+  "ch": "7",
+  "sec": "7.2.3.3",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "7.2.3.3"
+  ],
+  "topic": "Dry system volume with no water delivery time limit",
+  "value": "Systems up to 500 gal have no delivery time limit",
+  "find": "Chapter 7: the dry system rules; scan for system volume and delivery time",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2016 §7.2.3.3",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-7.2.3.4",
+  "book": "nfpa13",
+  "ch": "7",
+  "sec": "7.2.3.4",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "7.2.3.4"
+  ],
+  "topic": "Dry system volume limit with a quick-opening device",
+  "value": "With a quick-opening device fitted, no time limit up to 750 gal",
+  "find": "Chapter 7: the dry system rules; scan for quick-opening devices and volume",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2016 §7.2.3.4",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-Table-7.2.3.6.1",
+  "book": "nfpa13",
+  "ch": "7",
+  "sec": "Table 7.2.3.6.1",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "Table 7.2.3.6.1"
+  ],
+  "topic": "Dry system water delivery times by hazard",
+  "value": "Light 60 s with 1 remote sprinkler open, ordinary 50 s with 2, extra 45 s with 4; dwelling units 15 s with 1",
+  "find": "Chapter 7: the water delivery table; scan hazard against time and open sprinklers",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2016 Table 7.2.3.6.1",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-8",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": null,
+  "path": [
+   "Chapter 8 System Types and Requirements"
+  ],
+  "topic": "Dry and pre-action system rules: water delivery and air supply",
+  "value": "Delivery 60 s light, 50 s ordinary, 45 s extra hazard; 500 gal volume limit, 750 gal with a quick-opening device; 1000 sprinklers per pre-action valve",
+  "find": "Chapter 8: scan the dry-pipe and pre-action sections for delivery times, air pressure and valve limits",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 8",
+  "tasks": [
+   "3.3",
+   "4.1",
+   "4.2",
+   "4.4"
+  ]
+ },
+ {
+  "id": "nfpa13-8.2.1",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.2.1",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.2",
+   "8.2.1"
+  ],
+  "topic": "Gridded piping in dry-pipe systems",
+  "value": "Gridded piping is not allowed in dry-pipe systems; the ban stands as its own section",
+  "find": "Chapter 8: the opening general rules; scan for the layout or gridded piping prohibition",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.2.1",
+  "tasks": [
+   "3.3",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.2.3.9",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.2.3.9",
+  "path": [
+   "Chapter 8",
+   "8.2",
+   "8.2.3.9"
+  ],
+  "topic": "Check valves that subdivide a dry system",
+  "value": "Allowed only in heated areas",
+  "find": "Chapter 8: the system component rules; scan for check valves",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §8.2.3.9",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-8.2.4",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.2.4",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.2",
+   "8.2.4"
+  ],
+  "topic": "Where dry-pipe water delivery rules are consolidated",
+  "value": "New order: water delivery, check-valve subdivision and manifold test connection rules gathered in one section",
+  "find": "Chapter 8: the consolidated water delivery section; old paragraph numbers no longer match",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.2.4",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-8.2.4.2",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.2.4.2",
+  "path": [
+   "Chapter 8",
+   "8.2",
+   "8.2.4.2"
+  ],
+  "topic": "Quick-opening device location on a dry system",
+  "value": "As close as practical to the dry-pipe valve (older numbering; the section moved in the newest edition)",
+  "find": "Chapter 8: the quick-opening device rules; check which edition you hold",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §8.2.4.2",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-Table-8.2.4.3.2",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "Table 8.2.4.3.2",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.2",
+   "Table 8.2.4.3.2"
+  ],
+  "topic": "Dry-pipe water delivery time table",
+  "value": "Time and remote sprinklers open by hazard: light 60 s with 1, ordinary 50 s with 2, extra 45 s with 4",
+  "find": "Chapter 8: the water delivery table; scan hazard against time and open sprinklers",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 Table 8.2.4.3.2",
+  "tasks": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.2.4.8",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.2.4.8",
+  "path": [
+   "Chapter 8",
+   "8.2",
+   "8.2.4.8"
+  ],
+  "topic": "Antiflooding device on quick-opening devices",
+  "value": "A listed device between the riser and the quick-opening device, unless the device is listed without one",
+  "find": "Chapter 8: the quick-opening device rules; look for the antiflooding device",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §8.2.4.8",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-8.2.6.7.1",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.2.6.7.1",
+  "path": [
+   "Chapter 8",
+   "8.2",
+   "8.2.6.7.1"
+  ],
+  "topic": "Dry-pipe system air pressure setting",
+  "value": "Per the valve's instructions, or 20 psi above the calculated trip pressure",
+  "find": "Chapter 8: the air supply and pressure rules; scan for system air pressure",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §8.2.6.7.1",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-8.2.11",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.2.11",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.2",
+   "8.2.11"
+  ],
+  "topic": "Vapor corrosion inhibitor system installation",
+  "value": "Listed assembly, permanently installed, with a means of checking vapor concentration",
+  "find": "Chapter 8: the end of the dry-pipe section; look for the vapor corrosion inhibitor rules",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.2.11",
+  "tasks": [
+   "3.3",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.1.6.2",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.1.6.2",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.1.6.2"
+  ],
+  "topic": "Coverage of the pre-action release system",
+  "value": "The release system serves every area the pre-action system protects",
+  "find": "Chapter 8: the detection and release rules; scan for coverage",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2019 §8.3.1.6.2",
+  "tasks": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.1.6.3",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.1.6.3",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.1.6.3"
+  ],
+  "topic": "Heat-actuated release temperature rating",
+  "value": "Rated to operate at a lower temperature than the sprinklers",
+  "find": "Chapter 8: the detection and release rules; scan for thermal release devices",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2019 §8.3.1.6.3",
+  "tasks": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.1",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.1",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.3",
+   "8.3.2.1"
+  ],
+  "topic": "Types of pre-action system",
+  "value": "3 types: single interlock, non-interlock, double interlock; plans must state which; each opens on a different mix of detection and sprinkler operation",
+  "find": "Chapter 8: the opening rules; scan for the types and what opens the valve",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.3.2.1",
+  "tasks": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.2",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.2",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.3",
+   "8.3.2.2"
+  ],
+  "topic": "Largest pre-action system on one valve",
+  "value": "1000 sprinklers per valve; double interlock is sized by volume and delivery time instead",
+  "find": "Chapter 8: the system size rules; scan for the sprinkler count limit",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.3.2.2",
+  "tasks": [
+   "4.1",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.3.1.2",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.3.1.2",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.3",
+   "8.3.2.3.1.2"
+  ],
+  "topic": "Water delivery for large double-interlock systems",
+  "value": "Above 500 gal, the system must be shown to deliver water within 60 s",
+  "find": "Chapter 8: the double-interlock rules; scan for the volume threshold",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.3.2.3.1.2",
+  "tasks": [
+   "4.1",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.3.1.4",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.3.1.4",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.3",
+   "8.3.2.3.1.4"
+  ],
+  "topic": "Double-interlock delivery test method and alternative",
+  "value": "Time comes from the dry-pipe delivery table; the test starts at normal air pressure with detection and the test connection opened together",
+  "find": "Chapter 8: the double-interlock rules; look for how the delivery test starts",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.3.2.3.1.4",
+  "tasks": [
+   "4.1",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.4.1",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.4.1",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.2.4.1"
+  ],
+  "topic": "Automatic supervision of pre-action piping and detection",
+  "value": "Required when the system has more than 20 sprinklers",
+  "find": "Chapter 8: the supervision rules; scan for the sprinkler count threshold",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2019 §8.3.2.4.1",
+  "tasks": [
+   "4.1",
+   "4.4"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.4.3",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.4.3",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.2.4.3"
+  ],
+  "topic": "Minimum supervisory pressure in pre-action systems",
+  "value": "7 psi of supervising air or nitrogen",
+  "find": "Chapter 8: the supervision rules; scan for the minimum pressure",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2019 §8.3.2.4.3",
+  "tasks": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.7.1",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.7.1",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.3",
+   "8.3.2.7.1"
+  ],
+  "topic": "Piping layout of double-interlock systems",
+  "value": "No grids; the piping is not gridded",
+  "find": "Chapter 8: the piping rules; scan for double-interlock layout",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.3.2.7.1",
+  "tasks": [
+   "4.1",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.3.2.7.2",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.3.2.7.2",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.3",
+   "8.3.2.7.2"
+  ],
+  "topic": "Piping layout of pre-action systems protecting storage",
+  "value": "Pre-action piping protecting storage, other than miscellaneous storage, is not gridded",
+  "find": "Chapter 8: the piping rules; scan for storage protection",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.3.2.7.2",
+  "tasks": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-8.11",
+  "book": "nfpa13",
+  "ch": "8",
+  "sec": "8.11",
+  "path": [
+   "Chapter 8 System Types and Requirements",
+   "8.11"
+  ],
+  "topic": "Vacuum dry and pre-action systems",
+  "value": "Own section for vacuum (negative-pressure) systems; equipment and sprinklers must be listed for vacuum service",
+  "find": "Chapter 8: the later sections after pre-action and deluge; look for vacuum systems",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §8.11",
+  "tasks": [
+   "3.3",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-9",
+  "book": "nfpa13",
+  "ch": "9",
+  "sec": null,
+  "path": [
+   "Chapter 9 Sprinkler Location Requirements"
+  ],
+  "topic": "Sprinklers in electrical rooms and other special locations",
+  "value": "Sprinklers required in electrical rooms unless all the conditions are met, such as a dedicated 2 h rated room with dry-type equipment and no storage",
+  "find": "Chapter 9: scan the electrical room conditions for omitting sprinklers",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 9",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-9.4.3.1",
+  "book": "nfpa13",
+  "ch": "9",
+  "sec": "9.4.3.1",
+  "path": [
+   "Chapter 9 Sprinkler Location Requirements",
+   "9.4",
+   "9.4.3.1"
+  ],
+  "topic": "Quick-response sprinklers in light hazard",
+  "value": "New systems in light hazard occupancies need quick-response sprinklers",
+  "find": "Chapter 9: sprinkler response characteristics; look for light hazard",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §9.4.3.1",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-9.5.5.2.1",
+  "book": "nfpa13",
+  "ch": "9",
+  "sec": "9.5.5.2.1",
+  "path": [
+   "Chapter 9 Sprinkler Location Requirements",
+   "9.5",
+   "9.5.5.2.1"
+  ],
+  "topic": "Zone where obstructions disrupt sprinkler discharge",
+  "value": "Obstructions within 18 in. below the deflector block spray pattern development",
+  "find": "Chapter 9: the obstruction rules; scan for the distance below the deflector",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §9.5.5.2.1",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-9.5.5.3.2.1",
+  "book": "nfpa13",
+  "ch": "9",
+  "sec": "9.5.5.3.2.1",
+  "path": [
+   "Chapter 9 Sprinkler Location Requirements",
+   "9.5",
+   "9.5.5.3.2.1"
+  ],
+  "topic": "Sprinklers beneath wide fixed obstructions",
+  "value": "Ducts, tray stacks, pipe racks, platforms and doors wider than 4 ft need sprinklers beneath, at any distance below the ceiling",
+  "find": "Chapter 9: obstructions to discharge; scan for obstructions wider than 4 ft",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §9.5.5.3.2.1",
+  "tasks": [
+   "3.2",
+   "4.3"
+  ]
+ },
+ {
+  "id": "nfpa13-9.5.5.3.3.2",
+  "book": "nfpa13",
+  "ch": "9",
+  "sec": "9.5.5.3.3.2",
+  "path": [
+   "Chapter 9 Sprinkler Location Requirements",
+   "9.5",
+   "9.5.5.3.3.2"
+  ],
+  "topic": "Matching a supplemental sprinkler to the ceiling sprinklers",
+  "value": "The sprinkler under an obstruction should generally match the ceiling sprinklers in K-factor, orientation and coverage type",
+  "find": "Chapter 9: obstructions to discharge; look for supplemental sprinklers",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §9.5.5.3.3.2",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-9.5.5.3.3.4",
+  "book": "nfpa13",
+  "ch": "9",
+  "sec": "9.5.5.3.3.4",
+  "path": [
+   "Chapter 9 Sprinkler Location Requirements",
+   "9.5",
+   "9.5.5.3.3.4"
+  ],
+  "topic": "Water shields for supplemental sprinklers",
+  "value": "Needed under open grating or a non-flat, non-solid obstruction so ceiling sprinkler spray does not cool the sprinkler",
+  "find": "Chapter 9: obstructions to discharge; look for supplemental sprinklers and shields",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §9.5.5.3.3.4",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-10",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": null,
+  "path": [
+   "Chapter 10 Installation Requirements for Standard Pendent, Upright, and Sidewall Spray Sprinklers"
+  ],
+  "topic": "Sprinkler spacing, wall distances and obstruction rules",
+  "value": "Light hazard 225 ft² per sprinkler, extra 100 ft²; wall distance 4 in. minimum; deflector 1 in. to 12 in. below ceiling; three-times rule capped at 24 in.",
+  "find": "Chapter 10: scan the coverage, spacing, deflector distance and obstruction rules",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 10",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-Table-10.2.4.2.1(a)",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": "Table 10.2.4.2.1(a)",
+  "path": [
+   "Chapter 10 Installation Requirements for Standard Pendent, Upright, and Sidewall Spray Sprinklers",
+   "10.2",
+   "Table 10.2.4.2.1(a)"
+  ],
+  "topic": "Maximum sprinkler spacing for light hazard",
+  "value": "Sprinklers may be no more than 15 ft apart",
+  "find": "Chapter 10: the light hazard spacing table; scan the maximum spacing column",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 Table 10.2.4.2.1(a)",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-Table-10.2.4.2.1(b)",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": "Table 10.2.4.2.1(b)",
+  "path": [
+   "Chapter 10 Installation Requirements for Standard Pendent, Upright, and Sidewall Spray Sprinklers",
+   "10.2",
+   "Table 10.2.4.2.1(b)"
+  ],
+  "topic": "Coverage and spacing limits for ordinary hazard",
+  "value": "Each sprinkler covers at most 130 ft², with at most 15 ft between sprinklers",
+  "find": "Chapter 10: the ordinary hazard spacing table; scan coverage and spacing",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 Table 10.2.4.2.1(b)",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-10.2.6.4.2",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": "10.2.6.4.2",
+  "path": [
+   "Chapter 10 Installation Requirements for Standard Pendent, Upright, and Sidewall Spray Sprinklers",
+   "10.2",
+   "10.2.6.4.2"
+  ],
+  "topic": "Minimum distance between sprinklers",
+  "value": "Sprinklers closer than 6 ft apart need baffles, to prevent cold soldering",
+  "find": "Chapter 10: the spacing rules; look for the minimum distance and baffles",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §10.2.6.4.2",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-10.2.7.1.1.1",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": "10.2.7.1.1.1",
+  "path": [
+   "Chapter 10 Installation Requirements for Standard Pendent, Upright, and Sidewall Spray Sprinklers",
+   "10.2",
+   "10.2.7.1.1.1"
+  ],
+  "topic": "Deflector distance below the ceiling",
+  "value": "In unobstructed construction the deflector sits 1 in. to 12 in. below the ceiling",
+  "find": "Chapter 10: the deflector position rules; scan for distance below ceilings",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §10.2.7.1.1.1",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-10.2.7.2",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": "10.2.7.2",
+  "path": [
+   "Chapter 10",
+   "10.2",
+   "10.2.7.2"
+  ],
+  "topic": "Beam rule for obstructions",
+  "value": "Closer to the side of an obstruction, the less the deflector may sit above its bottom; obstructions 4 ft or less may be covered from either side",
+  "find": "Chapter 10: the obstruction rules; look for the beam rule",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §10.2.7.2",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-10.2.7.3.1.3",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": "10.2.7.3.1.3",
+  "path": [
+   "Chapter 10",
+   "10.2",
+   "10.2.7.3.1.3"
+  ],
+  "topic": "Three-times rule for obstructions",
+  "value": "Keep the sprinkler at least 3 times the obstruction's largest dimension away, capped at 24 in.",
+  "find": "Chapter 10: the obstruction rules; scan for the distance multiple",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §10.2.7.3.1.3",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-10.2.7.3.1.4",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": "10.2.7.3.1.4",
+  "path": [
+   "Chapter 10",
+   "10.2",
+   "10.2.7.3.1.4"
+  ],
+  "topic": "Where the three-times rule applies by hazard",
+  "value": "In light and ordinary hazard, it applies to structural members only",
+  "find": "Chapter 10: the obstruction rules; follow on from the three-times rule",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §10.2.7.3.1.4",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-10.2.7.4.2",
+  "book": "nfpa13",
+  "ch": "10",
+  "sec": "10.2.7.4.2",
+  "path": [
+   "Chapter 10",
+   "10.2",
+   "10.2.7.4.2"
+  ],
+  "topic": "Sprinklers under fixed obstructions over 4 ft wide (spray sprinklers)",
+  "value": "Fixed obstructions more than 4 ft wide need sprinklers underneath",
+  "find": "Chapter 10: the obstruction rules; scan for obstructions over 4 ft wide",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §10.2.7.4.2",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-13",
+  "book": "nfpa13",
+  "ch": "13",
+  "sec": null,
+  "path": [
+   "Chapter 13 Installation Requirements for CMSA Sprinklers"
+  ],
+  "topic": "Storage clearance for control mode specific application sprinklers",
+  "value": "36 in. between the deflectors and the top of storage, the same figure as for early suppression fast-response sprinklers",
+  "find": "Chapter 13: scan the ESFR and CMSA clearance and obstruction rules",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 13",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-16",
+  "book": "nfpa13",
+  "ch": "16",
+  "sec": null,
+  "path": [
+   "Chapter 16 Installation of Piping, Valves, and Appurtenances"
+  ],
+  "topic": "Spare sprinklers, pipe pitch, drains and control valves",
+  "value": "At least 6 spare sprinklers with wrenches; pitch of mains ¼ in. per 10 ft and branch lines ½ in. per 10 ft; FDC inlet 18 in. to 48 in. above grade",
+  "find": "Chapter 16: scan the spare cabinet, pitch, drain and FDC rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 16",
+  "tasks": [
+   "3.3",
+   "3.4",
+   "4.4"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-19",
+  "book": "nfpa13",
+  "ch": "19",
+  "sec": null,
+  "path": [
+   "Chapter 19 Design Approaches"
+  ],
+  "topic": "Sprinkler design densities, hose allowances and supply duration",
+  "value": "Light 0.10 gpm/ft² over 1,500 ft²; extra hazard group 2 0.40 over 2,500 ft²; extra hazard hose 500 gpm; duration 30 min light, 60 to 90 ordinary",
+  "find": "Chapter 19: scan the density and area points, hose stream allowances and water supply duration",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 19",
+  "tasks": [
+   "3.2",
+   "4.1"
+  ]
+ },
+ {
+  "id": "nfpa13-19.2.3.1.1",
+  "book": "nfpa13",
+  "ch": "19",
+  "sec": "19.2.3.1.1",
+  "path": [
+   "Chapter 19",
+   "19.2",
+   "19.2.3.1.1"
+  ],
+  "topic": "Density and area design method for new systems",
+  "value": "One density and area point per hazard class; the older curves remain only for evaluating existing systems",
+  "find": "Chapter 19: the density and area method; look for single points versus curves",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §19.2.3.1.1",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-Table-19.2.3.1.2",
+  "book": "nfpa13",
+  "ch": "19",
+  "sec": "Table 19.2.3.1.2",
+  "path": [
+   "Chapter 19 Design Approaches",
+   "19.2",
+   "Table 19.2.3.1.2"
+  ],
+  "topic": "Hose stream allowance by hazard class",
+  "value": "Added to the sprinkler demand: 100 gpm for light hazard, 250 gpm for ordinary hazard",
+  "find": "Chapter 19: the table of hose stream allowances; scan the hazard classification column",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 Table 19.2.3.1.2",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-19.2.3.2.6",
+  "book": "nfpa13",
+  "ch": "19",
+  "sec": "19.2.3.2.6",
+  "path": [
+   "Chapter 19 Design Approaches",
+   "19.2",
+   "19.2.3.2.6"
+  ],
+  "topic": "Design area increase for dry and double-interlock systems",
+  "value": "Area of operation grows 30% with no change in density, e.g. 1500 ft² becomes 1950 ft²",
+  "find": "Chapter 19: the density and area adjustments; look for dry-pipe and double-interlock pre-action",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §19.2.3.2.6",
+  "tasks": [
+   "3.2",
+   "3.3",
+   "4.1"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-28",
+  "book": "nfpa13",
+  "ch": "28",
+  "sec": null,
+  "path": [
+   "Chapter 28 Plans and Calculations"
+  ],
+  "topic": "Hydraulic calculation friction loss coefficients",
+  "value": "Hazen-Williams C of 120 for steel in wet systems and 100 in dry or pre-action; 140 cement-lined ductile iron; 150 for copper; no sprinkler below 7 psi",
+  "find": "Chapter 28: scan the Hazen-Williams C factor list and the minimum sprinkler pressure",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 28",
+  "tasks": [
+   "3.2",
+   "3.3",
+   "4.1",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-28.2.4.2.1",
+  "book": "nfpa13",
+  "ch": "28",
+  "sec": "28.2.4.2.1",
+  "path": [
+   "Chapter 28 Plans and Calculations",
+   "28.2",
+   "28.2.4.2.1"
+  ],
+  "topic": "Shape of the hydraulic design area",
+  "value": "Most demanding rectangle, long side parallel to branch lines and at least 1.2 times the square root of the area",
+  "find": "Chapter 28: the design area shape rules; scan for the long side parallel to branch lines",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §28.2.4.2.1",
+  "tasks": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "nfpa13-28.3.4.8.1",
+  "book": "nfpa13",
+  "ch": "28",
+  "sec": "28.3.4.8.1",
+  "path": [
+   "Chapter 28 Plans and Calculations",
+   "28.3",
+   "28.3.4.8.1"
+  ],
+  "topic": "Hazen-Williams C value for corrosion-mitigated dry pipe",
+  "value": "C = 120 allowed with listed nitrogen, vapor corrosion inhibitor or vacuum protection; otherwise steel dry pipe uses 100",
+  "find": "Chapter 28: the friction loss and C-factor rules; scan for dry and pre-action pipe",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2025 §28.3.4.8.1",
+  "tasks": [
+   "3.2",
+   "3.3",
+   "4.1",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-29",
+  "book": "nfpa13",
+  "ch": "29",
+  "sec": null,
+  "path": [
+   "Chapter 29 Systems Acceptance"
+  ],
+  "topic": "Sprinkler system acceptance tests and hydraulic data plate",
+  "value": "Hydrostatic 200 psi for 2 h; air test 40 psi for 24 h; waterflow alarm within 5 min; backflow preventer forward-flow tested; chemical leak sealers not allowed",
+  "find": "Chapter 29: scan hydrostatic, air, alarm, backflow and the hydraulic data plate paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 29",
+  "tasks": [
+   "3.2",
+   "3.3",
+   "3.4",
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa13-29.2.1.1",
+  "book": "nfpa13",
+  "ch": "29",
+  "sec": "29.2.1.1",
+  "path": [
+   "Chapter 29",
+   "29.2",
+   "29.2.1.1"
+  ],
+  "topic": "Aboveground hydrostatic test pressure and time",
+  "value": "Test at 200 psi for 2 h without loss",
+  "find": "Chapter 29: the hydrostatic test rules; scan for test pressure and duration",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §29.2.1.1",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-29.2.1.2",
+  "book": "nfpa13",
+  "ch": "29",
+  "sec": "29.2.1.2",
+  "path": [
+   "Chapter 29",
+   "29.2",
+   "29.2.1.2"
+  ],
+  "topic": "How loss is judged in the aboveground hydrostatic test",
+  "value": "Loss shows as a drop in gauge pressure or visible leakage",
+  "find": "Chapter 29: the hydrostatic test rules; look for how loss is determined",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §29.2.1.2",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-29.2.1.3",
+  "book": "nfpa13",
+  "ch": "29",
+  "sec": "29.2.1.3",
+  "path": [
+   "Chapter 29",
+   "29.2",
+   "29.2.1.3"
+  ],
+  "topic": "Hydrostatic test pressure above 150 psi working pressure",
+  "value": "Where normal working pressure is above 150 psi, test at 50 psi above working pressure",
+  "find": "Chapter 29: the hydrostatic test rules; look for high working pressures",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §29.2.1.3",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-29.2.1.5",
+  "book": "nfpa13",
+  "ch": "29",
+  "sec": "29.2.1.5",
+  "path": [
+   "Chapter 29",
+   "29.2",
+   "29.2.1.5"
+  ],
+  "topic": "Interim air test in cold weather",
+  "value": "An interim air test is allowed in cold weather, but the water test is still owed",
+  "find": "Chapter 29: the hydrostatic test rules; look for cold weather",
+  "edition": "2022",
+  "status": "draft",
+  "evidence": "NFPA 13-2022 §29.2.1.5",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-29.2.1.6",
+  "book": "nfpa13",
+  "ch": "29",
+  "sec": "29.2.1.6",
+  "path": [
+   "Chapter 29",
+   "29.2",
+   "29.2.1.6"
+  ],
+  "topic": "Where hydrostatic test pressure is read",
+  "value": "At the low point of the system or zone under test",
+  "find": "Chapter 29: the hydrostatic test rules; look for the gauge location",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §29.2.1.6",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-29.2.1.8",
+  "book": "nfpa13",
+  "ch": "29",
+  "sec": "29.2.1.8",
+  "path": [
+   "Chapter 29",
+   "29.2",
+   "29.2.1.8"
+  ],
+  "topic": "Fire department connection piping in the hydrostatic test",
+  "value": "FDC piping is hydrostatically tested together with the system",
+  "find": "Chapter 29: the hydrostatic test rules; look for fire department connection piping",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §29.2.1.8",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-29.2.2",
+  "book": "nfpa13",
+  "ch": "29",
+  "sec": "29.2.2",
+  "path": [
+   "Chapter 29",
+   "29.2",
+   "29.2.2"
+  ],
+  "topic": "Air (pneumatic) acceptance test",
+  "value": "40 psi for 24 h; fix leaks that lose more than 1.5 psi",
+  "find": "Chapter 29: the air test section after the hydrostatic rules; scan for pressure and loss",
+  "edition": "2022",
+  "status": "draft",
+  "evidence": "NFPA 13-2022 §29.2.2",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-ch-30",
+  "book": "nfpa13",
+  "ch": "30",
+  "sec": null,
+  "path": [
+   "Chapter 30 Existing System Modifications or Evaluation"
+  ],
+  "topic": "Sprinkler system modification and alteration testing",
+  "value": "Modifications tested at working pressure; work affecting more than 20 sprinklers isolated and tested at 200 psi for 2 h",
+  "find": "Chapter 30: scan the modification and alteration testing paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 13-2025 Ch. 30",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-30.8.1",
+  "book": "nfpa13",
+  "ch": "30",
+  "sec": "30.8.1",
+  "path": [
+   "Chapter 30",
+   "30.8",
+   "30.8.1"
+  ],
+  "topic": "Testing modifications to an existing system",
+  "value": "Modified work is tested at the system working pressure",
+  "find": "Chapter 30: the modification and testing rules; look for tests after changes",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §30.8.1",
+  "tasks": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "nfpa13-30.8.1.1",
+  "book": "nfpa13",
+  "ch": "30",
+  "sec": "30.8.1.1",
+  "path": [
+   "Chapter 30",
+   "30.8",
+   "30.8.1.1"
+  ],
+  "topic": "Testing large modifications to an existing system",
+  "value": "If more than 20 sprinklers are affected, isolate the new work and test at 200 psi for 2 h",
+  "find": "Chapter 30: the modification and testing rules; look for the sprinkler count threshold",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 13-2022 §30.8.1.1",
+  "tasks": [
+   "3.3"
+  ]
+ }
+]

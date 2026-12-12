@@ -1,0 +1,2122 @@
+[
+ {
+  "id": "nfpa110-Table-4.1(a)",
+  "book": "nfpa110",
+  "ch": "4",
+  "sec": "Table 4.1(a)",
+  "path": [
+   "Chapter 4",
+   "4.1",
+   "Table 4.1(a)"
+  ],
+  "topic": "Class designations and their run times",
+  "value": "Classes include 0.083 (5 min), 0.25 (15 min), 2 h, 6 h and 48 h, plus X for another time set by the application, code or user",
+  "find": "Chapter 4: the table of classes; scan the class and time columns",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 Table 4.1(a)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-Table-4.1(b)",
+  "book": "nfpa110",
+  "ch": "4",
+  "sec": "Table 4.1(b)",
+  "path": [
+   "Chapter 4",
+   "4.1",
+   "Table 4.1(b)"
+  ],
+  "topic": "Type designations and their time limits",
+  "value": "Types run from U (basically uninterruptible) through 10 s, 60 s and 120 s to M (manual); 2025 added Type X, set by the application, code or user",
+  "find": "Chapter 4: the table of types; scan the type letters and times",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 Table 4.1(b)",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-4.2",
+  "book": "nfpa110",
+  "ch": "4",
+  "sec": "4.2",
+  "path": [
+   "Chapter 4",
+   "4.2"
+  ],
+  "topic": "Class: minimum run time at rated load",
+  "value": "The class is the minimum time, in hours, the system runs at rated load without being refuelled or recharged",
+  "find": "Chapter 4: the part on classes, which sets the run time",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §4.2",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-4.3",
+  "book": "nfpa110",
+  "ch": "4",
+  "sec": "4.3",
+  "path": [
+   "Chapter 4",
+   "4.3"
+  ],
+  "topic": "Type: longest outage at the load terminals",
+  "value": "The type sets the maximum time, in seconds, the transfer switch load terminals may be without acceptable power",
+  "find": "Chapter 4: the part on types, which sets the time limit for the outage",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §4.3",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-4.4.1",
+  "book": "nfpa110",
+  "ch": "4",
+  "sec": "4.4.1",
+  "path": [
+   "Chapter 4",
+   "4.4",
+   "4.4.1"
+  ],
+  "topic": "When a system must be Level 1",
+  "value": "Used where failure of the equipment could cost human life or cause serious injury",
+  "find": "Chapter 4: the level definitions; look for Level 1",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §4.4.1",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-4.4.2",
+  "book": "nfpa110",
+  "ch": "4",
+  "sec": "4.4.2",
+  "path": [
+   "Chapter 4",
+   "4.4",
+   "4.4.2"
+  ],
+  "topic": "When a system may be Level 2",
+  "value": "Used where failure is less critical to human life and safety",
+  "find": "Chapter 4: the level definitions; look for Level 2",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §4.4.2",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-4.4.4",
+  "book": "nfpa110",
+  "ch": "4",
+  "sec": "4.4.4",
+  "path": [
+   "Chapter 4",
+   "4.4",
+   "4.4.4"
+  ],
+  "topic": "What Level 1 and Level 2 systems must deliver",
+  "value": "Power within the load's operating limits, for the class duration, and within the type time",
+  "find": "Chapter 4: the closing part on level requirements; look for operating limits",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §4.4.4",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-ch-5",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": null,
+  "path": [
+   "Chapter 5"
+  ],
+  "topic": "Emergency power class and fuel quantity",
+  "value": "Class is the hours at full load without refueling; main tank above the Class quantity, commonly 133% of the low-fuel quantity",
+  "find": "Chapter 5: scan the class definition and the fuel supply paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 110-2025 Ch. 5",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "nfpa110-5.5.1",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.5.1",
+  "path": [
+   "Chapter 5",
+   "5.5",
+   "5.5.1"
+  ],
+  "topic": "Fuel reserved for a Level 1 source",
+  "value": "Fuel for a Level 1 source is not used for any other purpose, unless a drawdown level or similar passive feature reserves the required quantity",
+  "find": "Chapter 5: the fuel supply part; look for Level 1 fuel use",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.5.1",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-5.5.1.1",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.5.1.1",
+  "path": [
+   "Chapter 5",
+   "5.5",
+   "5.5.1.1"
+  ],
+  "topic": "Sharing Level 1 fuel with other uses",
+  "value": "Level 1 fuel may serve other uses only if a drawdown level or similar passive feature keeps the required quantity in reserve",
+  "find": "Chapter 5: the fuel supply part, the exception for passive reserve features",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.5.1.1",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-5.5.2",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.5.2",
+  "path": [
+   "Chapter 5",
+   "5.5",
+   "5.5.2"
+  ],
+  "topic": "Low-fuel alarm on the main tank",
+  "value": "A sensor on the main tank signals when less than the fuel needed for the class at full load remains",
+  "find": "Chapter 5: the fuel supply part; look for the low-fuel sensor",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.5.2",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-5.5.3.1",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.5.3.1",
+  "path": [
+   "Chapter 5",
+   "5.5",
+   "5.5.3.1"
+  ],
+  "topic": "Main tank size for a short-duration class",
+  "value": "For a class of 24 h or less, the main tank holds at least 133% of the low-fuel sensor quantity",
+  "find": "Chapter 5: the fuel supply part, main tank size for a class of 24 h or less",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.5.3.1",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-5.5.3.2",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.5.3.2",
+  "path": [
+   "Chapter 5",
+   "5.5",
+   "5.5.3.2"
+  ],
+  "topic": "Main tank size for a long-duration class",
+  "value": "For a class over 24 h, the main tank holds at least 100% of the low-fuel sensor quantity; earlier editions applied 133% to every class",
+  "find": "Chapter 5: the fuel supply part, main tank size for a class over 24 h",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.5.3.2",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-Table-5.6.4.2",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "Table 5.6.4.2",
+  "path": [
+   "Chapter 5",
+   "5.6",
+   "Table 5.6.4.2"
+  ],
+  "topic": "Crank limiter times and starting battery recharge",
+  "value": "Cycle crank of 3 cycles times out at 75 s, continuous crank at 45 s; starting batteries recharge in 24 h for Level 1, 36 h for Level 2",
+  "find": "Chapter 5: the engine starting part; the table on crank limiting",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 Table 5.6.4.2",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-5.6.4.2.1",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.6.4.2.1",
+  "path": [
+   "Chapter 5",
+   "5.6",
+   "5.6.4.2.1"
+  ],
+  "topic": "Cranking and rest periods when starting",
+  "value": "The starter cranks for about 15 s, then rests about 15 s before the next try",
+  "find": "Chapter 5: the engine starting part; look for the crank and rest cycle",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.6.4.2.1",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-5.6.5.9",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.6.5.9",
+  "path": [
+   "Chapter 5",
+   "5.6",
+   "5.6.5.9"
+  ],
+  "topic": "Monitored start signal circuit for Level 1",
+  "value": "The start signal circuit is monitored for broken, disconnected or shorted wires, and a fault on it starts the generator; new in 2025",
+  "find": "Chapter 5: the controls part; look for the start signal circuit",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.6.5.9",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-5.6.6.2",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.6.6.2",
+  "path": [
+   "Chapter 5",
+   "5.6",
+   "5.6.6.2"
+  ],
+  "topic": "Where generator alarms are annunciated",
+  "value": "Level 1: local plus remote (elsewhere on site, or off site over a network); Level 2: local only",
+  "find": "Chapter 5: the annunciator part; look for local versus remote",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.6.6.2",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-5.6.7.7",
+  "book": "nfpa110",
+  "ch": "5",
+  "sec": "5.6.7.7",
+  "path": [
+   "Chapter 5",
+   "5.6",
+   "5.6.7.7"
+  ],
+  "topic": "No high-temperature alarm during full load",
+  "value": "A full-load site test must not bring in the high-temperature pre-alarm or shutdown",
+  "find": "Chapter 5: the engine protection part; look for the high-temperature alarm",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §5.6.7.7",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.1.4",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.1.4",
+  "path": [
+   "Chapter 6",
+   "6.1",
+   "6.1.4"
+  ],
+  "topic": "Transfer switch listing for emergency service",
+  "value": "Listed for emergency service as a factory-assembled, factory-tested unit",
+  "find": "Chapter 6: the general part; look for the listing requirement",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.1.4",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.1.6",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.1.6",
+  "path": [
+   "Chapter 6",
+   "6.1",
+   "6.1.6"
+  ],
+  "topic": "Transfer switch listing for the loads served",
+  "value": "The transfer switch is listed for the types of load it serves",
+  "find": "Chapter 6: the general part; look for the load type listing",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.1.6",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.1",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.1",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.1"
+  ],
+  "topic": "Basic duties of an automatic transfer switch",
+  "value": "Electrically operated and mechanically held, transfers and retransfers automatically, and shows visibly when it is not in automatic",
+  "find": "Chapter 6: the automatic switch requirements; look for the first items",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.2.1",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.2.1",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.2.1"
+  ],
+  "topic": "Sensing the normal source",
+  "value": "Undervoltage sensing on all ungrounded lines of the normal source",
+  "find": "Chapter 6: the automatic switch part; look for normal source sensing",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.2.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.2.2",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.2.2",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.2.2"
+  ],
+  "topic": "Sensing the generator source before transfer",
+  "value": "Voltage and frequency are sensed, and transfer is inhibited until both are in range",
+  "find": "Chapter 6: the automatic switch part; look for generator source sensing",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.2.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.2.3",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.2.3",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.2.3"
+  ],
+  "topic": "Transfer inhibited until the generator is ready",
+  "value": "Transfer to the generator is held off until sensed voltage and frequency are both within range",
+  "find": "Chapter 6: the automatic switch part, the inhibit rule after generator sensing",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.2.3",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.3",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.3",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.3"
+  ],
+  "topic": "Interlock against paralleling the sources",
+  "value": "A mechanical interlock or approved alternative prevents tying the two sources together by accident",
+  "find": "Chapter 6: the automatic switch part; look for interlock",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.3",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.4",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.4",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.4"
+  ],
+  "topic": "Manual transfer if the switch fails",
+  "value": "Instructions and equipment for safe manual transfer if the switch fails",
+  "find": "Chapter 6: the automatic switch part; look for manual operation",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.4",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.5",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.5",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.5"
+  ],
+  "topic": "Engine start delay to ride through dips",
+  "value": "A time delay is provided to ride through momentary dips; set at 1 s minimum (0.5 s for gas turbines)",
+  "find": "Chapter 6: the time delay part; look for the start delay",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.5",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.7",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.7",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.7"
+  ],
+  "topic": "Time delay on transfer to the generator",
+  "value": "No minimum; an adjustable delay is provided on Level 1 switches to sequence loads",
+  "find": "Chapter 6: the time delay part; look for transfer to the generator",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.7",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.8",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.8",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.8"
+  ],
+  "topic": "Retransfer when normal power returns",
+  "value": "The switch retransfers to normal after the stabilizing delay once the normal source is restored",
+  "find": "Chapter 6: the time delay part; look for the normal source restored",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.8",
+  "tasks": [
+   "9.1",
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.9",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.9",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.9"
+  ],
+  "topic": "Retransfer delay and generator failure bypass",
+  "value": "The retransfer delay is 5 min minimum, with automatic bypass if the generator fails",
+  "find": "Chapter 6: the time delay part; look for the return to normal delay",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.9",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.10",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.10",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.10"
+  ],
+  "topic": "Engine cooldown run before shutdown",
+  "value": "A minimum 5 min unloaded run before shutdown; not required on air-cooled sets of 15 kW or less",
+  "find": "Chapter 6: the time delay part; look for engine cooldown",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.10",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.10.1",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.10.1",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.10.1"
+  ],
+  "topic": "Air-cooled sets exempt from cooldown",
+  "value": "No cooldown run is required on air-cooled sets of 15 kW or less",
+  "find": "Chapter 6: the time delay part, the exception to the cooldown run",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.10.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.12",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.12",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.12"
+  ],
+  "topic": "Test switch on a transfer switch",
+  "value": "Each automatic transfer switch has a means to simulate normal source failure and transfer the load",
+  "find": "Chapter 6: the automatic switch part; look for the test means",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.12",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.13",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.13",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.13"
+  ],
+  "topic": "Switch position indicators",
+  "value": "Two pilot lights or other approved indicators show the switch position",
+  "find": "Chapter 6: the automatic switch part; look for position indication",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.13",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.2.14",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.2.14",
+  "path": [
+   "Chapter 6",
+   "6.2",
+   "6.2.14"
+  ],
+  "topic": "Limiting current from transferring motors",
+  "value": "Provisions limit currents from transferring motor loads where they could damage equipment or trip protection",
+  "find": "Chapter 6: the automatic switch part; look for motor loads",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.2.14",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.3.1",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.3.1",
+  "path": [
+   "Chapter 6",
+   "6.3",
+   "6.3.1"
+  ],
+  "topic": "Paralleled sets: adding and shedding load",
+  "value": "Priority loads connect as each set joins the live bus; on loss of a set, the lowest priority drops first so the top priority is last affected",
+  "find": "Chapter 6: the paralleling part; look for load add and load shed",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.3.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.4.4",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.4.4",
+  "path": [
+   "Chapter 6",
+   "6.4",
+   "6.4.4"
+  ],
+  "topic": "Bypass-isolation switch function",
+  "value": "Lets the transfer switch be isolated while the bypass works as a manual transfer switch to either source",
+  "find": "Chapter 6: the bypass-isolation part; look for what the switch allows",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.4.4",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.4.5",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.4.5",
+  "path": [
+   "Chapter 6",
+   "6.4",
+   "6.4.5"
+  ],
+  "topic": "Reconnecting a switch after bypass",
+  "value": "Reconnection must be possible without an interruption longer than the type time",
+  "find": "Chapter 6: the bypass-isolation part; look for reconnection",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.4.5",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.5.1",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.5.1",
+  "path": [
+   "Chapter 6",
+   "6.5",
+   "6.5.1"
+  ],
+  "topic": "Coordinating overcurrent devices",
+  "value": "Overcurrent devices in the system are coordinated for selective tripping",
+  "find": "Chapter 6: the protection part; look for selective tripping",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.5.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.5.2",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.5.2",
+  "path": [
+   "Chapter 6",
+   "6.5",
+   "6.5.2"
+  ],
+  "topic": "Fault current rating across both sources",
+  "value": "Overcurrent devices are rated for the available fault current from both sources",
+  "find": "Chapter 6: the protection part; look for available fault current",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.5.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-6.5.3",
+  "book": "nfpa110",
+  "ch": "6",
+  "sec": "6.5.3",
+  "path": [
+   "Chapter 6",
+   "6.5",
+   "6.5.3"
+  ],
+  "topic": "System-wide overcurrent protection basics",
+  "value": "Overcurrent devices in the system are coordinated for selective tripping and rated for the available fault current from both sources",
+  "find": "Chapter 6: the protection part; scan the last item",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §6.5.3",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.2.1",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.2.1",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "7.2.1"
+  ],
+  "topic": "Indoor generator room for a Level 1 source",
+  "value": "A separate room with 2 h fire-resistance-rated separation, holding only the generator and its own equipment",
+  "find": "Chapter 7: the location part; look for the indoor Level 1 room",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.2.1",
+  "tasks": [
+   "7.3",
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.2.1.1",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.2.1.1",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "7.2.1.1"
+  ],
+  "topic": "Fire rating of the Level 1 generator room",
+  "value": "The room housing a Level 1 emergency power supply is separated with a 2 h fire-resistance rating",
+  "find": "Chapter 7: the location part, the fire separation rating for the room",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.2.1.1",
+  "tasks": [
+   "7.3",
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.2.1.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.2.1.3",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "7.2.1.3"
+  ],
+  "topic": "What may share the Level 1 generator room",
+  "value": "The room holds only the generator and its own equipment, not unrelated equipment, within the 2 h separation",
+  "find": "Chapter 7: the location part; look for equipment allowed in the room",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.2.1.3",
+  "tasks": [
+   "7.3",
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.2.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.2.3",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "7.2.3"
+  ],
+  "topic": "Keeping Level 1 gear apart from normal service",
+  "value": "Level 1 equipment is not in the same room as normal service equipment rated over 150 V to ground and 1000 A or more",
+  "find": "Chapter 7: the location part; look for the normal service equipment room",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.2.3",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.2.6",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.2.6",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "7.2.6"
+  ],
+  "topic": "Working space around the generator set",
+  "value": "At least 36 in. of working space in the direction of access",
+  "find": "Chapter 7: the location part; look for working space",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.2.6",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.3.1",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.3.1",
+  "path": [
+   "Chapter 7",
+   "7.3",
+   "7.3.1"
+  ],
+  "topic": "Emergency lighting where the generator sits",
+  "value": "Battery-powered emergency lighting at the generator location, charged from the load side of the transfer switch",
+  "find": "Chapter 7: the lighting part; look for battery-powered lighting",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.3.1",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.3.2",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.3.2",
+  "path": [
+   "Chapter 7",
+   "7.3",
+   "7.3.2"
+  ],
+  "topic": "Charging source for the generator-room lights",
+  "value": "The battery-powered emergency lights at the generator location are charged from the load side of the transfer switch",
+  "find": "Chapter 7: the lighting part, where the light battery charger connects",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.3.2",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.3.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.3.3",
+  "path": [
+   "Chapter 7",
+   "7.3",
+   "7.3.3"
+  ],
+  "topic": "Normal lighting level in a Level 1 room",
+  "value": "Average at least 3.0 fc at floor level",
+  "find": "Chapter 7: the lighting part; look for the foot-candle level",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.3.3",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.11.1",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.11.1",
+  "path": [
+   "Chapter 7",
+   "7.11",
+   "7.11.1"
+  ],
+  "topic": "Storage and unrelated equipment in the generator room",
+  "value": "The room is not used for storage or to house unrelated equipment; nothing unrelated to the source belongs there",
+  "find": "Chapter 7: the fire protection part; look for storage in the room",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.11.1",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.11.2",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.11.2",
+  "path": [
+   "Chapter 7",
+   "7.11",
+   "7.11.2"
+  ],
+  "topic": "Suppression agents allowed for the generator room",
+  "value": "Carbon dioxide or halon only where combustion air comes from outside; dry chemical only where the generator maker certifies it will not harm the set",
+  "find": "Chapter 7: the fire protection part; look for suppression agents",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.11.2",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "nfpa110-7.11.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.11.3",
+  "path": [
+   "Chapter 7",
+   "7.11",
+   "7.11.3"
+  ],
+  "topic": "Fire detection in the generator room",
+  "value": "Where provided, detection is installed to the fire alarm code",
+  "find": "Chapter 7: the fire protection part; look for detection",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.11.3",
+  "tasks": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.2",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.2",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.2"
+  ],
+  "topic": "On-site acceptance test as final approval",
+  "value": "An on-site acceptance test is the final approval test for every system; a new Level 1 system does not comply until it passes",
+  "find": "Chapter 7: the acceptance test part; look for the final approval test",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.2.1",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.2.1",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.2.1"
+  ],
+  "topic": "New Level 1 system and acceptance",
+  "value": "A new Level 1 system is not compliant until it passes the on-site acceptance test",
+  "find": "Chapter 7: the acceptance test part, the item on new Level 1 systems",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.2.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.3",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.3"
+  ],
+  "topic": "Notice to the AHJ before acceptance testing",
+  "value": "Advance notice is given so the AHJ can witness the test",
+  "find": "Chapter 7: the acceptance test part; look for AHJ notice",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.3",
+  "tasks": [
+   "9.3"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.3",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.3"
+  ],
+  "topic": "Older number for the full-load acceptance test",
+  "value": "Editions up to 2019 numbered the 2 h full-load acceptance test differently; many AHJ checklists still quote the old number",
+  "find": "Chapter 7: the acceptance test part; the full-load test in older editions",
+  "edition": "2019",
+  "status": "flag",
+  "evidence": "NFPA 110-2019 §7.13.4.3",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.3.1",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.3.1",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.3.1"
+  ],
+  "topic": "Acceptance outage: new unoccupied building",
+  "value": "Open all switches or breakers supplying normal power, with the engine cold and the emergency load at operating level",
+  "find": "Chapter 7: the acceptance test part; look for the new unoccupied building",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.3.1",
+  "tasks": [
+   "9.3"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.3.2",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.3.2",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.3.2"
+  ],
+  "topic": "Acceptance outage: existing occupied building",
+  "value": "Use at least one transfer switch test function, or open the normal supply to all transfer switches in the system under test",
+  "find": "Chapter 7: the acceptance test part; look for the existing occupied building",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.3.2",
+  "tasks": [
+   "9.3"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.3.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.3.3",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.3.3"
+  ],
+  "topic": "Acceptance check of paralleled sets",
+  "value": "Paralleling and load shed controls are verified against the design documents",
+  "find": "Chapter 7: the acceptance test part; look for paralleled sets",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.3.3",
+  "tasks": [
+   "9.3"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.3.4",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.3.4",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.3.4"
+  ],
+  "topic": "Acceptance building load run and recorded times",
+  "value": "Run on building load not less than 1.5 h from a cold start; record start delay, cranking time, time to operating speed and retransfer delay (5 min minimum)",
+  "find": "Chapter 7: the acceptance test part; look for the start function and times",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.3.4",
+  "tasks": [
+   "9.2",
+   "9.3"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.4",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.4",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.4"
+  ],
+  "topic": "Cooldown between acceptance test parts",
+  "value": "Not less than 5 min of cooldown between the parts of the acceptance test",
+  "find": "Chapter 7: the acceptance test part; look for cooldown",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.4",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.5.1",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.5.1",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.5.1"
+  ],
+  "topic": "Full-load acceptance test duration",
+  "value": "The full-load part of the acceptance test runs for 2 h",
+  "find": "Chapter 7: the acceptance test part; look for the second part and its duration",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.5.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.5.2",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.5.2",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.5.2"
+  ],
+  "topic": "What supplies the full-load test load",
+  "value": "Building load, topped up by a load bank to 100% of nameplate kW less site derating",
+  "find": "Chapter 7: the acceptance test part; look for the load source",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.5.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.5.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.5.3",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.5.3"
+  ],
+  "topic": "Stable coolant temperature at test end",
+  "value": "Coolant temperature is stable for at least 30 min before the end of the full-load test",
+  "find": "Chapter 7: the acceptance test part; look for coolant temperature",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.5.3",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.5.4",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.5.4",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.5.4"
+  ],
+  "topic": "Load steps in the full-load acceptance test",
+  "value": "Not less than 30% of nameplate kW for the first 30 min, not less than 50% for the next 30 min, then 100% for the next 60 min",
+  "find": "Chapter 7: the acceptance test part; look for the load steps",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.5.4",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.5.5",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.5.5",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.5.5"
+  ],
+  "topic": "Power factor during the site load test",
+  "value": "Unity power factor (resistive load bank) allowed on site if the maker ran the rated power factor test before shipment",
+  "find": "Chapter 7: the acceptance test part; look for power factor",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.5.5",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.5.6",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.5.6",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.5.6"
+  ],
+  "topic": "Full-load testing paralleled units",
+  "value": "Each unit may be full-load tested on its own",
+  "find": "Chapter 7: the acceptance test part; look for paralleled sets in the full-load part",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.5.6",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.5.8",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.5.8",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.5.8"
+  ],
+  "topic": "Readings logged during the full-load test",
+  "value": "Voltage, frequency and amperes (and oil pressure and water temperature) at first load and every 15 min",
+  "find": "Chapter 7: the acceptance test part; look for the readings",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.5.8",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.6",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.6",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.6"
+  ],
+  "topic": "Acceptance cycle crank test",
+  "value": "The engine is prevented from starting and the full crank and rest cycle is observed",
+  "find": "Chapter 7: the acceptance test part; look for the cycle crank test",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.6",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.6.2",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.6.2",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.6.2"
+  ],
+  "topic": "Observing the crank and rest cycle",
+  "value": "With starting prevented, the whole crank and rest cycle is watched to completion",
+  "find": "Chapter 7: the acceptance test part, the item on observing the cycle",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.6.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.6.3",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.6.3",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.6.3"
+  ],
+  "topic": "Battery charger check after the crank test",
+  "value": "Charge rate recorded every 5 min for 15 min or until stable",
+  "find": "Chapter 7: the acceptance test part; look for the charger after cranking",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.6.3",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.7",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.7",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.7"
+  ],
+  "topic": "Engine safeties tested at acceptance",
+  "value": "Engine safeties and alarms are tested on site as the maker recommends",
+  "find": "Chapter 7: the acceptance test part; look for safeties and alarms",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.7",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-7.13.4.8",
+  "book": "nfpa110",
+  "ch": "7",
+  "sec": "7.13.4.8",
+  "path": [
+   "Chapter 7",
+   "7.13",
+   "7.13.4.8"
+  ],
+  "topic": "Paperwork given to the AHJ at acceptance",
+  "value": "Prototype test evidence (Level 1), torsional analysis, letter of compliance, certified rated-load factory test",
+  "find": "Chapter 7: the acceptance test part; look for documents",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §7.13.4.8",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-ch-8",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": null,
+  "path": [
+   "Chapter 8"
+  ],
+  "topic": "Generator fuel quality maintenance",
+  "value": "Stored diesel degrades and grows water and sludge, so periodic fuel quality testing is expected",
+  "find": "Chapter 8: scan the fuel quality paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 110-2025 Ch. 8",
+  "tasks": [
+   "8.4"
+  ]
+ },
+ {
+  "id": "nfpa110-8.3.2.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.3.2.1",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.2.1"
+  ],
+  "topic": "Test after repairs",
+  "value": "An operational test from a transfer switch for at least 30 min",
+  "find": "Chapter 8: the general part; look for repairs",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.3.2.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.3.6.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.3.6.1",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.6.1"
+  ],
+  "topic": "Starting batteries, Level 1 care",
+  "value": "Inspected weekly; tested monthly",
+  "find": "Chapter 8: the battery part; look for Level 1",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.3.6.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.3.6.1.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.3.6.1.1",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.6.1.1"
+  ],
+  "topic": "Weekly starting battery inspection",
+  "value": "Level 1 starting batteries are inspected weekly",
+  "find": "Chapter 8: the battery part, the weekly item",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.3.6.1.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.3.6.1.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.3.6.1.2",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.6.1.2"
+  ],
+  "topic": "Monthly starting battery test methods",
+  "value": "Tested monthly by specific gravity, or a conductance, ohmic, load or cranking-voltage test",
+  "find": "Chapter 8: the battery part, the monthly test item",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.3.6.1.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.3.6.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.3.6.2",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.6.2"
+  ],
+  "topic": "Level 2 starting batteries monthly inspection",
+  "value": "Level 2 batteries get a monthly inspection; before 2025 they carried the same weekly inspection as Level 1",
+  "find": "Chapter 8: the battery part; look for Level 2",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.3.6.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.3.7",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.3.7",
+  "path": [
+   "Chapter 8",
+   "8.3",
+   "8.3.7"
+  ],
+  "topic": "Fuel quality testing interval",
+  "value": "Fuel is tested at least annually",
+  "find": "Chapter 8: the fuel part; look for fuel quality",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.3.7",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.1.1.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.1.1.1",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.1.1.1"
+  ],
+  "topic": "Level 1 inspection frequency",
+  "value": "Level 1 sources are inspected weekly",
+  "find": "Chapter 8: the inspection part; look for Level 1",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.1.1.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.1.2.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.1.2.1",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.1.2.1"
+  ],
+  "topic": "Level 2 inspection frequency",
+  "value": "Level 2 sources get a visual inspection at least monthly; before 2025 they carried the same weekly inspection as Level 1",
+  "find": "Chapter 8: the inspection part; look for Level 2",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.1.2.1",
+  "tasks": [
+   "9.1",
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.2",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.2"
+  ],
+  "topic": "Monthly generator exercise",
+  "value": "At least monthly, for at least 30 min, under load",
+  "find": "Chapter 8: the exercising part; look for the monthly run",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.2.1.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.2.1.1",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.2.1.1"
+  ],
+  "topic": "Monthly load for diesel sets",
+  "value": "Either load that holds the maker's minimum exhaust gas temperature, or not less than 30% of standby nameplate kW at operating temperature",
+  "find": "Chapter 8: the exercising part; look for diesel",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.2.1.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.2.1.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.2.1.2",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.2.1.2"
+  ],
+  "topic": "Monthly load for spark-ignited sets",
+  "value": "The available system load",
+  "find": "Chapter 8: the exercising part; look for spark-ignited",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.2.1.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.2.3",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.2.3",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.2.3"
+  ],
+  "topic": "Older number for the annual load bank test",
+  "value": "Editions up to 2019 numbered the annual load bank test differently; many AHJ checklists still quote the old number",
+  "find": "Chapter 8: the exercising part; the load bank test in older editions",
+  "edition": "2019",
+  "status": "flag",
+  "evidence": "NFPA 110-2019 §8.4.2.3",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.2.4",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.2.4",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.2.4"
+  ],
+  "topic": "Annual load bank run for diesel sets",
+  "value": "Where monthly criteria cannot be met: not less than 50% of nameplate kW for 30 continuous min, then not less than 75% for 1 continuous h; 1.5 h total",
+  "find": "Chapter 8: the exercising part; look for the load bank test",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.2.4",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.3",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.3",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.3"
+  ],
+  "topic": "How a routine test is started",
+  "value": "By simulating an outage at a transfer switch test switch, the paralleling gear or by opening a normal breaker",
+  "find": "Chapter 8: the test starting part; look for how to simulate an outage",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.3",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.3.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.3.2",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.3.2"
+  ],
+  "topic": "Rotating which switch starts the monthly test",
+  "value": "Where there are several switches, the one that starts the monthly test is rotated",
+  "find": "Chapter 8: the test starting part; look for several switches",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.3.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.4",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.4",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.4"
+  ],
+  "topic": "Cold start in routine testing",
+  "value": "A routine test includes a cold start, begun by simulating an outage",
+  "find": "Chapter 8: the test starting part, the item on a cold start",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.4",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.5",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.5",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.5"
+  ],
+  "topic": "Time delay settings checked in routine tests",
+  "value": "Checks the delays: start 1 s minimum (0.5 s for gas turbines), none required on transfer, 5 min minimum on retransfer",
+  "find": "Chapter 8: the transfer switch test part; look for time delays",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.5",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.6",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.6",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.6"
+  ],
+  "topic": "Monthly transfer switch operation",
+  "value": "Each transfer switch is electrically operated to the alternate position and back",
+  "find": "Chapter 8: the transfer switch test part; look for monthly operation",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.6",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.6.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.6.1",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.6.1"
+  ],
+  "topic": "Exercising each switch to the alternate source",
+  "value": "Every transfer switch is cycled electrically to its alternate position and returned, as part of routine testing",
+  "find": "Chapter 8: the transfer switch test part, the cycle-and-return step",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.6.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.6.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.6.2",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.6.2"
+  ],
+  "topic": "Confirming capability when monthly tests fall short",
+  "value": "When a monthly test does not show the type time (for example a warm engine and a test-switch start), capability must still be confirmed at least annually",
+  "find": "Chapter 8: the transfer switch test part; look for the annual confirmation",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.6.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.7",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.7",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.7"
+  ],
+  "topic": "Exercising Level 1 circuit breakers",
+  "value": "Exercised annually with the source off; over 1000 V also tested under simulated overload every 3 years",
+  "find": "Chapter 8: the breaker part; look for Level 1",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.7",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.7.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.7.1",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.7.1"
+  ],
+  "topic": "Overload test for high-voltage breakers",
+  "value": "Breakers over 1000 V are also tested under simulated overload every 3 years",
+  "find": "Chapter 8: the breaker part, the item on higher voltage",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.7.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.9",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.9",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.9"
+  ],
+  "topic": "Level 1 test every 36 months",
+  "value": "At least once every 36 months, run continuously for the class duration; may stop at 4 h if the class is longer",
+  "find": "Chapter 8: the exercising part; look for the 36 month test",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.9",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.9.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.9.1",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.9.1"
+  ],
+  "topic": "Frequency of the long-duration test",
+  "value": "Level 1 sources get the extended run at least once every 36 months",
+  "find": "Chapter 8: the 36 month test part, the frequency item",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.9.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.9.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.9.2",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.9.2"
+  ],
+  "topic": "Four-hour limit on the extended test",
+  "value": "The extended run lasts the class duration but may stop at 4 h if the class is longer",
+  "find": "Chapter 8: the 36 month test part, the item on long classes",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.9.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.9.5.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.9.5.1",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.9.5.1"
+  ],
+  "topic": "Load for the three-yearly extended test, diesel",
+  "value": "Not less than 30% of nameplate kW",
+  "find": "Chapter 8: the 36 month test part; look for the diesel load",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.9.5.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.9.5.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.9.5.2",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.9.5.2"
+  ],
+  "topic": "Exhaust temperature route for the long test",
+  "value": "The load may instead be whatever holds the maker's minimum exhaust temperature",
+  "find": "Chapter 8: the 36 month test part, the exhaust temperature alternative",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.9.5.2",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.9.6",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.9.6",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.9.6"
+  ],
+  "topic": "Combining the 36-month test with other tests",
+  "value": "The 36-month test may be combined with a monthly and the annual load bank test",
+  "find": "Chapter 8: the 36 month test part; look for combining",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.9.6",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.9.7",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.9.7",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.9.7"
+  ],
+  "topic": "Load in the last hour of a combined test",
+  "value": "When tests are combined, the last hour is at not less than 75% of nameplate kW",
+  "find": "Chapter 8: the 36 month test part, the end of the combining items",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.9.7",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.4.10",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.4.10",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.10"
+  ],
+  "topic": "Automated monitoring in place of weekly inspection",
+  "value": "Automated monitoring may stand in for the weekly inspection of a Level 1 source",
+  "find": "Chapter 8: the inspection part; look for automated monitoring",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.4.10",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.5.1",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.5.1",
+  "path": [
+   "Chapter 8",
+   "8.5",
+   "8.5.1"
+  ],
+  "topic": "Records of inspections, tests and repairs",
+  "value": "Kept for all inspections, tests, exercising and repairs",
+  "find": "Chapter 8: the records part; look for what is recorded",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.5.1",
+  "tasks": [
+   "9.2"
+  ]
+ },
+ {
+  "id": "nfpa110-8.5.2",
+  "book": "nfpa110",
+  "ch": "8",
+  "sec": "8.5.2",
+  "path": [
+   "Chapter 8",
+   "8.5",
+   "8.5.2"
+  ],
+  "topic": "Records available to the AHJ",
+  "value": "Maintenance and test records are available to the AHJ",
+  "find": "Chapter 8: the records part; look for availability",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 110-2025 §8.5.2",
+  "tasks": [
+   "9.2"
+  ]
+ }
+]

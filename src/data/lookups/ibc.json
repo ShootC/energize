@@ -1,0 +1,2226 @@
+[
+ {
+  "id": "ibc-110.3.8",
+  "book": "ibc",
+  "ch": "1",
+  "sec": "110.3.8",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "110",
+   "110.3.8"
+  ],
+  "topic": "Building official's own check of rated penetrations and joints",
+  "value": "Timing of the official's inspection: it happens before these items are concealed",
+  "find": "Chapter 1: the inspections part of the permit rules; scan for rated penetrations and joints",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §110.3.8",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-111.1",
+  "book": "ibc",
+  "ch": "1",
+  "sec": "111.1",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "111",
+   "111.1"
+  ],
+  "topic": "Certificate of occupancy requirement",
+  "value": "No use or occupancy of a building until the building official issues the certificate",
+  "find": "Chapter 1: the certificate of occupancy part; scan for when use may begin",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §111.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-111.3",
+  "book": "ibc",
+  "ch": "1",
+  "sec": "111.3",
+  "path": [
+   "Chapter 1 Scope and Administration",
+   "111",
+   "111.3"
+  ],
+  "topic": "Temporary occupancy before final approval",
+  "value": "The building official may issue a temporary certificate covering portions that can be occupied safely",
+  "find": "Chapter 1: the certificate of occupancy part; scan for the temporary certificate",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §111.3",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-304.1",
+  "book": "ibc",
+  "ch": "3",
+  "sec": "304.1",
+  "path": [
+   "Chapter 3 Occupancy Classification and Use",
+   "304",
+   "304.1"
+  ],
+  "topic": "Typical occupancy group for a data center",
+  "value": "Business Group B, which lists electronic data entry and telephone exchanges, often with Group S storage and loading areas",
+  "find": "Chapter 3: the business group part; scan for Group B",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §304.1",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-Table-509.1",
+  "book": "ibc",
+  "ch": "5",
+  "sec": "Table 509.1",
+  "path": [
+   "Chapter 5 General Building Heights and Areas",
+   "509",
+   "Table 509.1"
+  ],
+  "topic": "Incidental use separation for a refrigerant machinery room",
+  "value": "1 h, or sprinklers",
+  "find": "Chapter 5: the incidental uses table; scan for refrigerant rooms",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 Table 509.1",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-714.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "714.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "714",
+   "714.2"
+  ],
+  "topic": "Installing listed firestop systems",
+  "value": "Follow the manufacturer's instructions and the listing",
+  "find": "Chapter 7: the penetrations part; scan for installation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §714.2",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-714.4.1.1",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "714.4.1.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "714",
+   "714.4.1.1"
+  ],
+  "topic": "Test basis for wall through-penetrations",
+  "value": "Tested as part of the wall, or a firestop system tested to ASTM E814 or UL 1479",
+  "find": "Chapter 7: the penetrations part; scan for walls, tested assemblies",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §714.4.1.1",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-714.4.1.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "714.4.1.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "714",
+   "714.4.1.2"
+  ],
+  "topic": "F rating of wall firestops",
+  "value": "Not less than the wall's fire-resistance rating; system tested to ASTM E814 or UL 1479",
+  "find": "Chapter 7: the penetrations part; scan for walls, F rating",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §714.4.1.2",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-714.5.1.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "714.5.1.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "714",
+   "714.5.1.2"
+  ],
+  "topic": "F and T ratings of floor firestops",
+  "value": "At least 1 h and not less than the floor's rating",
+  "find": "Chapter 7: the penetrations part; scan for floors",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §714.5.1.2",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-714.5.4",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "714.5.4",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "714",
+   "714.5.4"
+  ],
+  "topic": "L rating for smoke barrier penetrations",
+  "value": "5.0 cfm per sq ft of opening, or 50 cfm total per 100 sq ft of barrier, at 0.30 in. w.g.",
+  "find": "Chapter 7: the penetrations part; scan for smoke barriers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §714.5.4",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-716.1",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "716.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "716",
+   "716.1"
+  ],
+  "topic": "Standard for installing opening protectives",
+  "value": "Installed to NFPA 80",
+  "find": "Chapter 7: the opening protectives part; scan for the general rule",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §716.1",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-Table-716.1(2)",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "Table 716.1(2)",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "716",
+   "Table 716.1(2)"
+  ],
+  "topic": "Door fire rating by wall type",
+  "value": "A 2 h barrier or shaft or stair enclosure takes a 1.5 h door; 1 h corridor wall 1/3 h (20 min); 3 h or 4 h fire wall 3 h",
+  "find": "Chapter 7: the opening protectives part: the door rating table; scan the wall column",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 Table 716.1(2)",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-716.2.6.1",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "716.2.6.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "716",
+   "716.2.6.1"
+  ],
+  "topic": "Closing and latching of fire doors",
+  "value": "Self-closing or automatic-closing, and latching",
+  "find": "Chapter 7: the opening protectives part; scan for door closing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §716.2.6.1",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-716.2.6.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "716.2.6.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "716",
+   "716.2.6.2"
+  ],
+  "topic": "Latch bolt on fire doors",
+  "value": "An active latch bolt on single doors and on both leaves of pairs",
+  "find": "Chapter 7: the opening protectives part; scan for door latching",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §716.2.6.2",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-716.2.6.6",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "716.2.6.6",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "716",
+   "716.2.6.6"
+  ],
+  "topic": "Hold-open devices on fire doors",
+  "value": "Door closes on smoke detection or loss of power; a released door starts to close within 10 s",
+  "find": "Chapter 7: the opening protectives part; scan for hold-open release",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §716.2.6.6",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-716.2.9",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "716.2.9",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "716",
+   "716.2.9"
+  ],
+  "topic": "Labels on fire doors",
+  "value": "A permanent label on the door or frame from an approved agency",
+  "find": "Chapter 7: the opening protectives part; scan for door labeling",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §716.2.9",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-717.2.3",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.2.3",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.2.3"
+  ],
+  "topic": "When static-rated fire dampers are allowed",
+  "value": "Only where the HVAC system shuts down automatically on fire; otherwise dynamic-rated",
+  "find": "Chapter 7: the duct and damper part; scan for static and dynamic ratings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.2.3",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.3.1",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.3.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.3.1"
+  ],
+  "topic": "Listing standards for dampers",
+  "value": "Fire dampers UL 555, smoke dampers UL 555S, combination dampers both",
+  "find": "Chapter 7: the duct and damper part; scan for damper listings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.3.1",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-Table-717.3.2.1",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "Table 717.3.2.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "Table 717.3.2.1"
+  ],
+  "topic": "Fire damper rating by barrier rating",
+  "value": "Barrier under 3 h gets a 1.5 h damper, including a 2 h barrier; 3 h or more gets 3 h",
+  "find": "Chapter 7: the damper part: the rating table; scan the barrier column",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 Table 717.3.2.1",
+  "tasks": [
+   "7.2",
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-717.3.2.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.3.2.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.3.2.2"
+  ],
+  "topic": "Smoke damper leakage and temperature rating",
+  "value": "Class I or II leakage, 250°F minimum, for every smoke damper",
+  "find": "Chapter 7: the duct and damper part; scan for smoke damper ratings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.3.2.2",
+  "tasks": [
+   "7.1",
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.3.3.1",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.3.3.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.3.3.1"
+  ],
+  "topic": "Heat device on a fire damper",
+  "value": "About 50°F above normal duct temperature, not under 160°F; up to 350°F permitted in a smoke control system",
+  "find": "Chapter 7: the duct and damper part; scan for the release device",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.3.3.1",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.3.3.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.3.3.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.3.3.2"
+  ],
+  "topic": "Detector placement for smoke dampers",
+  "value": "Within 5 ft of the damper with no inlets or outlets between; closes on a listed smoke detector",
+  "find": "Chapter 7: the duct and damper part; scan for damper actuation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.3.3.2",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.4.1",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.4.1",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.4.1"
+  ],
+  "topic": "Access to dampers",
+  "value": "Large enough to inspect and maintain the damper; fusible link or internal operator dampers need a 12 in. square door or removable duct section",
+  "find": "Chapter 7: the duct and damper part; scan for access",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.4.1",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.4.1.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.4.1.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.4.1.2"
+  ],
+  "topic": "Dampers that cannot be reached",
+  "value": "They must suit remote inspection under NFPA 80 or NFPA 105",
+  "find": "Chapter 7: the duct and damper part; scan for dampers not accessible",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.4.1.2",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.4.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.4.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.4.2"
+  ],
+  "topic": "Labels on damper access doors",
+  "value": "Letters at least 1/2 in. high naming the damper type",
+  "find": "Chapter 7: the duct and damper part; scan for access labels",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.4.2",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.5.2",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.5.2",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.5.2"
+  ],
+  "topic": "Fire dampers at fire barriers",
+  "value": "A damper is required where ducts cross, with exceptions",
+  "find": "Chapter 7: the duct and damper part; scan for where dampers are needed, fire barriers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.5.2",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.5.3",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.5.3",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.5.3"
+  ],
+  "topic": "Dampers at shaft enclosures",
+  "value": "Fire and smoke dampers are required, with exceptions",
+  "find": "Chapter 7: the duct and damper part; scan for where dampers are needed, shafts",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.5.3",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-717.5.5",
+  "book": "ibc",
+  "ch": "7",
+  "sec": "717.5.5",
+  "path": [
+   "Chapter 7 Fire and Smoke Protection Features",
+   "717",
+   "717.5.5"
+  ],
+  "topic": "Dampers at smoke barriers",
+  "value": "A smoke damper at each duct or transfer opening, with exceptions",
+  "find": "Chapter 7: the duct and damper part; scan for where dampers are needed, smoke barriers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §717.5.5",
+  "tasks": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-ch-9",
+  "book": "ibc",
+  "ch": "9",
+  "sec": null,
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems"
+  ],
+  "topic": "Fire protection systems in the building code",
+  "value": "Repeats the command center rules, and sets fire pump room separation and a 40°F minimum where the adopted code differs from the pump standard",
+  "find": "Chapter 9: scan the fire command center and the fire pump section",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "IBC-2024 Ch. 9",
+  "tasks": [
+   "2.8",
+   "5.3"
+  ]
+ },
+ {
+  "id": "ibc-909.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.1"
+  ],
+  "topic": "Purpose of code-required smoke control",
+  "value": "Gives a tenable environment for evacuation or relocation; it is not for property protection or firefighting aid",
+  "find": "Chapter 9: the smoke control section; scan for purpose",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.4",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.4"
+  ],
+  "topic": "Documents every smoke control test is measured against",
+  "value": "The approved rational analysis, sequence of operation and zone-by-zone matrix",
+  "find": "Chapter 9: the smoke control design basis part; scan for the analysis",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.4",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.4.3",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.4.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.4.3"
+  ],
+  "topic": "Weather effects on smoke control readings",
+  "value": "Stack effect and wind change readings; record outdoor temperature and wind, and doubt results from a mild still day in a tall building",
+  "find": "Chapter 9: the smoke control design basis part; scan for stack effect and wind",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.4.3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.4.6",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.4.6",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.4.6"
+  ],
+  "topic": "How long smoke control must run",
+  "value": "20 min or 1.5 times the calculated egress time, whichever is greater",
+  "find": "Chapter 9: the smoke control section; scan for the design basis and duration",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.4.6",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.5.3.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.5.3.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.5.3.2"
+  ],
+  "topic": "Smoke damper rating in a smoke control barrier",
+  "value": "Leakage Class II or better, rated 250°F minimum, matching the damper section's limit",
+  "find": "Chapter 9: the smoke control section; scan for damper leakage",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.5.3.2",
+  "tasks": [
+   "7.1",
+   "7.2"
+  ]
+ },
+ {
+  "id": "ibc-909.6.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.6.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.6.1"
+  ],
+  "topic": "Minimum pressure difference across a smoke barrier",
+  "value": "0.05 in. w.g. if sprinklered; if not sprinklered throughout, 2 times the maximum calculated difference from the design fire",
+  "find": "Chapter 9: the smoke control section; scan for pressure differences",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.6.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.6.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.6.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.6.2"
+  ],
+  "topic": "Maximum pressure difference across a smoke barrier",
+  "value": "Set by the door-opening force limits; the door-force equation is here, the 30 lbf and 15 lbf limits are in the egress door section",
+  "find": "Chapter 9: the smoke control section; scan for the maximum pressure",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.6.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.7.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.7.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.7.1"
+  ],
+  "topic": "Airflow method: air velocity toward the fire",
+  "value": "The maximum is 200 ft/min",
+  "find": "Chapter 9: the smoke control section; scan for the airflow design method",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.7.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.8.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.8.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.8.1"
+  ],
+  "topic": "Exhaust method: smoke layer height",
+  "value": "Keep the smoke layer at least 6 ft above any walking surface in the egress path",
+  "find": "Chapter 9: the smoke control section; scan for the exhaust design method",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.8.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.10.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.10.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.10.2"
+  ],
+  "topic": "Leak test of smoke control ductwork",
+  "value": "Test at 1.5 times maximum design pressure; leakage no more than 5% of design flow",
+  "find": "Chapter 9: the smoke control section; scan for duct construction and leakage",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.10.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.10.5",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.10.5",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.10.5"
+  ],
+  "topic": "Belts and motors on smoke control fans",
+  "value": "1.5 times the belts needed for duty, at least 2 belts; motors not loaded past nameplate, service factor 1.15 minimum",
+  "find": "Chapter 9: the smoke control section; scan for fans and belts",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.10.5",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.11",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.11",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.11"
+  ],
+  "topic": "Power supply for smoke control systems",
+  "value": "Standby power is required",
+  "find": "Chapter 9: the smoke control section; scan for the power part",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.11",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.11.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.11.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.11.1"
+  ],
+  "topic": "Room housing smoke control standby power",
+  "value": "1 h, separate from normal power transformers and switchgear",
+  "find": "Chapter 9: the smoke control section; scan for the power part, room separation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.11.1",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-909.11.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.11.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.11.2"
+  ],
+  "topic": "Ride-through for smoke control controls with volatile memory",
+  "value": "An uninterruptible supply able to carry them through a 15 min outage",
+  "find": "Chapter 9: the smoke control section; scan for the power part",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.11.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.12",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.12",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.12"
+  ],
+  "topic": "Listing of the smoke control control unit",
+  "value": "Listed to UL 864 as smoke control equipment",
+  "find": "Chapter 9: the smoke control section; scan for the control systems part",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.12",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.12.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.12.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.12.1"
+  ],
+  "topic": "Proof of actuation and weekly self-test",
+  "value": "Positive confirmation of actuation, plus a preprogrammed weekly self-test that reports faults",
+  "find": "Chapter 9: the smoke control section; scan for control verification",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.12.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.12.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.12.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.12.2"
+  ],
+  "topic": "Smoke control wiring",
+  "value": "All of it, at any voltage, runs in continuous raceway",
+  "find": "Chapter 9: the smoke control section; scan for the control wiring part",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.12.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.12.4",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.12.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.12.4"
+  ],
+  "topic": "What starts smoke control automatically",
+  "value": "A zoned sprinkler waterflow signal, plus any smoke detectors the analysis calls for",
+  "find": "Chapter 9: the smoke control section; scan for automatic activation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.12.4",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.15",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.15",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.15"
+  ],
+  "topic": "Where smoke control diagrams are kept",
+  "value": "Current copies with the fire official, the fire department and at the fire command center",
+  "find": "Chapter 9: the smoke control section; scan for control diagrams",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.15",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.16",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.16",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.16"
+  ],
+  "topic": "Location of the firefighter's smoke control panel",
+  "value": "In the fire command center for high-rise buildings; otherwise an approved spot next to the fire alarm control panel",
+  "find": "Chapter 9: the smoke control section; scan for the firefighter's panel location",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.16",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.16.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.16.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.16.1"
+  ],
+  "topic": "Graphic and indicator colors on the smoke control panel",
+  "value": "Graphic shows fans, airflow direction and component relations; white normal, red off or closed, green on or open, yellow or amber fault",
+  "find": "Chapter 9: the smoke control section; scan for the panel graphic and colors",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.16.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.16.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.16.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.16.2"
+  ],
+  "topic": "Fan and damper switches on the smoke control panel",
+  "value": "Fans get ON-AUTO-OFF and dampers OPEN-AUTO-CLOSE where other sources can also control them",
+  "find": "Chapter 9: the smoke control section; scan for the panel switches",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.16.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.16.3",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.16.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.16.3"
+  ],
+  "topic": "Command priority at the smoke control panel",
+  "value": "Panel commands outrank every other control and can override freezestats, duct detectors and cutouts, but not electrical disconnects",
+  "find": "Chapter 9: the smoke control section; scan for panel priority",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.16.3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.17",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.17",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.17"
+  ],
+  "topic": "Smoke control response time",
+  "value": "Fans, dampers and doors in position and status shown at the panel within 90 s of the alarm",
+  "find": "Chapter 9: the smoke control section; scan for response time",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.17",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.1"
+  ],
+  "topic": "Testing detectors that feed the smoke control system",
+  "value": "Test each in place, under minimum and maximum airflow where airflow affects it",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for detector testing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.2"
+  ],
+  "topic": "Duct traverse to measure real air quantities",
+  "value": "Traverse the smoke control ducts to get actual air quantities",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for the duct traverse",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.3",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.3"
+  ],
+  "topic": "Stroking smoke control dampers",
+  "value": "Every damper is stroked in place",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for dampers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.4",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.4"
+  ],
+  "topic": "Reading inlets and outlets for real air quantities",
+  "value": "Read each inlet and outlet along with the duct traverse to get actual air quantities",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for inlets and outlets",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.4",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.5",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.5",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.5"
+  ],
+  "topic": "Fan checks during smoke control testing",
+  "value": "Check each fan for rotation and record voltage, amperage, rpm and belt tension",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for fans",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.5",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.6",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.6",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.6"
+  ],
+  "topic": "Pressure difference readings across smoke barriers",
+  "value": "In every smoke control condition, measure across each barrier with a calibrated manometer",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for pressure measurement",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.6",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.7",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.7",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.7"
+  ],
+  "topic": "Testing each zone's smoke control mode",
+  "value": "Actuate one initiating device per zone, then prove every other device calls the same sequence, without restarting fan motors each time",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for zone testing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.7",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.8",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.8",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.8"
+  ],
+  "topic": "Who performs the smoke control acceptance test",
+  "value": "An independent special inspector with fire protection and mechanical engineering expertise and air-balance certification",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for special inspector",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.8",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.8.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.8.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.8.1"
+  ],
+  "topic": "Witnessing duct leakage tests before concealment",
+  "value": "During duct installation the special inspector witnesses leakage tests and records device locations",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for duct installation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.8.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.8.3",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.8.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.8.3"
+  ],
+  "topic": "Smoke control special inspection report",
+  "value": "The agency records design and measured values for every device; the design professional reviews, signs and seals it",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for the report",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.8.3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.8.3.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.8.3.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.8.3.1"
+  ],
+  "topic": "Where copies of the smoke control report go",
+  "value": "One copy to the fire code official and one stays at the building",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for report distribution",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.8.3.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.18.9",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.18.9",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.18.9"
+  ],
+  "topic": "Tagging smoke control devices after testing",
+  "value": "Each device is tagged with its identifier and the test date",
+  "find": "Chapter 9: the smoke control acceptance testing part; scan for tagging",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.18.9",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.19",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.19",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.19"
+  ],
+  "topic": "Conditions before occupancy of a smoke-controlled building",
+  "value": "The system is accepted, the fire department trained on it and a maintenance program approved",
+  "find": "Chapter 9: the end of the smoke control section; scan for the occupancy condition",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.19",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.20.4",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.20.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.20.4"
+  ],
+  "topic": "Pressure range in a pressurized stair without a vestibule",
+  "value": "Minimum 0.10 in. w.g. stair to building with all doors closed (sprinklered building); maximum 0.35 in. w.g.",
+  "find": "Chapter 9: the smoke control section; scan for stair pressurization",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.20.4",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.20.5.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.20.5.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.20.5.2"
+  ],
+  "topic": "Pressures in a pressurized stair with a pressurized vestibule",
+  "value": "Stair 0.05 in. w.g. above vestibule; vestibule 0.05 in. w.g. above the fire floor",
+  "find": "Chapter 9: the smoke control section; scan for the vestibule option",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.20.5.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.20.5.3",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.20.5.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.20.5.3"
+  ],
+  "topic": "Relief vent for a stair with a pressurized vestibule",
+  "value": "At the top of the stair, at least 2,500 cfm at design pressure",
+  "find": "Chapter 9: the smoke control section; scan for the relief vent",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.20.5.3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.20.5.4",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.20.5.4",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.20.5.4"
+  ],
+  "topic": "Stair pressurization fan intake protection",
+  "value": "A smoke detector at the fan shuts it down if it draws in smoke",
+  "find": "Chapter 9: the smoke control section; scan for the fan intake",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.20.5.4",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.20.6",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.20.6",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.20.6"
+  ],
+  "topic": "What starts a stair pressurization fan",
+  "value": "Smoke detectors at each floor near the stair entrance; also door-closer release or power failure",
+  "find": "Chapter 9: the smoke control section; scan for stair fan activation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.20.6",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.20.6.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.20.6.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.20.6.1"
+  ],
+  "topic": "Enclosure of stair pressurization equipment and ducts",
+  "value": "Independent of other systems; outside, in the stair, or in 2 h construction, with ducts 2 h inside the building",
+  "find": "Chapter 9: the smoke control section; scan for equipment and duct enclosure",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.20.6.1",
+  "tasks": [
+   "7.1",
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-909.20.6.2",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.20.6.2",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.20.6.2"
+  ],
+  "topic": "Power for stair pressurization",
+  "value": "Standby power for the fans and their detection",
+  "find": "Chapter 9: the smoke control section; scan for stair pressurization power",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.20.6.2",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.20.6.3",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.20.6.3",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.20.6.3"
+  ],
+  "topic": "Stair pressurization test on standby power",
+  "value": "Repeat the test on standby power, then test with the building official present",
+  "find": "Chapter 9: the smoke control section; scan for stair pressurization testing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.20.6.3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-909.21.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "909.21.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "909",
+   "909.21.1"
+  ],
+  "topic": "Elevator hoistway pressurization range",
+  "value": "0.10 in. w.g. minimum and 0.25 in. w.g. maximum to the adjacent space",
+  "find": "Chapter 9: the smoke control section; scan for hoistway pressurization",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §909.21.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-913.2.1",
+  "book": "ibc",
+  "ch": "9",
+  "sec": "913.2.1",
+  "path": [
+   "Chapter 9 Fire Protection and Life Safety Systems",
+   "913",
+   "913.2.1"
+  ],
+  "topic": "Fire pump room separation",
+  "value": "2 h; 1 h permitted in a fully sprinklered building that is not a high-rise",
+  "find": "Chapter 9: the fire pump part; scan for the room enclosure",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §913.2.1",
+  "tasks": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-1008.2.1",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1008.2.1",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1008",
+   "1008.2.1"
+  ],
+  "topic": "Normal illumination of the egress path",
+  "value": "1 footcandle minimum at the walking surface; stairs in use 10 footcandles",
+  "find": "Chapter 10: the illumination part; scan for normal lighting",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1008.2.1",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ibc-1008.3",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1008.3",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1008",
+   "1008.3"
+  ],
+  "topic": "Where emergency egress lighting is required",
+  "value": "Aisles, corridors and stairs needing 2 or more exits, exit discharge, and equipment rooms like generator and fire pump rooms",
+  "find": "Chapter 10: the illumination part; scan for emergency lighting locations",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1008.3",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ibc-1008.3.1",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1008.3.1",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1008",
+   "1008.3.1"
+  ],
+  "topic": "Run time and source of emergency egress lighting",
+  "value": "90 min minimum from storage batteries, unit equipment or an on-site generator",
+  "find": "Chapter 10: the illumination part; scan for emergency power",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1008.3.1",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ibc-1008.3.2",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1008.3.2",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1008",
+   "1008.3.2"
+  ],
+  "topic": "Emergency lighting levels and uniformity",
+  "value": "Start at 1 footcandle average, 0.1 minimum; end at 0.6 average, 0.06 minimum; ratio no more than 40 to 1",
+  "find": "Chapter 10: the illumination part; scan for emergency light levels",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1008.3.2",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ibc-1010.1.3",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1010.1.3",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1010",
+   "1010.1.3"
+  ],
+  "topic": "Door-opening force limits",
+  "value": "Set a door in motion with 30 lbf at most; swing it open and work push or pull hardware at 15 lbf; rotating hardware 28 in.-lbf",
+  "find": "Chapter 10: the door requirements part; scan for operating forces",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1010.1.3",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-1010.1.3.1",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1010.1.3.1",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1010",
+   "1010.1.3.1"
+  ],
+  "topic": "Where door-opening force is measured",
+  "value": "At the latch side of the door",
+  "find": "Chapter 10: the door requirements part; scan for how force is measured",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1010.1.3.1",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-1013.1",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1013.1",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1013",
+   "1013.1"
+  ],
+  "topic": "Exit sign spacing in corridors",
+  "value": "No point more than 100 ft, or the sign's listed viewing distance if less, from a visible sign",
+  "find": "Chapter 10: the signs part; scan for where signs are required",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1013.1",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ibc-1013.5",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1013.5",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1013",
+   "1013.5"
+  ],
+  "topic": "Exit sign listing and lighting",
+  "value": "Listed to UL 924 and lit at all times",
+  "find": "Chapter 10: the signs part; scan for sign listing",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1013.5",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ibc-1013.6.2",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1013.6.2",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1013",
+   "1013.6.2"
+  ],
+  "topic": "Light level on an externally lit exit sign",
+  "value": "5 footcandles minimum on the sign face",
+  "find": "Chapter 10: the signs part; scan for external lighting",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1013.6.2",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ibc-1013.6.3",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1013.6.3",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1013",
+   "1013.6.3"
+  ],
+  "topic": "Emergency power duration for exit signs",
+  "value": "90 min minimum",
+  "find": "Chapter 10: the signs part; scan for sign power",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1013.6.3",
+  "tasks": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ibc-1023.12",
+  "book": "ibc",
+  "ch": "10",
+  "sec": "1023.12",
+  "path": [
+   "Chapter 10 Means of Egress",
+   "1023",
+   "1023.12"
+  ],
+  "topic": "When stairs must be smokeproof enclosures",
+  "value": "Where high-rise, underground building or similar provisions call for them; they then follow the smokeproof enclosure rules",
+  "find": "Chapter 10: the interior exit stairway part; scan for smokeproof enclosures",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1023.12",
+  "tasks": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-ch-17",
+  "book": "ibc",
+  "ch": "17",
+  "sec": null,
+  "path": [
+   "Chapter 17 Special Inspections and Tests"
+  ],
+  "topic": "Special inspections in the building code",
+  "value": "Firestop special inspection and the trigger for Group R; item numbers shift between editions, so confirm in the adopted edition",
+  "find": "Chapter 17: scan the list of required inspections for the firestop item",
+  "edition": "2021",
+  "status": "flag",
+  "evidence": "IBC-2021 Ch. 17",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1703.1.1",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1703.1.1",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1703",
+   "1703.1.1"
+  ],
+  "topic": "Independence of an approved agency",
+  "value": "The agency must be objective and competent, and independent of the contractor whose work it checks",
+  "find": "Chapter 17: the approved agency part; scan for independence",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1703.1.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1704.2",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1704.2",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1704",
+   "1704.2"
+  ],
+  "topic": "Who hires the special inspector",
+  "value": "The owner or the owner's agent engages the agency, not the contractor",
+  "find": "Chapter 17: the general special inspection requirements; scan for who engages the agency",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1704.2",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1704.2.1",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1704.2.1",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1704",
+   "1704.2.1"
+  ],
+  "topic": "Proving a special inspector is qualified",
+  "value": "The agency documents each inspector's competence and experience to the building official before work starts",
+  "find": "Chapter 17: the general requirements; scan for inspector qualifications",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1704.2.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1704.2.3",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1704.2.3",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1704",
+   "1704.2.3"
+  ],
+  "topic": "Statement of special inspections at permit time",
+  "value": "Goes in with the permit application, prepared by the registered design professional in responsible charge",
+  "find": "Chapter 17: the general requirements; scan for the statement",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1704.2.3",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1704.2.4",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1704.2.4",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1704",
+   "1704.2.4"
+  ],
+  "topic": "Special inspection reports and discrepancies",
+  "value": "Records go to the building official and design professional; discrepancies go to the contractor first, then the official; a final report follows",
+  "find": "Chapter 17: the general requirements; scan for reports",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1704.2.4",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1704.3",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1704.3",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1704",
+   "1704.3"
+  ],
+  "topic": "Who prepares the statement of special inspections",
+  "value": "The registered design professional in responsible charge writes it, and it accompanies the permit application",
+  "find": "Chapter 17: the part after the general requirements; scan for the statement's author",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1704.3",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1705.1.1",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.1.1",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.1.1"
+  ],
+  "topic": "Special inspection for unusual or alternative work",
+  "value": "The building official may require it for alternative materials or unusual applications",
+  "find": "Chapter 17: the start of the required-inspections part; scan for special cases",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.1.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1705.15",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.15",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.15"
+  ],
+  "topic": "Special inspection of sprayed fire-resistive material",
+  "value": "Inspect surface condition, application, thickness, density and bond strength",
+  "find": "Chapter 17: the sprayed fire-resistive material part; scan for what is inspected",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.15",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1705.15.6",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.15.6",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.15.6"
+  ],
+  "topic": "Bond strength of sprayed fire-resistive material",
+  "value": "The minimum bond strength is 150 psf",
+  "find": "Chapter 17: the sprayed fire-resistive material part; scan for bond strength",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.15.6",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1705.16",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.16",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.16"
+  ],
+  "topic": "Special inspection of intumescent fire-resistive material",
+  "value": "Special inspection is required for intumescent coatings",
+  "find": "Chapter 17: the part after sprayed material; scan for intumescent coatings",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.16",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1705.18",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.18",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.18"
+  ],
+  "topic": "When firestop and joint special inspection is required",
+  "value": "High-rise buildings, Risk Category III or IV buildings, and Group R fire areas over an occupant load of 250; data centers may be placed higher",
+  "find": "Chapter 17: the firestop and joint part; scan for the triggers",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.18",
+  "tasks": [
+   "1.5",
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-1705.18.1",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.18.1",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.18.1"
+  ],
+  "topic": "Special inspection standard for penetration firestops",
+  "value": "An approved agency inspects to ASTM E2174, during installation or by destructive sampling",
+  "find": "Chapter 17: the firestop and joint part; scan for penetration firestops",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.18.1",
+  "tasks": [
+   "1.5",
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-1705.18.2",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.18.2",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.18.2"
+  ],
+  "topic": "Special inspection standard for fire-resistant joints",
+  "value": "An approved agency inspects joint systems to ASTM E2393",
+  "find": "Chapter 17: the firestop and joint part; scan for fire-resistant joint systems",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.18.2",
+  "tasks": [
+   "1.5",
+   "7.3"
+  ]
+ },
+ {
+  "id": "ibc-1705.19",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.19",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.19"
+  ],
+  "topic": "Special inspection of smoke control systems",
+  "value": "A special inspector tests the system, with fire protection, mechanical engineering and air-balance credentials",
+  "find": "Chapter 17: the smoke control part; scan for who inspects",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.19",
+  "tasks": [
+   "1.5",
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-1705.19.1",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.19.1",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.19.1"
+  ],
+  "topic": "When smoke control special inspections happen",
+  "value": "During ductwork erection before concealment (leakage, device locations), then before occupancy (pressure differences, flows, controls)",
+  "find": "Chapter 17: the smoke control part; scan for timing and scope",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.19.1",
+  "tasks": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ibc-1705.19.2",
+  "book": "ibc",
+  "ch": "17",
+  "sec": "1705.19.2",
+  "path": [
+   "Chapter 17 Special Inspections and Tests",
+   "1705",
+   "1705.19.2"
+  ],
+  "topic": "Credentials of the smoke control special inspector",
+  "value": "Expertise in fire protection and mechanical engineering, plus certification as an air balancer",
+  "find": "Chapter 17: the smoke control part; scan for qualifications",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §1705.19.2",
+  "tasks": [
+   "1.5",
+   "7.1"
+  ]
+ },
+ {
+  "id": "ibc-ch-27",
+  "book": "ibc",
+  "ch": "27",
+  "sec": null,
+  "path": [
+   "Chapter 27 Electrical"
+  ],
+  "topic": "Electrical emergency and standby power in the building code",
+  "value": "The adopted code sets the minimum duration and classification of each load, not the designer's preference",
+  "find": "Chapter 27: scan the emergency and standby power system sections",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "IBC-2024 Ch. 27",
+  "tasks": [
+   "9.1"
+  ]
+ },
+ {
+  "id": "ibc-3003.1.2",
+  "book": "ibc",
+  "ch": "30",
+  "sec": "3003.1.2",
+  "path": [
+   "Chapter 30 Elevators and Conveying Systems",
+   "3003",
+   "3003.1.2"
+  ],
+  "topic": "Standby power transfer for a single elevator",
+  "value": "Transfers to standby power within 60 s of losing normal power",
+  "find": "Chapter 30: the general elevator part; scan for standby power",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §3003.1.2",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ibc-3003.2",
+  "book": "ibc",
+  "ch": "30",
+  "sec": "3003.2",
+  "path": [
+   "Chapter 30 Elevators and Conveying Systems",
+   "3003",
+   "3003.2"
+  ],
+  "topic": "Emergency operation of elevators",
+  "value": "Phase I recall and Phase II in-car operation, as the elevator code details",
+  "find": "Chapter 30: the general elevator part; scan for emergency operation",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §3003.2",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ibc-3003.3",
+  "book": "ibc",
+  "ch": "30",
+  "sec": "3003.3",
+  "path": [
+   "Chapter 30 Elevators and Conveying Systems",
+   "3003",
+   "3003.3"
+  ],
+  "topic": "Fire service keys for elevators",
+  "value": "One standardized key, with a key box where keys are nonstandard",
+  "find": "Chapter 30: the general elevator part; scan for fire service keys",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §3003.3",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ibc-3005.5",
+  "book": "ibc",
+  "ch": "30",
+  "sec": "3005.5",
+  "path": [
+   "Chapter 30 Elevators and Conveying Systems",
+   "3005",
+   "3005.5"
+  ],
+  "topic": "Shunt trip on sprinklered hoistways and machine rooms",
+  "value": "Main line power is removed before water is applied; not self-resetting, and outside sprinklers must not trip it",
+  "find": "Chapter 30: the hoistway protection part; scan for shunt trip",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §3005.5",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ibc-3007.4",
+  "book": "ibc",
+  "ch": "30",
+  "sec": "3007.4",
+  "path": [
+   "Chapter 30 Elevators and Conveying Systems",
+   "3007",
+   "3007.4"
+  ],
+  "topic": "Shunt trip on fire service access elevators",
+  "value": "A shunt trip is not permitted on them",
+  "find": "Chapter 30: the fire service access elevator part; scan for shunt trip",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §3007.4",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ibc-3007.7",
+  "book": "ibc",
+  "ch": "30",
+  "sec": "3007.7",
+  "path": [
+   "Chapter 30 Elevators and Conveying Systems",
+   "3007",
+   "3007.7"
+  ],
+  "topic": "Monitoring of fire service access elevators",
+  "value": "Their status is continuously monitored at the fire command center",
+  "find": "Chapter 30: the fire service access elevator part; scan for status monitoring",
+  "edition": "2024",
+  "status": "confirmed",
+  "evidence": "IBC-2024 §3007.7",
+  "tasks": [
+   "2.6"
+  ]
+ }
+]

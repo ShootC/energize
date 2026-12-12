@@ -10,7 +10,7 @@
 //     XP, level-up and badge toasts; the set summary; persistence
 //   · task practice from the outline and Quit with a confirm; the next day, Review picking up
 //     the miss, then Review with nothing due
-//   · a lookup drill round in both modes, with the ⚑ entry handled
+//   · lookup drill rounds on the real tables: a chapter-only book, NFPA 72 exact sections, an FM data sheet
 //   · Exams: the tracks; the BCxP start and a submitted short exam; its deep link
 //   · Progress and badges; the Browse deep link from an explanation
 //   · Settings: Today size and sound, export → reset → import round trip (paste and file
@@ -348,7 +348,7 @@ async function main() {
   console.log(`  home: ${JSON.stringify({ ...fresh, v1: !!fresh.v1, v2: !!fresh.v2 })}`);
   check('home: level 1 Trainee, 0 XP, streak 0', fresh.level === 'Level 1' && fresh.title === 'Trainee' && /^0 XP · 100 to level 2$/.test(fresh.xp || '') && /^0/.test(fresh.streak || ''), JSON.stringify(fresh));
   check('home: the Today button shows the set before starting ("Today · 10 questions · 0 due")', fresh.today === 'Today · 10 questions · 0 due', fresh.today);
-  check('home: the sample notice', /^Sample bank: 10 questions and 3 lookups; the full bank comes in later steps\.$/.test(fresh.note), fresh.note);
+  check('home: the sample notice names only what is still sample (the questions; the lookups are real)', /^Sample bank: 10 questions; the full bank comes in later steps\.$/.test(fresh.note) && fresh.lookups > 700, `${fresh.note} · ${fresh.lookups} lookups`);
   check('home: Review (0 due), Drills, Exams, Browse, Progress; Settings in the header', fresh.nav === 'nav-review nav-drills nav-exams nav-browse nav-progress' && fresh.gear && fresh.due === '0', fresh.nav);
   check('state: saved under the v3 key; the v1 and v2 saves are not read in and left exactly as they were', fresh.v3 && fresh.v1 === v1Save && fresh.v2 === v2Save);
   const outlineInfo = await evaluate(`({
@@ -507,47 +507,70 @@ async function main() {
   const none = await evaluate('({ none: document.getElementById("review-none")?.textContent, next: document.querySelector(".review-empty .hint")?.textContent })');
   await screenCheck('Review with nothing due: when the next ones come', none.none === 'Nothing due right now.' && /Next due: Mon Dec 14 \(1 question\)\./.test(none.next || ''), JSON.stringify(none), '15-review-empty');
 
-  // ---- lookup drills, both modes, the ⚑ entry ----
+  // ---- lookup drills: the real tables, both modes, chapter-only books, an FM data sheet ----
   await open(`?date=${NEXT}`);
+  // Every entry as the app has it, to answer whatever the round shows.
+  const LK = await evaluate('JSON.parse(document.getElementById("energize-data").textContent).lookups.map((e) => ({ id: e.id, book: e.book, ch: e.ch, sec: e.sec, topic: e.topic, value: e.value, status: e.status }))');
+  const lkBooks = [...new Set(LK.map((e) => e.book))];
   await click('#nav-drills');
   await settle();
   const booksInfo = await evaluate('[...document.querySelectorAll(".book-row")].map((b) => b.id + ": " + b.textContent)');
-  await screenCheck('drills: the books that have entries, with counts; the ⚑ book at chapter level only', booksInfo.length === 3 && /^book-nfpa72: NFPA 72/.test(booksInfo[0]) && /1 entry/.test(booksInfo[0]) && /book-nfpa2001.*1 ⚑ at chapter level only/.test(booksInfo[2]), booksInfo.join(' | '), '16-drills-books');
-  const drill = async (book, mode, typed) => {
+  const n92 = LK.filter((e) => e.book === 'nfpa92').length;
+  await screenCheck('drills: every book with entries, with counts; a chapter-only book says so', booksInfo.length === lkBooks.length && /^book-nfpa72: NFPA 72/.test(booksInfo[0]) && booksInfo.some((b) => new RegExp(`^book-nfpa92: .*${n92} ⚑ at chapter level only`).test(b)), `${booksInfo.length} books · ${booksInfo.slice(0, 3).join(' | ')}`, '16-drills-books');
+  // A whole round: answer(entry, i) gives the text to type. Returns the first question and
+  // result, every result head, and the summary.
+  const round = async (book, mode, answer, shots = {}) => {
     await evaluate('energize.go("drills")');
     await click(`#book-${book}`);
     await settle();
     const modes = await evaluate('({ ch: !document.getElementById("mode-ch")?.disabled, sec: !document.getElementById("mode-sec")?.disabled, secText: document.getElementById("mode-sec")?.textContent })');
+    if (shots.modes) await shot(shots.modes);
     if (!modes[mode]) return { modes };
     await click(`#mode-${mode}`);
     await settle();
-    const q = await evaluate('({ count: document.getElementById("d-count")?.textContent, topic: document.querySelector(".d-topic")?.textContent, value: document.querySelector(".d-value")?.textContent, ask: document.querySelector(".d-ask")?.textContent, flag: document.getElementById("d-flag")?.textContent || null })');
-    await evaluate(`(() => { const f = document.getElementById('d-answer'); f.value = ${JSON.stringify(typed)}; document.getElementById('d-check').click(); })()`);
-    await settle(60);
-    const res = await evaluate('({ head: document.getElementById("d-result-head")?.textContent, path: document.getElementById("d-path")?.textContent, find: document.querySelector(".d-find")?.textContent, xp: document.querySelector("#d-result .xp-gain")?.textContent || null })');
-    return { modes, q, res };
+    const out = { modes, heads: [], xp: [], missing: 0 };
+    for (let i = 0; i < 12; i++) {
+      const q = await evaluate('({ count: document.getElementById("d-count")?.textContent, topic: document.querySelector(".d-topic")?.textContent, value: document.querySelector(".d-value")?.textContent, ask: document.querySelector(".d-ask")?.textContent, flag: document.getElementById("d-flag")?.textContent || null })');
+      const e = LK.find((x) => x.book === book && x.topic === q.topic && x.value === q.value);
+      if (!e) out.missing++;
+      const typed = e ? answer(e, i) : '?';
+      await evaluate(`(() => { const f = document.getElementById('d-answer'); f.value = ${JSON.stringify(typed)}; document.getElementById('d-check').click(); })()`);
+      await settle(40);
+      const res = await evaluate('({ head: document.getElementById("d-result-head")?.textContent, answer: document.querySelector("#d-result .answer-line")?.textContent, path: document.getElementById("d-path")?.textContent, find: document.querySelector(".d-find")?.textContent, edition: document.querySelector("#d-result .tiny")?.textContent, xp: document.querySelector("#d-result .xp-gain")?.textContent || null, next: document.getElementById("d-next")?.textContent })');
+      if (i === 0) Object.assign(out, { q, res, entry: e });
+      if (i === 0 && shots.first) await shot(shots.first);
+      out.heads.push(res.head);
+      out.xp.push(res.xp);
+      await click('#d-next');
+      await settle(40);
+      if (res.next === 'Finish') break;
+    }
+    out.summary = await evaluate('({ score: document.getElementById("d-score")?.textContent, cleared: document.querySelector(".drills .level-up")?.textContent || "" })');
+    return out;
   };
   const xp0 = await evaluate('energize.state.xp');
-  const flagSec = await drill('nfpa2001', 'sec', '4.3.2.4');
-  check('drills: the ⚑ entry is left out of "Exact section" (nothing to drill there)', flagSec.modes.ch && !flagSec.modes.sec && /Nothing at section level yet: 1 ⚑ entry is chapter only/.test(flagSec.modes.secText || ''), JSON.stringify(flagSec.modes));
-  await shot('16-drills-modes-flag');
-  const flagCh = await drill('nfpa2001', 'ch', 'Chapter 4');
-  await screenCheck('drill, "Which chapter?": the ⚑ entry marked "confirm in your edition", right, the path and the find hint', flagCh.q.flag === '⚑ confirm in your edition' && /^1 of 1 · NFPA 2001 · Which chapter\?$/.test(flagCh.q.count) && flagCh.res.head === 'Right' && flagCh.res.xp === '+3 XP' && /Chapter 4 › 4\.3\.2\.4/.test(flagCh.res.path || '') && /personnel safety rules/.test(flagCh.res.find || ''), JSON.stringify(flagCh), '17-drill-chapter');
-  await click('#d-next');
-  await settle();
-  const dsum = await evaluate('({ score: document.getElementById("d-score")?.textContent, cleared: document.querySelector(".drills .level-up")?.textContent || "" })');
-  await screenCheck('drill summary: n of m right, XP, the book cleared', dsum.score === '1 of 1 right' && /NFPA 2001 cleared/.test(dsum.cleared), JSON.stringify(dsum), '18-drill-summary');
-  const secMiss = await drill('nfpa72', 'sec', '14.4.3');
-  check('drill, "Exact section": a near miss is wrong; the answer, the path and the find hint shown', /Exact section/.test(secMiss.q.count) && secMiss.res.head === 'Not quite' && !secMiss.res.xp && /Table 14\.4\.3\.2/.test(secMiss.res.path || ''), JSON.stringify(secMiss.res));
-  await shot('17-drill-section-miss');
-  const secRight = await drill('nfpa13', 'sec', '§ 8.3.2.3.1.2');
-  check('drill, "Exact section": right with "§" typed, +6 XP', secRight.res.head === 'Right' && secRight.res.xp === '+6 XP', JSON.stringify(secRight.res));
+  // NFPA 92: chapter entries only. No section mode; a full chapter round clears the book.
+  const ch92 = await round('nfpa92', 'ch', (e) => `Chapter ${e.ch}`, { modes: '16-drills-modes-flag', first: '17-drill-chapter' });
+  check('drills: a chapter-only book has no "Exact section" (every entry ⚑ at chapter level)', ch92.modes.ch && !ch92.modes.sec && /Nothing at section level yet/.test(ch92.modes.secText || ''), JSON.stringify(ch92.modes));
+  check('drill, "Which chapter?" on a chapter entry: marked as cited by chapter only, right, +3 XP, the path and a find hint', ch92.q.flag === '⚑ cited by chapter only; confirm in your edition' && /^1 of \d+ · NFPA 92 · Which chapter\?$/.test(ch92.q.count) && ch92.heads[0] === 'Right' && ch92.xp[0] === '+3 XP' && /^Where ?Chapter \d+/.test(ch92.res.path || '') && /^Find it ?Chapter \d+:/.test(ch92.res.find || '') && !ch92.missing, JSON.stringify({ q: ch92.q, res: ch92.res }));
+  await screenCheck('drill summary: n of m right, the book cleared', ch92.summary.score === `${n92} of ${n92} right` && /NFPA 92 cleared/.test(ch92.summary.cleared), JSON.stringify(ch92.summary), '18-drill-summary');
+  // NFPA 72, exact section: a near miss first, then every one right, typed with "§" (and
+  // without "Table" where the section is a table).
+  const near = (sec) => sec.replace(/^Table /, '').replace(/\.[^.]+$/, '');
+  const sec72 = await round('nfpa72', 'sec', (e, i) => (i === 0 ? near(e.sec) : `§ ${e.sec.replace(/^Table /, '')}`), { first: '17-drill-section-miss' });
+  check('drill, "Exact section": a near miss is wrong, with the answer and the path shown', sec72.heads[0] === 'Not quite' && !sec72.xp[0] && sec72.res.answer.includes(sec72.entry.sec) && (sec72.res.path || '').includes(sec72.entry.sec) && /edition/.test(sec72.res.edition || ''), JSON.stringify({ entry: sec72.entry && sec72.entry.id, res: sec72.res }));
+  check('drill, "Exact section": right with "§" typed (and "Table" left off), +6 XP each; a round is 10; no flag entry asked', sec72.heads.length === 10 && sec72.heads.slice(1).every((x) => x === 'Right') && sec72.xp.slice(1).every((x) => x === '+6 XP') && sec72.summary.score === '9 of 10 right' && !sec72.missing, JSON.stringify({ heads: sec72.heads, summary: sec72.summary }));
+  // FM data sheets: the section question names the data sheet.
+  const fm = await round('fmds', 'sec', (e) => e.sec, { first: '17-drill-fm-section' });
+  check('drill, FM data sheets: "Which section of data sheet 5-28?", right, the revision shown', fm.q && fm.q.ask === 'Which section of data sheet 5-28?' && fm.heads.every((x) => x === 'Right') && /October 2025 revision/.test(fm.res.edition || '') && !fm.missing, JSON.stringify({ q: fm.q, edition: fm.res && fm.res.edition, heads: fm.heads }));
   const dxp = await evaluate('({ xp: energize.state.xp, drills: energize.state.drills })');
-  check('drills: recorded per entry and mode; XP 3 + 6', dxp.xp - xp0 === 9 && Object.keys(dxp.drills).sort().join() === 'ch:nfpa2001-4.3.2.4,sec:nfpa13-8.3.2.3.1.2,sec:nfpa72-Table-14.4.3.2', Object.keys(dxp.drills).join());
+  const keys = Object.keys(dxp.drills);
+  const want = 3 * n92 + 6 * 9 + 6 * fm.heads.length;
+  check('drills: recorded per entry and mode; XP 3 per chapter, 6 per section', dxp.xp - xp0 === want && keys.length === n92 + 10 + fm.heads.length && keys.filter((k) => k.startsWith('ch:nfpa92-')).length === n92 && keys.filter((k) => k.startsWith('sec:nfpa72-')).length === 10, `xp +${dxp.xp - xp0} (want ${want}) · ${keys.length} records`);
   await evaluate('energize.go("drills")');
   await settle();
   const cleared = await evaluate('[...document.querySelectorAll(".book-row.cleared")].map((b) => b.id)');
-  check('drills: the books cleared in their hardest mode are marked', cleared.join() === 'book-nfpa13,book-nfpa2001', cleared.join());
+  check('drills: the books cleared in their hardest mode are marked', cleared.join() === 'book-nfpa92', cleared.join());
 
   // ---- exams: the tracks; BCxP start and a submitted short exam ----
   await open(`?date=${NEXT}&seed=smoke`);
@@ -737,7 +760,7 @@ async function main() {
   await online(false);
   await open(`${site.url}index.html?date=${DAY}&q=1.3-01`);
   const offlineInfo = await evaluate('({ questions: energize.questions.length, lookups: energize.lookups.length, controller: !!navigator.serviceWorker.controller, exam: energize.data.exam.items.length, q: energize.state.current?.ids.join() })');
-  check('pwa: opens offline from the cache, whatever the ?query', offlineInfo.questions === 10 && offlineInfo.lookups === 3 && offlineInfo.exam === examItems && offlineInfo.controller && offlineInfo.q === '1.3-01', JSON.stringify(offlineInfo));
+  check('pwa: opens offline from the cache, whatever the ?query', offlineInfo.questions === 10 && offlineInfo.lookups === LK.length && offlineInfo.exam === examItems && offlineInfo.controller && offlineInfo.q === '1.3-01', JSON.stringify(offlineInfo));
   await answer('right');
   await open(`${site.url}index.html?date=${DAY}`);
   const offlineSaved = await evaluate('({ rec: energize.state.q["1.3-01"], home: !!document.getElementById("start-today") })');

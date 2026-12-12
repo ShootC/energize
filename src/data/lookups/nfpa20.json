@@ -1,0 +1,316 @@
+[
+ {
+  "id": "nfpa20-ch-4",
+  "book": "nfpa20",
+  "ch": "4",
+  "sec": null,
+  "path": [
+   "Chapter 4"
+  ],
+  "topic": "Fire pump installation: room, suction, sensing line and relief",
+  "value": "Pump room 2 h or 1 h rated, 40°F minimum, drained floor; ½ in. sensing line with two check valves about 5 ft apart; the pump not its own jockey",
+  "find": "Chapter 4: scan the pump room, suction piping, sensing line and relief valve rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 20-2025 Ch. 4",
+  "tasks": [
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4"
+  ]
+ },
+ {
+  "id": "nfpa20-4.27.3",
+  "book": "nfpa20",
+  "ch": "4",
+  "sec": "4.27.3",
+  "path": [
+   "Chapter 4",
+   "4.27",
+   "4.27.3"
+  ],
+  "topic": "Jockey pump rated capacity",
+  "value": "Not less than the normal leakage rate of the system",
+  "find": "Chapter 4: the pressure maintenance (jockey) pump rules; scan for capacity",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 20-2025 §4.27.3",
+  "tasks": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "nfpa20-4.27.4",
+  "book": "nfpa20",
+  "ch": "4",
+  "sec": "4.27.4",
+  "path": [
+   "Chapter 4",
+   "4.27",
+   "4.27.4"
+  ],
+  "topic": "Jockey pump discharge pressure",
+  "value": "Enough to hold the desired system pressure",
+  "find": "Chapter 4: the pressure maintenance (jockey) pump rules; scan for discharge pressure",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 20-2025 §4.27.4",
+  "tasks": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "nfpa20-4.27.5.1",
+  "book": "nfpa20",
+  "ch": "4",
+  "sec": "4.27.5.1",
+  "path": [
+   "Chapter 4",
+   "4.27",
+   "4.27.5.1"
+  ],
+  "topic": "Relief valve on the jockey pump discharge",
+  "value": "Needed where shutoff pressure exceeds component working pressure ratings, and always with a turbine-vane (peripheral) jockey pump",
+  "find": "Chapter 4: the pressure maintenance (jockey) pump rules; scan for the relief valve",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 20-2025 §4.27.5.1",
+  "tasks": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "nfpa20-ch-6",
+  "book": "nfpa20",
+  "ch": "6",
+  "sec": null,
+  "path": [
+   "Chapter 6"
+  ],
+  "topic": "Fire pump performance curve points",
+  "value": "Rated flow, 150% of rated flow at not less than 65% of rated head, and shutoff not above 140%",
+  "find": "Chapter 6: scan the performance curve requirements for the three points",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 20-2025 Ch. 6",
+  "tasks": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "nfpa20-ch-10",
+  "book": "nfpa20",
+  "ch": "10",
+  "sec": null,
+  "path": [
+   "Chapter 10"
+  ],
+  "topic": "Electric fire pump controllers and their signals",
+  "value": "Remote signals for running, phase loss, phase reversal and alternate source; 10 min minimum run after an automatic start; pressure recorder",
+  "find": "Chapter 10: scan the signal list and automatic start and stop paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 20-2025 Ch. 10",
+  "tasks": [
+   "5.2",
+   "5.3",
+   "5.4"
+  ]
+ },
+ {
+  "id": "nfpa20-10.4.6.3",
+  "book": "nfpa20",
+  "ch": "10",
+  "sec": "10.4.6.3",
+  "path": [
+   "Chapter 10",
+   "10.4",
+   "10.4.6.3"
+  ],
+  "topic": "Electric controller running indication",
+  "value": "A visible indicator whenever the controller is in a motor-running condition",
+  "find": "Chapter 10: the controller operating features; scan for indicators",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 20-2025 §10.4.6.3",
+  "tasks": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "nfpa20-10.5.2.7.1",
+  "book": "nfpa20",
+  "ch": "10",
+  "sec": "10.5.2.7.1",
+  "path": [
+   "Chapter 10",
+   "10.5",
+   "10.5.2.7.1"
+  ],
+  "topic": "Controller automatic test feature",
+  "value": "Starts, runs and stops the motor at the no-flow test frequency and duration the inspection standard requires",
+  "find": "Chapter 10: the automatic test and start features; scan for automatic testing",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 20-2025 §10.5.2.7.1",
+  "tasks": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "nfpa20-ch-11",
+  "book": "nfpa20",
+  "ch": "11",
+  "sec": null,
+  "path": [
+   "Chapter 11"
+  ],
+  "topic": "Diesel engine fuel, batteries and derating",
+  "value": "Fuel tank 1 gal per horsepower plus 5% expansion and 5% sump; engine derating 3% per 1,000 ft above 300 ft and 1% per 10°F above 77°F",
+  "find": "Chapter 11: scan the fuel tank, battery charger, derating and cooling rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 20-2025 Ch. 11",
+  "tasks": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa20-ch-12",
+  "book": "nfpa20",
+  "ch": "12",
+  "sec": null,
+  "path": [
+   "Chapter 12"
+  ],
+  "topic": "Diesel engine fire pump controllers and engine signals",
+  "value": "Engine running, off or manual, trouble signals; 30 min minimum run; 6 crank periods of about 15 s; only overspeed stops the engine in a fire start",
+  "find": "Chapter 12: scan the signal list, crank cycle and overspeed paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 20-2025 Ch. 12",
+  "tasks": [
+   "5.2",
+   "5.3"
+  ]
+ },
+ {
+  "id": "nfpa20-ch-14",
+  "book": "nfpa20",
+  "ch": "14",
+  "sec": null,
+  "path": [
+   "Chapter 14"
+  ],
+  "topic": "Fire pump field acceptance testing",
+  "value": "Flow at churn, 100% and 150%; 6 automatic and 6 manual starts; at least 1 h running; hydrostatic test 200 psi for 2 h; matches the certified shop curve",
+  "find": "Chapter 14: scan the flush, hydrostatic, flow point, starts and criteria paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 20-2025 Ch. 14",
+  "tasks": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "nfpa20-14.1.2",
+  "book": "nfpa20",
+  "ch": "14",
+  "sec": "14.1.2",
+  "path": [
+   "Chapter 14",
+   "14.1",
+   "14.1.2"
+  ],
+  "topic": "Hydrostatic test before the fire pump field acceptance test",
+  "value": "Suction and discharge piping flushing and hydrostatic testing are certified complete before the pump test",
+  "find": "Chapter 14: the opening requirements; look for piping tests and certificates",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 20-2016 §14.1.2",
+  "tasks": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "nfpa20-14.1.3",
+  "book": "nfpa20",
+  "ch": "14",
+  "sec": "14.1.3",
+  "path": [
+   "Chapter 14",
+   "14.1",
+   "14.1.3"
+  ],
+  "topic": "Paperwork checked before the pump acceptance test",
+  "value": "Shop test curve, approved drawings, driver and controller data and the contractor's certificates are confirmed first",
+  "find": "Chapter 14: the opening requirements; look for the certificate and walk-through",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 20-2016 §14.1.3",
+  "tasks": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "nfpa20-14.2.1",
+  "book": "nfpa20",
+  "ch": "14",
+  "sec": "14.2.1",
+  "path": [
+   "Chapter 14",
+   "14.2",
+   "14.2.1"
+  ],
+  "topic": "Who attends the fire pump acceptance test",
+  "value": "Pump, engine, controller and transfer switch manufacturers or their authorized representatives, plus the installer",
+  "find": "Chapter 14: the test conditions; scan for attendance",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 20-2016 §14.2.1",
+  "tasks": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "nfpa20-14.2.2",
+  "book": "nfpa20",
+  "ch": "14",
+  "sec": "14.2.2",
+  "path": [
+   "Chapter 14",
+   "14.2",
+   "14.2.2"
+  ],
+  "topic": "Advance notice of the fire pump acceptance test",
+  "value": "The AHJ is told the date, time and place in advance",
+  "find": "Chapter 14: the test conditions; scan for notification",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 20-2016 §14.2.2",
+  "tasks": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "nfpa20-14.2.3",
+  "book": "nfpa20",
+  "ch": "14",
+  "sec": "14.2.3",
+  "path": [
+   "Chapter 14",
+   "14.2",
+   "14.2.3"
+  ],
+  "topic": "Wiring completion before the pump test",
+  "value": "All power and control wiring is complete and checked before the test, including the alternate source, jockey pump and remote signals",
+  "find": "Chapter 14: the test conditions; scan for wiring",
+  "edition": "2016",
+  "status": "confirmed",
+  "evidence": "NFPA 20-2016 §14.2.3",
+  "tasks": [
+   "5.1"
+  ]
+ }
+]

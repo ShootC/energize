@@ -301,12 +301,21 @@ export function validateQuestions(questions, { outline = null, headings = null, 
 }
 
 // ---------- lookups ----------
-// src/data/lookups/<book>.json: [ { id: '<book>-<sec>', book, ch, sec, path: [...], topic, value,
-//   find, edition, status: 'confirmed' | 'draft' | 'flag', evidence, tasks: [...] } ]
-// Built from the evidence rows the guides cite (evidence = the row's citation). Drills ask for
-// the exact section on confirmed and draft entries and for the chapter only on flag entries.
+// src/data/lookups/<book>.json: [ { id, book, ch, sec, path: [...], topic, value, find, edition,
+//   status: 'confirmed' | 'draft' | 'flag', evidence, tasks: [...] } ]
+// Built by scripts/lookups.js. A section entry rests on an evidence row (evidence = the row's
+// citation) and has id '<book>-<sec>' ('<book>-<ch>-<sec>' where the book's numbering doesn't
+// name the unit, as in an FM data sheet). A chapter entry has sec null and rests on a chapter
+// citation the guide prints (evidence = that citation, e.g. "NFPA 13-2025 Ch. 8"); its id is
+// '<book>-ch-<ch>' ('-art-' for an NEC article, '-ds-' for an FM data sheet) and it is always a
+// flag entry. Drills ask for the exact section on confirmed and draft entries and for the
+// chapter only on flag entries. An FM data sheet the guide cites without a date has edition null.
 export const LOOKUP_STATUS = ['confirmed', 'draft', 'flag'];
-export const lookupId = (book, sec) => `${book}-${String(sec).replace(/§\s*/g, '').trim().replace(/\s+/g, '-')}`;
+const secSlug = (sec) => String(sec).replace(/§\s*/g, '').trim().replace(/\s+/g, '-');
+export const lookupId = (book, sec, ch = null) => (BOOKS[book] && ch != null && BOOKS[book].chOf(String(sec)) === null ? `${book}-${ch}-${secSlug(sec)}` : `${book}-${secSlug(sec)}`);
+const UNIT_SLUG = { chapter: 'ch', article: 'art', 'data sheet': 'ds' };
+export const chapterLookupId = (book, ch) => `${book}-${UNIT_SLUG[BOOKS[book] ? BOOKS[book].unit : 'chapter'] || 'ch'}-${ch}`;
+export const CHAPTER_CITATION_RE = /^((NFPA \d+[A-Z]?|NEC|IFC|IBC)-\d{4} (Ch\.|Art\.) \d+|FM DS \d+-\d+( \([A-Z][a-z]{2,8}\.? \d{4}\))?)$/;
 const L_KEYS = ['id', 'book', 'ch', 'sec', 'path', 'topic', 'value', 'find', 'edition', 'status', 'evidence', 'tasks'];
 
 export function validateLookups(entries, { book = null, outline = null, evidence = null } = {}) {
@@ -323,21 +332,27 @@ export function validateLookups(entries, { book = null, outline = null, evidence
     if (!b) errors.push(`${where}: book "${e.book}" is not a known book`);
     else if (!b.drill) errors.push(`${where}: ${b.name} has no drills (drill: false)`);
     if (book && e.book !== book) errors.push(`${where}: filed under ${book}, says book ${e.book}`);
-    if (!isStr(e.sec)) errors.push(`${where}: sec is required`);
+    const chapterEntry = e.sec === null;
+    if (!chapterEntry && !isStr(e.sec)) errors.push(`${where}: sec is the section (or null for a chapter entry)`);
+    if (chapterEntry && e.status !== 'flag') errors.push(`${where}: a chapter entry (sec null) is drilled at chapter level only: status flag`);
     if (!isStr(e.ch)) errors.push(`${where}: ch (the ${b ? b.unit : 'chapter'}) is required`);
     if (b && isStr(e.sec) && isStr(e.ch)) {
       const ch = b.chOf(e.sec);
       if (ch !== null && ch !== e.ch) errors.push(`${where}: ${e.sec} is in ${b.unit} ${ch}, ch says ${e.ch}`);
     }
-    if (isStr(e.book) && isStr(e.sec) && e.id !== lookupId(e.book, e.sec)) errors.push(`${where}: id must be ${lookupId(e.book, e.sec)}`);
+    if (isStr(e.book) && isStr(e.sec) && e.id !== lookupId(e.book, e.sec, e.ch)) errors.push(`${where}: id must be ${lookupId(e.book, e.sec, e.ch)}`);
+    if (b && chapterEntry && isStr(e.ch) && e.id !== chapterLookupId(e.book, e.ch)) errors.push(`${where}: id must be ${chapterLookupId(e.book, e.ch)}`);
     if (seen.has(e.id)) errors.push(`${where}: duplicate id`);
     seen.add(e.id);
     if (!Array.isArray(e.path) || !e.path.length || !e.path.every(isStr)) errors.push(`${where}: path is the chapter → section → subsection list`);
     for (const k of ['topic', 'value', 'find']) if (!isStr(e[k])) errors.push(`${where}: ${k} is required`);
-    if (!isStr(e.edition) || !/^\d{4}(-\d{2})?$/.test(e.edition)) errors.push(`${where}: edition is a year (2025) or a year and month (2024-07)`);
+    const undated = e.edition === null && e.book === 'fmds' && chapterEntry;
+    if (!undated && (!isStr(e.edition) || !/^\d{4}(-\d{2})?$/.test(e.edition))) errors.push(`${where}: edition is a year (2025) or a year and month (2024-07); null only for an FM data sheet cited without a date`);
     if (!LOOKUP_STATUS.includes(e.status)) errors.push(`${where}: status is ${LOOKUP_STATUS.join(', ')}`);
     if (!isStr(e.evidence)) errors.push(`${where}: evidence is the citation of the evidence row it rests on`);
-    else if (evidence && !evidence.has(e.evidence)) errors.push(`${where}: no evidence row cites "${e.evidence}"`);
+    else if (chapterEntry) {
+      if (!CHAPTER_CITATION_RE.test(e.evidence)) errors.push(`${where}: a chapter entry's evidence is the chapter citation as the guide prints it ("NFPA 13-2025 Ch. 8", "FM DS 5-32")`);
+    } else if (evidence && !evidence.has(e.evidence)) errors.push(`${where}: no evidence row cites "${e.evidence}"`);
     if (!Array.isArray(e.tasks)) errors.push(`${where}: tasks[] is required`);
     else if (tasks) for (const t of e.tasks) if (!tasks.has(t)) errors.push(`${where}: task ${t} is not in the outline`);
   });

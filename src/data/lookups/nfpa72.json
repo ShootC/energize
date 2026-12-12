@@ -1,0 +1,1381 @@
+[
+ {
+  "id": "nfpa72-ch-7",
+  "book": "nfpa72",
+  "ch": "7",
+  "sec": null,
+  "path": [
+   "Chapter 7 Documentation"
+  ],
+  "topic": "Fire alarm documentation set",
+  "value": "Record of completion, record drawings, sequence of operation, site-specific software and inspection and test records; the sequence shown as a logic diagram or input/output matrix",
+  "find": "Chapter 7: scan the list of required records and the sequence of operation format",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 7",
+  "tasks": [
+   "1.4",
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-7.5.6",
+  "book": "nfpa72",
+  "ch": "7",
+  "sec": "7.5.6",
+  "path": [
+   "Chapter 7 Documentation",
+   "7.5",
+   "7.5.6"
+  ],
+  "topic": "Record of completion",
+  "value": "Prepared for every new system and revised after changes",
+  "find": "Chapter 7: the completion records part; scan for the record of completion",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §7.5.6",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-7.6.7",
+  "book": "nfpa72",
+  "ch": "7",
+  "sec": "7.6.7",
+  "path": [
+   "Chapter 7 Documentation",
+   "7.6",
+   "7.6.7"
+  ],
+  "topic": "Maintenance plan for network-connectable equipment",
+  "value": "Document access credentials, keep access logs, and have the owner review the logs annually",
+  "find": "Chapter 7: the maintenance documentation section; scan for network equipment plans",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §7.6.7",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-10",
+  "book": "nfpa72",
+  "ch": "10",
+  "sec": null,
+  "path": [
+   "Chapter 10 Fundamentals"
+  ],
+  "topic": "Fire alarm power supplies and signal types",
+  "value": "Standby then alarm: 24 h then 5 min (voice 15 min); 20% safety margin; recharge within 48 h; alarm, supervisory and trouble signal definitions",
+  "find": "Chapter 10: scan the secondary supply calculation and the signal definitions",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 10",
+  "tasks": [
+   "1.7",
+   "2.1",
+   "2.3",
+   "2.4",
+   "2.5"
+  ]
+ },
+ {
+  "id": "nfpa72-10.6.7.2.17",
+  "book": "nfpa72",
+  "ch": "10",
+  "sec": "10.6.7.2.17",
+  "path": [
+   "Chapter 10 Fundamentals",
+   "10.6",
+   "10.6.7.2.17"
+  ],
+  "topic": "Secondary power for carbon monoxide detection monitored off site",
+  "value": "24 h standby, then 5 min with all notification appliances",
+  "find": "Chapter 10: the power supply requirements; scan for carbon monoxide",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §10.6.7.2.17",
+  "tasks": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "nfpa72-10.10.5",
+  "book": "nfpa72",
+  "ch": "10",
+  "sec": "10.10.5",
+  "path": [
+   "Chapter 10 Fundamentals",
+   "10.10",
+   "10.10.5"
+  ],
+  "topic": "Supervisory signal distinctiveness",
+  "value": "Supervisory signals must be distinctive from other signals",
+  "find": "Chapter 10: the signal rules; scan for supervisory signals",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §10.10.5",
+  "tasks": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "nfpa72-10.10.6",
+  "book": "nfpa72",
+  "ch": "10",
+  "sec": "10.10.6",
+  "path": [
+   "Chapter 10 Fundamentals",
+   "10.10",
+   "10.10.6"
+  ],
+  "topic": "Trouble signal distinctiveness at the premises",
+  "value": "A distinctive audible trouble signal at the premises, different from the alarm signal",
+  "find": "Chapter 10: the signal rules; scan for trouble signals",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §10.10.6",
+  "tasks": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "nfpa72-10.10.7",
+  "book": "nfpa72",
+  "ch": "10",
+  "sec": "10.10.7",
+  "path": [
+   "Chapter 10 Fundamentals",
+   "10.10",
+   "10.10.7"
+  ],
+  "topic": "Evacuation signal distinctiveness and exclusive use",
+  "value": "Distinctive, following the standard evacuation signal rules, and used for nothing else",
+  "find": "Chapter 10: the signal rules; scan for evacuation signals",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §10.10.7",
+  "tasks": [
+   "2.3",
+   "2.5"
+  ]
+ },
+ {
+  "id": "nfpa72-10.10.8",
+  "book": "nfpa72",
+  "ch": "10",
+  "sec": "10.10.8",
+  "path": [
+   "Chapter 10 Fundamentals",
+   "10.10",
+   "10.10.8"
+  ],
+  "topic": "Pre-alarm signal distinctiveness",
+  "value": "An early warning below the alarm threshold; it must sound different from other signals",
+  "find": "Chapter 10: the signal rules; scan for pre-alarm",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §10.10.8",
+  "tasks": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "nfpa72-10.15",
+  "book": "nfpa72",
+  "ch": "10",
+  "sec": "10.15",
+  "path": [
+   "Chapter 10 Fundamentals",
+   "10.15"
+  ],
+  "topic": "Where a failed transmission is annunciated",
+  "value": "A failed transmission to the supervising station is annunciated at the protected premises",
+  "find": "Chapter 10: the later section on transmission failure at the premises",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §10.15",
+  "tasks": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "nfpa72-11.2",
+  "book": "nfpa72",
+  "ch": "11",
+  "sec": "11.2",
+  "path": [
+   "Chapter 11 Cybersecurity",
+   "11.2"
+  ],
+  "topic": "Cybersecurity of development and production environments",
+  "value": "New enforceable cybersecurity rules for network-connectable equipment: how it is developed and produced",
+  "find": "Chapter 11: the early sections on the development and production environment",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §11.2",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-11.3",
+  "book": "nfpa72",
+  "ch": "11",
+  "sec": "11.3",
+  "path": [
+   "Chapter 11 Cybersecurity",
+   "11.3"
+  ],
+  "topic": "Cybersecurity security levels for network-connectable equipment",
+  "value": "Network-connectable equipment is covered by defined security levels under the new enforceable cybersecurity rules",
+  "find": "Chapter 11: the section on security levels",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §11.3",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-11.5",
+  "book": "nfpa72",
+  "ch": "11",
+  "sec": "11.5",
+  "path": [
+   "Chapter 11 Cybersecurity",
+   "11.5"
+  ],
+  "topic": "Cybersecurity for equipment on shared pathways",
+  "value": "Cybersecurity rules cover network-connectable equipment that uses shared pathways, new in the 2025 edition",
+  "find": "Chapter 11: the section on shared pathways",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §11.5",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-11.6",
+  "book": "nfpa72",
+  "ch": "11",
+  "sec": "11.6",
+  "path": [
+   "Chapter 11 Cybersecurity",
+   "11.6"
+  ],
+  "topic": "Cybersecurity of unused data ports",
+  "value": "Cybersecurity rules cover the unused physical data ports of network-connectable equipment",
+  "find": "Chapter 11: the section on physical data ports",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §11.6",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-11.9",
+  "book": "nfpa72",
+  "ch": "11",
+  "sec": "11.9",
+  "path": [
+   "Chapter 11 Cybersecurity",
+   "11.9"
+  ],
+  "topic": "Notice when equipment loses update support",
+  "value": "Cybersecurity rules include a notice of end of update support for network-connectable equipment",
+  "find": "Chapter 11: the later section on end of update support",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §11.9",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-12",
+  "book": "nfpa72",
+  "ch": "12",
+  "sec": null,
+  "path": [
+   "Chapter 12 Circuits and Pathways"
+  ],
+  "topic": "Circuit classes and pathway survivability levels",
+  "value": "Class A, B, C, D, E and X behavior on an open or a short; survivability levels 0 to 4, such as 2 h rated cable at Level 2 and 1 h at Level 4",
+  "find": "Chapter 12: scan the class definitions and the survivability level descriptions",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 12",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-12.3.6",
+  "book": "nfpa72",
+  "ch": "12",
+  "sec": "12.3.6",
+  "path": [
+   "Chapter 12 Circuits and Pathways",
+   "12.3",
+   "12.3.6"
+  ],
+  "topic": "Network (Ethernet-type) pathway class and its design targets",
+  "value": "Needs a redundant path where 2 or more endpoints depend on it, verified end to end, trouble on loss, no shared segment; targets are alarm within 10 s, trouble within 200 s",
+  "find": "Chapter 12: the pathway class definitions; scan for the network class",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §12.3.6",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-14",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": null,
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance"
+  ],
+  "topic": "Fire alarm inspection, testing and maintenance",
+  "value": "Semiannual ohmic battery tests with 30% and 40% replacement limits; annual duct detector and air sampling functional tests",
+  "find": "Chapter 14: scan the battery, duct detector and sampling pipe test rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 14",
+  "tasks": [
+   "2.7",
+   "6.4",
+   "7.2"
+  ]
+ },
+ {
+  "id": "nfpa72-14.1.6",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.1.6",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.1",
+   "14.1.6"
+  ],
+  "topic": "Technician duty toward an existing design",
+  "value": "Not required to judge the adequacy of an existing approved design, but building changes that affect performance are reported to the owner",
+  "find": "Chapter 14: the general and personnel provisions",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §14.1.6",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-14.2.10",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.2.10",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.2",
+   "14.2.10"
+  ],
+  "topic": "Written test plan",
+  "value": "A written plan stating what is tested and what is not",
+  "find": "Chapter 14: the general requirements; scan for the test plan",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §14.2.10",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-Table-14.3.1",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "Table 14.3.1",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.3",
+   "Table 14.3.1"
+  ],
+  "topic": "Visual inspection frequencies by component",
+  "value": "Visual inspection comes before testing and follows the inspection table; initiating devices and notification appliances are checked semiannually",
+  "find": "Chapter 14: the visual inspection table; scan the component column",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Table 14.3.1",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.2.2",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.2.2",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.2.2"
+  ],
+  "topic": "Reacceptance when a device is deleted",
+  "value": "Functionally test another device on the same circuit",
+  "find": "Chapter 14: the reacceptance testing part; scan for deleted devices",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §14.4.2.2",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.2.3",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.2.3",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.2.3"
+  ],
+  "topic": "Reacceptance after control unit hardware changes",
+  "value": "Retest the control unit against test table items 2(1) and 2(4): functions, and lamps and LEDs",
+  "find": "Chapter 14: the reacceptance testing part; scan for control unit hardware",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §14.4.2.3",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.2.4",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.2.4",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.2.4"
+  ],
+  "topic": "Reacceptance after site-specific software changes",
+  "value": "Test 100% of affected functions plus 10% of unaffected initiating devices up to 50 devices, and revise the record of completion",
+  "find": "Chapter 14: the reacceptance testing part; scan for software changes",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §14.4.2.4",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-Table-14.4.3.2",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "Table 14.4.3.2",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "Table 14.4.3.2"
+  ],
+  "topic": "Test methods and frequencies for every fire alarm component",
+  "value": "How and how often each part is tested: batteries semiannually (replace at a 30% conductance fall), smoke detectors annually, valve supervisory switches semiannually",
+  "find": "Chapter 14: the test-methods table; scan the component column",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 Table 14.4.3.2",
+  "tasks": [
+   "2.1",
+   "2.3",
+   "2.4",
+   "2.5",
+   "2.6",
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.4.3",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.4.3",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.4.3"
+  ],
+  "topic": "Smoke detector sensitivity testing intervals",
+  "value": "Within 1 year of installation, then every alternate year; may stretch to 5 years after two in-range tests",
+  "find": "Chapter 14: the initiating device testing part; scan for sensitivity",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §14.4.4.3",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.10",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.10",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.10"
+  ],
+  "topic": "Testing responder radio systems",
+  "value": "Inspected and tested per NFPA 1225; if the fire alarm system monitors their supervisory signals, those are tested as interface points",
+  "find": "Chapter 14: the interface and special systems part; scan for responder radio",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §14.4.10",
+  "tasks": [
+   "2.7",
+   "2.8"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.10.1",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.10.1",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.10.1"
+  ],
+  "topic": "Testing responder radio supervisory signals",
+  "value": "Where the fire alarm system monitors the supervisory signals, they are tested as interface equipment",
+  "find": "Chapter 14: the responder radio subsection on supervisory signals",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §14.4.10.1",
+  "tasks": [
+   "2.7",
+   "2.8"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.12",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.12",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.12"
+  ],
+  "topic": "Voice intelligibility verification",
+  "value": "Voice must be intelligible in each acoustically distinguishable space where it is required; meters are permitted, not required",
+  "find": "Chapter 14: the notification testing part; scan for intelligibility",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §14.4.12",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.12.3",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.12.3",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.12.3"
+  ],
+  "topic": "Use of intelligibility meters",
+  "value": "Quantitative intelligibility measurement is permitted but not required",
+  "find": "Chapter 14: intelligibility, the subsection on measurement methods",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §14.4.12.3",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.13",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.13",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.13"
+  ],
+  "topic": "Annual check of the restricted audible mode",
+  "value": "Record ambient and maximum levels and compare with the design; review occupancy",
+  "find": "Chapter 14: the notification testing part; scan for the restricted mode",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §14.4.13",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-14.4.14",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.4.14",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.4",
+   "14.4.14"
+  ],
+  "topic": "Annual re-measurement of reduced public-mode levels",
+  "value": "Where a maximum public-mode level is designed in, it is re-measured annually",
+  "find": "Chapter 14: the notification testing part; scan for public mode levels",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §14.4.14",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-14.6.1.3",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.6.1.3",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.6",
+   "14.6.1.3"
+  ],
+  "topic": "Permanent records retention",
+  "value": "Kept by the owner for the life of the system",
+  "find": "Chapter 14: the records part; scan for permanent records",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §14.6.1.3",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-14.6.2.1",
+  "book": "nfpa72",
+  "ch": "14",
+  "sec": "14.6.2.1",
+  "path": [
+   "Chapter 14 Inspection, Testing, and Maintenance",
+   "14.6",
+   "14.6.2.1"
+  ],
+  "topic": "Inspection and test record retention period",
+  "value": "Kept until the next test and 1 year after",
+  "find": "Chapter 14: the records part; scan for how long test records stay",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §14.6.2.1",
+  "tasks": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-17",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": null,
+  "path": [
+   "Chapter 17 Initiating Devices"
+  ],
+  "topic": "Initiating devices: detector spacing and sprinkler signals",
+  "value": "Heat detector spacing reduced above 10 ft ceilings, 0.7 rule of 21 ft for smoke, waterflow signal within 90 s, tamper within 2 turns, air sampling transport 120 s",
+  "find": "Chapter 17: scan the detector spacing and the waterflow, valve and sampling pipe rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 17",
+  "tasks": [
+   "2.2",
+   "3.3",
+   "3.4",
+   "4.2",
+   "6.4",
+   "7.2"
+  ]
+ },
+ {
+  "id": "nfpa72-17.6.3.1.1",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": "17.6.3.1.1",
+  "path": [
+   "Chapter 17 Initiating Devices",
+   "17.6",
+   "17.6.3.1.1"
+  ],
+  "topic": "Spot heat detector spacing rule",
+  "value": "No more than the listed spacing apart, within half of it of any wall or partition reaching the top 15% of ceiling height; or any point within 0.7 times listed spacing",
+  "find": "Chapter 17: the heat-sensing detector spacing section; scan for the wall rule and the 0.7 factor",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §17.6.3.1.1",
+  "tasks": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "nfpa72-17.6.3.3.3",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": "17.6.3.3.3",
+  "path": [
+   "Chapter 17 Initiating Devices",
+   "17.6",
+   "17.6.3.3.3"
+  ],
+  "topic": "Girders and beams for heat detector spacing",
+  "value": "A girder whose top is within 4 in. of the ceiling is treated as a beam when spacing heat detectors",
+  "find": "Chapter 17: heat detector spacing, the beam and girder provisions",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §17.6.3.3.3",
+  "tasks": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "nfpa72-17.7.4.2.3.1",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": "17.7.4.2.3.1",
+  "path": [
+   "Chapter 17 Initiating Devices",
+   "17.7",
+   "17.7.4.2.3.1"
+  ],
+  "topic": "Spot smoke detector spacing on smooth ceilings",
+  "value": "30 ft nominal as a guide where no performance-based design is done; prescriptive spacing limited to ceilings up to 40 ft",
+  "find": "Chapter 17: the smoke detector spacing section; look for smooth ceilings",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §17.7.4.2.3.1",
+  "tasks": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "nfpa72-17.7.4.2.4.2",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": "17.7.4.2.4.2",
+  "path": [
+   "Chapter 17 Initiating Devices",
+   "17.7",
+   "17.7.4.2.4.2"
+  ],
+  "topic": "Girders and beams for smoke detector spacing",
+  "value": "A girder whose top is within 4 in. of the ceiling is treated as a beam when spacing smoke detectors",
+  "find": "Chapter 17: smoke detector spacing, the beam and girder provisions",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §17.7.4.2.4.2",
+  "tasks": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "nfpa72-17.7.4.6",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": "17.7.4.6",
+  "path": [
+   "Chapter 17 Initiating Devices",
+   "17.7",
+   "17.7.4.6"
+  ],
+  "topic": "Where air sampling smoke detector provisions sit",
+  "value": "Air sampling-type detector provisions are in the smoke detector section; the 2022 edition uses the same numbering",
+  "find": "Chapter 17: the smoke detector section; scan for air sampling",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §17.7.4.6",
+  "tasks": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "nfpa72-17.7.4.6.2.2",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": "17.7.4.6.2.2",
+  "path": [
+   "Chapter 17 Initiating Devices",
+   "17.7",
+   "17.7.4.6.2.2"
+  ],
+  "topic": "Design basis of air sampling pipe networks",
+  "value": "Based on and backed by computer-based fluid dynamics calculations; the as-built network must match the design calculation",
+  "find": "Chapter 17: air sampling detectors, the pipe network design part",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §17.7.4.6.2.2",
+  "tasks": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "nfpa72-17.7.6.5.4",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": "17.7.6.5.4",
+  "path": [
+   "Chapter 17 Initiating Devices",
+   "17.7",
+   "17.7.6.5.4"
+  ],
+  "topic": "Duct detector mounting and cleaning access",
+  "value": "Mount per the manufacturer and keep reachable for cleaning through access doors or panels",
+  "find": "Chapter 17: smoke detectors in air ducts; scan for mounting and access",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §17.7.6.5.4",
+  "tasks": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "nfpa72-17.17.2.1",
+  "book": "nfpa72",
+  "ch": "17",
+  "sec": "17.17.2.1",
+  "path": [
+   "Chapter 17",
+   "17.17",
+   "17.17.2.1"
+  ],
+  "topic": "Signals for pressure supervision",
+  "value": "2 separate signals: off-normal (pressure has risen or fallen) and restoration to normal",
+  "find": "Chapter 17: the supervisory signal initiating devices part; scan for pressure",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2019 §17.17.2.1",
+  "tasks": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-18",
+  "book": "nfpa72",
+  "ch": "18",
+  "sec": null,
+  "path": [
+   "Chapter 18 Notification Appliances"
+  ],
+  "topic": "Notification appliance audibility and visible signals",
+  "value": "Public mode 15 dB above ambient; private 10 dB; 110 dBA maximum; wall visible appliance lens 80 in. to 96 in.; sleeping areas 75 dBA at the pillow",
+  "find": "Chapter 18: scan the audible levels, visible appliance mounting and sleeping area rules",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 18",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-18.3.7",
+  "book": "nfpa72",
+  "ch": "18",
+  "sec": "18.3.7",
+  "path": [
+   "Chapter 18 Notification Appliances",
+   "18.3",
+   "18.3.7"
+  ],
+  "topic": "Voltage drop calculations for notification circuits",
+  "value": "Calculations required for dc and ac notification circuits, expanded in the 2025 edition",
+  "find": "Chapter 18: the general requirements; scan for voltage drop",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §18.3.7",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-18.4.1.9",
+  "book": "nfpa72",
+  "ch": "18",
+  "sec": "18.4.1.9",
+  "path": [
+   "Chapter 18 Notification Appliances",
+   "18.4",
+   "18.4.1.9"
+  ],
+  "topic": "Maximum public-mode audible levels in design",
+  "value": "Where a maximum public-mode level is designed in, it is re-measured annually",
+  "find": "Chapter 18: the audible levels part; scan for public mode",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §18.4.1.9",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-18.4.8",
+  "book": "nfpa72",
+  "ch": "18",
+  "sec": "18.4.8",
+  "path": [
+   "Chapter 18 Notification Appliances",
+   "18.4",
+   "18.4.8"
+  ],
+  "topic": "Restricted audible mode of operation",
+  "value": "A new 2025 mode that caps loudness where loud signals could harm occupants; the areas are shown on the drawings",
+  "find": "Chapter 18: the audible requirements; scan for the restricted mode",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §18.4.8",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-21",
+  "book": "nfpa72",
+  "ch": "21",
+  "sec": null,
+  "path": [
+   "Chapter 21 Emergency Control Function Interfaces"
+  ],
+  "topic": "Emergency control functions: elevator recall and shunt trip",
+  "value": "Interface devices within 3 ft of the controlled component; 3 recall signals; shunt trip heat detectors within 24 in. of each sprinkler, with monitored control power",
+  "find": "Chapter 21: scan the elevator recall and shunt trip rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 21",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "nfpa72-21.2.4.1",
+  "book": "nfpa72",
+  "ch": "21",
+  "sec": "21.2.4.1",
+  "path": [
+   "Chapter 21 Emergency Control Function Interfaces",
+   "21.2",
+   "21.2.4.1"
+  ],
+  "topic": "Interface device distance from the controlled component",
+  "value": "Up to 20 ft where the conductors are in metal raceway or metal-armored cable",
+  "find": "Chapter 21: the interface equipment part; scan for distance",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §21.2.4.1",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "nfpa72-21.3.2",
+  "book": "nfpa72",
+  "ch": "21",
+  "sec": "21.3.2",
+  "path": [
+   "Chapter 21 Emergency Control Function Interfaces",
+   "21.3",
+   "21.3.2"
+  ],
+  "topic": "Elevator recall where no building fire alarm is required",
+  "value": "Recall detectors report to a dedicated elevator recall control unit",
+  "find": "Chapter 21: the elevator recall part; scan for buildings without a fire alarm system",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §21.3.2",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "nfpa72-21.3.5",
+  "book": "nfpa72",
+  "ch": "21",
+  "sec": "21.3.5",
+  "path": [
+   "Chapter 21 Emergency Control Function Interfaces",
+   "21.3",
+   "21.3.5"
+  ],
+  "topic": "Elevator lobby smoke detector location",
+  "value": "Within 21 ft of the centerline of each elevator door in the bank it serves; may be placed under the general detector rules, including wall mounting",
+  "find": "Chapter 21: the elevator recall part; scan for lobby detectors",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §21.3.5",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "nfpa72-21.4",
+  "book": "nfpa72",
+  "ch": "21",
+  "sec": "21.4",
+  "path": [
+   "Chapter 21 Emergency Control Function Interfaces",
+   "21.4"
+  ],
+  "topic": "Elevator power shutdown (shunt trip) arrangement",
+  "value": "Not self-resetting; sprinklers outside those spaces must not trip it; arranged per the fire alarm code's elevator shutdown rules",
+  "find": "Chapter 21: the elevator power shutdown section",
+  "edition": "2022",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2022 §21.4",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-23",
+  "book": "nfpa72",
+  "ch": "23",
+  "sec": null,
+  "path": [
+   "Chapter 23 Protected Premises Alarm and Signaling Systems"
+  ],
+  "topic": "Protected premises alarm systems and releasing service",
+  "value": "No more than 50 devices lost to one SLC fault; releasing panel listing; two-detector release spacing reduced to 0.7 times; disconnect switch supervisory signal",
+  "find": "Chapter 23: scan the releasing service part and the circuit fault limits",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 23",
+  "tasks": [
+   "2.1",
+   "2.6",
+   "4.1",
+   "4.4"
+  ]
+ },
+ {
+  "id": "nfpa72-23.3.5.2.4",
+  "book": "nfpa72",
+  "ch": "23",
+  "sec": "23.3.5.2.4",
+  "path": [
+   "Chapter 23 Protected Premises Alarm and Signaling Systems",
+   "23.3",
+   "23.3.5.2.4"
+  ],
+  "topic": "Suppression system with no required building fire alarm",
+  "value": "May report to a dedicated function fire alarm system",
+  "find": "Chapter 23: the dedicated function system provisions",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §23.3.5.2.4",
+  "tasks": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "nfpa72-23.10.2",
+  "book": "nfpa72",
+  "ch": "23",
+  "sec": "23.10.2",
+  "path": [
+   "Chapter 23 Protected Premises Alarm and Signaling Systems",
+   "23.10",
+   "23.10.2"
+  ],
+  "topic": "Tone-only relocation systems: the duty set in the protected premises rules",
+  "value": "Tone-only systems that relocate or partially evacuate must meet the voice survivability rules, as of the 2025 edition",
+  "find": "Chapter 23: the evacuation and relocation provisions; scan for tone-only systems",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §23.10.2",
+  "tasks": [
+   "2.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-23.11.1",
+  "book": "nfpa72",
+  "ch": "23",
+  "sec": "23.11.1",
+  "path": [
+   "Chapter 23",
+   "23.11",
+   "23.11.1"
+  ],
+  "topic": "Releasing control unit listing",
+  "value": "The control unit must be listed for releasing service",
+  "find": "Chapter 23: the releasing service part; scan for the control unit",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2019 §23.11.1",
+  "tasks": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "nfpa72-23.11.2",
+  "book": "nfpa72",
+  "ch": "23",
+  "sec": "23.11.2",
+  "path": [
+   "Chapter 23",
+   "23.11",
+   "23.11.2"
+  ],
+  "topic": "Releasing device listing",
+  "value": "Releasing devices must be listed for use with the control unit",
+  "find": "Chapter 23: the releasing service part; scan for releasing devices",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2019 §23.11.2",
+  "tasks": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "nfpa72-23.11.5",
+  "book": "nfpa72",
+  "ch": "23",
+  "sec": "23.11.5",
+  "path": [
+   "Chapter 23",
+   "23.11",
+   "23.11.5"
+  ],
+  "topic": "Releasing circuit disconnect switch",
+  "value": "Permitted for testing; operating it must give a supervisory signal at the releasing panel",
+  "find": "Chapter 23: the releasing service part; scan for disconnect switches",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2019 §23.11.5",
+  "tasks": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "nfpa72-23.11.5.1",
+  "book": "nfpa72",
+  "ch": "23",
+  "sec": "23.11.5.1",
+  "path": [
+   "Chapter 23",
+   "23.11",
+   "23.11.5.1"
+  ],
+  "topic": "Supervisory signal from the release disconnect switch",
+  "value": "Operating the disconnect switch causes a supervisory signal",
+  "find": "Chapter 23: releasing service, the disconnect switch subsection",
+  "edition": "2019",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2019 §23.11.5.1",
+  "tasks": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-24",
+  "book": "nfpa72",
+  "ch": "24",
+  "sec": null,
+  "path": [
+   "Chapter 24 Emergency Communications Systems (ECSs)"
+  ],
+  "topic": "Emergency communications and mass notification",
+  "value": "In-building fire voice, mass notification and two-way systems; a documented risk analysis sets events, messages and priorities, including whether mass notification overrides fire alarm",
+  "find": "Chapter 24: scan the mass notification risk analysis and message priority rules",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 24",
+  "tasks": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-24.3.14",
+  "book": "nfpa72",
+  "ch": "24",
+  "sec": "24.3.14",
+  "path": [
+   "Chapter 24 Emergency Communications Systems (ECSs)",
+   "24.3",
+   "24.3.14"
+  ],
+  "topic": "What decides pathway survivability requirements",
+  "value": "The emergency communications rules set it from the evacuation scheme, the construction rating and the pathway class",
+  "find": "Chapter 24: the pathway survivability part; scan for what the level depends on",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §24.3.14",
+  "tasks": [
+   "2.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "nfpa72-24.3.14.4.2",
+  "book": "nfpa72",
+  "ch": "24",
+  "sec": "24.3.14.4.2",
+  "path": [
+   "Chapter 24 Emergency Communications Systems (ECSs)",
+   "24.3",
+   "24.3.14.4.2"
+  ],
+  "topic": "Survivability of tone-only relocation systems (emergency communications)",
+  "value": "Tone-only systems that relocate or partially evacuate must have the same pathway survivability as voice systems",
+  "find": "Chapter 24: pathway survivability, the subsections on voice and tone systems",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §24.3.14.4.2",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-24.3.14.4.3",
+  "book": "nfpa72",
+  "ch": "24",
+  "sec": "24.3.14.4.3",
+  "path": [
+   "Chapter 24 Emergency Communications Systems (ECSs)",
+   "24.3",
+   "24.3.14.4.3"
+  ],
+  "topic": "Survivability for 2 h rated construction",
+  "value": "Level 2 or Level 3 pathways; a Class N or Class X pathway at Level 1 is an accepted alternative",
+  "find": "Chapter 24: pathway survivability, the construction-rating subsections; look for 2 h",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §24.3.14.4.3",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-24.3.14.4.4",
+  "book": "nfpa72",
+  "ch": "24",
+  "sec": "24.3.14.4.4",
+  "path": [
+   "Chapter 24 Emergency Communications Systems (ECSs)",
+   "24.3",
+   "24.3.14.4.4"
+  ],
+  "topic": "Survivability for 1 h rated construction",
+  "value": "Level 4 pathways; a Class N or Class X pathway at Level 1 is an accepted alternative",
+  "find": "Chapter 24: pathway survivability, the construction-rating subsections; look for 1 h",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 72-2025 §24.3.14.4.4",
+  "tasks": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "nfpa72-24.9",
+  "book": "nfpa72",
+  "ch": "24",
+  "sec": "24.9",
+  "path": [
+   "Chapter 24 Emergency Communications Systems (ECSs)",
+   "24.9"
+  ],
+  "topic": "Responder communication enhancement systems",
+  "value": "Pointed to NFPA 1225 for design, installation and maintenance; the fire alarm system monitors their supervisory signals where required",
+  "find": "Chapter 24: the responder communication enhancement section",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §24.9",
+  "tasks": [
+   "2.3",
+   "2.8"
+  ]
+ },
+ {
+  "id": "nfpa72-24.9.1",
+  "book": "nfpa72",
+  "ch": "24",
+  "sec": "24.9.1",
+  "path": [
+   "Chapter 24 Emergency Communications Systems (ECSs)",
+   "24.9",
+   "24.9.1"
+  ],
+  "topic": "Fire alarm monitoring of responder radio signals",
+  "value": "The fire alarm system monitors the required supervisory signals, tested as interface points",
+  "find": "Chapter 24: responder communication, the subsection on supervisory signals",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 §24.9.1",
+  "tasks": [
+   "2.3",
+   "2.8"
+  ]
+ },
+ {
+  "id": "nfpa72-ch-26",
+  "book": "nfpa72",
+  "ch": "26",
+  "sec": null,
+  "path": [
+   "Chapter 26 Supervising Station Alarm Systems"
+  ],
+  "topic": "Supervising station alarm systems and communication paths",
+  "value": "Older digital alarm communicators on phone lines are restricted in newer editions; supervision intervals apply to performance-based paths",
+  "find": "Chapter 26: scan the transmission technologies and path supervision rules",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 72-2025 Ch. 26",
+  "tasks": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "nfpa72-26.6.3.3",
+  "book": "nfpa72",
+  "ch": "26",
+  "sec": "26.6.3.3",
+  "path": [
+   "Chapter 26 Supervising Station Alarm Systems",
+   "26.6",
+   "26.6.3.3"
+  ],
+  "topic": "Supervision of a single communication path",
+  "value": "Supervised at intervals of no more than 60 min, with failure annunciated within 60 min",
+  "find": "Chapter 26: the communication path supervision part; scan for a single path",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §26.6.3.3",
+  "tasks": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "nfpa72-26.6.3.4",
+  "book": "nfpa72",
+  "ch": "26",
+  "sec": "26.6.3.4",
+  "path": [
+   "Chapter 26 Supervising Station Alarm Systems",
+   "26.6",
+   "26.6.3.4"
+  ],
+  "topic": "Supervision of multiple communication paths",
+  "value": "Each path supervised at intervals of no more than 6 h; one failure must not take down the others",
+  "find": "Chapter 26: the communication path supervision part; scan for multiple paths",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 72-2025 §26.6.3.4",
+  "tasks": [
+   "2.5"
+  ]
+ }
+]

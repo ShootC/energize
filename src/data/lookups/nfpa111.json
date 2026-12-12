@@ -1,0 +1,322 @@
+[
+ {
+  "id": "nfpa111-1.1.4.1",
+  "book": "nfpa111",
+  "ch": "1",
+  "sec": "1.1.4.1",
+  "path": [
+   "Chapter 1",
+   "1.1",
+   "1.1.4.1"
+  ],
+  "topic": "Systems the stored-energy standard excludes",
+  "value": "A UPS supplied by a generator system, optional standby systems, unit equipment, and systems under 500 VA or 24 V",
+  "find": "Chapter 1: the scope part; look for exclusions",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §1.1.4.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-Table-4.2.2",
+  "book": "nfpa111",
+  "ch": "4",
+  "sec": "Table 4.2.2",
+  "path": [
+   "Chapter 4",
+   "4.2",
+   "Table 4.2.2"
+  ],
+  "topic": "Stored-energy type designations",
+  "value": "Types O (no interruption), U (UPS with utility as preferred source), A (0.25 cycle), B (1.0 cycle), 10 (10 s), M (manual)",
+  "find": "Chapter 4: the table of types; scan the type letters",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 Table 4.2.2",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-Table-4.3",
+  "book": "nfpa111",
+  "ch": "4",
+  "sec": "Table 4.3",
+  "path": [
+   "Chapter 4",
+   "4.3",
+   "Table 4.3"
+  ],
+  "topic": "Stored-energy class designations",
+  "value": "Classes 0.033 (2 min), 0.083 (5 min), 0.25 (15 min), 1.5 (90 min), and X for other",
+  "find": "Chapter 4: the table of classes; scan the class and time columns",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 Table 4.3",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-4.5.1",
+  "book": "nfpa111",
+  "ch": "4",
+  "sec": "4.5.1",
+  "path": [
+   "Chapter 4",
+   "4.5",
+   "4.5.1"
+  ],
+  "topic": "Stored-energy Level 1 definition",
+  "value": "Level 1 where failure could cost life or cause serious injury",
+  "find": "Chapter 4: the level definitions; look for Level 1",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §4.5.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-4.5.2",
+  "book": "nfpa111",
+  "ch": "4",
+  "sec": "4.5.2",
+  "path": [
+   "Chapter 4",
+   "4.5",
+   "4.5.2"
+  ],
+  "topic": "Stored-energy Level 2 definition",
+  "value": "Level 2 where failure is less critical",
+  "find": "Chapter 4: the level definitions; look for Level 2",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §4.5.2",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-7.2.1.1",
+  "book": "nfpa111",
+  "ch": "7",
+  "sec": "7.2.1.1",
+  "path": [
+   "Chapter 7",
+   "7.2",
+   "7.2.1.1"
+  ],
+  "topic": "Stored-energy location, Level 1",
+  "value": "Not in the same room as normal supply equipment rated over 150 V to ground and 1000 A or more",
+  "find": "Chapter 7: the location part; look for Level 1",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §7.2.1.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-7.3.2",
+  "book": "nfpa111",
+  "ch": "7",
+  "sec": "7.3.2",
+  "path": [
+   "Chapter 7",
+   "7.3",
+   "7.3.2"
+  ],
+  "topic": "Gas ventilation for the stored-energy room",
+  "value": "Enough ventilation to limit flammable gas, in line with the energy storage standard",
+  "find": "Chapter 7: the ventilation part; look for flammable gas",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §7.3.2",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-7.4.2",
+  "book": "nfpa111",
+  "ch": "7",
+  "sec": "7.4.2",
+  "path": [
+   "Chapter 7",
+   "7.4",
+   "7.4.2"
+  ],
+  "topic": "Suppression in the stored-energy room",
+  "value": "Where installed: clean agent, pre-action, or another system the AHJ approves, compatible with the battery type",
+  "find": "Chapter 7: the fire protection part; look for suppression",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §7.4.2",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-7.6.2.1",
+  "book": "nfpa111",
+  "ch": "7",
+  "sec": "7.6.2.1",
+  "path": [
+   "Chapter 7",
+   "7.6",
+   "7.6.2.1"
+  ],
+  "topic": "Stored-energy acceptance: first run",
+  "value": "With batteries fully charged and a load bank at rated load, fail normal power and run 15 min or the class time, whichever is shorter",
+  "find": "Chapter 7: the acceptance test part; look for the first step",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §7.6.2.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-7.6.2.2",
+  "book": "nfpa111",
+  "ch": "7",
+  "sec": "7.6.2.2",
+  "path": [
+   "Chapter 7",
+   "7.6",
+   "7.6.2.2"
+  ],
+  "topic": "Stored-energy acceptance: recharge period",
+  "value": "After the first run, 24 h on normal power",
+  "find": "Chapter 7: the acceptance test part; look for the recharge step",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §7.6.2.2",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-7.6.2.3",
+  "book": "nfpa111",
+  "ch": "7",
+  "sec": "7.6.2.3",
+  "path": [
+   "Chapter 7",
+   "7.6",
+   "7.6.2.3"
+  ],
+  "topic": "Stored-energy acceptance: system load test",
+  "value": "A load test follows for 100% of the class duration",
+  "find": "Chapter 7: the acceptance test part; look for the load test",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §7.6.2.3",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-7.6.2.3.3",
+  "book": "nfpa111",
+  "ch": "7",
+  "sec": "7.6.2.3.3",
+  "path": [
+   "Chapter 7",
+   "7.6",
+   "7.6.2.3.3"
+  ],
+  "topic": "Stored-energy load test run length",
+  "value": "The load test runs for the full class duration, 100% of it",
+  "find": "Chapter 7: the acceptance test part, the item on load test duration",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §7.6.2.3.3",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-7.6.3",
+  "book": "nfpa111",
+  "ch": "7",
+  "sec": "7.6.3",
+  "path": [
+   "Chapter 7",
+   "7.6",
+   "7.6.3"
+  ],
+  "topic": "Replacing parts that fail acceptance",
+  "value": "Failed parts are replaced, noted on the record, and the system retested",
+  "find": "Chapter 7: the acceptance test part; look for failed parts",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §7.6.3",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-8.4.1",
+  "book": "nfpa111",
+  "ch": "8",
+  "sec": "8.4.1",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.1"
+  ],
+  "topic": "Routine inspection of Level 1 stored-energy gear",
+  "value": "Level 1 equipment is inspected monthly and tested as the maker recommends",
+  "find": "Chapter 8: the routine part; look for Level 1",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §8.4.1",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-8.4.4",
+  "book": "nfpa111",
+  "ch": "8",
+  "sec": "8.4.4",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.4"
+  ],
+  "topic": "Annual stored-energy load test",
+  "value": "Either 100% of rated load for 60% of the class duration, or 60% of rated load for 100% of the class duration",
+  "find": "Chapter 8: the annual test part; look for the load options",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §8.4.4",
+  "tasks": [
+   "9.4"
+  ]
+ },
+ {
+  "id": "nfpa111-8.4.5",
+  "book": "nfpa111",
+  "ch": "8",
+  "sec": "8.4.5",
+  "path": [
+   "Chapter 8",
+   "8.4",
+   "8.4.5"
+  ],
+  "topic": "Stored-energy maintenance records",
+  "value": "Written record of checks and tests, available to the AHJ",
+  "find": "Chapter 8: the records part",
+  "edition": "2025",
+  "status": "draft",
+  "evidence": "NFPA 111-2025 §8.4.5",
+  "tasks": [
+   "9.4"
+  ]
+ }
+]

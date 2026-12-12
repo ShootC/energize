@@ -1,0 +1,414 @@
+[
+ {
+  "id": "nfpa2001-ch-1",
+  "book": "nfpa2001",
+  "ch": "1",
+  "sec": null,
+  "path": [
+   "Chapter 1"
+  ],
+  "topic": "Clean agent types and inert gas blends",
+  "value": "Inert agents IG-01 argon, IG-100 nitrogen, IG-55 half nitrogen and half argon, IG-541 nitrogen 52%, argon 40%, carbon dioxide 8%",
+  "find": "Chapter 1: scan the list of inert agents and their blends",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 Ch. 1",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-4.3.2.4",
+  "book": "nfpa2001",
+  "ch": "4",
+  "sec": "4.3.2.4",
+  "path": [
+   "Chapter 4",
+   "4.3",
+   "4.3.2.4"
+  ],
+  "topic": "Limits on halocarbon use in occupied spaces by exposure",
+  "value": "Up to the NOAEL needs no limit; above it, exposure is limited to the tabulated time, 5 min at most; above the LOAEL, unoccupied spaces only or 30 s egress",
+  "find": "Chapter 4: the halocarbon provisions for occupied spaces; scan for the NOAEL and LOAEL items",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §4.3.2.4",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-Table-4.3.2.4(a)",
+  "book": "nfpa2001",
+  "ch": "4",
+  "sec": "Table 4.3.2.4(a)",
+  "path": [
+   "Chapter 4",
+   "4.3",
+   "Table 4.3.2.4(a)"
+  ],
+  "topic": "NOAEL and LOAEL values for halocarbon agents",
+  "value": "Percent concentration limits per agent: FK-5-1-12 is 10.0% NOAEL, HFC-227ea is 9.0% / 10.5%, HFC-125 is 7.5% / 10.0%",
+  "find": "Chapter 4: the halocarbon table of NOAEL and LOAEL values; scan the agent column",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 Table 4.3.2.4(a)",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-4.3.3",
+  "book": "nfpa2001",
+  "ch": "4",
+  "sec": "4.3.3",
+  "path": [
+   "Chapter 4",
+   "4.3",
+   "4.3.3"
+  ],
+  "topic": "Occupancy and exposure time limits for inert gas systems",
+  "value": "Below 43%, exposure limited to 5 min; 43% to 52%, 3 min; 52% to 62%, unoccupied spaces only, 30 s; above 62%, unoccupied only",
+  "find": "Chapter 4: the inert gas provisions, after the halocarbon ones; scan the concentration bands",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §4.3.3",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-4.3.4",
+  "book": "nfpa2001",
+  "ch": "4",
+  "sec": "4.3.4",
+  "path": [
+   "Chapter 4",
+   "4.3",
+   "4.3.4"
+  ],
+  "topic": "Egress time study for occupied protected spaces",
+  "value": "Required to show that exposure time limits are met; walked and timed in the finished room, and approved where exposure under 5 min is tied to the concentration",
+  "find": "Chapter 4: the occupied space provisions, after the inert gas limits; look for the egress study",
+  "edition": "2025",
+  "status": "confirmed",
+  "evidence": "NFPA 2001-2025 §4.3.4",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-4.4.1",
+  "book": "nfpa2001",
+  "ch": "4",
+  "sec": "4.4.1",
+  "path": [
+   "Chapter 4",
+   "4.4",
+   "4.4.1"
+  ],
+  "topic": "Preparing agent cylinders for handling or movement",
+  "value": "Anti-recoil devices and caps must be fitted, and actuators disabled or removed, before a cylinder is moved",
+  "find": "Chapter 4: the provisions on handling and storage of cylinders; look for anti-recoil devices",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §4.4.1",
+  "tasks": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "nfpa2001-ch-7",
+  "book": "nfpa2001",
+  "ch": "7",
+  "sec": null,
+  "path": [
+   "Chapter 7"
+  ],
+  "topic": "Clean agent design concentrations and discharge times",
+  "value": "Class A x 1.2, Class B x 1.3, Class C x 1.35 safety factors; halocarbon 95% within 10 s; inert gas 60 s for Class B, 120 s for A and C",
+  "find": "Chapter 7: scan the design concentration safety factors and discharge time rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 Ch. 7",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-7.1.7",
+  "book": "nfpa2001",
+  "ch": "7",
+  "sec": "7.1.7",
+  "path": [
+   "Chapter 7",
+   "7.1",
+   "7.1.7"
+  ],
+  "topic": "Shutting down forced-air ventilation at discharge",
+  "value": "Forced-air systems shut down or close automatically where running them would prevent the concentration or spread the fire",
+  "find": "Chapter 7: the enclosure and ventilation provisions; scan for forced-air shutdown",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §7.1.7",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-7.1.7.1",
+  "book": "nfpa2001",
+  "ch": "7",
+  "sec": "7.1.7.1",
+  "path": [
+   "Chapter 7",
+   "7.1",
+   "7.1.7.1"
+  ],
+  "topic": "Recirculating units counted in the hazard volume",
+  "value": "Units not isolated before discharge add their duct and unit volume below ceiling height to the hazard volume",
+  "find": "Chapter 7: the forced-air provisions, under the shutdown rule; look for recirculating units",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §7.1.7.1",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-7.3.3.3",
+  "book": "nfpa2001",
+  "ch": "7",
+  "sec": "7.3.3.3",
+  "path": [
+   "Chapter 7",
+   "7.3",
+   "7.3.3.3"
+  ],
+  "topic": "When the altitude correction applies to agent quantity",
+  "value": "When ambient pressure is more than 11% off sea level, about 3,000 ft of elevation; the sea-level quantity is multiplied by a factor",
+  "find": "Chapter 7: the agent quantity provisions; look for atmospheric pressure adjustment",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §7.3.3.3",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-Table-7.3.3.3",
+  "book": "nfpa2001",
+  "ch": "7",
+  "sec": "Table 7.3.3.3",
+  "path": [
+   "Chapter 7",
+   "7.3",
+   "Table 7.3.3.3"
+  ],
+  "topic": "Altitude correction factors for agent quantity",
+  "value": "Multipliers by elevation: 0.89 at 3,000 ft, 0.82 at 5,000 ft, 1.11 at 3,000 ft below sea level",
+  "find": "Chapter 7: the atmospheric correction table in the quantity section; scan the altitude column",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 Table 7.3.3.3",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-7.4.1",
+  "book": "nfpa2001",
+  "ch": "7",
+  "sec": "7.4.1",
+  "path": [
+   "Chapter 7",
+   "7.4",
+   "7.4.1"
+  ],
+  "topic": "Hold time and retained concentration after discharge",
+  "value": "At least 85% of the minimum design concentration at the highest protected content, for 10 min or until trained people can respond",
+  "find": "Chapter 7: the enclosure and hold time provisions; look for retention of concentration",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §7.4.1",
+  "tasks": [
+   "6.1",
+   "6.2"
+  ]
+ },
+ {
+  "id": "nfpa2001-7.5.2.2",
+  "book": "nfpa2001",
+  "ch": "7",
+  "sec": "7.5.2.2",
+  "path": [
+   "Chapter 7",
+   "7.5",
+   "7.5.2.2"
+  ],
+  "topic": "Proving extended discharge performance",
+  "value": "Extended discharge is confirmed by test, or as the AHJ requires, where cooling units are not shut down",
+  "find": "Chapter 7: the provisions on enclosure leakage and extended discharge; scan for confirmation by test",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §7.5.2.2",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-ch-9",
+  "book": "nfpa2001",
+  "ch": "9",
+  "sec": null,
+  "path": [
+   "Chapter 9"
+  ],
+  "topic": "Clean agent release controls and abort behavior",
+  "value": "Abort held stops the countdown with a supervisory signal; manual release overrides abort; a removed actuator gives a supervisory or trouble signal",
+  "find": "Chapter 9: scan the abort, manual release and disconnect rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 Ch. 9",
+  "tasks": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "nfpa2001-9.7",
+  "book": "nfpa2001",
+  "ch": "9",
+  "sec": "9.7",
+  "path": [
+   "Chapter 9",
+   "9.7"
+  ],
+  "topic": "Pre-discharge alarm and time delay in clean agent systems",
+  "value": "Required with both halocarbon and inert gas systems; a typical delay is 30 s, set by the egress study and sequence of operation",
+  "find": "Chapter 9: the pre-discharge alarm and time delay provisions",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §9.7",
+  "tasks": [
+   "6.1",
+   "6.2"
+  ]
+ },
+ {
+  "id": "nfpa2001-9.7.2",
+  "book": "nfpa2001",
+  "ch": "9",
+  "sec": "9.7.2",
+  "path": [
+   "Chapter 9",
+   "9.7",
+   "9.7.2"
+  ],
+  "topic": "Omitting the pre-discharge time delay",
+  "value": "The delay may be left out only where fast-growing fire makes the delay itself the bigger danger",
+  "find": "Chapter 9: the pre-discharge delay provisions; look for the omission exception",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §9.7.2",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-9.7.3",
+  "book": "nfpa2001",
+  "ch": "9",
+  "sec": "9.7.3",
+  "path": [
+   "Chapter 9",
+   "9.7",
+   "9.7.3"
+  ],
+  "topic": "Lockout valve where the time delay is omitted",
+  "value": "A supervised lockout valve must lock the system out whenever people are in the space",
+  "find": "Chapter 9: the pre-discharge delay provisions, after the omission rule; look for the lockout valve",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §9.7.3",
+  "tasks": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "nfpa2001-ch-10",
+  "book": "nfpa2001",
+  "ch": "10",
+  "sec": null,
+  "path": [
+   "Chapter 10"
+  ],
+  "topic": "Clean agent pipe pressure and flow tests",
+  "value": "Pneumatic closed circuit at 40 psi for 10 min, drop no more than 20%; a nitrogen flow test shows every nozzle open",
+  "find": "Chapter 10: scan the pipe pressure test and flow test paragraphs",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 Ch. 10",
+  "tasks": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "nfpa2001-ch-11",
+  "book": "nfpa2001",
+  "ch": "11",
+  "sec": null,
+  "path": [
+   "Chapter 11"
+  ],
+  "topic": "Clean agent container and enclosure maintenance",
+  "value": "Refill or replace a halocarbon container after more than 5% weight loss or 10% pressure loss; enclosure checked every 12 months",
+  "find": "Chapter 11: scan the container criteria and enclosure inspection rows",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 Ch. 11",
+  "tasks": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "nfpa2001-11.3.4",
+  "book": "nfpa2001",
+  "ch": "11",
+  "sec": "11.3.4",
+  "path": [
+   "Chapter 11",
+   "11.3",
+   "11.3.4"
+  ],
+  "topic": "Pressure loss that triggers refilling an inert gas container",
+  "value": "Refill or replace the container when it loses more than 5% of pressure, adjusted for temperature",
+  "find": "Chapter 11: the container checks; scan for inert gas pressure loss",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §11.3.4",
+  "tasks": [
+   "6.1",
+   "6.2"
+  ]
+ },
+ {
+  "id": "nfpa2001-11.3.7",
+  "book": "nfpa2001",
+  "ch": "11",
+  "sec": "11.3.7",
+  "path": [
+   "Chapter 11",
+   "11.3",
+   "11.3.7"
+  ],
+  "topic": "Information on a container inspection tag",
+  "value": "Date, person and organization, agent type, gross and net weight (halocarbon), pressure and temperature",
+  "find": "Chapter 11: the container checks, near the end; look for the tag",
+  "edition": "2025",
+  "status": "flag",
+  "evidence": "NFPA 2001-2025 §11.3.7",
+  "tasks": [
+   "6.2"
+  ]
+ }
+]

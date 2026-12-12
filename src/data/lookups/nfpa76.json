@@ -1,0 +1,21 @@
+[
+ {
+  "id": "nfpa76-ch-8",
+  "book": "nfpa76",
+  "ch": "8",
+  "sec": null,
+  "path": [
+   "Chapter 8"
+  ],
+  "topic": "Telecommunications facility detection and air sampling",
+  "value": "Very early warning 0.2 %/ft alert and 1.0 %/ft alarm, 60 s transport, 200 ft² per port; early warning 1.5 %/ft, 90 s, 400 ft² per port",
+  "find": "Chapter 8: scan the very early and early warning detection levels and return-air sampling rules",
+  "edition": "2024",
+  "status": "flag",
+  "evidence": "NFPA 76-2024 Ch. 8",
+  "tasks": [
+   "4.3",
+   "6.4"
+  ]
+ }
+]

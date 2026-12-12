@@ -11,8 +11,9 @@
     "lint:guide": "node scripts/lint-guide.js",
     "validate": "node validate.js",
     "audit": "node scripts/audit.js",
-    "check": "node --test \"tests/*.test.js\" && node scripts/join-guide.js --check && node scripts/lint-guide.js && node validate.js && node scripts/audit.js && node build.js",
-    "smoke": "node build.js && node tools/smoke.js"
+    "check": "node --test \"tests/*.test.js\" && node scripts/join-guide.js --check && node scripts/lint-guide.js && node validate.js && node scripts/lookups.js && node scripts/audit.js && node build.js",
+    "smoke": "node build.js && node tools/smoke.js",
+    "lookups": "node scripts/lookups.js"
   },
   "engines": {
     "node": ">=20"
