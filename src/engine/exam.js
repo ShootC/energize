@@ -1,32 +1,14 @@
 // The BCxP practice exam: original multiple-choice items drawn to the ASHRAE blueprint's domain
 // and task counts, then scored by domain and task. Practice only: a result is kept in
-// state.examHistory and never changes a topic's rating.
+// state.examHistory (and earns XP on finishing); it never changes the job questions' progress.
+
+import { shuffle } from './rng.js';
 
 export const EXAM_SIZES = { quick: 30, full: 120 };
 
-// A small seeded generator (xorshift32 over an FNV-1a hash of the seed), so a given seed always
-// draws the same exam — the tests depend on it, and a resumed exam keeps its order.
-function rng(seed) {
-  let x = 2166136261;
-  for (const ch of String(seed)) x = Math.imul(x ^ ch.charCodeAt(0), 16777619);
-  if (!x) x = 1;
-  return () => {
-    x ^= x << 13;
-    x ^= x >>> 17;
-    x ^= x << 5;
-    return (x >>> 0) / 4294967296;
-  };
-}
-
-export function shuffle(items, seed) {
-  const rand = rng(seed);
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+// The shuffle is the shared seeded one (src/engine/rng.js): a given seed always draws the same
+// exam (the tests depend on it, and a resumed exam keeps its order).
+export { shuffle };
 
 // Split `size` across parts in proportion to each part's `questions`, by largest remainder
 // (ties go to the earlier part). At the blueprint's own total, every part gets its own count.

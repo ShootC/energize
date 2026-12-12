@@ -1,10 +1,12 @@
 // The BCxP practice exam screens: start (sizes and past results), one question at a time with
 // flag and review, and the scored result by domain. The engine (src/engine/exam.js) draws and
-// scores; these only draw. Practice only: nothing here changes a topic's rating.
+// scores; these only draw. Practice only: a finished exam earns XP (2 per correct answer) and
+// never changes the job questions' progress.
 
 import { h, mmss } from './dom.js';
 import { presentItem, weakestDomains, EXAM_SIZES } from '../engine/exam.js';
 import { formatDay } from '../engine/dates.js';
+import { XP } from '../engine/progress.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const share = (c, t) => (t ? Math.round((c / t) * 100) : 0);
@@ -56,9 +58,9 @@ export function examStartScreen({ exam, history = [], resume = null, onStart, on
   return h(
     'main',
     { class: 'exam' },
-    h('button', { class: 'btn back', type: 'button', onclick: onBack }, '← Campus'),
+    h('button', { class: 'btn back', type: 'button', id: 'x-back', onclick: onBack }, '← Exams'),
     h('h1', {}, 'BCxP practice exam'),
-    h('p', { class: 'hint' }, "Original multiple-choice questions written from the BCxP guide and drawn to the ASHRAE blueprint's domain weights. No answers until you submit, like the real thing. Practice only: your topic ratings don't change."),
+    h('p', { class: 'hint' }, "Original multiple-choice questions written from the BCxP guide and drawn to the ASHRAE blueprint's domain weights. No answers until you submit, like the real thing. Practice only: 2 XP per correct answer when you finish; your question progress doesn't change."),
     h('p', { class: 'hint', id: 'x-bank' }, n ? `${n} question${n === 1 ? '' : 's'} in the bank. Questions you haven't seen come first, then the ones you missed.${n < EXAM_SIZES.full ? ' Until the bank is bigger, an exam draws what it can and says which domains ran short.' : ''}` : 'No practice questions in this build yet.'),
     resume
       ? h('button', { class: 'btn primary huge', type: 'button', id: 'x-resume', onclick: onResume }, `Resume exam · ${Object.keys(resume.picks || {}).length} of ${resume.ids.length} answered`)
@@ -163,7 +165,7 @@ export function examResultScreen({ exam, result, run, onSource, onAgain, onHome 
     h('p', { class: 'x-score num', id: 'x-score' }, `${share(result.correct, result.total)}%`),
     h('p', { class: 'center' }, `${result.correct} of ${result.total} correct${run.seconds ? ` · ${mmss(Math.round(run.seconds))}` : ''}`),
     shortNote.length ? h('p', { class: 'hint center' }, `The bank ran short in ${shortNote.map(([d, n]) => `Domain ${d} (${n})`).join(', ')}, so this exam had ${run.ids.length} questions.`) : null,
-    h('p', { class: 'hint center' }, "Practice only: your topic ratings don't change."),
+    h('p', { class: 'hint center', id: 'x-xp' }, `Practice only: +${result.correct * XP.examItem} XP (${XP.examItem} per correct answer); your question progress doesn't change.`),
     h('section', { class: 'panel' }, h('h2', { class: 'section-title' }, 'By domain'), domainTable(exam, result.byDomain)),
     weak.length
       ? h(
@@ -197,6 +199,6 @@ export function examResultScreen({ exam, result, run, onSource, onAgain, onHome 
           ),
         )
       : h('p', { class: 'hint center' }, 'No misses.'),
-    h('div', { class: 'actions stack' }, h('button', { class: 'btn primary big', type: 'button', id: 'x-again', onclick: onAgain }, 'Another exam'), h('button', { class: 'btn', type: 'button', id: 'x-home', onclick: onHome }, 'Campus')),
+    h('div', { class: 'actions stack' }, h('button', { class: 'btn primary big', type: 'button', id: 'x-again', onclick: onAgain }, 'Another exam'), h('button', { class: 'btn', type: 'button', id: 'x-home', onclick: onHome }, 'Home')),
   );
 }

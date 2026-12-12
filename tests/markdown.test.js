@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderMarkdown, renderInline, renderTex, plainText, slugify } from '../tools/markdown.js';
-import { BUILDINGS } from '../src/engine/campus.js';
+import { OPENINGS } from '../scripts/openings.js';
 import { readText } from './helpers.js';
 
 test('inline: bold, italic, code, links, escapes, entities', () => {
@@ -61,10 +61,10 @@ test('the field guide and the BCxP guide render fully', () => {
   }
 });
 
-test('every building quote is verbatim from its guide (the exam room from the BCxP guide)', () => {
+test('every opening sentence is verbatim from its guide', () => {
   const text = (f) => plainText(readText(f).replace(/\r\n?/g, '\n'));
   const guide = text('content/study-guide.md');
   const bcxp = text('content/bcxp-guide.md');
-  assert.equal(BUILDINGS.length, 10);
-  for (const b of BUILDINGS) assert.ok((b.area === 'BCxP exam' ? bcxp : guide).includes(b.quote.replace(/\.$/, '')), `${b.id}: ${b.quote}`);
+  assert.equal(OPENINGS.length, 10);
+  for (const o of OPENINGS) assert.ok((o.guide === 'bcxp' ? bcxp : guide).includes(o.text.replace(/\.$/, '')), `${o.heading}: ${o.text}`);
 });

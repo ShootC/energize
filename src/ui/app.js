@@ -1,26 +1,24 @@
-// ENERGIZE app controller: boot, state, the shift loop and screen routing.
-// All game rules live in src/engine; this file only wires them to the DOM.
+// ENERGIZE app controller: boot, state, the question sets, drills, exams and screen routing.
+// Every rule lives in src/engine; this file only wires it to the DOM.
 
-import { h, mount, vibrate, chime, pill } from './dom.js';
-import { renderCard, renderResult, stopCardActivity } from './cards.js';
-import { campusMap } from './map.js';
+import { mount, vibrate, chime, toast, h } from './dom.js';
 import { setupPwa, promptInstall } from './pwa.js';
-import {
-  header, homeScreen, buildingScreen, debriefScreen, finalScreen, milestoneDoneScreen, settingsScreen, browseScreen, blitzScreen,
-} from './screens.js';
+import { homeScreen, reviewEmptyScreen, examsScreen, progressScreen, settingsScreen, browseScreen, findSource } from './screens.js';
+import { questionScreen, summaryScreen } from './question.js';
+import { drillBooksScreen, drillModesScreen, drillQuestionScreen, drillSummaryScreen } from './drills.js';
 import { examStartScreen, examQuestionScreen, examReviewScreen, examResultScreen } from './exam.js';
-import { isIsoDate, localToday, formatDay } from '../engine/dates.js';
-import { readiness, shiftHeadline, POINTS } from '../engine/rating.js';
-import { gradeCard } from '../engine/grader.js';
-import { BUILDINGS, campusStatus } from '../engine/campus.js';
-import { buildShift, afterResult, keepGoing, drillPlan, blitzDeck } from '../engine/scheduler.js';
-import { dayMode, daysToMilestone, normalizeMilestone, interruptOn, FOCUSES } from '../engine/milestone.js';
+import { isIsoDate, localToday } from '../engine/dates.js';
+import { gradeAnswer, citeMatches, citePlan } from '../engine/qgrade.js';
+import { levelInfo, levelFor, titleFor, streakOf, outlineMastery } from '../engine/progress.js';
+import { buildToday, taskSet, reviewSet, dueIds, nextDue, drillBooks, drillRound, bookCleared, drillKey, drillable, TODAY_SIZES } from '../engine/select.js';
+import { BADGES, newBadges, totals, badgeById } from '../engine/badges.js';
 import { buildExam, scoreExam } from '../engine/exam.js';
 import {
-  createState, recordResult, recordExam, completeShift, currentDayStreak, save, load, clear, exportState, exportTopics, importJson, setBlitzScore, legacySave,
+  createState, load, save, clear, recordAnswer, recordCite, citeSection, closeCite, recordDrill, recordExam, finishToday, markReviewCleared, awardBadges, exportState, importJson, earlierRecords,
 } from '../engine/state.js';
 
 const app = {};
+const SET_NAME = { today: 'Today', task: 'task practice', review: 'Review', one: 'practice' };
 
 function memoryStorage() {
   const m = new Map();
@@ -39,39 +37,16 @@ function pickStorage() {
 }
 
 function readData() {
-  const el = document.getElementById('energize-data');
-  return JSON.parse(el.textContent);
+  return JSON.parse(document.getElementById('energize-data').textContent);
 }
 
-// ?date=2026-11-11 overrides today's date for testing special days.
-function resolveToday() {
-  const q = new URLSearchParams(location.search).get('date');
-  if (q && isIsoDate(q)) return { today: q, devDate: true };
-  return { today: localToday(), devDate: false };
-}
-
-// QA overrides, never saved: ?milestone=YYYY-MM-DD|none sets the next milestone's date,
-// ?focus=field|exam its focus; ?interruptAt=<s> makes follow-up 1 cut in at that second
-// instead of a random one in 40–70 s; ?seed=<text> fixes the practice exam's draw.
-function resolveDev() {
+// QA overrides, never saved: ?date=2026-12-12 sets today's date; ?seed=<text> fixes the
+// practice exam's draw; ?q=<question id> opens that question (its whole chain) as a set.
+function params() {
   const p = new URLSearchParams(location.search);
-  const ms = {};
-  const r = p.get('milestone');
-  if (r === 'none') ms.date = null;
-  else if (r && isIsoDate(r)) ms.date = r;
-  const f = p.get('focus');
-  if (FOCUSES.includes(f)) ms.focus = f;
-  const at = Number(p.get('interruptAt'));
-  return { devMilestone: Object.keys(ms).length ? ms : null, interruptAt: p.has('interruptAt') && Number.isFinite(at) ? at : null, examSeed: p.get('seed') || null };
+  const d = p.get('date');
+  return { today: d && isIsoDate(d) ? d : localToday(), devDate: !!(d && isIsoDate(d)), examSeed: p.get('seed') || null, devQuestion: p.get('q') || null };
 }
-
-// The settings the engine sees: saved settings with any ?milestone= / ?focus= override.
-function effectiveSettings() {
-  const s = app.state.settings;
-  return { ...s, milestone: normalizeMilestone({ ...s.milestone, ...(app.devMilestone || {}) }) };
-}
-const milestone = () => effectiveSettings().milestone;
-const modeToday = () => dayMode(app.today, milestone());
 
 function persist() {
   try {
@@ -102,18 +77,10 @@ function docSections(template, headings) {
   return sections;
 }
 
-// A card's `source` ("Pre-action › Data center points to make") → the best
-// heading: the longest heading path it starts with, else the first segment.
-export function findSource(source, docs) {
-  const s = String(source || '').trim();
-  let best = null;
-  for (const [doc, d] of Object.entries(docs)) {
-    for (const hd of d.headings) {
-      const hit = s === hd.path || s.startsWith(`${hd.path} › `) || s === hd.text || s.startsWith(`${hd.text} › `);
-      if (hit && (!best || hd.path.length > best.len)) best = { doc, id: hd.id, len: hd.path.length };
-    }
-  }
-  return best;
+// The search index over the guides is built the first time Browse opens.
+function ensureDocIndex() {
+  for (const d of Object.values(app.docs)) if (!d.sections) d.sections = docSections(d.template, d.headings);
+  return app.docs;
 }
 
 function boot() {
@@ -122,458 +89,410 @@ function boot() {
   const { storage, ok } = pickStorage();
   app.storage = storage;
   app.storageOk = ok;
-  Object.assign(app, resolveToday(), resolveDev());
+  Object.assign(app, params());
 
-  // ?deck=sample forces the sample deck (tools/smoke.js uses it); otherwise the
-  // sample deck is only a fallback while the card bank is empty.
-  app.usingSample = !app.data.questions.length || new URLSearchParams(location.search).get('deck') === 'sample';
-  app.bank = app.usingSample ? app.data.sample : app.data.questions;
-  app.cardById = new Map(app.bank.map((c) => [c.id, c]));
-  app.countByTopic = {};
-  for (const c of app.bank) app.countByTopic[c.topicId] = (app.countByTopic[c.topicId] || 0) + 1;
-
-  // The rendered guide stays inert in its <template>; the search index over it is
-  // built the first time Browse opens (it is not needed to draw the home screen).
+  app.questions = app.data.questions;
+  app.qById = new Map(app.questions.map((q) => [q.id, q]));
+  app.chains = new Map();
+  for (const q of app.questions) if (q.chain) app.chains.set(q.chain.id, [...(app.chains.get(q.chain.id) || []), q].sort((a, b) => a.chain.step - b.chain.step));
+  app.tasks = new Map();
+  for (const d of app.data.outline.domains) for (const t of d.tasks) app.tasks.set(t.id, { ...t, domain: d.id });
+  app.lookups = app.data.lookups;
+  app.lookupById = new Map(app.lookups.map((e) => [e.id, e]));
   app.docs = {};
-  for (const doc of ['guide', 'bcxp']) {
-    const template = document.getElementById(`doc-${doc}`);
-    const headings = app.data.docs[doc].headings;
-    app.docs[doc] = { template, headings, sections: null };
-  }
+  for (const doc of ['guide', 'bcxp']) app.docs[doc] = { template: document.getElementById(`doc-${doc}`), headings: app.data.docs[doc].headings, sections: null };
+  app.openDomains = new Set();
 
-  app.state = load(app.storage) || createState(app.data.topics, { today: app.today });
+  const loaded = load(app.storage, { today: app.today });
+  app.state = loaded.state;
+  app.setAside = loaded.setAside;
   persist();
-  // The interview-prep version's save, if this browser has one: kept, never read in.
-  app.legacy = legacySave(app.storage);
   window.energize = app; // debugging / headless checks
   app.go = go;
   app.updateReady = false;
   app.pwa = setupPwa({
     onUpdateReady: () => {
       app.updateReady = true;
-      // Never mid-card: only the screens that carry the note are redrawn.
+      // Never mid-question: only the home screen carries the note.
       if (app.route === 'home') home();
-      else if (app.route === 'final') final(app.finalArg);
     },
     onInstallable: () => {
       if (app.route === 'settings') settings();
     },
   });
-  // ?card=P2-num-01 opens that one card as a practice drill (QA, audits).
-  const devCard = app.cardById.get(new URLSearchParams(location.search).get('card') || '');
-  if (devCard) return startShift('single', { card: devCard });
+  const devQ = app.devQuestion && app.qById.get(app.devQuestion);
+  if (devQ) return startSet('one', { ids: unitOf(devQ), replace: true });
   go('home');
   app.bootMs = Math.round(performance.now());
-}
-
-function ensureDocIndex() {
-  for (const d of Object.values(app.docs)) if (!d.sections) d.sections = docSections(d.template, d.headings);
-  return app.docs;
 }
 
 // ---------- routing ----------
 
 function go(route, arg) {
-  stopCardActivity();
   if (app.route === 'exam') leaveExamQuestion();
-  if (app.stopBlitz) {
-    app.stopBlitz();
-    app.stopBlitz = null;
-  }
-  releaseAudio();
   app.route = route;
   window.scrollTo(0, 0);
-  const screens = { home, shift: showSlot, building, browse, settings, blitz, exam, final };
+  const screens = { home, set: showSet, summary, review: () => startSet('review'), 'review-empty': reviewEmpty, drills, exams, exam, browse, progress, settings };
   (screens[route] || home)(arg);
 }
 
-function topBar({ settingsButton = false } = {}) {
-  return header({
-    onSettings: settingsButton ? () => go('settings') : null,
-    today: app.today,
-    devDate: app.devDate,
-    devMilestone: !!app.devMilestone,
-    daysLeft: daysToMilestone(app.today, milestone()),
-    milestone: milestone(),
-    rd: readiness(app.state.topics),
-    mode: modeToday(),
-    xp: app.state.xp,
-    dayStreak: currentDayStreak(app.state, app.today),
-    deckNote: app.usingSample ? `Sample deck — ${app.bank.length} cards (${app.data.questions.length ? '?deck=sample' : 'the card bank is empty'})` : '',
-  });
-}
-
-const shiftCtx = () => ({ topics: app.state.topics, cards: app.bank, history: app.state.history, today: app.today, settings: effectiveSettings() });
-
-function activeShift() {
-  const s = app.state.currentShift;
-  if (!s || s.date !== app.today) return null;
-  return s.slots.some((x) => !x.done) ? s : null;
-}
-
-function dayOfHint(plan, focus) {
-  const quick = plan.slots.filter((x) => x.slot === 'confidence').length;
-  const lead = `${quick} quick confidence card${quick === 1 ? '' : 's'} from your strongest ${focus === 'exam' ? 'BCxP ' : ''}topics`;
-  if (focus === 'exam') return `${lead}. Nothing else today.`;
-  return `${lead}${plan.slots.some((x) => x.slot === 'warmup') ? ', then one walkthrough as a 90-second warm-up' : ''}. Nothing else today.`;
-}
-
-// With no date set, a standing banner asks for one (until then: a rolling 7-day horizon).
-function milestoneBanner(mode) {
-  const ms = milestone();
-  if (ms.date || mode !== 'normal') return null;
-  return h(
-    'div',
-    { class: 'milestone-banner', id: 'milestone-banner', role: 'status' },
-    h('span', {}, h('b', {}, `${ms.label} has no date yet.`), ' Set it once you know it — the day before becomes the sweep. Until then, reviews run on a rolling 7-day horizon.'),
-    h('button', { class: 'btn small', type: 'button', id: 'set-milestone-date', onclick: () => go('settings') }, 'Set the date'),
-  );
-}
-
-function home() {
-  const mode = modeToday();
-  const ms = milestone();
-  if (mode === 'after') return go('final', { after: true });
-  const resume = activeShift();
-  const shiftDone = app.state.lastShiftDate === app.today;
-  let primary;
-  let hint = '';
-  if (resume) {
-    const left = resume.slots.filter((x) => !x.done).length;
-    primary = h('button', { class: 'btn primary huge', id: 'start-shift', type: 'button', onclick: () => go('shift') }, `Resume ${resume.kind === 'daily' ? 'shift' : resume.kind} · ${left} card${left > 1 ? 's' : ''} left`);
-  } else if (mode === 'dayof' && shiftDone) {
-    return go('final', { after: false });
-  } else if (shiftDone) {
-    const more = keepGoing(shiftCtx());
-    primary = more.slots.length
-      ? h('button', { class: 'btn primary huge', id: 'start-shift', type: 'button', onclick: () => startShift('keep') }, `Shift done · Keep going · ${more.slots.length} more`)
-      : h('p', { class: 'done' }, "Shift done and today's queue is empty.");
-    if (more.slots.length) hint = 'Keep going pulls the next five due topics. Ratings move the same way.';
-  } else {
-    const plan = buildShift(shiftCtx());
-    // Day-of with nothing strong enough to warm up on (early on, before any topic is Locked
-    // In): straight to the stop screen and its checklist.
-    if (mode === 'dayof' && !plan.slots.length) return go('final', { after: false });
-    const label = mode === 'dayof' ? `${ms.label} today · ${plan.slots.length} cards` : `Start shift · ${plan.slots.length} card${plan.slots.length === 1 ? '' : 's'} · ~${plan.estimatedMinutes} min`;
-    primary = plan.slots.length
-      ? h('button', { class: 'btn primary huge', id: 'start-shift', type: 'button', onclick: () => startShift('daily') }, label)
-      : h('p', { class: 'done' }, `Nothing due today in the ${app.usingSample ? 'sample deck' : 'card bank'}.`);
-    if (plan.slots.length && mode !== 'dayof') hint = `${plan.outLoud} of ${plan.slots.length} out loud. A clean first answer adds a follow-up card on the same topic.`;
-    if (mode === 'dayof') hint = dayOfHint(plan, ms.focus);
+// After anything that earns XP: the XP toast, a level-up, new badges.
+function gained(prevXp, xp) {
+  if (xp) toast(`+${xp} XP`, 'xp');
+  const before = levelFor(prevXp);
+  const after = levelFor(app.state.xp);
+  if (after > before) toast(`Level up: ${after} · ${titleFor(after)}`, 'level');
+  const ids = newBadges(app.state, badgeCtx());
+  if (ids.length) {
+    app.state = awardBadges(app.state, ids, app.today);
+    for (const id of ids) toast(`Badge: ${badgeById(id).name}`, 'badge');
   }
-  const secondary =
-    mode === 'dayof'
-      ? []
-      : [
-          h('button', { class: 'btn nav', type: 'button', id: 'nav-blitz', onclick: () => go('blitz') }, 'Number Blitz'),
-          h('button', { class: 'btn nav', type: 'button', id: 'nav-exam', onclick: () => go('exam') }, app.state.currentExam ? 'Practice exam · resume' : 'Practice exam'),
-          h('button', { class: 'btn nav', type: 'button', id: 'nav-browse', onclick: () => go('browse') }, 'Browse'),
-        ];
-  const celebrate = app.pendingCelebrate || [];
-  app.pendingCelebrate = [];
-  mount(
-    app.root,
-    topBar({ settingsButton: mode !== 'dayof' }),
-    homeScreen({
-      banner: milestoneBanner(mode),
-      status: campusStatus(app.state.topics),
-      buildings: BUILDINGS,
-      mode,
-      primary,
-      hint,
-      secondary,
-      celebrate,
-      updateReady: app.updateReady,
-      onReload: () => location.reload(),
-      onBuilding: (id) => go('building', id),
-    }),
-  );
 }
-
-// ---------- the shift loop ----------
-
-function startShift(kind, opts = {}) {
-  const ctx = shiftCtx();
-  let shift;
-  if (kind === 'daily') shift = buildShift(ctx);
-  else if (kind === 'keep') shift = keepGoing(ctx);
-  else if (kind === 'drill') shift = drillPlan({ ...ctx, topicId: opts.topicId });
-  else if (kind === 'single') shift = { date: app.today, mode: 'drill', size: 1, slots: [{ topicId: opts.card.topicId, cardId: opts.card.id, type: opts.card.type, slot: 'drill', done: false }], estimatedMinutes: 2 };
-  if (!shift || !shift.slots.length) return go('home');
-  app.state.currentShift = { ...shift, kind, readinessBefore: readiness(app.state.topics), energizedDuring: [] };
-  persist();
-  go('shift');
-}
-
-const SLOT_LABEL = {
-  redo: 'Redo', coverage: 'Coverage', spot: 'Spot check', outloud: 'Out loud', followup: 'Follow-up card', fill: 'Coverage', sweep: 'Sweep',
-  walkthrough: 'Walkthrough', exam: 'BCxP',
-  confidence: 'Confidence', warmup: 'Warm-up', drill: 'Drill', keep: 'Keep going',
+const badgeCtx = () => ({ questions: app.questions, outline: app.data.outline, lookups: app.lookups, today: app.today });
+const recs = () => ({ questions: app.questions, recs: app.state.q, today: app.today });
+const cheer = () => {
+  vibrate(app.state.settings.haptics);
+  chime(app.state.settings.sound);
 };
 
-function shiftProgress(shift, idx, { onPause = null } = {}) {
-  const done = shift.slots.filter((s) => s.done).length;
-  return h(
-    'div',
-    { class: 'progress' },
-    h(
-      'div',
-      { class: 'progress-top' },
-      h('div', { class: 'progress-label num' }, `Card ${idx + 1} of ${shift.slots.length}`),
-      onPause ? h('button', { class: 'btn ghost small', type: 'button', id: 'pause-shift', onclick: onPause }, 'Pause') : null,
-    ),
-    h(
-      'div',
-      { class: 'dots', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(shift.slots.length), 'aria-valuenow': String(done) },
-      shift.slots.map((s, i) => h('span', { class: `dot${s.done ? ' is-done' : ''}${i === idx ? ' now' : ''}${s.slot === 'followup' ? ' follow' : ''}` })),
-    ),
-  );
-}
+// ---------- home ----------
 
-// A talk-it-through recording is a blob URL held in memory; drop it when the screen changes.
-function releaseAudio() {
-  if (app.audioUrl) {
-    try {
-      URL.revokeObjectURL(app.audioUrl);
-    } catch {
-      /* gone already */
-    }
-    app.audioUrl = null;
+function home() {
+  const st = app.state;
+  const due = dueIds(app.questions, st.q, app.today).length;
+  let primary;
+  if (st.current) {
+    const c = st.current;
+    primary = { label: `Resume ${SET_NAME[c.kind]} · question ${Math.min(c.index + 1, c.ids.length)} of ${c.ids.length}`, onClick: () => go('set'), sub: c.kind === 'task' ? `Task ${c.task}` : null };
+  } else {
+    const t = buildToday({ ...recs(), outline: app.data.outline, size: st.settings.todaySize });
+    const done = st.todayDone === app.today;
+    primary = t.ids.length
+      ? {
+          label: `${done ? 'Another set' : 'Today'} · ${t.ids.length} question${t.ids.length === 1 ? '' : 's'} · ${t.due} due`,
+          onClick: () => startSet('today'),
+          sub: done ? 'Today’s set is done. Another set takes the next questions.' : 'Due questions first, then new ones across the outline.',
+        }
+      : { label: 'No questions in this build yet.' };
   }
-}
-
-function showSlot() {
-  const shift = app.state.currentShift;
-  if (!shift) return go('home');
-  const idx = shift.slots.findIndex((s) => !s.done);
-  if (idx < 0) return finishShift();
-  const slot = shift.slots[idx];
-  const card = app.cardById.get(slot.cardId);
-  if (!card) {
-    // The bank changed under a saved shift: skip the stale slot.
-    shift.slots[idx] = { ...slot, done: true, skipped: true };
-    persist();
-    return showSlot();
-  }
-  const t = app.state.topics.find((x) => x.id === card.topicId);
-  const view = renderCard(card, {
-    seed: app.today,
-    par: slot.par || null,
-    chain: slot.chain !== false,
-    interrupt: interruptOn(effectiveSettings()),
-    interruptAt: app.interruptAt,
-    onSubmit: (response, seconds) => onGraded(idx, card, response, seconds),
-  });
+  const notes = [];
+  if (app.data.sample.questions) notes.push(`Sample bank: ${app.questions.length} questions${app.data.sample.lookups ? ` and ${app.lookups.length} lookups` : ''}; the full bank comes in later steps.`);
   mount(
     app.root,
-    shiftProgress(shift, idx, { onPause: () => go('home') }),
-    h(
-      'div',
-      { class: 'slot-label' },
-      h('span', { class: `slot-kind s-${slot.slot}` }, SLOT_LABEL[slot.slot] || slot.slot),
-      t ? h('span', { class: 'slot-topic' }, h('b', {}, t.id), ` ${t.topic}`) : h('span', { class: 'slot-topic' }, card.topicId),
-      t ? pill(t.rating) : null,
-    ),
-    view,
-  );
-  const first = view.querySelector('input, button.step, button.cell, button.line, button.chip, button.primary');
-  if (first && first.tagName === 'INPUT') first.focus();
-}
-
-function onGraded(idx, card, response, seconds) {
-  const shift = app.state.currentShift;
-  const slot = shift.slots[idx];
-  const rated = shift.mode !== 'dayof';
-  const grade = gradeCard(card, response, { followUps: slot.chain !== false });
-  const rec = recordResult(app.state, { card, grade, seconds, date: app.today, mode: shift.kind === 'daily' ? shift.mode : shift.kind, rated, cards: app.bank, milestone: milestone() });
-  app.state = rec.state;
-  const next = afterResult(shift, idx, { topics: app.state.topics, cards: app.bank, history: app.state.history, today: app.today });
-  app.state.currentShift = { ...shift, ...next, energizedDuring: [...(shift.energizedDuring || []), ...rec.newlyEnergized] };
-  persist();
-  if (grade.result === 'clean') {
-    vibrate(app.state.settings.haptics);
-    chime(app.state.settings.sound);
-  }
-  const remaining = app.state.currentShift.slots.filter((s) => !s.done).length;
-  releaseAudio();
-  app.audioUrl = response.audioUrl || null;
-  window.scrollTo(0, 0);
-  mount(
-    app.root,
-    shiftProgress(app.state.currentShift, idx),
-    renderResult({
-      card,
-      grade,
-      seconds,
-      response,
-      audioUrl: app.audioUrl,
-      topicBefore: rec.topicBefore,
-      topicAfter: rec.topicAfter,
-      xp: rec.xp,
-      rated,
-      par: slot.par || null,
-      onNext: () => go('shift'),
-      onSource: (src) => go('browse', { source: src, back: 'shift' }),
-      nextLabel: remaining ? 'Next card' : 'Finish',
-    }),
-  );
-}
-
-function finishShift() {
-  const shift = app.state.currentShift;
-  if (shift.kind === 'daily') app.state = completeShift(app.state, app.today);
-  app.state.currentShift = null;
-  persist();
-  app.pendingCelebrate = [...new Set(shift.energizedDuring || [])].filter((id) => app.state.energized.includes(id));
-  if (shift.mode === 'dayof') return go('final', { after: false });
-
-  const touched = [...new Set(shift.slots.filter((s) => s.done && !s.skipped).map((s) => s.topicId))];
-  const topicsAfter = touched.map((id) => app.state.topics.find((t) => t.id === id)).filter(Boolean);
-  const worstSource = (id) => {
-    const todays = app.state.history.filter((x) => x.topicId === id && x.date === app.today);
-    const rank = { missed: 0, slipped: 1, clean: 2 };
-    todays.sort((a, b) => rank[a.result] - rank[b.result]);
-    return todays.length ? app.cardById.get(todays[0].cardId)?.source : null;
-  };
-  // Weakest = topics that did not get a clean session today.
-  const weakest = [...topicsAfter]
-    .filter((t) => t.streak === 0)
-    .sort((a, b) => POINTS[a.rating] - POINTS[b.rating] || ['Core', 'Support', 'Light'].indexOf(a.weight) - ['Core', 'Support', 'Light'].indexOf(b.weight))
-    .slice(0, 3)
-    .map((t) => ({ topic: t, source: worstSource(t.id) }));
-  const more = keepGoing(shiftCtx());
-  mount(
-    app.root,
-    topBar(),
-    debriefScreen({
-      headline: shiftHeadline(topicsAfter),
-      before: shift.readinessBefore,
-      after: readiness(app.state.topics),
-      weakest,
-      energized: (shift.energizedDuring || []).map((id) => BUILDINGS.find((b) => b.id === id)).filter(Boolean),
-      kind: shift.kind,
-      moreAvailable: more.slots.length > 0,
-      onKeepGoing: () => startShift('keep'),
-      onHome: () => go('home'),
-      onSource: (src) => go('browse', { source: src, back: 'home' }),
-      onBlitz: () => go('blitz'),
-      onExam: () => go('exam'),
-    }),
-  );
-}
-
-// ---------- other screens ----------
-
-function building(id) {
-  const b = BUILDINGS.find((x) => x.id === id);
-  if (!b) return go('home');
-  const status = campusStatus(app.state.topics).find((x) => x.id === b.id);
-  mount(app.root, topBar(), buildingScreen({ building: b, status, topics: app.state.topics, cardCount: (tid) => app.countByTopic[tid] || 0, onDrill: (topicId) => startShift('drill', { topicId }), onBack: () => go('home') }));
-}
-
-function browse(arg = {}) {
-  const docs = ensureDocIndex();
-  const target = arg.source ? findSource(arg.source, docs) : null;
-  mount(app.root, browseScreen({ docs, target, onBack: () => go(['shift', 'exam'].includes(arg.back) ? arg.back : 'home', arg.back === 'exam' ? { view: 'result' } : undefined) }));
-}
-
-const FOCUS_WORD = { field: 'field', exam: 'BCxP exam' };
-
-// Saving a milestone: a fresh date or focus starts the new schedule; ratings carry over.
-function saveMilestone(ms) {
-  app.state.settings = { ...app.state.settings, milestone: normalizeMilestone(ms) };
-  persist();
-  const s = app.state.settings.milestone;
-  return s.date ? `Saved: ${s.label} on ${formatDay(s.date)}, ${FOCUS_WORD[s.focus]} focus. The sweep is the day before.` : `Saved: ${s.label}, ${FOCUS_WORD[s.focus]} focus, no date yet.`;
-}
-
-function settings() {
-  mount(
-    app.root,
-    settingsScreen({
-      settings: app.state.settings,
-      milestone: app.state.settings.milestone,
+    app.setAside ? h('p', { class: 'msg bad', id: 'set-aside-note' }, 'Your saved progress could not be read, so ENERGIZE started fresh. The old save is kept: Settings → Earlier records.') : null,
+    homeScreen({
+      level: levelInfo(st.xp),
+      streak: streakOf(st.days, app.today),
       today: app.today,
-      interruptDefault: interruptOn({ milestone: milestone() }),
-      devMilestone: !!app.devMilestone,
-      onMilestone: (ms) => {
-        const msg = saveMilestone(ms);
-        app.state.currentShift = null;
-        persist();
-        return msg;
-      },
-      storageOk: app.storageOk,
-      pwa: {
-        served: app.pwa.served,
-        standalone: app.pwa.standalone,
-        canInstall: !!app.pwa.installPrompt,
-        onInstall: () => promptInstall(app.pwa).then(() => settings()),
-      },
-      buildInfo: `Build ${app.data.build.time} · v${app.data.build.version || '?'} · ${app.bank.length} cards (${app.usingSample ? 'sample deck' : 'card bank'}) · ${app.data.exam ? app.data.exam.items.length : 0} exam questions`,
-      onSetting: (k, v) => {
-        app.state.settings = { ...app.state.settings, [k]: v };
-        persist();
-      },
-      onImport: (text) => {
-        const r = importJson(app.state, text);
-        app.state = r.state;
-        persist();
-        return r.kind === 'topics' ? `Imported ${r.state.topics.length} topics — ratings carried over.` : `Restored state: ${r.state.history.length} card results, ${r.state.xp} XP.`;
-      },
-      onExport: (kind) => {
-        const text = kind === 'topics' ? exportTopics(app.state) : exportState(app.state);
-        download(`energize-${kind}-${app.today}.json`, text);
-        return text;
-      },
-      onExportLegacy: app.legacy
-        ? () => {
-            download(`energize-interview-prep-record-${app.today}.json`, app.legacy);
-            return app.legacy;
-          }
-        : null,
-      onReset: () => {
-        clear(app.storage);
-        app.state = createState(app.data.topics, { today: app.today });
-        persist();
-        go('home');
-      },
-      onBack: () => go('home'),
+      devDate: app.devDate,
+      sampleNote: notes.join(' '),
+      primary,
+      nav: { reviewDue: due, examResume: !!st.currentExam },
+      domains: outlineMastery(app.data.outline, app.questions, st.q),
+      openDomains: app.openDomains,
+      updateReady: app.updateReady,
+      onReload: () => location.reload(),
+      onSettings: () => go('settings'),
+      onToggleDomain: (id, open) => (open ? app.openDomains.add(id) : app.openDomains.delete(id)),
+      onTask: (task) => startSet('task', { task }),
+      go,
     }),
   );
 }
 
-function download(name, text) {
-  try {
-    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-    const a = h('a', { href: url, download: name });
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } catch (e) {
-    console.warn('download failed; use the text box', e);
-  }
+// ---------- question sets ----------
+
+// A question's unit: its whole chain, in step order, or just itself.
+function unitOf(q) {
+  return q.chain ? (app.chains.get(q.chain.id) || [q]).map((x) => x.id) : [q.id];
 }
 
-function blitz() {
-  const deck = blitzDeck({ topics: app.state.topics, cards: app.bank });
+function chainInfo(q) {
+  if (!q.chain) return null;
+  const steps = app.chains.get(q.chain.id) || [q];
+  const first = steps.find((x) => x.chain.step === 1);
+  return { step: q.chain.step, of: steps.length, lead: first && first.lead ? first.lead : null };
+}
+
+// Close any Cite-it left open on the section step (the player moved on).
+function closeOpenCites(ids) {
+  for (const id of ids) if (app.state.cite[id] && app.state.cite[id].open) app.state = closeCite(app.state, id);
+}
+
+function startSet(kind, opts = {}) {
+  const cur = app.state.current;
+  if (cur && !opts.replace && Object.keys(cur.answers).length && cur.index < cur.ids.length) {
+    if (!confirm(`Leave the ${SET_NAME[cur.kind]} set you are in the middle of? Your answers so far are saved.`)) return go('home');
+  }
+  let ids = [];
+  if (kind === 'today') ids = buildToday({ ...recs(), outline: app.data.outline, size: app.state.settings.todaySize }).ids;
+  else if (kind === 'task') ids = taskSet({ ...recs(), task: opts.task }).ids;
+  else if (kind === 'review') ids = reviewSet(recs()).ids;
+  else ids = opts.ids || [];
+  if (!ids.length) return go(kind === 'review' ? 'review-empty' : 'home');
+  if (cur) closeOpenCites(cur.ids);
+  app.state.current = { kind, task: opts.task || null, date: app.today, ids, index: 0, answers: {}, start: { xp: app.state.xp, badges: Object.keys(app.state.badges) } };
+  persist();
+  go('set');
+}
+
+function showSet(arg = {}) {
+  const c = app.state.current;
+  if (!c) return go('home');
+  if (c.index >= c.ids.length) return finishSet();
+  const q = app.qById.get(c.ids[c.index]);
+  if (!q) {
+    // The bank changed under a saved set: drop the question that is gone.
+    c.ids.splice(c.index, 1);
+    persist();
+    return showSet(arg);
+  }
+  const answer = c.answers[q.id] || null;
   mount(
     app.root,
-    blitzScreen({
-      deck,
-      best: app.state.blitzBest || 0,
-      onTick: (stop) => (app.stopBlitz = stop),
-      onDone: (score) => {
-        app.state = setBlitzScore(app.state, score);
-        persist();
-        go('home');
-      },
-      onBack: () => go('home'),
+    questionScreen({
+      q,
+      k: c.index + 1,
+      n: c.ids.length,
+      kind: c.kind,
+      chain: chainInfo(q),
+      task: app.tasks.get(q.task),
+      books: app.data.books,
+      answer,
+      citeRec: app.state.cite[q.id] || null,
+      seed: c.date,
+      nextLabel: c.index + 1 >= c.ids.length ? 'Finish' : 'Next',
+      onCheck: (response) => checkAnswer(q, response),
+      onCite: (step, typed) => citeStep(q, step, typed),
+      onCiteSkip: () => citeSkip(q),
+      onNext: nextQuestion,
+      onQuit: quitSet,
+      onSource: (src) => go('browse', { source: src, back: 'set' }),
+    }),
+  );
+  if (arg.focus) {
+    const el = document.querySelector(arg.focus);
+    if (el) {
+      el.scrollIntoView({ block: 'nearest' });
+      el.focus({ preventScroll: true });
+    }
+  } else if (arg.at) document.querySelector(arg.at)?.scrollIntoView({ block: 'start' });
+}
+
+function checkAnswer(q, response) {
+  const g = gradeAnswer(q, response);
+  if (g.invalid) return g;
+  const prev = app.state.xp;
+  const r = recordAnswer(app.state, { q, ok: g.ok, date: app.today });
+  app.state = r.state;
+  app.state.current.answers[q.id] = { ok: g.ok, response, xp: r.xp, grade: g };
+  gained(prev, r.xp);
+  persist();
+  if (g.ok) cheer();
+  showSet({ focus: '#q-result-head' });
+  return g;
+}
+
+function citeStep(q, step, typed) {
+  const plan = citePlan(q, app.data.books);
+  const a = app.state.current.answers[q.id];
+  a.cite = { ...(a.cite || {}), started: true, [step === 'ch' ? 'chTyped' : 'secTyped']: typed };
+  const prev = app.state.xp;
+  const r =
+    step === 'ch'
+      ? recordCite(app.state, { qid: q.id, ch: citeMatches(typed, plan.ch), date: app.today, more: !plan.chapterOnly })
+      : citeSection(app.state, { qid: q.id, sec: citeMatches(typed, plan.sec) });
+  app.state = r.state;
+  gained(prev, r.xp);
+  persist();
+  if (r.xp) cheer();
+  showSet({ focus: app.state.cite[q.id] && app.state.cite[q.id].open ? '#cite-sec' : '#cite-head' });
+}
+
+function citeSkip(q) {
+  const a = app.state.current.answers[q.id];
+  if (app.state.cite[q.id] && app.state.cite[q.id].open) app.state = closeCite(app.state, q.id);
+  else a.cite = { ...(a.cite || {}), skipped: true };
+  persist();
+  showSet({ focus: '#cite-head' });
+}
+
+function nextQuestion() {
+  const c = app.state.current;
+  closeOpenCites([c.ids[c.index]]);
+  app.state.current.index++;
+  persist();
+  window.scrollTo(0, 0);
+  showSet();
+}
+
+function quitSet() {
+  const c = app.state.current;
+  const mid = c && Object.keys(c.answers).length > 0 && c.index < c.ids.length;
+  if (mid && !confirm('Quit this set? Your answers so far are saved.')) return;
+  if (c) closeOpenCites(c.ids);
+  app.state.current = null;
+  persist();
+  go('home');
+}
+
+function finishSet() {
+  const c = app.state.current;
+  const answered = c.ids.filter((id) => c.answers[id]);
+  const prev = app.state.xp;
+  let bonus = 0;
+  if (c.kind === 'today' && answered.length === c.ids.length) {
+    const r = finishToday(app.state, app.today);
+    app.state = r.state;
+    bonus = r.xp;
+  }
+  if (c.kind === 'review' && !dueIds(app.questions, app.state.q, app.today).length) app.state = markReviewCleared(app.state, app.today);
+  gained(prev, bonus);
+  app.summary = {
+    kind: c.kind,
+    task: c.task,
+    right: answered.filter((id) => c.answers[id].ok).length,
+    total: answered.length,
+    xp: app.state.xp - c.start.xp,
+    bonus,
+    levelBefore: levelFor(c.start.xp),
+    levelAfter: levelFor(app.state.xp),
+    badges: Object.keys(app.state.badges).filter((id) => !c.start.badges.includes(id)),
+    misses: answered.filter((id) => !c.answers[id].ok),
+  };
+  app.state.current = null;
+  persist();
+  go('summary');
+}
+
+function summary() {
+  if (!app.summary) return go('home');
+  mount(
+    app.root,
+    summaryScreen({
+      summary: app.summary,
+      questionById: (id) => app.qById.get(id),
+      levelInfoAfter: levelInfo(app.state.xp),
+      badgeList: BADGES,
+      dueNow: dueIds(app.questions, app.state.q, app.today).length,
+      onHome: () => go('home'),
+      onReview: () => startSet('review'),
+      onSource: (src) => go('browse', { source: src, back: 'summary' }),
     }),
   );
 }
 
-// ---------- the BCxP practice exam ----------
+function reviewEmpty() {
+  mount(app.root, reviewEmptyScreen({ next: nextDue(app.questions, app.state.q, app.today), onBack: () => go('home') }));
+}
+
+// ---------- lookup drills ----------
+
+function bookList() {
+  return drillBooks(app.lookups, app.data.books).map((b) => ({ ...b, cleared: bookCleared(app.lookups, b.id, app.state.drills) }));
+}
+
+function drills(arg = {}) {
+  const view = arg.view || 'books';
+  if (view === 'question') return showDrill();
+  if (view === 'summary') return drillDone();
+  const books = bookList();
+  const book = arg.book && books.find((b) => b.id === arg.book);
+  if (view === 'modes' && book) {
+    const own = app.lookups.filter((e) => e.book === book.id);
+    const right = (mode) => own.filter((e) => drillable(e, mode) && app.state.drills[drillKey(e, mode)] && app.state.drills[drillKey(e, mode)].ok).length;
+    return mount(app.root, drillModesScreen({ book, stats: { ch: { right: right('ch') }, sec: { right: right('sec') } }, onMode: (mode) => startDrill(book.id, mode), onBack: () => go('drills') }));
+  }
+  mount(app.root, drillBooksScreen({ books, onBook: (id) => go('drills', { view: 'modes', book: id }), onBack: () => go('home') }));
+}
+
+function startDrill(book, mode) {
+  const ids = drillRound({ lookups: app.lookups, book, mode, recs: app.state.drills, today: app.today });
+  if (!ids.length) return go('drills', { view: 'modes', book });
+  app.drill = { book, mode, ids, index: 0, answers: {}, xp0: app.state.xp, cleared0: bookCleared(app.lookups, book, app.state.drills) };
+  go('drills', { view: 'question' });
+}
+
+function showDrill(focus = null) {
+  const d = app.drill;
+  if (!d) return go('drills');
+  if (d.index >= d.ids.length) return drillDone();
+  const entry = app.lookupById.get(d.ids[d.index]);
+  const book = bookList().find((b) => b.id === d.book);
+  mount(
+    app.root,
+    drillQuestionScreen({
+      book,
+      mode: d.mode,
+      entry,
+      k: d.index + 1,
+      n: d.ids.length,
+      answer: d.answers[entry.id] || null,
+      onCheck: (typed) => {
+        const ok = citeMatches(typed, d.mode === 'sec' ? entry.sec : entry.ch);
+        const prev = app.state.xp;
+        const r = recordDrill(app.state, { entry, mode: d.mode, ok, date: app.today });
+        app.state = r.state;
+        d.answers[entry.id] = { typed, ok, xp: r.xp };
+        gained(prev, r.xp);
+        persist();
+        if (ok) cheer();
+        showDrill('#d-result-head');
+      },
+      onNext: () => {
+        d.index++;
+        window.scrollTo(0, 0);
+        showDrill();
+      },
+      onQuit: () => {
+        app.drill = null;
+        go('drills', { view: 'modes', book: d.book });
+      },
+    }),
+  );
+  if (focus) document.querySelector(focus)?.focus();
+}
+
+function drillDone() {
+  const d = app.drill;
+  if (!d) return go('drills');
+  const book = bookList().find((b) => b.id === d.book);
+  const answered = d.ids.filter((id) => d.answers[id]);
+  mount(
+    app.root,
+    drillSummaryScreen({
+      book,
+      mode: d.mode,
+      right: answered.filter((id) => d.answers[id].ok).length,
+      total: answered.length,
+      xp: app.state.xp - d.xp0,
+      misses: answered.filter((id) => !d.answers[id].ok).map((id) => app.lookupById.get(id)),
+      cleared: !d.cleared0 && book.cleared,
+      onAgain: () => startDrill(d.book, d.mode),
+      onBooks: () => go('drills'),
+      onHome: () => go('home'),
+    }),
+  );
+}
+
+// ---------- exams ----------
+
+function exams() {
+  const hist = app.state.examHistory || [];
+  const last = hist[hist.length - 1];
+  const tracks = (app.data.outline.exams || []).map((x) => {
+    const ready = x.status === 'ready' && x.id === 'bcxp' && !!app.data.exam;
+    return {
+      id: x.id,
+      name: x.name,
+      ready,
+      items: ready ? app.data.exam.items.length : 0,
+      resume: ready && !!app.state.currentExam,
+      last: ready && last ? { date: last.date, size: last.size, share: last.total ? Math.round((last.correct / last.total) * 100) : 0 } : null,
+    };
+  });
+  mount(app.root, examsScreen({ tracks, onTrack: () => go('exam'), onBack: () => go('home') }));
+}
 
 // Time on a question counts while it is on screen, up to 5 minutes a visit (a phone left on
 // the table does not run the clock).
@@ -589,12 +508,11 @@ function exam(arg = {}) {
   const ex = app.data.exam;
   const run = app.state.currentExam;
   const view = arg.view || (run ? 'question' : 'start');
-  if (!ex) return mount(app.root, topBar(), examStartScreen({ exam: null, onBack: () => go('home') }));
+  if (!ex) return mount(app.root, examStartScreen({ exam: null, onBack: () => go('exams') }));
   if (view === 'result' && app.examResult) return examResult();
   if (view === 'start' || !run) {
     return mount(
       app.root,
-      topBar(),
       examStartScreen({
         exam: ex,
         history: app.state.examHistory || [],
@@ -607,7 +525,7 @@ function exam(arg = {}) {
           go('exam', { view: 'question' });
         },
         onResume: () => go('exam', { view: 'question' }),
-        onBack: () => go('home'),
+        onBack: () => go('exams'),
       }),
     );
   }
@@ -626,8 +544,7 @@ function exam(arg = {}) {
       }),
     );
   }
-  const byId = new Map(ex.items.map((q) => [q.id, q]));
-  const item = byId.get(run.ids[run.index]);
+  const item = ex.items.find((q) => q.id === run.ids[run.index]);
   if (!item) {
     // The bank changed under a saved exam: start over.
     app.state.currentExam = null;
@@ -673,8 +590,11 @@ function submitExam() {
   const ex = app.data.exam;
   const run = app.state.currentExam;
   const result = scoreExam(ex, run.ids, run.picks);
-  app.state = recordExam(app.state, { date: app.today, size: run.size, seconds: Math.round(run.seconds || 0), correct: result.correct, total: result.total, byDomain: result.byDomain, answers: result.answers });
+  const prev = app.state.xp;
+  const r = recordExam(app.state, { date: app.today, size: run.size, seconds: Math.round(run.seconds || 0), correct: result.correct, total: result.total, byDomain: result.byDomain, answers: result.answers });
+  app.state = r.state;
   app.state.currentExam = null;
+  gained(prev, r.xp);
   persist();
   app.examResult = { result, run };
   examResult();
@@ -684,7 +604,6 @@ function examResult() {
   const { result, run } = app.examResult;
   mount(
     app.root,
-    topBar(),
     examResultScreen({
       exam: app.data.exam,
       result,
@@ -703,54 +622,86 @@ function examResult() {
   window.scrollTo(0, 0);
 }
 
-// What comes after a milestone: Day 1 → the BCxP exam; anything else → a new field milestone.
-function suggestNext(ms) {
-  return ms.focus === 'field' ? { label: 'BCxP exam', focus: 'exam', date: null } : { label: 'Next milestone', focus: 'field', date: null };
+// ---------- browse, progress, settings ----------
+
+function browse(arg = {}) {
+  const docs = ensureDocIndex();
+  const target = arg.source ? findSource(arg.source, docs) : null;
+  const back = { set: ['set', 'Question', { at: '#q-result' }], exam: ['exam', 'Result', { view: 'result' }], summary: ['summary', 'Summary'] }[arg.back] || ['home', 'Home'];
+  mount(app.root, browseScreen({ docs, target, backLabel: back[1], onBack: () => go(back[0], back[2]) }));
 }
 
-function final(arg = {}) {
-  app.finalArg = arg;
-  const rd = readiness(app.state.topics);
-  const stats = `${app.state.history.length} cards answered · ${app.state.xp} XP · best Blitz ${app.state.blitzBest || 0}`;
-  const update = { updateReady: app.updateReady, onReload: () => location.reload() };
-  if (!arg.after) {
-    // Day-of, after the last card: stop. Nothing else is offered.
-    const isExam = milestone().focus === 'exam';
-    mount(
-      app.root,
-      topBar(),
-      finalScreen({
-        checklist: (isExam ? app.data.checklists.exam : app.data.checklists.day1) || [],
-        checklistTitle: isExam ? 'Exam day checklist' : 'Day 1 checklist',
-        headline: isExam ? "Stop. You're ready. Go pass it." : "Stop. You're ready. Go commission it.",
-        rd,
-        stats,
-        ...update,
-      }),
-    );
-    return;
-  }
-  // After the milestone: set the next one. The gear stays so state can be exported.
-  const ms = milestone();
-  const map = campusMap({ status: campusStatus(app.state.topics), buildings: BUILDINGS, interactive: false });
+function progress() {
   mount(
     app.root,
-    topBar({ settingsButton: true }),
-    milestoneDoneScreen({
-      doneLabel: ms.label,
-      milestone: suggestNext(ms),
-      today: app.today,
-      rd,
-      stats,
-      map,
-      onSave: (next) => {
-        saveMilestone(next);
-        app.devMilestone = null;
-        go('home');
-        return '';
+    progressScreen({
+      level: levelInfo(app.state.xp),
+      streak: streakOf(app.state.days, app.today),
+      totals: totals(app.state),
+      badges: BADGES.map((b) => ({ ...b, date: app.state.badges[b.id] || null })),
+      domains: outlineMastery(app.data.outline, app.questions, app.state.q),
+      onTask: (task) => startSet('task', { task }),
+      onBack: () => go('home'),
+    }),
+  );
+}
+
+function download(name, text) {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = h('a', { href: url, download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) {
+    console.warn('download failed; use the text box', e);
+  }
+}
+
+function settings() {
+  const b = app.data.build;
+  mount(
+    app.root,
+    settingsScreen({
+      settings: app.state.settings,
+      sizes: TODAY_SIZES,
+      earlier: earlierRecords(app.storage),
+      storageOk: app.storageOk,
+      pwa: {
+        served: app.pwa.served,
+        standalone: app.pwa.standalone,
+        canInstall: !!app.pwa.installPrompt,
+        onInstall: () => promptInstall(app.pwa).then(() => settings()),
       },
-      onSettings: () => go('settings'),
-      ...update,
+      buildInfo: `Build ${b.time} · v${b.version || '?'} · ${app.questions.length} questions${app.data.sample.questions ? ' (sample)' : ''} · ${app.lookups.length} lookups${app.data.sample.lookups ? ' (sample)' : ''} · ${app.data.exam ? app.data.exam.items.length : 0} exam questions`,
+      onSetting: (k, v) => {
+        app.state.settings = { ...app.state.settings, [k]: v };
+        persist();
+      },
+      onExport: () => {
+        const text = exportState(app.state);
+        download(`energize-3-progress-${app.today}.json`, text);
+        return text;
+      },
+      onImport: (text) => {
+        app.state = importJson(text);
+        persist();
+        const t = totals(app.state);
+        return `Loaded: ${t.answered} answers, ${app.state.xp} XP, ${Object.keys(app.state.badges).length} badges.`;
+      },
+      onDownloadEarlier: (r) => {
+        download(`${r.file}-${app.today}.json`, r.raw);
+        return r.raw;
+      },
+      onReset: () => {
+        clear(app.storage);
+        app.state = createState({ today: app.today });
+        app.setAside = null;
+        persist();
+        go('home');
+      },
+      onBack: () => go('home'),
     }),
   );
 }

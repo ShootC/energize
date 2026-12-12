@@ -1,7 +1,8 @@
 // The card bank on disk: one file per area, src/data/cards/<letter>.json (C.json, A.json, …),
 // each a JSON array of cards whose topic ids start with that letter. The bank is the files
 // joined in topic order (the order the area letters first appear in content/topics.json).
-// Used by build.js, validate.js, scripts/audit.js and the tests.
+// Used by validate.js, scripts/audit.js and the tests (the v2 cards are validated and audited
+// until ENERGIZE 3 replaces them; the app itself no longer ships them).
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -95,6 +96,20 @@ export function jsonFiles(root, dir) {
       }
     });
 }
+
+// What the app gets: every src/data/questions/*.json joined (by file name), or, while there are
+// none, the sample bank — { items, sample, files }. The same for the lookup tables.
+function bankOrSample(root, dir, sampleFile) {
+  const files = jsonFiles(root, dir);
+  if (files.length) {
+    const bad = files.find((f) => !Array.isArray(f.data));
+    if (bad) throw new Error(`${bad.file}: must be a JSON array`);
+    return { items: files.flatMap((f) => f.data), sample: false, files: files.map((f) => f.file) };
+  }
+  return { items: readJson(root, sampleFile, []), sample: true, files: [sampleFile] };
+}
+export const loadQuestionBank = (root) => bankOrSample(root, QUESTIONS_DIR, SAMPLE_QUESTIONS);
+export const loadLookupTables = (root) => bankOrSample(root, LOOKUPS_DIR, SAMPLE_LOOKUPS);
 
 // The citation in the first cell of every evidence row (content/evidence/*.md), backticks
 // stripped: what a lookup entry's `evidence` must match.

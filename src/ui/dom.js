@@ -46,31 +46,13 @@ export function mount(root, ...children) {
   return root;
 }
 
-export function escapeHtml(s) {
-  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// A thin progress bar (mastery, XP to the next level). Decorative: the text beside it says the same.
+export function bar(share, cls = '') {
+  const pct = Math.round(Math.max(0, Math.min(1, share || 0)) * 1000) / 10;
+  return h('span', { class: `bar${cls ? ` ${cls}` : ''}${pct >= 100 ? ' full' : ''}`, 'aria-hidden': 'true' }, h('i', { style: { width: `${pct}%` } }));
 }
 
-// "Needs Improvement" → "r-needs-improvement" (the pill / colour class).
-export function ratingClass(rating) {
-  return `r-${String(rating || 'Not Tested').toLowerCase().replace(/\s+/g, '-')}`;
-}
-
-export function pill(rating, text = rating) {
-  return h('span', { class: `pill ${ratingClass(rating)}` }, text);
-}
-
-// Wrap numbers in <mark> and [bracketed] open items in fill-in chips.
-export function highlightScript(text) {
-  return escapeHtml(text)
-    .split('\n\n')
-    .map((p) =>
-      `<p>${p
-        .replace(/\[([^\]]+)\]/g, '<span class="fill-in" title="Still open — fill in before you say it">fill in: $1</span>')
-        .replace(/(?<![\w-])(~?\d[\d,.]*\s?(?:%|s\b|h\b|psi\b|V\b)?)/g, '<mark>$1</mark>')
-        .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|twenty|hundred|thousand)\b/gi, '<mark>$1</mark>')}</p>`,
-    )
-    .join('');
-}
+export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export function vibrate(enabled, pattern = 15) {
   try {
@@ -80,7 +62,7 @@ export function vibrate(enabled, pattern = 15) {
   }
 }
 
-// A soft two-note chime on a clean card (Settings → Sound). Web Audio only,
+// A soft two-note chime on a right answer (Settings → Sound). Web Audio only,
 // created lazily after a tap; silent wherever it isn't available.
 let audioCtx = null;
 export function chime(enabled) {
@@ -116,22 +98,21 @@ export function reducedMotion() {
   }
 }
 
-// Seeded shuffle so a card (or a building's windows) doesn't reshuffle on every render.
-export function seededShuffle(items, seed) {
-  let x = 2166136261;
-  for (const ch of String(seed)) x = Math.imul(x ^ ch.charCodeAt(0), 16777619);
-  const rand = () => {
-    x ^= x << 13;
-    x ^= x >>> 17;
-    x ^= x << 5;
-    return (x >>> 0) / 4294967296;
-  };
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+// Short notes that float up from the bottom (XP, level-ups, badges) and go by themselves.
+// One live region, so a screen reader reads each once.
+export function toast(text, kind = '') {
+  let region = document.getElementById('toasts');
+  if (!region) {
+    region = h('div', { id: 'toasts', class: 'toasts', role: 'status', 'aria-live': 'polite' });
+    document.body.append(region);
   }
-  return a;
+  const t = h('div', { class: `toast${kind ? ` t-${kind}` : ''}` }, text);
+  region.append(t);
+  // Three at most: a burst (an answer, a badge, a level-up) never covers the screen.
+  while (region.children.length > 3) region.firstElementChild.remove();
+  setTimeout(() => t.classList.add('out'), reducedMotion() ? 2600 : 2200);
+  setTimeout(() => t.remove(), 2800);
+  return t;
 }
 
 export function mmss(seconds) {

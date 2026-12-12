@@ -1,7 +1,7 @@
 {
-  "name": "ENERGIZE — commission the campus",
+  "name": "ENERGIZE — fire and life safety Cx trainer",
   "short_name": "ENERGIZE",
-  "description": "Daily drills for commissioning data-center fire and life safety systems, plus BCxP exam practice. Runs offline.",
+  "description": "Daily questions, code lookups and drills for commissioning data-center fire and life safety systems, plus BCxP exam practice. Runs offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

@@ -4,10 +4,18 @@
 //   node build.js                 → dist/index.html
 //   node build.js --out x.html    → somewhere else
 //
-// Inlines: src/ui/styles.css, every JS module reachable from src/ui/app.js
-// (bundled with a tiny module registry), the card bank (src/data/cards/*.json), the
-// sample deck, the BCxP practice exam (src/data/exam.json), content/topics.json, and
-// content/study-guide.md + bcxp-guide.md rendered to HTML for the Browse screen.
+// Inlines: src/ui/styles.css, every JS module reachable from src/ui/app.js (bundled with a
+// tiny module registry), and the app's data (window data, see appData below):
+//   outline    content/outline.json, the job-task outline
+//   questions  src/data/questions/*.json joined; while there are none, the sample bank
+//              (src/data/sample-questions.json) and sample.questions = true
+//   lookups    src/data/lookups/*.json joined; while there are none, the sample lookups
+//              (src/data/sample-lookups.json) and sample.lookups = true
+//   exam       src/data/exam.json, the BCxP practice exam
+//   books      the book registry's display names (src/engine/qschema.js BOOKS)
+// and content/study-guide.md + bcxp-guide.md rendered to HTML for the Browse screen. Every
+// part is validated first; a bad bank stops the build. (The v2 cards are no longer shipped:
+// validate.js and the audit still check them.)
 //
 // Next to index.html it also writes the installable-app files (Phase 5): the
 // web manifest, sw.js (the service worker, stamped with this build's version)
@@ -18,14 +26,15 @@
 //   import { a, b as c } from './relative.js';     — named imports only
 //   export function / export const / export class / export { a, b };
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderMarkdown, plainText } from './tools/markdown.js';
+import { renderMarkdown } from './tools/markdown.js';
 import { iconFiles } from './tools/icon.js';
-import { validateBank, validateExam } from './src/engine/schema.js';
-import { loadCards, cardFiles, cardFileProblems, readJson, EXAM_FILE, SAMPLE_FILE } from './tools/bank.js';
+import { validateExam } from './src/engine/schema.js';
+import { validateOutline, validateQuestions, validateLookups, BOOKS } from './src/engine/qschema.js';
+import { readJson, EXAM_FILE, OUTLINE_FILE, loadQuestionBank, loadLookupTables, evidenceCitations } from './tools/bank.js';
 import { guideIsCurrent } from './scripts/join-guide.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -97,19 +106,6 @@ export function bundle(root = ROOT, entry = ENTRY, { run = true } = {}) {
   };
 }
 
-// The "- [ ]" items under a "### <heading>" (Day 1 checklist, Exam day checklist).
-export function parseChecklist(md, heading) {
-  const lines = md.replace(/\r\n?/g, '\n').split('\n');
-  const start = lines.findIndex((l) => l.replace(/^###\s+/, '').trim() === heading && /^###\s/.test(l));
-  if (start < 0) return [];
-  const out = [];
-  for (let i = start + 1; i < lines.length && !/^#/.test(lines[i]); i++) {
-    const m = lines[i].match(/^\s*-\s+\[[ xX]\]\s+(.*)$/);
-    if (m) out.push(plainText(m[1]));
-  }
-  return out;
-}
-
 // The files a <link href> in the page may point at: written next to index.html by build().
 export const COMPANION_FILES = ['manifest.webmanifest', 'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
@@ -139,41 +135,48 @@ export function checkOffline(html) {
 
 const scriptSafe = (s) => s.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 
-export function build({ root = ROOT, out = join(ROOT, 'dist/index.html'), write = true, log = console.log } = {}) {
-  const topics = readJson(root, 'content/topics.json');
-  const files = cardFiles(root, topics);
-  const questions = loadCards(root, topics);
-  const sample = readJson(root, SAMPLE_FILE, []);
+// The book registry as the app shows it: { nfpa72: { name, title, unit, drill } } (no RegExps or
+// functions: those stay in src/engine/qschema.js for the validator).
+export function bookInfo() {
+  return Object.fromEntries(Object.entries(BOOKS).map(([id, b]) => [id, { name: b.name, title: b.title, unit: b.unit, drill: b.drill }]));
+}
+
+// The data the app gets, validated: { data, problems, warnings }. `questions` / `lookups` stand in
+// for the files (the tests use them to feed a bad bank).
+export function appData(root = ROOT, { questions = null, lookups = null, guideHeadings, bcxpHeadings } = {}) {
+  const topics = readJson(root, 'content/topics.json', null);
+  const outline = readJson(root, OUTLINE_FILE, null);
+  const qb = questions ? { items: questions, sample: false } : loadQuestionBank(root);
+  const lb = lookups ? { items: lookups, sample: false } : loadLookupTables(root);
   const exam = readJson(root, EXAM_FILE, null);
-  if (!guideIsCurrent(root)) throw new Error('Build stopped — content/study-guide.md or content/bcxp-guide.md is out of date with its parts (run: node scripts/join-guide.js)');
-  const guideMd = readFileSync(join(root, 'content/study-guide.md'), 'utf8');
-  const bcxpMd = readFileSync(join(root, 'content/bcxp-guide.md'), 'utf8');
-
-  const guide = renderMarkdown(guideMd, { idPrefix: 'g-' });
-  const bcxp = renderMarkdown(bcxpMd, { idPrefix: 'b-' });
-  const headings = new Set([...guide.headings, ...bcxp.headings].map((x) => x.text));
-
-  const problems = cardFileProblems(files, topics);
+  const problems = [];
   const warnings = [];
-  for (const [name, cards] of [['card bank', questions], ['sample.json', sample]]) {
-    const r = validateBank(cards, { topics: name === 'sample.json' ? null : topics, headings });
+  const add = (name, r) => {
     problems.push(...r.errors.map((e) => `${name}: ${e}`));
     warnings.push(...r.warnings.map((w) => `${name}: ${w}`));
-  }
-  if (exam) {
-    const r = validateExam(exam, { headings: new Set(bcxp.headings.map((x) => x.text)) });
-    problems.push(...r.errors.map((e) => `exam.json: ${e}`));
-    warnings.push(...r.warnings.map((w) => `exam.json: ${w}`));
-  }
+  };
+  if (!outline) problems.push(`${OUTLINE_FILE} is missing`);
+  else add('outline', validateOutline(outline, { topics }));
+  const headings = new Set([...(guideHeadings || []), ...(bcxpHeadings || [])]);
+  add(qb.sample ? 'sample questions' : 'question bank', validateQuestions(qb.items, { outline, headings, targets: !qb.sample }));
+  add(lb.sample ? 'sample lookups' : 'lookup tables', validateLookups(lb.items, { outline, evidence: evidenceCitations(root) }));
+  if (!exam) problems.push(`${EXAM_FILE} is missing`);
+  else add('exam.json', validateExam(exam, { headings: new Set(bcxpHeadings || []) }));
+  const data = { outline, questions: qb.items, lookups: lb.items, exam, books: bookInfo(), sample: { questions: qb.sample, lookups: lb.sample } };
+  return { data, problems, warnings };
+}
+
+export function build({ root = ROOT, out = join(ROOT, 'dist/index.html'), write = true, log = console.log, questions = null, lookups = null } = {}) {
+  if (!guideIsCurrent(root)) throw new Error('Build stopped — content/study-guide.md or content/bcxp-guide.md is out of date with its parts (run: node scripts/join-guide.js)');
+  const guide = renderMarkdown(readFileSync(join(root, 'content/study-guide.md'), 'utf8'), { idPrefix: 'g-' });
+  const bcxp = renderMarkdown(readFileSync(join(root, 'content/bcxp-guide.md'), 'utf8'), { idPrefix: 'b-' });
+  const app = appData(root, { questions, lookups, guideHeadings: guide.headings.map((x) => x.text), bcxpHeadings: bcxp.headings.map((x) => x.text) });
+  const { problems, warnings } = app;
   if (problems.length) throw new Error(`Build stopped — invalid data:\n  ${problems.join('\n  ')}\n(run: node validate.js)`);
 
   const data = {
-    questions,
-    sample,
-    exam,
-    topics,
+    ...app.data,
     docs: { guide: { headings: guide.headings }, bcxp: { headings: bcxp.headings } },
-    checklists: { day1: parseChecklist(guideMd, 'Day 1 checklist'), exam: parseChecklist(bcxpMd, 'Exam day checklist') },
     build: { time: new Date().toISOString().slice(0, 16).replace('T', ' ') },
   };
 
@@ -211,7 +214,7 @@ export function build({ root = ROOT, out = join(ROOT, 'dist/index.html'), write 
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, html);
     for (const [name, body] of Object.entries(pwa)) writeFileSync(join(dirname(out), name), body);
-    log(`✓ ${rel(root, resolve(out))} · ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB · ${js.modules.length} modules · ${questions.length} cards${questions.length ? '' : ` (sample deck: ${sample.length})`} · ${exam ? exam.items.length : 0} exam questions · build ${version}`);
+    log(`✓ ${rel(root, resolve(out))} · ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB · ${js.modules.length} modules · ${data.questions.length} questions${data.sample.questions ? ' (sample)' : ''} · ${data.lookups.length} lookups${data.sample.lookups ? ' (sample)' : ''} · ${data.exam.items.length} exam questions · build ${version}`);
     log(`  + ${Object.keys(pwa).join(', ')} (installable app; index.html alone still works from file://)`);
     if (warnings.length) log(`  ${warnings.length} content warning(s) — node validate.js for details`);
   }

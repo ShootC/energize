@@ -1,174 +1,182 @@
-// Game state: load / save / export / import, topics.json import, history.
-// Storage is injected (anything with getItem / setItem / removeItem), so this
-// module runs in Node tests and in the browser alike.
+// ENERGIZE 3 state: load / save / export / import, and every change an answer makes.
+// Storage is injected (anything with getItem / setItem / removeItem), so this module runs in
+// Node tests and in the browser alike.
+//
+// Saved under energize.state.v3:
+// {
+//   app: 'energize', version: 3,
+//   q:      { '<question id>': { attempts, right, wrong, box, last, due, ok } }   (progress.js)
+//   cite:   { '<question id>': { date, ch: true | false, sec: true | false | null, open? } }
+//           Cite-it is paid once per question: a record here is never asked again. sec null:
+//           the section wasn't asked (a confirm-in-edition question, a wrong chapter, or the
+//           section step skipped). open: true while the section step is still on screen.
+//   drills: { '<mode>:<entry id>': { attempts, right, wrong, box, last, due, ok } }  mode ch | sec
+//   xp, days: [study days, 'YYYY-MM-DD', sorted],
+//   badges: { '<badge id>': 'YYYY-MM-DD' }                                          (badges.js)
+//   todaySets: Today sets finished, ever; todayDone: the date the last one was finished (its
+//   +20 XP is paid once a day); reviewCleared: the first date a Review round ended with nothing due,
+//   examHistory: [ { date, size, seconds, correct, total, byDomain, answers } ] (last 50),
+//   currentExam: the practice exam in progress, or null (src/engine/exam.js),
+//   current: the question set in progress, or null:
+//     { kind: 'today' | 'task' | 'review' | 'one', task, date, ids: [...], index,
+//       answers: { '<question id>': { ok, response, xp, cite? } }, start: { xp, badges: [...] } }
+//   settings: { todaySize: 10 | 20 | 30, sound, haptics },
+//   createdOn: 'YYYY-MM-DD'
+// }
+//
+// The ENERGIZE 2 save (energize.state.v2) and the interview-prep save (energize.state.v1) are
+// never read in, never changed and never deleted: Settings offers each for download. A v3 save
+// that can't be read is set aside under another key (kept, never deleted) and the app starts fresh.
 
-import { applySession, xpForResult, XP } from './rating.js';
-import { campusStatus } from './campus.js';
-import { addDays } from './dates.js';
-import { DEFAULT_MILESTONE, normalizeMilestone, reviewCap } from './milestone.js';
+import { isIsoDate } from './dates.js';
+import { nextRecord, answerXp, addStudyDay, XP, MAX_BOX } from './progress.js';
+import { TODAY_SIZES } from './select.js';
 
-// ENERGIZE 2 (the field and BCxP topics) keeps its state under its own key. The interview-prep
-// app's save (v1) is never read into it and never deleted: Settings offers it for export.
-export const STATE_VERSION = 2;
-export const STORAGE_KEY = 'energize.state.v2';
-export const LEGACY_STORAGE_KEY = 'energize.state.v1';
+export const STATE_VERSION = 3;
+export const APP_ID = 'energize';
+export const STORAGE_KEY = 'energize.state.v3';
+export const V2_STORAGE_KEY = 'energize.state.v2';
+export const V1_STORAGE_KEY = 'energize.state.v1';
+export const SET_ASIDE_PREFIX = `${STORAGE_KEY}.unreadable`;
 export const EXAM_HISTORY_MAX = 50;
+export const SET_KINDS = ['today', 'task', 'review', 'one'];
 
-export const TOPIC_FIELDS = ['id', 'area', 'topic', 'day', 'plan_date', 'weight', 'studied', 'rating', 'points', 'tests', 'streak', 'last_tested', 'next_review', 'last_result'];
-const RATINGS = ['Locked In', 'Minor Refresh', 'Needs Improvement', 'Not Ready', 'Not Tested'];
-const WEIGHT_NAMES = ['Core', 'Support', 'Light'];
+export const DEFAULT_SETTINGS = { todaySize: 10, sound: true, haptics: true };
 
-export const DEFAULT_SETTINGS = {
-  cardsPerShift: null, // null = the day's default (15; the sweep day is up to 20)
-  sound: true,
-  haptics: true,
-  milestone: { ...DEFAULT_MILESTONE }, // { label, focus: field | exam, date: YYYY-MM-DD | null }
-  interrupt: null, // null = on in field focus, off in exam focus
-};
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+const isCount = (x) => Number.isInteger(x) && x >= 0;
 
-// Fill in any missing setting with its default; keep everything else.
-export function migrateSettings(settings) {
-  const s = settings && typeof settings === 'object' ? settings : {};
-  const { nextRound, ...rest } = s; // the interview-prep app's setting; not carried over
-  return { ...DEFAULT_SETTINGS, ...rest, milestone: normalizeMilestone(s.milestone), interrupt: typeof s.interrupt === 'boolean' ? s.interrupt : null };
+export function normalizeSettings(s) {
+  const src = isObj(s) ? s : {};
+  return {
+    todaySize: TODAY_SIZES.includes(src.todaySize) ? src.todaySize : DEFAULT_SETTINGS.todaySize,
+    sound: typeof src.sound === 'boolean' ? src.sound : DEFAULT_SETTINGS.sound,
+    haptics: typeof src.haptics === 'boolean' ? src.haptics : DEFAULT_SETTINGS.haptics,
+  };
 }
 
-function clone(x) {
-  return JSON.parse(JSON.stringify(x));
-}
-
-// Keep only the topics.json fields, in topics.json order.
-export function topicRecord(t) {
-  const out = {};
-  for (const k of TOPIC_FIELDS) out[k] = t[k] ?? (k === 'points' || k === 'tests' || k === 'streak' || k === 'day' ? 0 : '');
-  return out;
-}
-
-export function validateTopics(topics) {
-  const errors = [];
-  if (!Array.isArray(topics)) return ['topics must be an array'];
-  const ids = new Set();
-  topics.forEach((t, i) => {
-    const where = `topic[${i}]${t && t.id ? ` (${t.id})` : ''}`;
-    if (!t || typeof t !== 'object') return errors.push(`${where}: not an object`);
-    for (const k of TOPIC_FIELDS) if (!(k in t)) errors.push(`${where}: missing ${k}`);
-    if (ids.has(t.id)) errors.push(`${where}: duplicate id`);
-    ids.add(t.id);
-    if (!RATINGS.includes(t.rating)) errors.push(`${where}: unknown rating ${JSON.stringify(t.rating)}`);
-    if (!WEIGHT_NAMES.includes(t.weight)) errors.push(`${where}: unknown weight ${JSON.stringify(t.weight)}`);
-  });
-  return errors;
-}
-
-export function createState(topics, { today = null } = {}) {
-  const errors = validateTopics(topics);
-  if (errors.length) throw new Error(`Invalid topics: ${errors.slice(0, 5).join('; ')}`);
-  const state = {
+export function createState({ today = null } = {}) {
+  return {
+    app: APP_ID,
     version: STATE_VERSION,
-    topics: topics.map(topicRecord),
-    history: [],
+    q: {},
+    cite: {},
+    drills: {},
     xp: 0,
-    dayStreak: 0,
-    lastShiftDate: null,
-    blitzBest: 0,
-    energized: [],
-    settings: migrateSettings({}),
-    // Per-topic record as it stood before today's first result, so a day's
-    // results can be re-applied as one session.
-    snapshots: {},
-    currentShift: null,
-    // Practice-exam results, newest last (never rated into topics).
+    days: [],
+    badges: {},
+    todaySets: 0,
+    todayDone: null,
+    reviewCleared: null,
     examHistory: [],
+    currentExam: null,
+    current: null,
+    settings: { ...DEFAULT_SETTINGS },
     createdOn: today,
   };
-  state.energized = campusStatus(state.topics).filter((b) => b.energized).map((b) => b.id);
-  return state;
 }
 
-// One finished practice exam: { date, size, seconds, correct, total, byDomain: { 1: [correct, total], … },
-// answers: [[itemId, 1 | 0], …] } (the answers steer the next draw toward unseen and missed items).
+// ---------- records ----------
+
+// A progress record as saved, or null if it isn't one.
+export function validRecord(r) {
+  if (!isObj(r)) return false;
+  return isCount(r.attempts) && r.attempts > 0 && isCount(r.right) && isCount(r.wrong) && r.right + r.wrong === r.attempts && Number.isInteger(r.box) && r.box >= 0 && r.box <= MAX_BOX && isIsoDate(r.last) && isIsoDate(r.due) && typeof r.ok === 'boolean';
+}
+
+function validCite(c) {
+  return isObj(c) && isIsoDate(c.date) && typeof c.ch === 'boolean' && (c.sec === null || typeof c.sec === 'boolean') && (c.open === undefined || c.open === true);
+}
+
+// ---------- changes (each returns a new state) ----------
+
+// One graded answer. Returns { state, xp }.
+export function recordAnswer(state, { q, ok, date }) {
+  const next = clone(state);
+  const before = next.q[q.id];
+  const xp = answerXp(before, ok);
+  next.q[q.id] = nextRecord(before, ok, date);
+  next.xp += xp;
+  next.days = addStudyDay(next.days, date);
+  return { state: next, xp };
+}
+
+// Cite-it, step 1: the chapter (article, data sheet). `more: true` when the exact section is
+// asked next (the chapter was right and the question has a section): the record stays open for
+// citeSection. Paid once per question: if a record exists, nothing changes. Returns { state, xp }.
+export function recordCite(state, { qid, ch, date, more = false }) {
+  if (state.cite[qid]) return { state, xp: 0 };
+  const next = clone(state);
+  next.cite[qid] = { date, ch: !!ch, sec: null };
+  if (ch && more) next.cite[qid].open = true;
+  const xp = ch ? XP.citeCh : 0;
+  next.xp += xp;
+  return { state: next, xp };
+}
+
+// Cite-it, step 2: the exact section, on an open record only. Returns { state, xp }.
+export function citeSection(state, { qid, sec }) {
+  const rec = state.cite[qid];
+  if (!rec || !rec.open) return { state, xp: 0 };
+  const next = clone(state);
+  const { open, ...rest } = next.cite[qid];
+  next.cite[qid] = { ...rest, sec: !!sec };
+  const xp = sec ? XP.citeSec : 0;
+  next.xp += xp;
+  return { state: next, xp };
+}
+
+// The section step skipped (or the player moved on): the record closes with the chapter only.
+export function closeCite(state, qid) {
+  const rec = state.cite[qid];
+  if (!rec || !rec.open) return state;
+  const next = clone(state);
+  delete next.cite[qid].open;
+  return next;
+}
+
+// One lookup-drill answer, in mode 'ch' or 'sec'. Returns { state, xp }.
+export function recordDrill(state, { entry, mode, ok, date }) {
+  const next = clone(state);
+  const key = `${mode}:${entry.id}`;
+  next.drills[key] = nextRecord(next.drills[key], ok, date);
+  const xp = ok ? (mode === 'sec' ? XP.drillSec : XP.drillCh) : 0;
+  next.xp += xp;
+  next.days = addStudyDay(next.days, date);
+  return { state: next, xp };
+}
+
+// A finished practice exam: { date, size, seconds, correct, total, byDomain, answers }.
+// 2 XP per correct item. Returns { state, xp }.
 export function recordExam(state, result) {
   const next = clone(state);
   next.examHistory = [...(next.examHistory || []), result].slice(-EXAM_HISTORY_MAX);
-  return next;
+  const xp = XP.examItem * (result.correct || 0);
+  next.xp += xp;
+  if (result.date) next.days = addStudyDay(next.days, result.date);
+  return { state: next, xp };
 }
 
-// Cards in the bank per topic (for the "2 distinct clean cards" rule).
-function countByTopic(cards) {
-  const m = {};
-  for (const c of cards || []) m[c.topicId] = (m[c.topicId] || 0) + 1;
-  return m;
-}
-
-// Record one graded card. `rated: false` (Blitz, day-of confidence cards) logs
-// history but never touches ratings. A follow-up chain's layers are kept on the
-// entry (`layers`); the card's result is already the worst of them. The next
-// review is capped at the day before the next milestone (settings.milestone).
-// Returns { state, topicBefore, topicAfter, xp, newlyEnergized }.
-export function recordResult(state, { card, grade, seconds = null, date, mode = 'shift', rated = true, cards = [], milestone = null }) {
+// The Today set is finished: +20 XP, once a day. Returns { state, xp }.
+export function finishToday(state, date) {
   const next = clone(state);
-  const entry = {
-    topicId: card.topicId,
-    cardId: card.id,
-    type: card.type,
-    result: grade.result,
-    framework: grade.framework,
-    note: grade.note,
-    seconds: seconds == null ? null : Math.round(seconds),
-    date,
-    mode,
-    rated,
-    codeUnprompted: !!grade.codeUnprompted,
-  };
-  if (grade.layers) entry.layers = grade.layers;
-  entry.xp = xpForResult(entry, card);
-  next.history.push(entry);
-  next.xp += entry.xp;
-
-  const idx = next.topics.findIndex((t) => t.id === card.topicId);
-  if (idx < 0) throw new Error(`Card ${card.id} points at unknown topic ${card.topicId}`);
-  const topicBefore = next.topics[idx];
-  let topicAfter = topicBefore;
-
-  if (rated) {
-    const snap = next.snapshots[card.topicId];
-    if (!snap || snap.date !== date) next.snapshots[card.topicId] = { date, record: clone(topicBefore) };
-    const before = next.snapshots[card.topicId].record;
-    const results = next.history.filter((h) => h.topicId === card.topicId && h.date === date && h.rated !== false);
-    const available = countByTopic(cards)[card.topicId] || Infinity;
-    const cap = reviewCap(date, milestone || (next.settings && next.settings.milestone));
-    topicAfter = applySession(before, results, date, { cardsAvailable: available, cap });
-    next.topics[idx] = topicAfter;
-  }
-
-  const was = new Set(next.energized);
-  const nowOn = campusStatus(next.topics).filter((b) => b.energized).map((b) => b.id);
-  next.energized = nowOn;
-  const newlyEnergized = nowOn.filter((id) => !was.has(id));
-
-  return { state: next, topicBefore, topicAfter, xp: entry.xp, newlyEnergized };
+  next.todaySets = (next.todaySets || 0) + 1;
+  const xp = next.todayDone === date ? 0 : XP.todaySet;
+  next.todayDone = date;
+  next.xp += xp;
+  return { state: next, xp };
 }
 
-// Daily shift completed: +50 XP once per day and the day streak flame.
-export function completeShift(state, date) {
+export function markReviewCleared(state, date) {
+  if (state.reviewCleared) return state;
+  return { ...clone(state), reviewCleared: date };
+}
+
+export function awardBadges(state, ids, date) {
+  if (!ids.length) return state;
   const next = clone(state);
-  if (next.lastShiftDate === date) return next;
-  next.xp += XP.shiftComplete;
-  next.dayStreak = next.lastShiftDate === addDays(date, -1) ? next.dayStreak + 1 : 1;
-  next.lastShiftDate = date;
-  return next;
-}
-
-// The flame shows a broken streak as 0 without ever touching ratings.
-export function currentDayStreak(state, today) {
-  if (!state.lastShiftDate) return 0;
-  if (state.lastShiftDate === today || state.lastShiftDate === addDays(today, -1)) return state.dayStreak;
-  return 0;
-}
-
-export function setBlitzScore(state, score) {
-  const next = clone(state);
-  next.blitzBest = Math.max(next.blitzBest || 0, score);
+  for (const id of ids) if (!next.badges[id]) next.badges[id] = date;
   return next;
 }
 
@@ -178,120 +186,125 @@ export function save(storage, state) {
   storage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-// Returns the saved state, or null if there is none or it can't be read.
-export function load(storage) {
-  let raw;
+// Fill in anything missing, drop records that can't be read, keep the rest. Throws if the
+// object is not an ENERGIZE 3 save at all.
+export function migrate(s) {
+  if (!isObj(s) || s.version !== STATE_VERSION || s.app !== APP_ID) throw new Error('Not an ENERGIZE 3 save');
+  const base = createState({ today: isIsoDate(s.createdOn) ? s.createdOn : null });
+  const keep = (obj, ok) => Object.fromEntries(Object.entries(isObj(obj) ? obj : {}).filter(([, v]) => ok(v)));
+  const current = isObj(s.current) && SET_KINDS.includes(s.current.kind) && Array.isArray(s.current.ids) && s.current.ids.length && Number.isInteger(s.current.index) && isObj(s.current.answers) ? s.current : null;
+  return {
+    ...base,
+    q: keep(s.q, validRecord),
+    cite: keep(s.cite, validCite),
+    drills: keep(s.drills, validRecord),
+    xp: isCount(s.xp) ? s.xp : 0,
+    days: Array.isArray(s.days) ? [...new Set(s.days.filter(isIsoDate))].sort() : [],
+    badges: keep(s.badges, isIsoDate),
+    todaySets: isCount(s.todaySets) ? s.todaySets : 0,
+    todayDone: isIsoDate(s.todayDone) ? s.todayDone : null,
+    reviewCleared: isIsoDate(s.reviewCleared) ? s.reviewCleared : null,
+    examHistory: Array.isArray(s.examHistory) ? s.examHistory.filter(isObj).slice(-EXAM_HISTORY_MAX) : [],
+    currentExam: isObj(s.currentExam) && Array.isArray(s.currentExam.ids) ? s.currentExam : null,
+    current,
+    settings: normalizeSettings(s.settings),
+  };
+}
+
+// The saved state, or a fresh one: { state, fresh, setAside }. A save that can't be read is
+// copied to energize.state.v3.unreadable-<date>[-n] (never deleted) and the app starts fresh.
+export function load(storage, { today = null } = {}) {
+  let raw = null;
   try {
     raw = storage.getItem(STORAGE_KEY);
   } catch {
-    return null;
+    raw = null;
   }
-  if (!raw) return null;
+  if (!raw) return { state: createState({ today }), fresh: true, setAside: null };
   try {
-    return migrate(JSON.parse(raw));
+    return { state: migrate(JSON.parse(raw)), fresh: false, setAside: null };
   } catch {
-    return null;
+    const stem = `${SET_ASIDE_PREFIX}-${today || 'undated'}`;
+    let key = stem;
+    for (let n = 2; storage.getItem(key) !== null; n++) key = `${stem}-${n}`;
+    try {
+      storage.setItem(key, raw);
+    } catch {
+      key = null;
+    }
+    return { state: createState({ today }), fresh: true, setAside: key };
   }
 }
 
+// Reset: a fresh state in place of the v3 save. The earlier records are not touched.
 export function clear(storage) {
   storage.removeItem(STORAGE_KEY);
 }
 
-// The interview-prep app's save, as stored (for Settings → export), or null.
-export function legacySave(storage) {
-  try {
-    const raw = storage.getItem(LEGACY_STORAGE_KEY);
-    return raw && raw.trim() ? raw : null;
-  } catch {
-    return null;
-  }
-}
-
-function migrate(s) {
-  if (!s || typeof s !== 'object' || !Array.isArray(s.topics)) throw new Error('Not an ENERGIZE state');
-  return {
-    version: STATE_VERSION,
-    history: [],
-    xp: 0,
-    dayStreak: 0,
-    lastShiftDate: null,
-    blitzBest: 0,
-    energized: [],
-    snapshots: {},
-    currentShift: null,
-    examHistory: [],
-    createdOn: null,
-    ...s,
-    settings: migrateSettings(s.settings),
+// The earlier records this browser holds, exactly as stored (for Settings → download):
+// [{ key, id, label, file, raw }]: the ENERGIZE 2 save, the interview-prep save and any v3 save
+// set aside as unreadable. Never read in, changed or deleted.
+export function earlierRecords(storage) {
+  const out = [];
+  const get = (k) => {
+    try {
+      const raw = storage.getItem(k);
+      return raw && raw.trim() ? raw : null;
+    } catch {
+      return null;
+    }
   };
+  const v2 = get(V2_STORAGE_KEY);
+  if (v2) out.push({ key: V2_STORAGE_KEY, id: 'v2', label: 'ENERGIZE 2 (topic ratings and cards)', file: 'energize-2-record', raw: v2 });
+  const v1 = get(V1_STORAGE_KEY);
+  if (v1) out.push({ key: V1_STORAGE_KEY, id: 'v1', label: 'the interview-prep version', file: 'energize-interview-prep-record', raw: v1 });
+  let keys = [];
+  try {
+    if (typeof storage.length === 'number' && typeof storage.key === 'function') for (let i = 0; i < storage.length; i++) keys.push(storage.key(i));
+  } catch {
+    keys = [];
+  }
+  keys.filter((k) => k && k.startsWith(SET_ASIDE_PREFIX)).sort().forEach((k, i) => {
+    const raw = get(k);
+    if (raw) out.push({ key: k, id: `unreadable-${i + 1}`, label: 'an ENERGIZE 3 save that could not be read (set aside)', file: k.replace(/^energize\.state\./, 'energize-').replace(/\./g, '-'), raw });
+  });
+  return out;
 }
 
 // ---------- export / import ----------
 
-// Full state.json: the topic records exactly as in topics.json plus history,
-// xp, dayStreak, blitzBest, energized and settings.
 export function exportState(state) {
-  return JSON.stringify(
-    {
-      version: STATE_VERSION,
-      topics: state.topics.map(topicRecord),
-      history: state.history,
-      xp: state.xp,
-      dayStreak: state.dayStreak,
-      lastShiftDate: state.lastShiftDate,
-      blitzBest: state.blitzBest,
-      energized: state.energized,
-      settings: state.settings,
-      snapshots: state.snapshots,
-      examHistory: state.examHistory || [],
-    },
-    null,
-    1,
-  );
+  return `${JSON.stringify({ ...state, app: APP_ID, version: STATE_VERSION }, null, 1)}\n`;
 }
 
-// topics.json shape only (the ratings, without history).
-export function exportTopics(state) {
-  return JSON.stringify(state.topics.map(topicRecord), null, 1);
+// What an import file is, when it isn't an ENERGIZE 3 save: the reason it is refused.
+function refusal(data) {
+  if (Array.isArray(data)) return 'This is a topic list (topics.json) from ENERGIZE 2. ENERGIZE 3 tracks each question instead, so it can’t be loaded here.';
+  if (!isObj(data)) return 'This isn’t an ENERGIZE save.';
+  if (data.version === 2) return 'This is an ENERGIZE 2 save (topic ratings). ENERGIZE 3 tracks each question instead, so it starts fresh and can’t load it. Your ENERGIZE 2 record stays in this browser: Settings → Earlier records.';
+  if (data.version === 1 || (Array.isArray(data.topics) && data.version === undefined)) return 'This is a save from the interview-prep version of ENERGIZE, so it can’t be loaded here.';
+  if (data.app !== APP_ID || data.version !== STATE_VERSION) return 'This isn’t an ENERGIZE 3 save.';
+  return null;
 }
 
-// An import must carry this app's topic list: a file from the interview-prep app (or any
-// other list) would replace the field and BCxP topics with ones no card points at.
-function sameTopicList(state, topics) {
-  const mine = new Set(state.topics.map((t) => t.id));
-  return topics.length === mine.size && topics.every((t) => mine.has(t.id));
-}
-const OTHER_LIST = 'This file is from a different topic list (the interview-prep app?), so it can\'t be loaded here.';
-
-// Accepts either a topics.json array (ratings carry over; history, XP and
-// settings are kept) or a full state.json object (replaces everything).
-export function importJson(state, text) {
+// An ENERGIZE 3 save (as exported) replaces the state. Anything else is refused with the reason.
+// A save with a damaged record is refused too, naming the record.
+export function importJson(text) {
   let data;
   try {
     data = typeof text === 'string' ? JSON.parse(text) : text;
   } catch (e) {
     throw new Error(`Not valid JSON: ${e.message}`);
   }
-  if (Array.isArray(data)) {
-    const errors = validateTopics(data);
-    if (errors.length) throw new Error(`Not a valid topics.json: ${errors.slice(0, 5).join('; ')}`);
-    if (!sameTopicList(state, data)) throw new Error(OTHER_LIST);
-    const next = clone(state);
-    next.topics = data.map(topicRecord);
-    next.snapshots = {};
-    next.currentShift = null;
-    next.energized = campusStatus(next.topics).filter((b) => b.energized).map((b) => b.id);
-    return { state: next, kind: 'topics' };
+  const why = refusal(data);
+  if (why) throw new Error(why);
+  for (const [k, part, ok] of [['q', data.q, validRecord], ['drills', data.drills, validRecord], ['cite', data.cite, validCite]]) {
+    if (part === undefined) continue;
+    if (!isObj(part)) throw new Error(`This save is damaged: ${k} is not a list of records.`);
+    const bad = Object.entries(part).find(([, v]) => !ok(v));
+    if (bad) throw new Error(`This save is damaged: the ${k === 'cite' ? 'Cite-it' : k === 'q' ? 'question' : 'drill'} record for ${bad[0]} can’t be read.`);
   }
-  if (data && typeof data === 'object' && Array.isArray(data.topics)) {
-    const errors = validateTopics(data.topics);
-    if (errors.length) throw new Error(`Not a valid state.json: ${errors.slice(0, 5).join('; ')}`);
-    if (!sameTopicList(state, data.topics)) throw new Error(OTHER_LIST);
-    const next = migrate(data);
-    next.topics = data.topics.map(topicRecord);
-    next.currentShift = null;
-    return { state: next, kind: 'state' };
-  }
-  throw new Error('Expected a topics.json array or a state.json object');
+  if (data.xp !== undefined && !isCount(data.xp)) throw new Error('This save is damaged: xp is not a whole number.');
+  const state = migrate(data);
+  return { ...state, current: null };
 }

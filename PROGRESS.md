@@ -9,15 +9,43 @@ ENERGIZE 2.0 is live. ENERGIZE 3 rebuilds it as a question trainer for the data-
 | Step | What | Status |
 | --- | --- | --- |
 | 1 | Outline and schema: `content/outline.json`, the question and lookup schemas, the validator, tests | **Done** (Dec 11, 2026) |
-| 2 | Engine and screens: four question types and chains, Cite-it, lookup drills, Review, XP / levels / badges, the outline home, Today, a general exam engine (BCxP first); campus, talk-it-through and self-grading removed | Next |
-| 3 | Lookup tables (`src/data/lookups/<book>.json`) built from the evidence rows | |
+| 2 | Engine and screens: four question types and chains, Cite-it, lookup drills, Review, XP / levels / badges, the outline home, Today, a general exam engine (BCxP first); campus, talk-it-through and self-grading removed | **Done** (Dec 11, 2026) |
+| 3 | Lookup tables (`src/data/lookups/<book>.json`) built from the evidence rows | Next |
 | 4 | Convert the 664 cards into questions, one writer per domain, then a review pass | |
 | 5 | Fill the gaps: new guide content (design and submittal review, LOTO and NFPA 70E, all of domain 10), then questions up to every task's target | |
 | 6 | Audit, `VERIFY.md`, QA on both phone sizes, ship (normal push to main, same URL) | |
 | 7 | ACG CxA track, from ACG's published candidate handbook | |
 | 8 | BCA CCP track, once the official outline is in hand | |
 
-Checks at the end of v3 step 1: `npm run check` (143 tests, all pass; validate clean: outline 10 domains and 49 tasks, sample 10 questions and 3 lookups; audit 0 findings; build unchanged) · `node tools/smoke.js` 97/97 (the v2 app, unchanged).
+Checks at the end of v3 step 2: `npm run check` (128 tests, all pass; validate clean; audit 0 findings; build: 15 modules, 1,318 KB, sample bank) · `node tools/smoke.js` 105/105 (the v3 app; the upgrade-from-v1.1 check skips without its tag).
+
+### v3 step 2 · Engine and screens (Dec 11)
+
+**What the app is now.** The home screen shows your level, title, XP bar and streak, then **Today** (due count), a row for Review, Drills, Exams, Browse and Progress, and the outline: each domain with its weight and mastery bar, opening to its tasks (tap one to practise it; a task with no questions yet shows *coming*). While the bank is the sample, a notice says so.
+
+**Engine** (pure, tested):
+- `qgrade.js`: grading for mc (exact index), multi (exact set; says which picks were wrong and which were missed), num (parses commas, spaces, a unit and a sign; unreadable text asks again rather than counting as a miss), order (exact order; says how many are in place). Cite-it normalization: case, §, and the words section / chapter / article / data sheet / FM / part dropped; "Table" optional where the section has it.
+- `progress.js`: a record per question `{attempts, right, wrong, box, last, due, ok}`. Boxes 0–5, intervals 1, 2, 4, 8, 16, 32 days; a first answer right starts at box 3, a miss drops to 0. Mastery = questions right on their latest attempt. Streak from study days. XP: right 10 (5 if answered before), wrong 2, Cite-it chapter 5 and section 10, drill 3 / 6, BCxP 2 per correct item, a finished Today set 20 (once a day). Level n needs 50·n·(n−1) XP; titles Trainee (1), Cx Technician (5), Cx Engineer (10), Senior (20), Lead (30), Principal Cx Engineer (40).
+- `select.js`: Today (due first up to half the set, then unseen by a seeded weighted draw of tasks, weight = domain weight × (1 − task mastery), then the lowest boxes; chains never split), task practice, Review (20 a round), drills (`ch:<id>` and `sec:<id>` records; flag entries only in chapter mode).
+- `badges.js`: 14 badges. **Their ids are stored in saves: never rename one.**
+- `rng.js`: the seeded shuffle and weighted pick (the practice exam uses it too).
+
+**State.** `energize.state.v3`; the shape is documented at the top of `src/engine/state.js`. The v2 and v1 saves are never read, changed or deleted, and Settings → Earlier records downloads each. An unreadable v3 save is set aside under `energize.state.v3.unreadable-<date>` and offered there too. Import accepts only a v3 save.
+
+**Build.** `data = { outline, questions, lookups, exam, books, sample, docs, build }`. Questions come from `src/data/questions/*.json` and lookups from `src/data/lookups/*.json`; while either folder is empty the build uses the sample file and says so. The v2 cards and topics are no longer bundled; `schema.js`, `grader.js` and the audit still check them until step 4. The opening sentences the guide lint checks moved from `campus.js` to `scripts/openings.js`.
+
+**Removed:** the campus map, buildings and readiness, milestones and the sweep, the six v2 card screens, talk-it-through, walkthroughs, interrupt mode, Number Blitz, self-graded ticks and the rating ladder (`campus.js`, `milestone.js`, `rating.js`, `scheduler.js`, `cards.js`, `map.js`, `audio.js` and their tests). The chime moved into `dom.js`.
+
+**Decisions made in the build:**
+- A skipped Cite-it is not recorded, so it is offered again next time; a wrong chapter ends it for that question; a paid Cite-it is not offered again, but the citation always shows.
+- Multiple-choice options are not shuffled (writers place the distractors); order steps are shown in a seeded shuffle that is never the right order.
+- The exam badge needs a full 120-question exam at 70% or more.
+- "Read it in the guide" finds the heading by text, because a source's second part is a bold label, not a heading.
+- The BCxP exam-day checklist was dropped with the milestones.
+
+**QA** (my review after the build): fixed a literal "null" that showed under Cite-it citations without the confirm note; the smoke test now fails any pictured screen that shows null, undefined or NaN. The order question now draws only the next empty slot, so all the steps stay in view on a phone. The drill mode button's subtitle was unreadable on amber; fixed. Checked by hand at 390×844, 430×932 and landscape: home, a Today set through every type, Cite-it, the summary, drills, Settings, and a real upgrade from the v2 build with v2 progress in storage (the v2 save kept intact and offered for download). README rewritten for v3.
+
+**Next (step 3):** build `src/data/lookups/<book>.json` from the evidence rows. Each entry is `{ id, book, ch, sec, path, topic, value, find, edition, status, evidence, tasks }` (the schema at `validateLookups` in `src/engine/qschema.js`), with status confirmed, draft or flag, checked against the evidence citations.
 
 ### v3 step 1 · Outline and schema (Dec 11)
 
@@ -69,6 +97,8 @@ Drills ask for the exact section on confirmed and draft entries, and for the cha
 
 ## ENERGIZE 2
 
+The history below names modules that v3 step 2 removed: `campus.js`, `milestone.js`, `rating.js`, `scheduler.js` (engine) and `cards.js`, `map.js`, `audio.js` (screens). The opening sentences the guide lint checks moved to `scripts/openings.js`.
+
 ### Where it stood at ship
 
 | Step | What | Status |
@@ -111,7 +141,7 @@ Checks at the end of step 1: `npm test` 128 tests (127 pass, 1 to-do: "all ten a
 | B | Energy storage & hazards | Energy yard (`energy`) | 8 | 3 / 5 / 0 |
 | X | BCxP exam | Exam room (`conf`) | 13 | 8 / 5 / 0 |
 
-Each building's quote is the opening sentence of its area in the guide (the BCxP exam room: the opening sentence of "About the exam"); `tests/markdown.test.js` checks it is verbatim. **A writer who rewrites an area's opening sentence updates `src/engine/campus.js` to match.**
+Each building's quote is the opening sentence of its area in the guide (the BCxP exam room: the opening sentence of "About the exam"); `tests/markdown.test.js` checks it is verbatim. **A writer who rewrites an area's opening sentence updates `scripts/openings.js` to match.**
 
 **Engine.**
 - `rating.js`: readiness has a `field` slice (every area but the BCxP exam) and an `exam` slice (`EXAM_AREA = 'BCxP exam'`), each with its target (85%, no Core topic below Minor Refresh).
@@ -229,7 +259,7 @@ Each domain has one `###` per blueprint task (`### 3F. Witness commissioning tes
 
 `node scripts/lint-guide.js` checks all of this (it runs in `npm run check`):
 
-- The file starts `## <Area name>` and the opening sentence, word for word the building quote in `src/engine/campus.js`. The `###` headings are exactly the area's topic names from `content/topics.json`, in order, then `### To verify: <Area name>`. Finer structure uses bold labels (**Key facts**, **How it's tested**, **Cause and effect**, **What goes wrong**, **Judgment calls**, **FM Global**, **Ask on site**, **Edition notes**, **Walk me through it**) or a `####` heading. Every heading is unique across both guides, because card sources resolve by heading text.
+- The file starts `## <Area name>` and the opening sentence, word for word the building quote in `scripts/openings.js`. The `###` headings are exactly the area's topic names from `content/topics.json`, in order, then `### To verify: <Area name>`. Finer structure uses bold labels (**Key facts**, **How it's tested**, **Cause and effect**, **What goes wrong**, **Judgment calls**, **FM Global**, **Ask on site**, **Edition notes**, **Walk me through it**) or a `####` heading. Every heading is unique across both guides, because card sources resolve by heading text.
 - **Citations** name standard, edition and section, written in full before every section number: `NFPA 72-2025 §14.4.3`, `IFC-2024 §901.5`, `NEC-2026 §700.12`, `NFPA 25-2026 Table 8.1.1.2`, `FM DS 5-28 (Oct 2025) §2.2.4`, `FM Class 1311 (Aug 2023) §4.2.1`, `29 CFR §1910.252(a)(2)`.
 - **A section number is printed only once checked** against a public source showing it for that edition, and every printed citation has a row in `content/evidence/NN-<area>.md` (citation, what it supports, source URL, the edition the source shows). A source for an older edition means citing that older edition. A citation checked only against an NFPA *first-draft* report carries ⚑ right after it; second-draft reports (the committee's final text) count as checked, and the evidence file says so.
 - Otherwise the citation names the standard, edition and chapter with ⚑ (cards built on it set `confirmInEdition: true`), and the area's **To verify** list says what to check.

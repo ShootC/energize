@@ -6,12 +6,12 @@
 //   node scripts/lint-guide.js bcxp       only the BCxP guide (bcxp/04 for one part)
 //
 // Field guide, per area file (content/field-guide/01…09-*.md):
-//   - starts `## <Area>` and, as its first paragraph, the building quote from src/engine/campus.js
+//   - starts `## <Area>` and, as its first paragraph, its opening sentence from scripts/openings.js
 //   - its `###` headings are exactly the area's topics from content/topics.json, in order, then
 //     `### To verify: <Area>` last; anything finer is `####`
 // BCxP guide, per part (content/bcxp/*.md, except 99-sources.md):
-//   - 00-about.md: `# ENERGIZE BCxP guide`, `## About the exam` opening with the exam room's
-//     quote from src/engine/campus.js, and `### Exam day checklist`
+//   - 00-about.md: `# ENERGIZE BCxP guide`, `## About the exam` opening with its sentence
+//     from scripts/openings.js, and `### Exam day checklist`
 //   - a domain file: `## Domain N — <name>` from the blueprint in src/data/exam.json, then one
 //     `###` per task, `### NX. <task>` (the task text up to ", e.g."), in order
 //   - every part ends with `### To verify: <its ## heading>`
@@ -49,8 +49,8 @@ const norm = (s) => s.replace(/\s+/g, ' ').trim();
 const words = (s) => (s.match(/[A-Za-z0-9][\w'’.-]*/g) || []).length;
 
 async function loadQuotes() {
-  const { BUILDINGS } = await import(pathToFileURL(join(ROOT, 'src/engine/campus.js')).href);
-  return new Map(BUILDINGS.map((b) => [b.quoteSource, b.quote]));
+  const { OPENINGS } = await import(pathToFileURL(join(ROOT, 'scripts/openings.js')).href);
+  return new Map(OPENINGS.map((o) => [o.heading, o.text]));
 }
 
 function topicsByLetter() {
@@ -116,7 +116,7 @@ export function lintPart(spec, allHeadings) {
     const h = heads.find((x) => x.text === spec.quote.heading);
     const para = h ? lines.slice(h.line + 1).find((l) => l.trim()) : null;
     if (!h) errors.push(`missing heading "${spec.quote.heading}"`);
-    else if (norm(para || '') !== spec.quote.text) errors.push(`the first paragraph under "${spec.quote.heading}" must be its quote from src/engine/campus.js, word for word (change both together)`);
+    else if (norm(para || '') !== spec.quote.text) errors.push(`the first paragraph under "${spec.quote.heading}" must be its opening sentence from scripts/openings.js, word for word (change both together)`);
   }
   if (/written in build step \d/.test(text)) errors.push('placeholder text is still there');
   for (const m of spec.mustHave || []) if (!heads.some((h) => h.text === m)) errors.push(`missing heading "${m}"`);
@@ -226,7 +226,7 @@ function areaSpecs(quotes) {
         evidence: file,
         title,
         titleLevel: 2,
-        quote: { heading: title, text: quotes.get(title) || `(no quote in src/engine/campus.js for "${title}")` },
+        quote: { heading: title, text: quotes.get(title) || `(no opening sentence in scripts/openings.js for "${title}")` },
         h3: ts.map((t) => t.topic),
         h3Rule: 'topics are exact names from content/topics.json',
         sectionMin: new Map(ts.map((t) => [t.topic, { Core: 300, Support: 180, Light: 100 }[t.weight]])),
