@@ -11,7 +11,9 @@ Hand-off file for ENERGIZE 2 (field fire and life safety commissioning + the BCx
 | 3 | BCxP guide (`content/bcxp/*.md`, joined into `content/bcxp-guide.md`) and 240 practice-exam questions (`src/data/exam.json`) | **Done** (Dec 11, 2026) |
 | 4 | Cards: `src/data/cards/<letter>.json`, one writer per area, reviewed, plus a guide pass that carries every ⚑ through | **Done** (Dec 11, 2026) |
 | 5 | Audit rework, every card and exam question against the guides; `VERIFY.md` | **Done** (Dec 11, 2026) |
-| 6 | Ship: QA on both phone sizes, fresh repository history under the same URL, deploy | In progress |
+| 6 | Ship: QA on both phone sizes, fresh repository history under the same URL, deploy | **Done** (Dec 11, 2026) |
+
+Checks at the end of step 6: `npm run check` (130 tests, all pass; both guides current; lint clean; validate clean, 664 cards and 240 questions; audit 0 findings, 33 allowlisted; build 2,230 KB) · `node tools/smoke.js` 97/97 on the fresh clone (the four v1.1-upgrade checks skip without the `v1.1-round2` tag; 101/101 before the reset) · the live site checked in headless Chrome, online and offline.
 
 Checks at the end of step 5: `npm run check` (130 tests, all pass; both guides current; lint clean; validate clean, 664 cards and 240 questions; audit 0 findings, 33 allowlisted; build 2,230 KB) · `node tools/smoke.js` 101/101.
 
@@ -144,6 +146,16 @@ Each domain has one `###` per blueprint task (`### 3F. Witness commissioning tes
 
 **VERIFY.md** (written by the audit beside its report): 279 To verify items from the guides, by area, each a checkbox (ticks survive a rewrite); under each area the cards marked confirmInEdition (205), by topic, and the practice items whose key rests on a ⚑ line (2: BX-2J-01 and BX-5D-01, the ten-month warranty review); then 212 printed citations checked only against an NFPA draft report (NFPA 110 and 111 in emergency power, NFPA 72, 20, 25 and 2001 elsewhere). Its header says how to close an item. A test keeps it in step with the guides.
 
+## Step 6 · Ship (Dec 11)
+
+**QA on both phone sizes.** The smoke screenshots at 390 × 844, 430 × 932 and landscape 844 × 390, and the real bank in a phone-sized browser (home, a field scenario, the practice exam, matrices, both guides in Browse). Two fixes. Guide tables broke words anywhere, so narrow columns split words ("Weig / ht"); their cells now break at hyphenation points, and the five widest cause-and-effect tables scroll sideways inside their own box (the page itself never scrolls sideways). The matrix hint "a '—' is a test step too" now shows on field cause-and-effect matrices only, not on the BCxP matrices.
+
+**Fresh history.** Every tracked file was scrubbed again (no company, client, site or personal information; no local paths). The repository was then recreated under the same name with one commit, tagged `v2.0`; the earlier history, its tags and its Actions runs are not in it, and the old repository description is gone with it. Pages deploys from `.github/workflows/pages.yml` as before, at the same URL.
+
+**The v1.1 upgrade check.** `tools/smoke.js` checks an installed v1.1 app upgrading in place only where the `v1.1-round2` tag exists. This history has no such tag, so the check is skipped here; it passed on this build before the reset.
+
+**Live.** https://shootc.github.io/energize/ serves the v2.0 build, identical to a local build apart from the build time and id. In headless Chrome on a fresh profile the service worker installs and takes control, and the app opens with the network off; no console errors. The deploy step warns that `actions/deploy-pages@v4` targets Node.js 20, which GitHub now runs on Node.js 24; it deploys fine.
+
 ## Rules for the content steps
 
 ### Field guide — `content/field-guide/NN-<area>.md` (written in step 2; these rules hold for every edit)
@@ -183,7 +195,7 @@ node tools/smoke.js    # headless Edge/Chrome, ~3 minutes
 
 1. Facts: written now and reviewed by the owner; every fact carries its standard, section and edition; unverifiable items get ⚑ and go into `VERIFY.md`.
 2. Editions: current, with older editions noted where they differ.
-3. History: a clean start under the same URL (fresh repository history in step 6, confirmed with the owner again before anything is deleted or force-pushed).
+3. History: a clean start under the same URL (fresh repository history in step 6, confirmed with the owner again before anything was deleted; done Dec 11, 2026).
 4. Scope: fire and life safety systems plus their interfaces (generators and ATS, EPO, BMS / EPMS, HVAC shutdown and dampers, BESS, refrigerant detection, elevators, ERRCS).
 5. The practice exam is the only place multiple choice is allowed, because the real exam is multiple choice.
 6. The earlier interview-prep save is kept untouched in the browser and offered for download, never migrated.
