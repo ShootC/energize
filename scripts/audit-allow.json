@@ -1,0 +1,45 @@
+[
+ {
+  "card": "P2-scn-01",
+  "where": "prompt",
+  "token": "38 psi",
+  "kind": "facts",
+  "why": "Hypothetical gauge reading in the scenario (a 24 h air test that started at 40 psi); the card tests the judgment call, not the reading."
+ },
+ {
+  "card": "BX-6A-01",
+  "why": "Worked EUI calculation: the floor area, energy use and results are the item's own givens and arithmetic (800,000 kWh × 3.412 + 12,704 therms × 100 = 4,000,000 kBtu; ÷ 80,000 ft² = 50). The method and both conversion factors are in 6A."
+ },
+ {
+  "card": "BX-6G-01",
+  "why": "Worked simple-payback calculation: the cost, savings and result are the item's own (6,000 ÷ 4,000 = 1.5 years; the reversed division gives 0.67). The formula is in 6G Key facts."
+ },
+ {
+  "card": "BX-6I-04",
+  "why": "Worked M&V calculation: baseline, reporting-period use and the added load are the item's givens (1,000,000 − (880,000 − 30,000) = 150,000 kWh; 120,000 ignores the added load). The non-routine adjustment is in 6I Key facts."
+ },
+ {
+  "card": "BX-6J-01",
+  "why": "Hypothetical project counts (15 implemented, 5 deferred, 2 declined); the key's 22 is their sum. The rule tested (the final report keeps every finding with its status) is in 6J Watch for."
+ },
+ {
+  "card": "BX-3A-06",
+  "why": "Example setpoints and hours (21 to 24 °C, 7:00 to 18:00) inside an OPR statement; the item tests that a requirement is measurable, not the values."
+ },
+ {
+  "card": "BX-1E-01",
+  "why": "Hypothetical schedule slip (four weeks before turnover, three weeks late); the item tests the response to compressed testing time."
+ },
+ {
+  "card": "BX-5A-01",
+  "why": "Hypothetical timing and overrun (eight months after opening, 30% over the model); the item tests normalizing before diagnosing."
+ },
+ {
+  "card": "BX-3G-06",
+  "why": "Hypothetical equipment tag (AHU-3) in an issues-log entry; the item tests what makes an entry usable."
+ },
+ {
+  "card": "BX-2K-01",
+  "why": "\"One part\" is wording in the key (O&M manuals are one part of a systems manual), not a count the guide states."
+ }
+]

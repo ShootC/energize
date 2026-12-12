@@ -1,0 +1,1874 @@
+[
+ {
+  "id": "K1-num-01",
+  "topicId": "K1",
+  "type": "number",
+  "prompt": "Minimum pressure difference across a smoke barrier: what is it in a sprinklered building, and in a building not sprinklered throughout what multiple of the maximum calculated pressure difference from the design fire?",
+  "answer": {
+   "fields": [
+    {
+     "label": "in. w.g., sprinklered building",
+     "value": 0.05
+    },
+    {
+     "label": "times the maximum calculated pressure difference, building not sprinklered throughout",
+     "value": 2
+    }
+   ],
+   "codeRef": "IBC-2024 §909.6.1",
+   "codeRefAliases": [
+    "IBC 909.6.1",
+    "IBC §909.6.1",
+    "§909.6.1",
+    "909.6.1"
+   ],
+   "explanation": "The minimum across a smoke barrier in a sprinklered building is 0.05 in. w.g. Where the building is not sprinklered throughout, the minimum is 2 times the maximum calculated pressure difference from the design fire. The common mistake is to treat 0.05 as the pass mark when the design value is higher."
+  },
+  "hook": "Five hundredths of an inch holds the smoke back.",
+  "source": "Smoke control systems and acceptance testing › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K1-num-02",
+  "topicId": "K1",
+  "type": "number",
+  "prompt": "From the alarm, how long do the fans, dampers and doors have to reach position and show their status at the panel?",
+  "answer": {
+   "fields": [
+    {
+     "label": "s",
+     "value": 90
+    }
+   ],
+   "codeRef": "IBC-2024 §909.17",
+   "codeRefAliases": [
+    "IBC 909.17",
+    "IBC §909.17",
+    "§909.17",
+    "909.17"
+   ],
+   "explanation": "Fans, dampers and doors must be in position, with status shown at the panel, within 90 s of the alarm. Time it from the alarm to the final status at the panel, not to the moment the fan starts. The same section requires components to start in an order that prevents damage."
+  },
+  "hook": "Alarm to final status at the panel: 90 s.",
+  "source": "Smoke control systems and acceptance testing › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K1-num-03",
+  "topicId": "K1",
+  "type": "number",
+  "prompt": "How long must a smoke control system be able to operate? Give the fixed minimum and the multiplier on calculated egress time.",
+  "answer": {
+   "fields": [
+    {
+     "label": "min",
+     "value": 20
+    },
+    {
+     "label": "times the calculated egress time",
+     "value": 1.5
+    }
+   ],
+   "codeRef": "IBC-2024 §909.4.6",
+   "codeRefAliases": [
+    "IBC 909.4.6",
+    "IBC §909.4.6",
+    "§909.4.6",
+    "909.4.6"
+   ],
+   "explanation": "The minimum duration of operation is 20 min or 1.5 times the calculated egress time, whichever is greater. People remember the 20 min and forget that a long egress time raises it."
+  },
+  "hook": "20 min or 1.5 times egress, whichever is greater.",
+  "source": "Smoke control systems and acceptance testing › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K1-num-04",
+  "topicId": "K1",
+  "type": "number",
+  "prompt": "Smoke control controls with volatile memory need an uninterruptible supply. How long an outage must it ride through?",
+  "answer": {
+   "fields": [
+    {
+     "label": "min",
+     "value": 15
+    }
+   ],
+   "codeRef": "IBC-2024 §909.11.2",
+   "codeRefAliases": [
+    "IBC 909.11.2",
+    "IBC §909.11.2",
+    "§909.11.2",
+    "909.11.2"
+   ],
+   "explanation": "Controls with volatile memory need an uninterruptible supply able to ride through a 15 min outage, on top of the standby power the system needs anyway. Without it the controller loses its state in the gap before standby power arrives. People check the generator feed and never ask what holds the controller up."
+  },
+  "hook": "Volatile memory rides through 15 min.",
+  "source": "Smoke control systems and acceptance testing › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K1-ord-01",
+  "topicId": "K1",
+  "type": "order",
+  "prompt": "Put these smoke control acceptance test steps in order, from the first component test to the standby power run.",
+  "answer": {
+   "steps": [
+    "Test each detector that feeds the system in place",
+    "Traverse smoke control ducts to get real air quantities",
+    "Stroke every damper in place",
+    "Check each fan for rotation and record voltage, amperage, rpm and belt tension",
+    "Put each zone into smoke control mode by actuating one initiating device",
+    "Measure the pressure difference across each smoke barrier with a calibrated manometer",
+    "Measure door-opening forces on egress doors while the system runs",
+    "Override from the firefighter's smoke control panel, then repeat the sequence on standby power"
+   ],
+   "codeRef": null,
+   "explanation": "Components are proven first (detectors, airflow, dampers, fans), then each zone is run as a sequence, then the running system is measured for pressure and door force, and last comes the manual override and the repeat on standby power. Measuring pressure before the dampers and fans are individually proven wastes the special inspector's time."
+  },
+  "hook": "Parts, then zones, then pressure and doors, then override and standby.",
+  "source": "Smoke control systems and acceptance testing › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K1-scn-01",
+  "topicId": "K1",
+  "type": "scenario",
+  "prompt": "During the smoke control test the pressure across a smoke barrier reads below the design minimum. The balancer offers to raise the fan speed until it passes. What do you do?",
+  "fieldPhrasing": "The balancer says: \"Let me speed the fan up and we'll pass.\" Your answer?",
+  "answer": {
+   "beats": [
+    "Pressure too low points to a leaky barrier",
+    "Look for unsealed penetrations, missing door sweeps and an open top of wall",
+    "Fix the leakage",
+    "Do not let the balancer simply raise fan speed until door forces fail"
+   ],
+   "requiresNumber": false,
+   "dontSay": "raise fan speed",
+   "codeRef": null,
+   "explanation": "Low pressure usually means the barrier leaks: unsealed penetrations, missing door sweeps or an open top of wall. Fix the leakage first. Raising fan speed hides the leak and pushes the door-opening forces toward failure.",
+   "followUps": [
+    {
+     "id": "K1-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the pressure is fine with every door shut but is lost when one door opens?",
+     "beats": [
+      "The design case was not tested",
+      "Check which door positions the analysis assumed"
+     ],
+     "source": "Smoke control systems and acceptance testing › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "K1-scn-01-f2",
+     "kind": "own-it",
+     "prompt": "The contractor says the balancer already measured all of this, so the item is closed. Your call?",
+     "beats": [
+      "The code wants an independent special inspector and a sealed report",
+      "A balance report alone does not close the item"
+     ],
+     "source": "Smoke control systems and acceptance testing › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Seal the wall before you speed the fan.",
+  "source": "Smoke control systems and acceptance testing › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K1-scn-02",
+  "topicId": "K1",
+  "type": "scenario",
+  "prompt": "To save time, the fire alarm technician proposes starting each smoke zone's sequence from the nearest manual pull station. Is that a valid way to initiate the zoned smoke control test, and what should start the sequence?",
+  "fieldPhrasing": "Can't we just pull a station on each floor to kick off the smoke control?",
+  "answer": {
+   "beats": [
+    "A manual pull station starts no zoned smoke control sequence",
+    "It does not tell the system where the fire is",
+    "Automatic start is from a zoned sprinkler waterflow signal",
+    "Plus any smoke detectors the analysis calls for"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A manual pull station does not tell the system where the fire is, so it starts no zoned smoke control sequence. The automatic start comes from a zoned sprinkler waterflow signal plus any smoke detectors the analysis calls for. The pull station rule is not confirmed to a section, so check it in the adopted edition of NFPA 92.",
+   "followUps": [
+    {
+     "id": "K1-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if normal power is lost while a zone is in smoke control mode?",
+     "beats": [
+      "System restarts on standby power",
+      "Returns to the commanded state"
+     ],
+     "source": "Smoke control systems and acceptance testing › Cause and effect",
+     "par": 45
+    },
+    {
+     "id": "K1-scn-02-f2",
+     "kind": "find-out",
+     "prompt": "The pull station rule is flagged as unconfirmed. Where do you look it up, and what exactly is not confirmed?",
+     "beats": [
+      "NFPA 92-2024 Ch. 6",
+      "Section and chapter not confirmed"
+     ],
+     "source": "Smoke control systems and acceptance testing › Cause and effect",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "A pull station says \"fire\", not \"where\".",
+  "source": "Smoke control systems and acceptance testing › Cause and effect",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "K1-scn-03",
+  "topicId": "K1",
+  "type": "scenario",
+  "walkthrough": true,
+  "prompt": "Walk me through a smoke control acceptance test, from the documents you start with to the signed report.",
+  "fieldPhrasing": "The owner asks: \"How are you going to prove the smoke control works?\" Walk them through it.",
+  "answer": {
+   "beats": [
+    "Start with the approved rational analysis and sequence, because the pass marks come from the design",
+    "Confirm the building is ready: doors hung and latching, ceilings in, penetrations sealed, air balance done, fire alarm programmed, standby power available",
+    "Component tests first: every damper stroked, every fan checked for rotation, ducts traversed for airflow",
+    "Notify the supervising station and occupants, then trip one device in the first zone",
+    "Watch and time the sequence: correct fans start, correct dampers move, everything showing at the firefighter's panel within 90 seconds",
+    "Measure pressure across each barrier (at least 0.05 inch of water in a sprinklered building), then door forces on the egress doors (no more than 30 pounds to set the door moving)",
+    "Trip the other devices in the zone, then take manual control at the firefighter's panel and prove it overrides everything",
+    "Drop normal power and repeat on standby power; repeat for every zone, restore to normal, and get the report signed and sealed by the design professional"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "The test runs from the design documents, through readiness and component checks, to each zone's timed sequence, then pressure and door force with the system running, manual override, and the repeat on standby power. The report is signed and sealed by the design professional and filed with the fire official. The usual mistake is to start tripping zones before doors, ceilings and air balance are finished.",
+   "followUps": [
+    {
+     "id": "K1-scn-03-f1",
+     "kind": "what-if",
+     "prompt": "What if the test passes on normal power and fails on the generator?",
+     "beats": [
+      "Variable-speed drives restart in the wrong state"
+     ],
+     "source": "Smoke control systems and acceptance testing › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "K1-scn-03-f2",
+     "kind": "own-it",
+     "prompt": "The building is tall and the only test day is mild and still. Your call on the readings?",
+     "beats": [
+      "Stack effect and wind change the readings",
+      "Record outdoor temperature and wind",
+      "Question results taken on a mild still day for a tall building"
+     ],
+     "source": "Smoke control systems and acceptance testing › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Documents, readiness, parts, zone, 90 seconds, pressure, doors, override, standby, sealed report.",
+  "source": "Smoke control systems and acceptance testing › Walk me through it",
+  "par": 120,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K1-def-01",
+  "topicId": "K1",
+  "type": "defect",
+  "prompt": "One line in this smoke control equipment checklist is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Smoke dampers in smoke barriers: Leakage Class II or better, rated 250°F minimum",
+    "Duct leak test: 1.5 times maximum design pressure; leakage not over 5% of design flow",
+    "Belt-driven fans: 1.5 times the belts needed for duty, minimum 2 belts",
+    "Fan motors: not loaded past nameplate horsepower; service factor 1.15 minimum",
+    "Controls with volatile memory: uninterruptible supply able to ride through a 15 min outage",
+    "Control unit: listed to UL 864 as smoke control equipment",
+    "Verification: positive confirmation of actuation, plus a preprogrammed monthly self-test that reports faults",
+    "Wiring: all of it, any voltage, in continuous raceway"
+   ],
+   "defectIndex": 6,
+   "codeRef": null,
+   "explanation": "The preprogrammed self-test is weekly, not monthly, and it reports faults. It sits with positive confirmation of actuation in the verification requirement (IBC-2024 §909.12.1). People confuse it with the monthly rhythm of other life-safety checks."
+  },
+  "hook": "Smoke control tests itself weekly.",
+  "source": "Smoke control systems and acceptance testing › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K2-num-01",
+  "topicId": "K2",
+  "type": "number",
+  "prompt": "Pressurized stair without a vestibule, sprinklered building, all stair doors closed: what are the minimum and maximum stair-to-building pressure differences?",
+  "answer": {
+   "fields": [
+    {
+     "label": "minimum, in. w.g.",
+     "value": 0.1
+    },
+    {
+     "label": "maximum, in. w.g.",
+     "value": 0.35
+    }
+   ],
+   "codeRef": "IBC-2024 §909.20.4",
+   "codeRefAliases": [
+    "IBC 909.20.4",
+    "IBC §909.20.4",
+    "§909.20.4",
+    "909.20.4"
+   ],
+   "explanation": "The stair must hold 0.10 in. w.g. minimum and 0.35 in. w.g. maximum to the building with all stair doors closed, or the design range if tighter. The minimum keeps smoke out; the maximum keeps the doors openable. Do not confuse it with the 0.05 in. w.g. steps used where there is a pressurized vestibule."
+  },
+  "hook": "Stair window: 0.10 to 0.35.",
+  "source": "Stair pressurization and door-opening force › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K2-num-02",
+  "topicId": "K2",
+  "type": "number",
+  "prompt": "Fire-rated egress door under pressurization: what is the maximum force to set it in motion, and to swing it fully open?",
+  "answer": {
+   "fields": [
+    {
+     "label": "lbf to set in motion",
+     "value": 30
+    },
+    {
+     "label": "lbf to swing fully open",
+     "value": 15
+    }
+   ],
+   "codeRef": "IBC-2024 §1010.1.3",
+   "codeRefAliases": [
+    "IBC 1010.1.3",
+    "IBC §1010.1.3",
+    "§1010.1.3",
+    "1010.1.3"
+   ],
+   "explanation": "A fire-rated door may take 30 lbf maximum to set in motion and 15 lbf maximum to swing fully open, measured at the latch side of the door. Unlatching with push or pull hardware is also 15 lbf maximum. The mistake is to measure with the system off; the limits apply with the system running."
+  },
+  "hook": "30 to start it, 15 to swing it.",
+  "source": "Stair pressurization and door-opening force › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K2-num-03",
+  "topicId": "K2",
+  "type": "number",
+  "prompt": "Pressurized stair with a pressurized vestibule: how far above the vestibule is the stair held, and how far above the fire floor is the vestibule held?",
+  "answer": {
+   "fields": [
+    {
+     "label": "in. w.g., stair above vestibule",
+     "value": 0.05
+    },
+    {
+     "label": "in. w.g., vestibule above the fire floor",
+     "value": 0.05
+    }
+   ],
+   "codeRef": "IBC-2024 §909.20.5.2",
+   "codeRefAliases": [
+    "IBC 909.20.5.2",
+    "IBC §909.20.5.2",
+    "§909.20.5.2",
+    "909.20.5.2"
+   ],
+   "explanation": "With a pressurized vestibule the stair is 0.05 in. w.g. above the vestibule and the vestibule 0.05 in. w.g. above the fire floor. This is a different case from the stair without a vestibule, which is held between 0.10 and 0.35 in. w.g. to the building. A stair with a pressurized vestibule also has a relief vent at the top of 2,500 cfm minimum at design pressure."
+  },
+  "hook": "Two steps of 0.05: floor, vestibule, stair.",
+  "source": "Stair pressurization and door-opening force › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K2-ord-01",
+  "topicId": "K2",
+  "type": "order",
+  "prompt": "Put the stair pressurization test in order, from checking the doors to the witnessed test.",
+  "answer": {
+   "steps": [
+    "Confirm every stair door is hung, latches and has its final closer setting and seals",
+    "Start the system from a fire alarm input, not from the motor starter",
+    "With all stair doors closed, read the pressure difference across the door at every level",
+    "Measure the force to unlatch, to set in motion and to fully open each stair door",
+    "Open the number of doors the design assumes and confirm the remaining floors still hold the minimum",
+    "Put smoke at the fan intake detector and confirm the fan stops",
+    "Repeat on standby power, then test in the presence of the building official"
+   ],
+   "codeRef": null,
+   "explanation": "Doors and closers are made final first, because they set both leakage and force. Then the system is started the way a fire would start it, pressure is read with doors closed, forces are measured with the system running, and the open-door case, the intake detector and standby power follow. Starting the fan at the motor starter proves nothing about the fire alarm input."
+  },
+  "hook": "Doors final, alarm start, pressure, force, doors open, intake smoke, standby.",
+  "source": "Stair pressurization and door-opening force › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K2-scn-01",
+  "topicId": "K2",
+  "type": "scenario",
+  "prompt": "The stair pressure is inside the allowed range, but several stair doors fail the door-opening force test. The contractor asks you to accept the doors because the pressure passes. What is causing it and what do you do?",
+  "fieldPhrasing": "The pressure passes. Can we live with a few heavy doors?",
+  "answer": {
+   "beats": [
+    "The closer is set too strong, or the door is oversized",
+    "Closer force adds directly to pressure force",
+    "Fix leakage and closers first, then fan capacity",
+    "Never accept a door over 30 lbf to gain pressure",
+    "A door people cannot open defeats the stair"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "With pressure in range, a failing door points to a closer set too strong or an oversized door, because closer force adds directly to pressure force. Fix leakage and closers first, then fan capacity. Never accept a door over 30 lbf to gain pressure: a door people cannot open defeats the stair.",
+   "followUps": [
+    {
+     "id": "K2-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if, on a cold day, the top of the stair is over-pressurized and the bottom under-pressurized?",
+     "beats": [
+      "Stack effect",
+      "Needs multiple injection points or a modulating relief",
+      "Not a single fan-speed change"
+     ],
+     "source": "Stair pressurization and door-opening force › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "K2-scn-01-f2",
+     "kind": "own-it",
+     "prompt": "The only test was on one mild day and everything passed. Your call on the report?",
+     "beats": [
+      "A test on one mild day does not show the winter case",
+      "Ask the designer how the extreme was analyzed",
+      "Note the limitation in the report"
+     ],
+     "source": "Stair pressurization and door-opening force › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "A door nobody can open is not an exit.",
+  "source": "Stair pressurization and door-opening force › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K2-def-01",
+  "topicId": "K2",
+  "type": "defect",
+  "prompt": "One line in this stair pressurization acceptance sheet is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Stair without vestibule: 0.10 in. w.g. minimum stair to building, all stair doors closed",
+    "Stair without vestibule: 0.35 in. w.g. maximum",
+    "Stair with pressurized vestibule: stair 0.05 in. w.g. above vestibule",
+    "Relief vent at top of a stair with pressurized vestibule: 2,500 cfm minimum at design pressure",
+    "Force to unlatch, push or pull hardware: 15 lbf maximum",
+    "Door force measured at the hinge side of the door",
+    "Elevator hoistway pressurization: 0.10 in. w.g. minimum, 0.25 in. w.g. maximum to the adjacent space"
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "Door force is measured at the latch side of the door (IBC-2024 §1010.1.3.1). Measured nearer the hinge, the same door reads a much higher force and the reading means nothing against the limit."
+  },
+  "hook": "Force gauge goes on the latch side.",
+  "source": "Stair pressurization and door-opening force › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K3-mat-01",
+  "topicId": "K3",
+  "type": "matrix",
+  "prompt": "Firefighter's smoke control panel: give the indicator color for each status.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Normal status",
+     "Off or closed",
+     "On or open",
+     "Fault"
+    ],
+    "outputs": [
+     "Indicator"
+    ],
+    "options": [
+     "White",
+     "Red",
+     "Green",
+     "Yellow or amber"
+    ],
+    "cells": [
+     [
+      "White"
+     ],
+     [
+      "Red"
+     ],
+     [
+      "Green"
+     ],
+     [
+      "Yellow or amber"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Normal status is white, off or closed is red, on or open is green, and fault is yellow or amber (IBC-2024 §909.16.1). Panels arrive with lamp colors reversed or all one color because they were built to the controls vendor's habit rather than the code."
+  },
+  "hook": "White normal, red closed, green open, amber fault.",
+  "source": "Firefighter's smoke control panel and periodic testing › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K3-mat-02",
+  "topicId": "K3",
+  "type": "matrix",
+  "prompt": "After turnover, how often is each of these put through its operational test on standby power?",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Dedicated systems",
+     "Non-dedicated systems",
+     "Components bypassed from the weekly self-test"
+    ],
+    "outputs": [
+     "Test frequency"
+    ],
+    "options": [
+     "Semiannually",
+     "Annually"
+    ],
+    "cells": [
+     [
+      "Semiannually"
+     ],
+     [
+      "Annually"
+     ],
+     [
+      "Semiannually"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Dedicated systems are tested semiannually and non-dedicated systems annually, every sequence, including on standby power (IFC-2024 §909.22.4, §909.22.5). Components bypassed from the weekly self-test go on the semiannual list (IFC-2024 §909.22.6). People get it backwards because they assume shared equipment needs more attention."
+  },
+  "hook": "Dedicated: twice a year. Shared: once.",
+  "source": "Firefighter's smoke control panel and periodic testing › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K3-ord-01",
+  "topicId": "K3",
+  "type": "order",
+  "prompt": "Put the firefighter's smoke control panel test in order, from the graphic check to the fire department walk-through.",
+  "answer": {
+   "steps": [
+    "Compare the panel graphic with the as-built system",
+    "With everything in AUTO and normal, confirm the indicators show normal status",
+    "Operate each switch to each position and confirm the indicator follows the device's proven status",
+    "Put a zone in automatic smoke control mode, then command one device the other way from the panel",
+    "Create a protective trip and prove the panel can run the fan through it",
+    "Return every switch to AUTO and confirm the system returns to the automatic state",
+    "Fail a device and confirm the fault indication",
+    "Walk the fire department through the panel"
+   ],
+   "codeRef": null,
+   "explanation": "The graphic and the normal state are checked first, then each switch against proven status, then priority over the automatic sequence and over protective trips, then the return to AUTO, a fault, and the fire department instruction. Indicators must follow the proven status (end switch, current sensor or flow), not the command."
+  },
+  "hook": "Graphic, normal, switches, panel wins, trip override, AUTO, fault, fire department.",
+  "source": "Firefighter's smoke control panel and periodic testing › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K3-scn-01",
+  "topicId": "K3",
+  "type": "scenario",
+  "prompt": "A year after turnover, operations wants to replace the periodic test of the non-dedicated smoke control sequences with a point-to-point check, because running the sequences interrupts data hall cooling. What do you tell them?",
+  "fieldPhrasing": "Can't we just check the points instead of running the whole sequence? We lose cooling every time.",
+  "answer": {
+   "beats": [
+    "Running a non-dedicated sequence interrupts cooling, so plan it with operations",
+    "Do not reduce the test to a point-to-point check",
+    "The requirement is each sequence, on standby power",
+    "Non-dedicated systems: every sequence, annually"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "In a data center a non-dedicated sequence does interrupt cooling, so the test is planned with operations. It cannot be cut down to a point-to-point check: the requirement is each sequence, on standby power, annually for non-dedicated systems. The mistake is trading the sequence test for convenience.",
+   "followUps": [
+    {
+     "id": "K3-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why does dedicated equipment get the more frequent test, not the shared equipment?",
+     "beats": [
+      "Nothing in daily use reveals a failed dedicated fan",
+      "Shared HVAC equipment shows its faults in normal service"
+     ],
+     "source": "Firefighter's smoke control panel and periodic testing › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "K3-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if you find the weekly self-test was disabled because it disturbed cooling?",
+     "beats": [
+      "That is only allowed with approval",
+      "It puts those components on the semiannual list"
+     ],
+     "source": "Firefighter's smoke control panel and periodic testing › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Plan the cooling outage; do not shrink the test.",
+  "source": "Firefighter's smoke control panel and periodic testing › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K3-def-01",
+  "topicId": "K3",
+  "type": "defect",
+  "prompt": "One line in this description of the firefighter's smoke control panel is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Fan switches: ON-AUTO-OFF for each fan that other sources can also control",
+    "Damper switches: OPEN-AUTO-CLOSE for each such damper",
+    "Panel commands outrank every other control point, automatic or manual",
+    "The panel can override freezestats, duct smoke detectors and high-temperature cutouts",
+    "The panel overrides electrical power disconnects required by the electrical code",
+    "AUTO is the normal position; real device status still shows",
+    "High-rise buildings: the panel is in the fire command center"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "The panel does not override electrical power disconnects required by the electrical code (IBC-2024 §909.16.3). It does override protective trips such as freezestats, duct smoke detectors and high-temperature cutouts. People stretch \"outranks every other control point\" to cover the disconnects."
+  },
+  "hook": "The panel beats every trip except the disconnect.",
+  "source": "Firefighter's smoke control panel and periodic testing › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K4-num-01",
+  "topicId": "K4",
+  "type": "number",
+  "prompt": "Under the mechanical code, a return air system needs a duct smoke detector when its design capacity is over what?",
+  "answer": {
+   "fields": [
+    {
+     "label": "cfm",
+     "value": 2000
+    }
+   ],
+   "codeRef": "IMC-2024 §606.2.1",
+   "codeRefAliases": [
+    "IMC 606.2.1",
+    "IMC §606.2.1",
+    "§606.2.1",
+    "606.2.1"
+   ],
+   "explanation": "The mechanical code trigger is a design capacity over 2,000 cfm, with the detector in the return duct or plenum upstream of filters, exhaust connections and outdoor air connections. Several units on a common supply or return totaling over 2,000 cfm are treated as one system. The mistake is checking each small unit alone when they share a plenum."
+  },
+  "hook": "Over 2,000 cfm, the return gets a detector.",
+  "source": "Duct smoke detectors and HVAC shutdown › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K4-num-02",
+  "topicId": "K4",
+  "type": "number",
+  "prompt": "Return risers: above what airflow, and serving how many stories, does the mechanical code want a duct detector at each story?",
+  "answer": {
+   "fields": [
+    {
+     "label": "cfm",
+     "value": 15000
+    },
+    {
+     "label": "stories or more",
+     "value": 2
+    }
+   ],
+   "codeRef": "IMC-2024 §606.2.3",
+   "codeRefAliases": [
+    "IMC 606.2.3",
+    "IMC §606.2.3",
+    "§606.2.3",
+    "606.2.3"
+   ],
+   "explanation": "Return risers over 15,000 cfm serving 2 or more stories get a detector at each story. This is separate from the 2,000 cfm trigger for the system itself. People apply only the unit-level rule and miss the per-story detectors."
+  },
+  "hook": "15,000 cfm and 2 stories: one detector per story.",
+  "source": "Duct smoke detectors and HVAC shutdown › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K4-num-03",
+  "topicId": "K4",
+  "type": "number",
+  "prompt": "A duct smoke detector that closes a smoke damper: how close to the damper must it be?",
+  "answer": {
+   "fields": [
+    {
+     "label": "ft",
+     "value": 5
+    }
+   ],
+   "codeRef": "IBC-2024 §717.3.3.2",
+   "codeRefAliases": [
+    "IBC 717.3.3.2",
+    "IBC §717.3.3.2",
+    "717.3.3.2",
+    "IMC-2024 §607.3.3.2",
+    "IMC 607.3.3.2",
+    "607.3.3.2"
+   ],
+   "explanation": "The smoke damper detector sits within 5 ft of the damper with no air inlets or outlets between. An inlet or outlet between the two means the detector is not sampling the air that reaches the damper. The mechanical code carries the same rule (IMC-2024 §607.3.3.2)."
+  },
+  "hook": "Within 5 ft, nothing in between.",
+  "source": "Duct smoke detectors and HVAC shutdown › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K4-ord-01",
+  "topicId": "K4",
+  "type": "order",
+  "prompt": "Put the duct smoke detector acceptance test in order, from the installation inspection to the HAND test.",
+  "answer": {
+   "steps": [
+    "Inspect the installation: sampling tube spanning the duct with holes facing upstream, end plugged, exhaust tube in place",
+    "Confirm the detector model suits the duct velocity range",
+    "Introduce smoke or listed aerosol so it enters through the sampling tube",
+    "Verify at the fire alarm panel: a supervisory signal with the right device label",
+    "Verify the fan stops (or changes to smoke mode) and associated smoke dampers close",
+    "Check the remote indicator and test switch where the detector is out of sight",
+    "Reset, restart the unit and confirm dampers reopen",
+    "Trip the detector with the unit's hand-off-auto switch in HAND"
+   ],
+   "codeRef": null,
+   "explanation": "The installation and listing are checked before any smoke goes in, then the signal, then the shutdown and dampers, the remote indicator, the reset and finally the trip with the unit in HAND, where the shutdown must still work. Skipping the HAND test leaves the most common bypass unproven."
+  },
+  "hook": "Tube, velocity, smoke, signal, shutdown, indicator, reset, HAND.",
+  "source": "Duct smoke detectors and HVAC shutdown › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K4-mat-01",
+  "topicId": "K4",
+  "type": "matrix",
+  "prompt": "Duct detector cause and effect: for each input, give the signal at the fire alarm panel and what the unit does.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Duct detector on a general air handler",
+     "Duct detector on a unit that is part of smoke control",
+     "Duct detector trouble (dirty, low flow, wiring)"
+    ],
+    "outputs": [
+     "Signal",
+     "What the unit does"
+    ],
+    "options": [
+     "Supervisory signal",
+     "Trouble signal",
+     "That unit stops",
+     "Unit follows the smoke control sequence",
+     "Unit keeps running"
+    ],
+    "cells": [
+     [
+      "Supervisory signal",
+      "That unit stops"
+     ],
+     [
+      "Supervisory signal",
+      "Unit follows the smoke control sequence"
+     ],
+     [
+      "Trouble signal",
+      "Unit keeps running"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "A duct detector on a general air handler gives a supervisory signal, stops that unit and closes its smoke dampers, with no general evacuation signal. On a smoke control unit the signal is still supervisory but the unit follows the smoke control sequence. A detector trouble gives a trouble signal and the unit keeps running."
+  },
+  "hook": "Supervisory and stop the fan; nobody evacuates.",
+  "source": "Duct smoke detectors and HVAC shutdown › Cause and effect",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K4-scn-01",
+  "topicId": "K4",
+  "type": "scenario",
+  "prompt": "During fire alarm testing you find the air-handler duct detectors programmed as alarm points. The contractor says an alarm is the safer choice. What is wrong with that and what do you ask for?",
+  "fieldPhrasing": "It's a smoke detector. Why wouldn't it be an alarm?",
+  "answer": {
+   "beats": [
+    "Where the building is monitored, the signal is supervisory at a constantly attended location, not a fire alarm",
+    "Programmed as an alarm, one dirty detector evacuates the building and may start release sequences",
+    "Reprogram to supervisory",
+    "That unit still stops and its smoke dampers close; no general evacuation signal"
+   ],
+   "requiresNumber": false,
+   "dontSay": "Programmed as an alarm",
+   "codeRef": null,
+   "explanation": "Where the building is monitored, a duct detector reports as a supervisory signal at a constantly attended location, not a fire alarm. Programmed as an alarm, one dirty detector evacuates the building and may start release sequences, so it is reprogrammed to supervisory. The unit still stops and its smoke dampers close; there is no general evacuation signal.",
+   "followUps": [
+    {
+     "id": "K4-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why supervisory and not alarm, if the fan still has to stop?",
+     "beats": [
+      "Duct detectors get dirty and see dust",
+      "The codes keep them from evacuating the building while still stopping the fan"
+     ],
+     "source": "Duct smoke detectors and HVAC shutdown › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "K4-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the operator objects to shutting down cooling on a single duct detector and wants the interlock disabled?",
+     "beats": [
+      "The answer is in the design: exceptions, area detection, smoke control mode",
+      "Not in disabling the interlock on site"
+     ],
+     "source": "Duct smoke detectors and HVAC shutdown › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "One dirty duct detector should never empty the building.",
+  "source": "Duct smoke detectors and HVAC shutdown › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K4-scn-02",
+  "topicId": "K4",
+  "type": "scenario",
+  "prompt": "The contractor tested every duct detector with a magnet at the head and all of them passed. Is that enough? What could it be hiding, and how should the detector be tested?",
+  "fieldPhrasing": "Every duct detector passed the magnet test. Are we done?",
+  "answer": {
+   "beats": [
+    "The head tests fine with a magnet and never sees duct air",
+    "Sampling tube installed backwards, too short for the duct width, or with the end open",
+    "Introduce smoke or listed aerosol so it enters through the sampling tube",
+    "Not just a magnet test at the head"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A magnet test proves the head and the wiring, not the air path. A sampling tube installed backwards, too short for the duct width or with the end open means the head never sees duct air. The functional test introduces smoke or listed aerosol so it enters through the sampling tube.",
+   "followUps": [
+    {
+     "id": "K4-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the shutdown is wired through the building automation system only?",
+     "beats": [
+      "A controller fault or an operator override defeats it",
+      "Expect a hardwired or fire alarm relay interlock at the starter or drive"
+     ],
+     "source": "Duct smoke detectors and HVAC shutdown › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "K4-scn-02-f2",
+     "kind": "drill",
+     "prompt": "The detector trips but the fan keeps running with its drive in bypass. Why?",
+     "beats": [
+      "Variable-speed drive in bypass ignores the stop command"
+     ],
+     "source": "Duct smoke detectors and HVAC shutdown › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "A magnet tests the head; smoke tests the duct.",
+  "source": "Duct smoke detectors and HVAC shutdown › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K4-def-01",
+  "topicId": "K4",
+  "type": "defect",
+  "prompt": "One line in this duct detector design summary (mechanical code) is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Duct detectors listed to UL 268A",
+    "Return air systems with design capacity over 2,000 cfm need a detector",
+    "Location: return duct or plenum, downstream of filters, exhaust connections and outdoor air connections",
+    "Several units on a common supply or return totaling over 2,000 cfm are treated as one system",
+    "Installed per NFPA 72, sampling the whole airstream, with access for inspection and maintenance",
+    "Action: shut down the air distribution system, or switch to smoke control mode if the unit is part of one",
+    "Smoke damper detector: within 5 ft of the damper with no air inlets or outlets between"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "The mechanical code puts the detector in the return duct or plenum upstream of filters, exhaust connections and outdoor air connections (IMC-2024 §606.2.1). The mix-up is common because the other rule set designers follow points to the supply side of the unit."
+  },
+  "hook": "Mechanical code: return side, upstream of the filters.",
+  "source": "Duct smoke detectors and HVAC shutdown › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K5-num-01",
+  "topicId": "K5",
+  "type": "number",
+  "prompt": "What fire damper rating is required in a wall or floor rated under 3 h, and in an assembly rated 3 h or more?",
+  "answer": {
+   "fields": [
+    {
+     "label": "h, wall or floor rated under 3 h",
+     "value": 1.5
+    },
+    {
+     "label": "h, assembly rated 3 h or more",
+     "value": 3
+    }
+   ],
+   "codeRef": "IBC-2024 Table 717.3.2.1",
+   "codeRefAliases": [
+    "IBC Table 717.3.2.1",
+    "IBC 717.3.2.1",
+    "Table 717.3.2.1",
+    "717.3.2.1"
+   ],
+   "explanation": "A fire damper is rated 1.5 h in a wall or floor rated under 3 h, and 3 h in an assembly rated 3 h or more. The mistake is expecting the damper rating to equal the wall rating."
+  },
+  "hook": "Under 3 h wall: 1.5 h damper. 3 h or more: 3 h.",
+  "source": "Fire, smoke and combination dampers › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K5-num-02",
+  "topicId": "K5",
+  "type": "number",
+  "prompt": "Fire damper heat device: about how far above normal duct temperature is it set, and what is the lowest setting allowed?",
+  "answer": {
+   "fields": [
+    {
+     "label": "°F above normal duct temperature",
+     "value": 50
+    },
+    {
+     "label": "°F, not under",
+     "value": 160
+    }
+   ],
+   "codeRef": "IBC-2024 §717.3.3.1",
+   "codeRefAliases": [
+    "IBC 717.3.3.1",
+    "IBC §717.3.3.1",
+    "§717.3.3.1",
+    "717.3.3.1"
+   ],
+   "explanation": "The heat device is set about 50°F above normal duct temperature and not under 160°F. In a smoke control system up to 350°F is permitted, so the damper stays open long enough to do its smoke control job. A link replaced with the wrong rating, or with wire, is a common field defect."
+  },
+  "hook": "50 above normal, never under 160.",
+  "source": "Fire, smoke and combination dampers › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K5-ord-01",
+  "topicId": "K5",
+  "type": "order",
+  "prompt": "Put the damper acceptance work in order, from building the schedule to the power-fail check.",
+  "answer": {
+   "steps": [
+    "Build the damper schedule from the life-safety drawings and mechanical plans",
+    "Find each damper and check the label, rating, orientation, sleeve, retaining angles and clearances against the manufacturer's installation instructions",
+    "Check the access door: present, unobstructed, big enough, labeled",
+    "Fire dampers: release the link and confirm the damper closes fully and latches",
+    "Smoke and combination dampers: remove power or command closed and confirm full closure",
+    "Confirm end switches report the true blade position, both open and closed",
+    "Trip the assigned detector or zone and confirm the right dampers close",
+    "Fail power to the actuator and confirm it drives to the fail position shown on the schedule"
+   ],
+   "codeRef": null,
+   "explanation": "The schedule comes first because it defines what every damper should be and do. Then each damper is found and inspected, access is checked, each one is operated, its status is proven, and only then is it tripped from its detector or zone and failed on power. Jumping to the zone trip hides dampers that nobody found."
+  },
+  "hook": "Schedule, find, access, operate, end switch, zone trip, power fail.",
+  "source": "Fire, smoke and combination dampers › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K5-mat-01",
+  "topicId": "K5",
+  "type": "matrix",
+  "prompt": "Which damper does the building code name for a duct through each of these (exceptions aside)? Treat each as only the type named, not a combined fire and smoke barrier.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Fire barriers",
+     "Shaft enclosures",
+     "Smoke barriers"
+    ],
+    "outputs": [
+     "Fire damper",
+     "Smoke damper"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "●"
+     ],
+     [
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Fire barriers need a fire damper (IBC-2024 §717.5.2), shaft enclosures need fire and smoke dampers (§717.5.3), and smoke barriers need a smoke damper at each duct or transfer opening (§717.5.5), each with exceptions. The shaft enclosure is the case that gets under-called: it takes both."
+  },
+  "hook": "Barrier: fire. Shaft: both. Smoke barrier: smoke.",
+  "source": "Fire, smoke and combination dampers › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K5-scn-01",
+  "topicId": "K5",
+  "type": "scenario",
+  "prompt": "The mechanical contractor has a long damper schedule and offers to operate a 10% sample at acceptance, with the rest \"inspected visually\". Do you accept, and on what basis?",
+  "fieldPhrasing": "We'll cycle one in ten. That's what everybody does, isn't it?",
+  "answer": {
+   "beats": [
+    "Sampling is not acceptance",
+    "The standards expect every damper to be operated",
+    "Decline the 10% sample",
+    "Record each damper: location, date, tester, result, deficiencies and corrections"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Sampling is not acceptance: the standards expect an operational test of every damper after installation, so the 10% sample is declined and each damper is recorded. The requirement sits in NFPA 80 and NFPA 105 and the section is not confirmed, so check the adopted edition before quoting it.",
+   "followUps": [
+    {
+     "id": "K5-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if a damper cannot be reached, and the contractor proposes a note saying \"inaccessible\"?",
+     "beats": [
+      "The fix is access or a damper with remote inspection",
+      "Not a note saying \"inaccessible\""
+     ],
+     "source": "Fire, smoke and combination dampers › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "K5-scn-01-f2",
+     "kind": "find-out",
+     "prompt": "Where do you confirm the every-damper operational test, and what is not yet confirmed?",
+     "beats": [
+      "NFPA 80-2025 Ch. 19 and NFPA 105-2025 Ch. 7",
+      "Sections not confirmed"
+     ],
+     "source": "Fire, smoke and combination dampers",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Every damper, not one in ten.",
+  "source": "Fire, smoke and combination dampers › Judgment calls",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "K5-scn-02",
+  "topicId": "K5",
+  "type": "scenario",
+  "prompt": "Walking a sprinklered building, you find a steel duct passing through a fire barrier with no fire damper. Before you write the issue, what do you check?",
+  "fieldPhrasing": "There's no damper in that rated wall. Is that a deficiency?",
+  "answer": {
+   "beats": [
+    "A missing fire damper is not always a defect",
+    "Fully ducted steel systems through fire barriers rated 1 h or less in sprinklered buildings are an exception",
+    "A fire damper may be omitted where it would defeat an approved smoke control system",
+    "Check the exception in the code analysis before writing the issue"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "A missing fire damper is not always a defect. Fully ducted steel systems through fire barriers rated 1 h or less in sprinklered buildings are an exception, and a fire damper may be omitted where it would defeat an approved smoke control system (IBC-2024 §717.5.2). Check the exception in the code analysis before writing the issue; a wrong issue costs credibility.",
+   "followUps": [
+    {
+     "id": "K5-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the damper is there, but it is static-rated and the air system keeps running during a fire?",
+     "beats": [
+      "Static-rated fire dampers only where the HVAC system shuts down automatically on fire",
+      "Otherwise dynamic-rated"
+     ],
+     "source": "Fire, smoke and combination dampers › Key facts",
+     "par": 45
+    },
+    {
+     "id": "K5-scn-02-f2",
+     "kind": "drill",
+     "prompt": "The end switch reports closed but the duct still passes air. What has gone wrong?",
+     "beats": [
+      "End switch reports closed from the actuator shaft while the blades are stuck"
+     ],
+     "source": "Fire, smoke and combination dampers › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Read the code analysis before you write the issue.",
+  "source": "Fire, smoke and combination dampers › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K5-def-01",
+  "topicId": "K5",
+  "type": "defect",
+  "prompt": "One line in this damper submittal review is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Fire dampers listed to UL 555; smoke dampers to UL 555S; combination dampers both",
+    "Smoke damper: leakage Class I or II; 250°F minimum",
+    "Smoke damper closes on a listed smoke detector: in-duct within 5 ft",
+    "Access door for dampers with fusible links or internal operators: 12 in. square minimum",
+    "Access label: letters 1/2 in. high minimum naming the damper type",
+    "Fire damper in an assembly rated 3 h or more: 1.5 h",
+    "Heat device in a smoke control system: up to 350°F permitted"
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "A fire damper in an assembly rated 3 h or more is rated 3 h; 1.5 h is for a wall or floor rated under 3 h (IBC-2024 Table 717.3.2.1). The 1.5 h figure is so common that it gets applied to every wall."
+  },
+  "hook": "A 3 h wall takes a 3 h damper.",
+  "source": "Fire, smoke and combination dampers › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K6-mat-01",
+  "topicId": "K6",
+  "type": "matrix",
+  "prompt": "Give the required fire door rating for a door in each of these walls.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "2 h fire barrier or 2 h shaft or stair enclosure",
+     "1 h shaft, stair or exit passageway enclosure",
+     "Other 1 h fire barriers",
+     "1 h corridor wall",
+     "3 h or 4 h fire wall"
+    ],
+    "outputs": [
+     "Door rating"
+    ],
+    "options": [
+     "3 h",
+     "1.5 h",
+     "1 h",
+     "3/4 h",
+     "1/3 h"
+    ],
+    "cells": [
+     [
+      "1.5 h"
+     ],
+     [
+      "1 h"
+     ],
+     [
+      "3/4 h"
+     ],
+     [
+      "1/3 h"
+     ],
+     [
+      "3 h"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "A 2 h barrier takes a 1.5 h door; a 1 h shaft, stair or exit passageway enclosure takes a 1 h door; other 1 h fire barriers take 3/4 h; a 1 h corridor wall takes 1/3 h (20 min); a 3 h or 4 h fire wall takes 3 h (IBC-2024 Table 716.1(2)). The trap is the 1 h wall: three different door ratings depending on what the wall is."
+  },
+  "hook": "One-hour walls take three different doors.",
+  "source": "Fire doors and opening protectives › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K6-num-01",
+  "topicId": "K6",
+  "type": "number",
+  "prompt": "A held-open fire door is released by smoke detection. What is the longest delay allowed before the released door starts to close?",
+  "answer": {
+   "fields": [
+    {
+     "label": "s",
+     "value": 10
+    }
+   ],
+   "codeRef": "IBC-2024 §716.2.6.6",
+   "codeRefAliases": [
+    "IBC 716.2.6.6",
+    "IBC §716.2.6.6",
+    "§716.2.6.6",
+    "716.2.6.6"
+   ],
+   "explanation": "A released door must start to close within 10 s maximum. The hold-open releases on smoke detection or on loss of power to the detector or the hold-open, so the test trips the detector and then cuts power to the holder. People test only the detector and miss the power-loss release."
+  },
+  "hook": "Released and moving within 10 s.",
+  "source": "Fire doors and opening protectives › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K6-num-02",
+  "topicId": "K6",
+  "type": "number",
+  "prompt": "Swinging fire door clearances: about what gap at head, jambs and meeting edges, and what is the maximum under the door?",
+  "answer": {
+   "fields": [
+    {
+     "label": "in. at head, jambs and meeting edges",
+     "value": "1/8",
+     "aliases": [
+      "0.125",
+      "1/8 in",
+      "1/8 in."
+     ]
+    },
+    {
+     "label": "in. maximum under the door",
+     "value": "3/4",
+     "aliases": [
+      "0.75",
+      "3/4 in",
+      "3/4 in."
+     ]
+    }
+   ],
+   "codeRef": "NFPA 80",
+   "codeRefAliases": [
+    "NFPA 80-2025",
+    "NFPA80",
+    "80"
+   ],
+   "explanation": "Swinging fire doors want about 1/8 in. at head, jambs and meeting edges and 3/4 in. maximum under the door. Excessive undercut shows up after flooring changes or where a raised floor ramp meets the door. The values and section are not confirmed, so check the adopted edition of NFPA 80."
+  },
+  "hook": "An eighth around, three quarters under.",
+  "source": "Fire doors and opening protectives › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "K6-ord-01",
+  "topicId": "K6",
+  "type": "order",
+  "prompt": "Put the fire door acceptance check in order, from the schedule to the hold-open release.",
+  "answer": {
+   "steps": [
+    "Match each opening to the door schedule and life-safety plan: required rating, label on door and on frame",
+    "Look for damage and field changes that void the label",
+    "Check glazing, glazing beads and gaskets are intact and labeled",
+    "Measure clearances at head, jambs, meeting edges and bottom",
+    "Open the door fully and let go: it closes completely and latches without help",
+    "For held-open doors, actuate the releasing detector or the fire alarm output, then cut power to the holder"
+   ],
+   "codeRef": null,
+   "explanation": "The door is first checked as the right labeled assembly, then for damage, glazing and clearances, and only then operated: close and latch from full open, then the hold-open release. Operating a door that has the wrong label proves nothing about the opening."
+  },
+  "hook": "Label, damage, glazing, gaps, close and latch, release.",
+  "source": "Fire doors and opening protectives › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K6-scn-01",
+  "topicId": "K6",
+  "type": "scenario",
+  "prompt": "A rated data hall door closes but does not latch when the cooling units are running. The contractor suggests taking off the seals, or the latch, so the door shuts. What is going on and what do you accept?",
+  "fieldPhrasing": "It latches fine with the air off. Can we just pull the seals?",
+  "answer": {
+   "beats": [
+    "Closer too weak, latch misaligned, or room pressure holding the door open",
+    "Data hall pressurization and containment airflow are common causes",
+    "Air-balance fix or a stronger listed closer within the door-force limits",
+    "Removing the latch or the seals is not an option"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A door that closes but does not latch has a closer too weak, a misaligned latch, or room pressure holding it open; data hall pressurization and containment airflow are common causes. The fix is an air-balance change or a stronger listed closer within the door-force limits. Removing the latch or the seals is not an option, because a fire door must close and latch by itself.",
+   "followUps": [
+    {
+     "id": "K6-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the closer or the hold-open is out of service while the repair is arranged?",
+     "beats": [
+      "Door stays closed until repaired"
+     ],
+     "source": "Fire doors and opening protectives › Key facts",
+     "par": 45
+    },
+    {
+     "id": "K6-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the fix needs a field modification beyond what the standard allows?",
+     "beats": [
+      "Needs the label service or a field-labeling program approved by the fire official"
+     ],
+     "source": "Fire doors and opening protectives › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Fix the air, not the latch.",
+  "source": "Fire doors and opening protectives › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K7-num-01",
+  "topicId": "K7",
+  "type": "number",
+  "prompt": "Smoke barrier penetrations: what L rating is allowed per square foot of opening, what total per 100 sq ft of barrier, and at what test pressure?",
+  "answer": {
+   "fields": [
+    {
+     "label": "cfm per sq ft of opening",
+     "value": 5
+    },
+    {
+     "label": "cfm total per 100 sq ft of barrier",
+     "value": 50
+    },
+    {
+     "label": "in. w.g.",
+     "value": 0.3
+    }
+   ],
+   "codeRef": "IBC-2024 §714.5.4",
+   "codeRefAliases": [
+    "IBC 714.5.4",
+    "IBC §714.5.4",
+    "§714.5.4",
+    "714.5.4"
+   ],
+   "explanation": "The L rating limit is 5.0 cfm per sq ft of opening, or 50 cfm total per 100 sq ft of barrier, at 0.30 in. w.g. F and T ratings deal with fire; L is air leakage and is the one that matters for smoke. People check the F rating and never ask for the L rating at a smoke barrier."
+  },
+  "hook": "L rating: 5.0 per sq ft, or 50 per 100, at 0.30.",
+  "source": "Firestopping and penetrations › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K7-mat-01",
+  "topicId": "K7",
+  "type": "matrix",
+  "prompt": "Match each firestop item to the standard that applies to it.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Special inspection of penetrations",
+     "Special inspection of joints",
+     "Wall through-penetration firestop system test"
+    ],
+    "outputs": [
+     "Standard"
+    ],
+    "options": [
+     "ASTM E2174",
+     "ASTM E2393",
+     "ASTM E814 or UL 1479"
+    ],
+    "cells": [
+     [
+      "ASTM E2174"
+     ],
+     [
+      "ASTM E2393"
+     ],
+     [
+      "ASTM E814 or UL 1479"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Penetration firestops are specially inspected to ASTM E2174 and joints to ASTM E2393, each by an approved agency (IBC-2024 §1705.18.1, §1705.18.2). The firestop system itself is tested to ASTM E814 or UL 1479. The mix-up is quoting the test standard when the question is about inspection."
+  },
+  "hook": "E814 tests it; E2174 and E2393 inspect it.",
+  "source": "Firestopping and penetrations › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K7-ord-01",
+  "topicId": "K7",
+  "type": "order",
+  "prompt": "Put the firestop inspection in order, from the submittal to the re-inspection.",
+  "answer": {
+   "steps": [
+    "Get the firestop submittal: one listed system per penetration type",
+    "Walk each rated barrier on both sides, above ceilings and below raised floors",
+    "At each penetration compare the field condition with the listed system",
+    "Check the top-of-wall and wall-to-wall joints against their listed joint systems",
+    "Confirm labels or a log identify the system used at each location",
+    "Record defects on the plan with photos; re-inspect after repair"
+   ],
+   "codeRef": null,
+   "explanation": "The submittal comes first because each penetration is judged against its listed system, not against how neat the sealant looks. Then the barrier is walked on both sides, penetrations and joints are compared with their listings, the labeling or log is confirmed, and defects are recorded and re-inspected."
+  },
+  "hook": "Submittal, walk both sides, compare, joints, labels, record.",
+  "source": "Firestopping and penetrations › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K7-scn-01",
+  "topicId": "K7",
+  "type": "scenario",
+  "prompt": "Above the ceiling, a cable tray runs straight through a rated wall. The opening is packed with loose mineral wool and red sealant is smeared on one face. The electrician says it is firestopped. What do you say?",
+  "fieldPhrasing": "It's packed and it's red. What more do you want?",
+  "answer": {
+   "beats": [
+    "Loose mineral wool with no listed system is not a firestop",
+    "Compare the field condition with the listed system: opening size, annular space, penetrant type and fill, sealant type and depth, backing material",
+    "Penetrations sealed on one side only are a defect",
+    "Get the firestop submittal: one listed system per penetration type"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A cable tray run straight through the wall with loose mineral wool and no listed system is one of the standard firestop failures, and sealing one side only is another. Each penetration is compared with its listed system: opening size, annular space, penetrant type and fill, sealant type and depth, backing material. The submittal holds one listed system per penetration type, and that is what the repair is built to. The mistake is accepting color and neatness as evidence.",
+   "followUps": [
+    {
+     "id": "K7-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if no listed system exists for the condition?",
+     "beats": [
+      "An engineering judgment from the firestop manufacturer",
+      "Accepted by the AHJ",
+      "Not a field improvisation"
+     ],
+     "source": "Firestopping and penetrations › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "K7-scn-01-f2",
+     "kind": "own-it",
+     "prompt": "This cable route will be re-entered for years of moves and changes. Your call on what to install?",
+     "beats": [
+      "Re-enterable listed devices or pillows cost more than sealant but survive moves and changes",
+      "Sealant gets broken out and not replaced"
+     ],
+     "source": "Firestopping and penetrations › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Red sealant is not a listing.",
+  "source": "Firestopping and penetrations › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K8-num-01",
+  "topicId": "K8",
+  "type": "number",
+  "prompt": "How long must emergency egress illumination last on emergency power?",
+  "answer": {
+   "fields": [
+    {
+     "label": "min",
+     "value": 90
+    }
+   ],
+   "codeRef": "IBC-2024 §1008.3.1",
+   "codeRefAliases": [
+    "IBC 1008.3.1",
+    "IBC §1008.3.1",
+    "§1008.3.1",
+    "1008.3.1"
+   ],
+   "explanation": "Emergency illumination must last 90 min minimum, from storage batteries, unit equipment or an on-site generator. Exit signs carry the same 90 min. The mistake is accepting the short functional test as proof of duration."
+  },
+  "hook": "90 min of light to get out.",
+  "source": "Emergency lighting and exit signs › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K8-num-02",
+  "topicId": "K8",
+  "type": "number",
+  "prompt": "Initial emergency lighting level at floor level: what average, what minimum at any point, and what is the worst maximum-to-minimum uniformity ratio allowed?",
+  "answer": {
+   "fields": [
+    {
+     "label": "footcandle average",
+     "value": 1
+    },
+    {
+     "label": "footcandle minimum at any point",
+     "value": 0.1
+    },
+    {
+     "label": "to 1, maximum-to-minimum ratio",
+     "value": 40
+    }
+   ],
+   "codeRef": "IBC-2024 §1008.3.2",
+   "codeRefAliases": [
+    "IBC 1008.3.2",
+    "IBC §1008.3.2",
+    "§1008.3.2",
+    "1008.3.2"
+   ],
+   "explanation": "The initial emergency level is 1 footcandle average and 0.1 footcandle minimum at any point, at floor level. Uniformity is its own limit: a maximum-to-minimum ratio of no more than 40 to 1. It is measured in the dark along the centerline of the egress path. People measure at waist height or report only the average."
+  },
+  "hook": "Start at 1 average, 0.1 at the darkest point, no worse than 40 to 1.",
+  "source": "Emergency lighting and exit signs › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K8-num-03",
+  "topicId": "K8",
+  "type": "number",
+  "prompt": "At the end of the emergency lighting duration, what average and what minimum illumination must still be there?",
+  "answer": {
+   "fields": [
+    {
+     "label": "footcandle average",
+     "value": 0.6
+    },
+    {
+     "label": "footcandle minimum",
+     "value": 0.06
+    }
+   ],
+   "codeRef": "IBC-2024 §1008.3.2",
+   "codeRefAliases": [
+    "IBC 1008.3.2",
+    "IBC §1008.3.2",
+    "§1008.3.2",
+    "1008.3.2"
+   ],
+   "explanation": "At the end of the duration the level may fall to 0.6 footcandle average and 0.06 footcandle minimum. That is why the path is re-measured at the end of the duration test, not only at the start."
+  },
+  "hook": "End of the run: 0.6 average, 0.06 minimum.",
+  "source": "Emergency lighting and exit signs › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K8-ord-01",
+  "topicId": "K8",
+  "type": "order",
+  "prompt": "Put the emergency lighting acceptance test in order, from the marked-up plan to restoring power.",
+  "answer": {
+   "steps": [
+    "Mark up the egress plan with every emergency luminaire, exit sign and the source that feeds each",
+    "Confirm the room is in its final state: racks, containment and cable trays installed",
+    "Let batteries charge for the time the manufacturer requires",
+    "Kill normal lighting power at the branch-circuit breaker that feeds the area's normal lighting",
+    "Confirm every emergency luminaire and sign comes on, and time the transfer",
+    "In the dark, measure illumination along the centerline of each egress path at floor level",
+    "Run the 90 min duration test and re-measure at the end",
+    "Restore power, confirm recharge indication, and record fixture by fixture"
+   ],
+   "codeRef": null,
+   "explanation": "The plan and the finished room come first, then a full battery charge, then the blackout at the branch-circuit breaker, the transfer, the measurements, the 90 min run with a second set of readings, and the restore. Testing an empty room, or on a half-charged battery, gives readings that do not hold."
+  },
+  "hook": "Plan, final room, charge, breaker off, transfer, measure, 90 min, restore.",
+  "source": "Emergency lighting and exit signs › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K8-scn-01",
+  "topicId": "K8",
+  "type": "scenario",
+  "prompt": "The electrician pressed the test button on every emergency light, all of them lit for half a minute, and he wants the emergency lighting signed off. What is missing?",
+  "fieldPhrasing": "Every unit lit on the test button. Sign here?",
+  "answer": {
+   "beats": [
+    "Kill normal lighting power at the branch-circuit breaker that feeds the area's normal lighting, not only with the unit's test button",
+    "Fixtures fed from a different circuit do not sense the loss that matters",
+    "Run the 90 min duration test and re-measure at the end",
+    "Batteries that pass the 30 s test can die at 20 min"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "The test button proves the lamp and little else. Normal lighting power is killed at the branch-circuit breaker that feeds the area's normal lighting, because fixtures fed from a different circuit do not sense the loss that matters. Then the 90 min duration test is run and the path re-measured: batteries pass the 30 s test and die at 20 min.",
+   "followUps": [
+    {
+     "id": "K8-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not accept the contractor's statement that the fixtures were factory tested?",
+     "beats": [
+      "The requirement is installed performance over the egress path for the full duration"
+     ],
+     "source": "Emergency lighting and exit signs › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "K8-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the AHJ accepts a photometric calculation in place of measurements?",
+     "beats": [
+      "A photometric calculation is a design submittal, not a test",
+      "Still do the functional blackout test",
+      "Spot measurements in the worst locations"
+     ],
+     "source": "Emergency lighting and exit signs › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Only the 90 min test finds the 20 min battery.",
+  "source": "Emergency lighting and exit signs › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K8-scn-02",
+  "topicId": "K8",
+  "type": "scenario",
+  "prompt": "Emergency lighting was measured and passed while the data hall was empty. Racks, containment and cable tray have since gone in. Does the result stand, and what do you look for?",
+  "fieldPhrasing": "We tested the lights months ago, before the racks. Why do it again?",
+  "answer": {
+   "beats": [
+    "The room must be in its final state: racks, containment and cable trays shadow fixtures placed on an empty-room layout",
+    "Dark spots inside hot aisles and behind doors once containment is closed",
+    "Exit signs blocked by cable tray or containment panels",
+    "Check every exit sign is visible from the direction of travel and has the correct arrow"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The result does not stand: racks, containment and cable trays shadow fixtures placed on an empty-room layout. Look for dark spots inside hot aisles and behind doors once containment is closed, and exit signs blocked by cable tray or containment panels. Every sign is checked from the direction of travel.",
+   "followUps": [
+    {
+     "id": "K8-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the lighting is fed from the generator or a central inverter, not unit batteries?",
+     "beats": [
+      "It is proven during the utility-failure test",
+      "Unit batteries are proven on their own"
+     ],
+     "source": "Emergency lighting and exit signs › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "K8-scn-02-f2",
+     "kind": "drill",
+     "prompt": "Which equipment rooms need emergency illumination?",
+     "beats": [
+      "Electrical equipment rooms",
+      "Fire command centers",
+      "Fire pump rooms",
+      "Generator rooms"
+     ],
+     "source": "Emergency lighting and exit signs › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Test the room people will actually walk out of.",
+  "source": "Emergency lighting and exit signs › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K8-mat-01",
+  "topicId": "K8",
+  "type": "matrix",
+  "prompt": "After turnover, how long does each emergency lighting test or requirement run?",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Monthly test",
+     "Annual test of battery-powered equipment",
+     "Exit sign emergency power"
+    ],
+    "outputs": [
+     "Duration"
+    ],
+    "options": [
+     "30 s minimum",
+     "90 min"
+    ],
+    "cells": [
+     [
+      "30 s minimum"
+     ],
+     [
+      "90 min"
+     ],
+     [
+      "90 min"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The monthly test is 30 s minimum, manual or by self-testing equipment with a monthly visual check (IFC-2024 §1032.10.1). The annual test runs battery-powered equipment on battery for 90 min (IFC-2024 §1032.10.2), the same 90 min minimum that exit sign emergency power must last. Self-testing units still need someone to look at the indicators monthly and record it."
+  },
+  "hook": "Every month 30 s; every year the full 90 min.",
+  "source": "Emergency lighting and exit signs › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K8-def-01",
+  "topicId": "K8",
+  "type": "defect",
+  "prompt": "One line in this emergency lighting and exit sign checklist is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Normal egress illumination: 1 footcandle minimum at the walking surface",
+    "Stairs in use, normal illumination: 10 footcandles minimum",
+    "Exit sign placement: no point in a corridor more than 100 ft, or the sign's listed viewing distance if less, from a visible sign",
+    "Exit signs listed to UL 924; lit at all times",
+    "Externally lit sign: 5 footcandles minimum on the sign face",
+    "Monthly test: 30 s minimum",
+    "Annual test: battery-powered equipment run on battery for 30 min"
+   ],
+   "defectIndex": 6,
+   "codeRef": null,
+   "explanation": "The annual test runs battery-powered equipment on battery for 90 min (IFC-2024 §1032.10.2); the monthly test is the 30 s one (IFC-2024 §1032.10.1). The two get blended into a short annual test that never proves the duration."
+  },
+  "hook": "Monthly 30 s, annual 90 min.",
+  "source": "Emergency lighting and exit signs › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K9-mat-01",
+  "topicId": "K9",
+  "type": "matrix",
+  "prompt": "Give the fire-resistance rating the code sets for each of these rooms (the base requirement, before any reduction).",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Energy storage system room",
+     "Refrigerant machinery room",
+     "Smoke control standby power room",
+     "Stair pressurization equipment and duct inside the building"
+    ],
+    "outputs": [
+     "Rating"
+    ],
+    "options": [
+     "1 h",
+     "2 h"
+    ],
+    "cells": [
+     [
+      "2 h"
+     ],
+     [
+      "1 h"
+     ],
+     [
+      "1 h"
+     ],
+     [
+      "2 h"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Energy storage system rooms and stair pressurization equipment inside the building are 2 h; the refrigerant machinery room (1 h, or sprinklers) and the smoke control standby power room are 1 h. The code analysis sheet in the drawings is the authority for the project."
+  },
+  "hook": "Batteries and stair fans: 2 h.",
+  "source": "Fire-resistance ratings in data center construction › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K9-num-01",
+  "topicId": "K9",
+  "type": "number",
+  "prompt": "Fire pump room separation: what rating is required, and what is permitted in a fully sprinklered building that is not a high-rise?",
+  "answer": {
+   "fields": [
+    {
+     "label": "h",
+     "value": 2
+    },
+    {
+     "label": "h, fully sprinklered building that is not a high-rise",
+     "value": 1
+    }
+   ],
+   "codeRef": "IBC-2024 §913.2.1",
+   "codeRefAliases": [
+    "IBC 913.2.1",
+    "IBC §913.2.1",
+    "§913.2.1",
+    "913.2.1"
+   ],
+   "explanation": "The fire pump room is 2 h, with 1 h permitted in a fully sprinklered building that is not a high-rise. Check which one the code analysis sheet used before judging the doors and dampers in that wall."
+  },
+  "hook": "Pump room: 2 h, or 1 h if sprinklered and not a high-rise.",
+  "source": "Fire-resistance ratings in data center construction › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "K9-scn-01",
+  "topicId": "K9",
+  "type": "scenario",
+  "prompt": "Late in the project a storage room is turned into a battery (energy storage system) room. The equipment is in, but nobody has touched the walls. What do you check, and against what ratings?",
+  "fieldPhrasing": "It was a store room last month. Does it matter that it's batteries now?",
+  "answer": {
+   "beats": [
+    "A room that changes use late often never gets its walls, doors and dampers upgraded",
+    "Energy storage system room: 2 h fire barriers and horizontal assemblies",
+    "Door in a 2 h barrier: 1.5 h",
+    "Fire damper in a 2 h barrier: 1.5 h",
+    "The code analysis sheet in the drawings is the authority"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "When a room changes use late, its walls, doors and dampers are often never upgraded. An energy storage system room needs 2 h fire barriers and horizontal assemblies, which brings a 1.5 h door and 1.5 h fire dampers. Check the room against the code analysis sheet, and check that the sheet itself was updated."
+  },
+  "hook": "New use, new rating: 2 h walls, 1.5 h door and damper.",
+  "source": "Fire-resistance ratings in data center construction › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ }
+]

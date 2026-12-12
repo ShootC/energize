@@ -1,0 +1,2698 @@
+[
+ {
+  "id": "C1-ord-01",
+  "topicId": "C1",
+  "type": "order",
+  "prompt": "Put the commissioning levels in order by their common names, L1 first.",
+  "answer": {
+   "steps": [
+    "Factory witness testing",
+    "Delivery and installation verification",
+    "Start-up and pre-functional testing",
+    "Functional performance testing",
+    "Integrated systems testing"
+   ],
+   "codeRef": null,
+   "explanation": "L1 is factory witness testing, L2 delivery and installation verification, L3 start-up and pre-functional testing, L4 functional performance testing, L5 integrated systems testing. Some projects add an L0 or an L6; the numbers shift but the order does not. The mistake is assuming a level means the same on every job: the Cx plan defines it."
+  },
+  "hook": "Factory, delivery, start-up, function, integration.",
+  "source": "Commissioning levels L1–L5 and who does what › The usual meaning of each level",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C1-mat-01",
+  "topicId": "C1",
+  "type": "matrix",
+  "prompt": "Place each activity at the commissioning level where it usually happens.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Fire pump shop test curve",
+     "Model and listing match the submittal",
+     "Underground flush and hydrostatic test",
+     "Fire pump acceptance test",
+     "Utility failure with the fire systems riding through",
+     "Device programming and point-to-point checks",
+     "Door fan test"
+    ],
+    "outputs": [
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "L5"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "—",
+      "—",
+      "●"
+     ],
+     [
+      "—",
+      "—",
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "—",
+      "●",
+      "—"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The shop test curve is a factory test (L1); checking model and listing against the submittal is L2; flushing, hydrostatic tests and point-to-point checks are the installer's L3 work; the fire pump acceptance test and the door fan test prove one system on its own (L4); a utility failure with the fire systems riding through is L5. People put the installer's pressure tests at L4: L4 is each system proven against its sequence of operation."
+  },
+  "hook": "L3 is the installer getting it ready; L4 is the system proving itself.",
+  "source": "Commissioning levels L1–L5 and who does what › The usual meaning of each level",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C1-num-01",
+  "topicId": "C1",
+  "type": "number",
+  "prompt": "At which commissioning level do AHJ acceptance tests usually sit?",
+  "answer": {
+   "fields": [
+    {
+     "label": "level where AHJ acceptance tests usually sit",
+     "value": "L4",
+     "aliases": [
+      "4",
+      "level 4"
+     ]
+    }
+   ],
+   "codeRef": null,
+   "explanation": "AHJ acceptance tests usually sit at L4, functional performance testing. The levels are industry convention, not a code requirement, so there is no citation. The code-required integrated test and the owner's L5 may be the same event or two events, so ask."
+  },
+  "hook": "The AHJ usually shows up at L4.",
+  "source": "Commissioning levels L1–L5 and who does what › The usual meaning of each level",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C1-def-01",
+  "topicId": "C1",
+  "type": "defect",
+  "prompt": "One line in this roles summary is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Owner: sets the OPR, hires the commissioning lead and the special inspection agencies",
+    "Engineer of record: writes the BOD, sequences of operation and the matrix",
+    "Installing contractors: install, start up and pre-test; produce test certificates and record drawings",
+    "Operations team: performs the acceptance tests and corrects deficiencies",
+    "Manufacturer's representative: start-up and programming of pumps, controllers and releasing panels",
+    "AHJ: approves plans and permits, witnesses or accepts acceptance tests, approves occupancy",
+    "Insurer's engineer: reviews plans against the insurer's standards and witnesses selected acceptance tests"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "The operations team attends tests, receives training, and takes over the impairment program and the periodic testing. Performing the acceptance tests and correcting deficiencies belong to the installing contractors. The common slip is treating the people who will run the building as the people who prove it."
+  },
+  "hook": "Operations attends, learns and takes over; it does not run the tests.",
+  "source": "Commissioning levels L1–L5 and who does what › Who does what",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C1-scn-01",
+  "topicId": "C1",
+  "type": "scenario",
+  "prompt": "A contractor tells you a functional test is already done: \"L4 passed, we tested it last week.\" You were not there. What do you do?",
+  "fieldPhrasing": "We ran that last week and it passed. Can you sign it off?",
+  "answer": {
+   "beats": [
+    "Ask for the signed script and the data",
+    "If the record does not exist, the test did not happen",
+    "Re-witness at least a sample"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "L4 passed, we tested it last week.",
+   "explanation": "Ask for the signed script and the data. If the record does not exist, the test did not happen, and you re-witness at least a sample. The mistake is closing a level on someone's word: a level is closed by signed checklists and a clean (or accepted) issues log.",
+   "followUps": [
+    {
+     "id": "C1-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not count the installer's start-up technician as the test witness?",
+     "beats": [
+      "Nobody independent saw the result",
+      "The Cx plan names who witnesses each test"
+     ],
+     "source": "Commissioning levels L1–L5 and who does what › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "C1-scn-01-f2",
+     "kind": "drill",
+     "prompt": "What closes a commissioning level?",
+     "beats": [
+      "Signed checklists and a clean (or accepted) issues log",
+      "Not a date on the schedule"
+     ],
+     "source": "Commissioning levels L1–L5 and who does what › The usual meaning of each level",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "No record, no test.",
+  "source": "Commissioning levels L1–L5 and who does what › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C1-scn-02",
+  "topicId": "C1",
+  "type": "scenario",
+  "prompt": "The schedule is slipping and you are asked to run L5 early, with L3 and L4 items still open. What is your answer?",
+  "fieldPhrasing": "Can we start integrated testing now and close the open items later?",
+  "answer": {
+   "beats": [
+    "You can run scenarios that do not depend on open items",
+    "Say in writing which matrix rows are untested and why"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "You can run scenarios that do not depend on open items, but you say in writing which matrix rows are untested and why. The mistake is letting a partial L5 be read as a complete one.",
+   "followUps": [
+    {
+     "id": "C1-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not close the earlier levels \"with exceptions\" and sort the rest out during L5?",
+     "beats": [
+      "L5 starts with hundreds of open L3 and L4 items",
+      "Integrated tests then fail for reasons that were already known",
+      "Fix: hard entry criteria for L5"
+     ],
+     "source": "Commissioning levels L1–L5 and who does what › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "C1-scn-02-f2",
+     "kind": "own-it",
+     "prompt": "A test fails and the superintendent asks you to tell the contractor how to fix it. Where does your role stop?",
+     "beats": [
+      "The fire commissioning agent does not direct the contractor's means and methods",
+      "Does not replace the AHJ",
+      "You observe, record and report against the OPR and the documents"
+     ],
+     "source": "Commissioning levels L1–L5 and who does what › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Early L5 is fine; silent gaps are not.",
+  "source": "Commissioning levels L1–L5 and who does what › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C1-scn-03",
+  "topicId": "C1",
+  "type": "scenario",
+  "prompt": "On your first day someone says \"Level 3 is defined by NFPA, just follow the standard.\" What is wrong with that, and where do you look instead?",
+  "answer": {
+   "beats": [
+    "The levels are industry practice, not code: no NFPA standard or I-code defines \"Level 3\"",
+    "The project's Cx plan defines each level, its entry and exit criteria and who signs",
+    "Read the plan before you assume what a level means on this job"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The levels are industry convention, defined per project in the Cx plan. No NFPA standard or I-code defines \"Level 3\". Read the plan for each level's entry and exit criteria and who signs before you assume what a level means on this job.",
+   "followUps": [
+    {
+     "id": "C1-scn-03-f1",
+     "kind": "drill",
+     "prompt": "What do you ask on site about the levels and the AHJ?",
+     "beats": [
+      "Ask where the Cx plan defines each level, and who signs each one closed",
+      "Ask whether the AHJ witnesses tests at L4, at L5, or both"
+     ],
+     "source": "Commissioning levels L1–L5 and who does what › Ask on site",
+     "par": 30
+    },
+    {
+     "id": "C1-scn-03-f2",
+     "kind": "what-if",
+     "prompt": "What if this project numbers its levels differently from the last one you worked on?",
+     "beats": [
+      "Some projects add an L0 (design review) or an L6 (close-out and turnover)",
+      "The numbers shift but the order does not"
+     ],
+     "source": "Commissioning levels L1–L5 and who does what › The usual meaning of each level",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Levels live in the Cx plan, not in a code book.",
+  "source": "Commissioning levels L1–L5 and who does what",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C2-num-01",
+  "topicId": "C2",
+  "type": "number",
+  "prompt": "How many project phases does NFPA 3 use for commissioning, from planning onward?",
+  "answer": {
+   "fields": [
+    {
+     "label": "project phases",
+     "value": 4
+    }
+   ],
+   "codeRef": "NFPA 3",
+   "codeRefAliases": [
+    "NFPA 3-2027",
+    "NFPA3",
+    "NFPA-3"
+   ],
+   "explanation": "Four phases: planning, design, construction, occupancy. The planning phase is where the team is formed, the OPR is developed and the fire commissioning agent is selected. Confirm the phase list in the edition your contract names; the guide has not confirmed the section."
+  },
+  "hook": "Planning, design, construction, occupancy.",
+  "source": "OPR, BOD, Cx plan and Cx specifications › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "C2-num-02",
+  "topicId": "C2",
+  "type": "number",
+  "prompt": "Cx specifications make the Cx plan enforceable. Which specification division holds the general commissioning section, which holds fire suppression, and which holds electronic safety and security?",
+  "answer": {
+   "fields": [
+    {
+     "label": "Division: general commissioning section",
+     "value": 1
+    },
+    {
+     "label": "Division: fire suppression",
+     "value": 21
+    },
+    {
+     "label": "Division: electronic safety and security",
+     "value": 28
+    }
+   ],
+   "codeRef": null,
+   "explanation": "A general commissioning section in Division 01, plus commissioning sections in Division 21 (fire suppression) and Division 28 (electronic safety and security). If a duty is not in a contractor's specification or contract, expect an argument when you ask for it."
+  },
+  "hook": "Division 01 for everyone, Division 21 for water, Division 28 for alarm.",
+  "source": "OPR, BOD, Cx plan and Cx specifications › What the Cx plan and Cx specifications add",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C2-ord-01",
+  "topicId": "C2",
+  "type": "order",
+  "prompt": "Put these commissioning events in order, from the owner's first requirements to the building in use.",
+  "answer": {
+   "steps": [
+    "The owner states the OPR",
+    "The fire commissioning agent is selected",
+    "The engineer writes the BOD",
+    "Cx specifications are written into the bid documents",
+    "Submittals are reviewed",
+    "Start-up, functional and integrated tests are run and recorded",
+    "The turnover package is delivered",
+    "Deferred and seasonal tests are completed"
+   ],
+   "codeRef": null,
+   "explanation": "The OPR is stated and the fire commissioning agent selected first. Then the BOD is written, reviewed against the OPR, and the Cx specifications go into the bid documents. Submittals, scripts, verification and tests follow, then turnover and the deferred and seasonal tests. The mistake is bringing commissioning in after the specifications are already bid."
+  },
+  "hook": "OPR before BOD, specs before bids, tests before turnover.",
+  "source": "OPR, BOD, Cx plan and Cx specifications › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C2-mat-01",
+  "topicId": "C2",
+  "type": "matrix",
+  "prompt": "Which document should say each of these: the OPR, the BOD, the Cx plan or the Cx specifications?",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Tolerance for accidental discharge, for impairments and for shutdowns during testing",
+     "Design densities and areas, water supply data and the date of the flow test",
+     "The tests and their witnesses, and how issues are logged and closed",
+     "Operations needs: training, spare parts, documentation format",
+     "Every approved alternative, modification or performance-based design, with the approval attached",
+     "Commissioning sections in Division 21 and Division 28"
+    ],
+    "outputs": [
+     "OPR",
+     "BOD",
+     "Cx plan",
+     "Cx specifications"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The OPR is the owner's side: tolerance for discharge, impairments and shutdowns, and operations needs such as training, spare parts and documentation format. The BOD is the design team's answer: densities, water supply data, approved alternatives. The Cx plan names the team, the tests and their witnesses and how issues are closed; the Cx specifications make it enforceable. People put design criteria in the OPR."
+  },
+  "hook": "OPR asks, BOD answers, the plan organizes, the specs enforce.",
+  "source": "OPR, BOD, Cx plan and Cx specifications",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C2-def-01",
+  "topicId": "C2",
+  "type": "defect",
+  "prompt": "One line in this document-control checklist is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "OPR lists the adopted codes and editions, local amendments, and the insurer's standards",
+    "OPR states whether NFPA 3 and NFPA 4 are contract requirements",
+    "BOD gives occupancy and hazard classifications, design densities and areas",
+    "BOD records where the insurer's requirement was used instead of the code minimum, and why",
+    "One controlled matrix, owned by the installing contractor, with a revision date",
+    "The BOD is a living document; update it at each design change",
+    "Cx plan names the team, roles, schedule, levels and the list of systems"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "The line should read: one controlled matrix, owned by the engineer of record, with a revision date. The failure it prevents is the matrix in the BOD, the one in the fire alarm submittal and the one in the Cx plan disagreeing."
+  },
+  "hook": "One matrix, one owner: the engineer of record.",
+  "source": "OPR, BOD, Cx plan and Cx specifications",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C2-def-02",
+  "topicId": "C2",
+  "type": "defect",
+  "prompt": "One line in this note on codes, standards and approved departures is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Where code and a referenced standard conflict, the fire code governs",
+    "Alternative materials, designs and methods are allowed when approved",
+    "An alternative must be at least equivalent to what the code prescribes",
+    "Case-by-case modifications may be granted by the engineer of record",
+    "A modification is for practical difficulty, where the intent is met",
+    "A modification must not reduce safety",
+    "The BOD lists every approved alternative or modification, with the approval attached"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "The fire code official may grant case-by-case modifications, for practical difficulty where the intent is met and safety is not reduced (IFC-2024 §104.2.4.1). Alternatives are allowed when approved and at least equivalent (IFC-2024 §104.2.3), and the fire code governs over a referenced standard (IFC-2024 §102.7.1). The mistake is treating a designer's agreement as an approval."
+  },
+  "hook": "Departures from the code are approved by the official, not the designer.",
+  "source": "OPR, BOD, Cx plan and Cx specifications › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C2-scn-01",
+  "topicId": "C2",
+  "type": "scenario",
+  "prompt": "A system meets the code and the AHJ would accept it, but it misses a stricter requirement in the OPR. Do you pass it?",
+  "fieldPhrasing": "The fire marshal is fine with it. Why are you writing it up?",
+  "answer": {
+   "beats": [
+    "The code is the minimum and you cannot commission below it",
+    "Where the OPR is stricter, you test to the OPR",
+    "Log a miss as an issue even if the AHJ would accept it"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The code is the minimum and you cannot commission below it; where the OPR is stricter, you test to the OPR and log a miss as an issue even if the AHJ would accept it. The mistake is treating AHJ acceptance as the pass criterion.",
+   "followUps": [
+    {
+     "id": "C2-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the installed design itself does not meet the OPR?",
+     "beats": [
+      "Do not quietly accept the design",
+      "Raise it",
+      "Either the design changes or the owner revises the OPR in writing"
+     ],
+     "source": "OPR, BOD, Cx plan and Cx specifications › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C2-scn-01-f2",
+     "kind": "why-not",
+     "prompt": "Why not let the OPR simply say \"comply with code\"?",
+     "beats": [
+      "There is no basis to reject a code-compliant design the owner did not want",
+      "Get the owner's real requirements in writing early"
+     ],
+     "source": "OPR, BOD, Cx plan and Cx specifications › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Code is the floor; the OPR is the target.",
+  "source": "OPR, BOD, Cx plan and Cx specifications › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C2-scn-02",
+  "topicId": "C2",
+  "type": "scenario",
+  "prompt": "You ask a contractor to support a test and the answer is that it is \"not in my spec.\" What do you do?",
+  "fieldPhrasing": "That test is not in my scope. Who is paying for it?",
+  "answer": {
+   "beats": [
+    "Check the Cx specifications first",
+    "If it truly is missing, it is a change for the owner to decide",
+    "Not a test to skip"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "not in my spec.",
+   "explanation": "Check the Cx specifications first; if the duty truly is missing, it is a change for the owner to decide, not a test to skip. The mistake is either dropping the test or ordering the contractor to do it anyway.",
+   "followUps": [
+    {
+     "id": "C2-scn-02-f1",
+     "kind": "drill",
+     "prompt": "Name duties that draw an argument when they are not in a contractor's specification or contract.",
+     "beats": [
+      "Attend integrated tests",
+      "Provide a technician and a laptop",
+      "Retest at no cost"
+     ],
+     "source": "OPR, BOD, Cx plan and Cx specifications › What the Cx plan and Cx specifications add",
+     "par": 30
+    },
+    {
+     "id": "C2-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if the duty really is missing? Where in the specifications should commissioning duties have been written?",
+     "beats": [
+      "A general commissioning section in Division 01",
+      "Commissioning sections in Division 21 (fire suppression) and Division 28 (electronic safety and security)"
+     ],
+     "source": "OPR, BOD, Cx plan and Cx specifications › What the Cx plan and Cx specifications add",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Missing from the spec is the owner's call, not a skipped test.",
+  "source": "OPR, BOD, Cx plan and Cx specifications › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C3-ord-01",
+  "topicId": "C3",
+  "type": "order",
+  "prompt": "Put the steps of a test script in order, from before the test up to running it.",
+  "answer": {
+   "steps": [
+    "Confirm prerequisites",
+    "Confirm test equipment",
+    "Hold a pre-test briefing",
+    "Notify the supervising station, operations, occupants and the AHJ where required",
+    "Open an impairment if any protection will be out of service",
+    "Isolate only what the script lists",
+    "Verify each isolation is effective",
+    "Run the test one step at a time"
+   ],
+   "codeRef": null,
+   "explanation": "Prerequisites, instruments, briefing, notifications, impairment, isolation, verification of the isolation, then the test. The impairment is opened before isolating anything, and each isolation is verified before the test. The usual slip is isolating first and telling people afterwards."
+  },
+  "hook": "Tell people, open the impairment, then isolate, then prove the isolation.",
+  "source": "Test scripts: prerequisites, isolation and return to normal › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C3-ord-02",
+  "topicId": "C3",
+  "type": "order",
+  "prompt": "The last test step is done. Put the four close-out stages of the script in order.",
+  "answer": {
+   "steps": [
+    "Restore: reverse every entry on the isolation log",
+    "Confirm normal: valves open and supervised, panels clear",
+    "Close notifications and the impairment: take the supervising station account off test, remove tags",
+    "Complete the record"
+   ],
+   "codeRef": null,
+   "explanation": "Restore from the isolation log one entry at a time with a second person checking, confirm normal, close the notifications, close the impairment and remove tags, then complete the record. The mistake is taking the account off test before the system is confirmed normal, or never closing it."
+  },
+  "hook": "Reverse the log, confirm normal, call it in, close the tag, sign.",
+  "source": "Test scripts: prerequisites, isolation and return to normal › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C3-mat-01",
+  "topicId": "C3",
+  "type": "matrix",
+  "prompt": "Where in a good test script does each item belong?",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Script revision and matrix revision",
+     "Instruments, weather or load conditions",
+     "The number and its source",
+     "System and location",
+     "Checklists, permits, staffing",
+     "Tester, witness, commissioning agent"
+    ],
+    "outputs": [
+     "Header",
+     "Prerequisites",
+     "Acceptance criteria",
+     "Sign-off"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The header carries the system, location, script revision and references. Prerequisites are checklists, permits, staffing, instruments and conditions. The acceptance criteria section holds the number and its source; sign-off holds the tester, witness and commissioning agent. The part most often missing is the source of the number: a pass value with no section behind it."
+  },
+  "hook": "Every pass number comes with its source.",
+  "source": "Test scripts: prerequisites, isolation and return to normal › What a good script contains",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C3-def-01",
+  "topicId": "C3",
+  "type": "defect",
+  "prompt": "One line in this completed test script summary describes a wrong practice. Tap it.",
+  "answer": {
+   "lines": [
+    "Earlier-level checklists signed, open issues reviewed",
+    "Instruments in calibration, with certificates recorded on the script",
+    "Supervising station account placed on test for a set time window",
+    "Impairment opened before isolating anything",
+    "Releasing circuit taken as disarmed by assumption, without the manufacturer's method",
+    "Each step recorded: action, expected response, observed response, pass or fail, initials and time",
+    "Every entry on the isolation log reversed, one by one, with a second person checking"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "Each isolation is verified as effective before the test: confirm the releasing circuit is disarmed by the manufacturer's method, not by assumption. A releasing circuit that was not disabled when it should have been is how agent discharges or a pre-action valve trips during a detector test."
+  },
+  "hook": "Verify the isolation, do not assume it.",
+  "source": "Test scripts: prerequisites, isolation and return to normal › Sequence",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C3-scn-01",
+  "topicId": "C3",
+  "type": "scenario",
+  "prompt": "You are about to test detectors in a room protected by a releasing system. The technician says the releasing circuit is already disabled. What do you need before the first detector is tested?",
+  "fieldPhrasing": "It is disabled, trust me. Can we start smoking detectors?",
+  "answer": {
+   "beats": [
+    "Verify each isolation is effective before the test",
+    "Confirm the releasing circuit is disarmed by the manufacturer's method, not by assumption",
+    "Record every bypass, disabled point and lifted wire on an isolation log",
+    "Isolate only what the script lists"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Verify the isolation: confirm the releasing circuit is disarmed by the manufacturer's method, not by assumption, and record every bypass, disabled point and lifted wire on an isolation log. If it is not really disabled, agent discharges or a pre-action valve trips during a detector test.",
+   "followUps": [
+    {
+     "id": "C3-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not bypass every output for the whole test, to be safe?",
+     "beats": [
+      "A bypassed output is not a tested output",
+      "Isolate outputs only where operating them would cause damage or an unacceptable outage",
+      "Prove those outputs separately, at the device, at a planned time"
+     ],
+     "source": "Test scripts: prerequisites, isolation and return to normal › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C3-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the releasing circuit is left disabled after the test?",
+     "beats": [
+      "The room is unprotected and the panel may or may not show it",
+      "Fix: isolation log plus a final walk of the panel for disabled points"
+     ],
+     "source": "Test scripts: prerequisites, isolation and return to normal › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Disarmed by the manufacturer's method, written on the isolation log.",
+  "source": "Test scripts: prerequisites, isolation and return to normal › Sequence",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C3-scn-02",
+  "topicId": "C3",
+  "type": "scenario",
+  "prompt": "A step fails. The contractor makes a \"fix\", you retest, and the same step fails again. What now?",
+  "fieldPhrasing": "We fixed it. Just run it again.",
+  "answer": {
+   "beats": [
+    "Stop repeating the test",
+    "Ask for the root cause in writing",
+    "Consider what else the fault could have affected before you retest more widely"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Stop repeating the test. Ask for the root cause in writing, and consider what else the fault could have affected before you retest more widely. The mistake is cycling fix and retest until it happens to pass.",
+   "followUps": [
+    {
+     "id": "C3-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the contractor says the step passed before you arrived?",
+     "beats": [
+      "The script still needs a witnessed result",
+      "Offer to repeat the step",
+      "Do not sign for something you did not see"
+     ],
+     "source": "Test scripts: prerequisites, isolation and return to normal › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C3-scn-02-f2",
+     "kind": "own-it",
+     "prompt": "The next test would take protection away from operating IT load. Who decides whether it runs?",
+     "beats": [
+      "The owner's operations lead decides whether and when",
+      "Not the test team"
+     ],
+     "source": "Test scripts: prerequisites, isolation and return to normal › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Second failure: stop testing, start asking why.",
+  "source": "Test scripts: prerequisites, isolation and return to normal › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C3-scn-03",
+  "topicId": "C3",
+  "type": "scenario",
+  "prompt": "Days after a test, the monitoring account for the building is found still on test. What should have been done when the account went on test, and when the test ended?",
+  "answer": {
+   "beats": [
+    "Place the account on test for a set time window",
+    "Fix: time-limited test windows and a call to close",
+    "Take the supervising station account off test and confirm they received the test signals you sent"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The account goes on test for a set time window, and the script ends with a call to close: take the account off test and confirm they received the test signals you sent. The opposite failure is the supervising station not being told at all, and the fire department arriving.",
+   "followUps": [
+    {
+     "id": "C3-scn-03-f1",
+     "kind": "drill",
+     "prompt": "A step gives an unexpected result. What does the script sequence say to do?",
+     "beats": [
+      "Stop",
+      "Make the system safe",
+      "Record what happened",
+      "Decide with the test lead whether to continue"
+     ],
+     "source": "Test scripts: prerequisites, isolation and return to normal › Sequence",
+     "par": 30
+    },
+    {
+     "id": "C3-scn-03-f2",
+     "kind": "what-if",
+     "prompt": "What if the script was written from the design drawings, and the installed sequence differs?",
+     "beats": [
+      "Walk the system with the script before test day"
+     ],
+     "source": "Test scripts: prerequisites, isolation and return to normal › What goes wrong",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "On test for a set window, then a call to close.",
+  "source": "Test scripts: prerequisites, isolation and return to normal › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-scn-01",
+  "topicId": "C4",
+  "type": "scenario",
+  "walkthrough": true,
+  "prompt": "Walk me through an integrated systems test of a data hall, from the preparation before the day to the report.",
+  "fieldPhrasing": "How are you going to run the integrated test on this hall?",
+  "answer": {
+   "beats": [
+    "Before the day: every individual system has a signed acceptance record, and the matrix is the approved revision",
+    "Pre-test meeting with all trades and operations: radio channel, stop-work authority, which outputs are isolated and why",
+    "Place the supervising station account on test; notify the owner, occupants, and the AHJ and insurer if they are witnessing",
+    "Open the impairment for anything disabled, tag it, and verify each isolation, especially releasing circuits and agent actuators",
+    "Post observers at the outputs",
+    "First detection input: confirm alarm, notification and supervising station signal, and confirm nothing releases on a single input",
+    "Second input: confirm the release output, the pre-discharge sequence, HVAC shutdown and damper closure, and time them",
+    "Waterflow and valve supervisory: confirm alarm and signals, close a valve and confirm supervisory",
+    "Loss of utility: generators start and transfer, the fire pump has power, the fire alarm rides through on standby power, nothing false-alarms or releases on transfer or retransfer",
+    "Repeat the key alarm scenario while on generator power",
+    "Record each output as pass or fail against its matrix row, with times; log every deviation",
+    "Restore with a second-person check, take the supervising station off test, close the impairment, issue the report"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Confirm the records and the approved matrix, meet, notify, open the impairment and verify isolations, post observers, run the scenarios including loss of utility and a repeat on generator power, record every output against its matrix row, restore and report. The step people skip is posting observers at the real outputs and timing them.",
+   "followUps": [
+    {
+     "id": "C4-scn-01-f1",
+     "kind": "drill",
+     "prompt": "Where do you post observers for the test?",
+     "beats": [
+      "Releasing panel and pre-action valve",
+      "Air handlers and dampers, doors, elevators",
+      "Fire pump controller, generator and transfer switches",
+      "Building management screen"
+     ],
+     "source": "Integrated testing and the cause-and-effect matrix › Walk me through it",
+     "par": 30
+    },
+    {
+     "id": "C4-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if one output fails during the test? Do you repeat everything?",
+     "beats": [
+      "You need not repeat the whole test",
+      "Retest that function and anything the repair could have touched",
+      "Write down what you chose not to repeat and why"
+     ],
+     "source": "Integrated testing and the cause-and-effect matrix › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Records, meeting, calls, impairment, observers, scenarios, record, restore.",
+  "source": "Integrated testing and the cause-and-effect matrix › Walk me through it",
+  "par": 120,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-num-01",
+  "topicId": "C4",
+  "type": "number",
+  "prompt": "Where the fire code mandates integrated testing to NFPA 4, what is the longest repeat interval unless the integrated test plan sets another one?",
+  "answer": {
+   "fields": [
+    {
+     "label": "repeat interval, years (not more than)",
+     "value": 10
+    }
+   ],
+   "codeRef": "IFC-2024 §901.6.2.1, §901.6.2.2",
+   "codeRefAliases": [
+    "IFC 901.6.2.1",
+    "IFC-2024 §901.6.2.1",
+    "901.6.2.1",
+    "IFC 901.6.2.2",
+    "901.6.2.2"
+   ],
+   "explanation": "Not more than 10 years, unless the NFPA 4 integrated test plan sets another interval. It applies to the two mandated cases: high-rise buildings and fire alarm systems integrated with smoke control. The mistake is quoting 10 years for every building: it is the fire code's interval for those two cases."
+  },
+  "hook": "10 years at most, unless the test plan says otherwise.",
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-mat-01",
+  "topicId": "C4",
+  "type": "matrix",
+  "prompt": "Typical data hall pattern: for each input, mark whether it gives an alarm, a supervisory signal, and whether occupant notification appliances operate.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Aspirating detection, first (alert) threshold",
+     "First smoke detector or first detection zone in the hall",
+     "Waterflow switch",
+     "Valve supervisory (tamper) switch",
+     "Manual pull station",
+     "Low supervisory air or nitrogen alone (double-interlock pre-action)"
+    ],
+    "outputs": [
+     "Alarm",
+     "Supervisory signal",
+     "Occupant notification appliances"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—",
+      "●"
+     ],
+     [
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "—",
+      "●"
+     ],
+     [
+      "—",
+      "●",
+      "—"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The first aspirating threshold is a supervisory signal and operator alert only; a first detector (notification as designed), a waterflow switch and a manual pull station are alarms with notification; a tamper switch and low supervisory air alone are supervisory, with no alarm and the valve staying closed. Supervisory signals still reach the panel and the supervising station; they do not operate the notification appliances. The project's approved matrix always governs. The mistake is treating every signal as an alarm: a supervisory must not sound evacuation."
+  },
+  "hook": "Tamper and low air are supervisory; flow, smoke and pull are alarm.",
+  "source": "Integrated testing and the cause-and-effect matrix › Cause and effect",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-ord-01",
+  "topicId": "C4",
+  "type": "order",
+  "prompt": "Put the steps of an integrated test in order, from entry criteria to retest.",
+  "answer": {
+   "steps": [
+    "Entry criteria: every system has passed its own acceptance test",
+    "The integrated testing agent issues the test plan and scripts",
+    "Pre-test meeting with every trade whose equipment is an input or an output",
+    "Notify and isolate as the script says",
+    "Actuate the real input, then observe and time each real output at the device",
+    "Check the negatives",
+    "Repeat the selected scenarios on standby power",
+    "Log every deviation as an issue with its matrix row"
+   ],
+   "codeRef": null,
+   "explanation": "Entry criteria, plan and scripts, pre-test meeting, notify and isolate, real inputs and real outputs, the negatives, standby power with transfer and retransfer, then log and retest. The step most often left out is checking the outputs that must not happen."
+  },
+  "hook": "Positives, then negatives, then again on standby power.",
+  "source": "Integrated testing and the cause-and-effect matrix › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-def-01",
+  "topicId": "C4",
+  "type": "defect",
+  "prompt": "One line in this integrated test report describes a result that should not have been accepted. Tap it.",
+  "answer": {
+   "lines": [
+    "First smoke detector: alarm at the panel and supervising station; no release",
+    "Second zone (cross-zone confirmed): releasing panel energizes the pre-action solenoid",
+    "HVAC shutdown and damper closure: observed at the graphics screen, not at the device",
+    "Waterflow switch: alarm, notification, supervising station",
+    "Valve supervisory (tamper) switch: supervisory signal; no alarm",
+    "Loss of utility power: no false alarm or release on transfer or retransfer",
+    "Selected scenarios repeated on standby power"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "Each real output is observed and timed at the device, not at the graphics screen. End-to-end means input device to final output: the damper moves, the valve opens, the unit stops. A screen can show a shutdown the building management system was never programmed to carry out."
+  },
+  "hook": "At the device, not at the graphics screen.",
+  "source": "Integrated testing and the cause-and-effect matrix",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-scn-02",
+  "topicId": "C4",
+  "type": "scenario",
+  "prompt": "During the integrated test the fire alarm panel shows its HVAC shutdown relay has operated, but the air handlers in the hall are still running. What has probably happened, and what does it mean for how you test?",
+  "fieldPhrasing": "The panel says it shut down the air handlers. Why are they still running?",
+  "answer": {
+   "beats": [
+    "The fire alarm relay only signals the building management system, which was never programmed to act",
+    "Fix: test to the final device",
+    "End-to-end means input device to final output, not a relay clicking in a panel",
+    "Log the deviation as an issue with its matrix row; retest the affected functions after correction"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The matrix says \"HVAC shutdown\" but the fire alarm relay only signals the building management system, which was never programmed to act. Test to the final device: end-to-end means the damper moves, the valve opens, the unit stops, not a relay clicking in a panel. Each system's own acceptance test stops at its terminals, which is why this is found here.",
+   "followUps": [
+    {
+     "id": "C4-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "For the retest, the contractor wants to simulate the input from the panel instead of using the real device. Why not?",
+     "beats": [
+      "Accept it only for repeat runs",
+      "After the real device has been proven once"
+     ],
+     "source": "Integrated testing and the cause-and-effect matrix › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C4-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if every output works on normal power? What can still go wrong on loss of power?",
+     "beats": [
+      "Outputs fail on generator, because a control panel or damper actuator is on an unbacked circuit",
+      "Transfer or retransfer causes a momentary power dip that drops a releasing panel into trouble or trips a pre-action valve"
+     ],
+     "source": "Integrated testing and the cause-and-effect matrix › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "A relay clicking in a panel is not a unit stopping.",
+  "source": "Integrated testing and the cause-and-effect matrix › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-scn-03",
+  "topicId": "C4",
+  "type": "scenario",
+  "prompt": "The building is not a high-rise and has no smoke control. The contractor says integrated testing to NFPA 4 therefore does not apply to this data center. How do you answer?",
+  "fieldPhrasing": "We are not a high-rise. Why are we doing NFPA 4 at all?",
+  "answer": {
+   "beats": [
+    "The I-codes mandate NFPA 4 only for high-rise buildings and fire alarm systems integrated with smoke control",
+    "Most data centers are neither",
+    "NFPA 4 applies because the OPR, the specifications, the AHJ or the insurer calls for it",
+    "The fire code still requires the intended response of the subordinate systems to be verified when the initiating system has its required test"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The contractor is right about the fire code mandate and wrong about the project. On most data center projects NFPA 4 applies because the OPR, the specifications, the AHJ or the insurer calls for it, and the fire code still requires the response of subordinate systems to be verified when the initiating system is tested. When the AHJ does not require NFPA 4 but the OPR does, the OPR stands.",
+   "followUps": [
+    {
+     "id": "C4-scn-03-f1",
+     "kind": "what-if",
+     "prompt": "What if the AHJ does not require NFPA 4 but the OPR does?",
+     "beats": [
+      "The OPR stands",
+      "The AHJ's acceptance is the minimum, not the end of commissioning"
+     ],
+     "source": "Integrated testing and the cause-and-effect matrix › Judgment calls",
+     "par": 30
+    },
+    {
+     "id": "C4-scn-03-f2",
+     "kind": "own-it",
+     "prompt": "Your call: does the integrated test actuate every input, or a sample?",
+     "beats": [
+      "Individual device testing belongs to each system's acceptance test",
+      "The integrated test must cover every different input type and every output on the matrix at least once",
+      "The plan must state the sample and why"
+     ],
+     "source": "Integrated testing and the cause-and-effect matrix › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Rarely code-mandated here; usually OPR-mandated.",
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-scn-04",
+  "topicId": "C4",
+  "type": "scenario",
+  "prompt": "At the kickoff nobody can say who is running the integrated test or what the test plan must contain. What does NFPA 4 expect on both points?",
+  "answer": {
+   "beats": [
+    "Integrated testing agent: named by the owner",
+    "Plans, schedules, documents, coordinates and carries out the test",
+    "Must know how the installed systems interact",
+    "Integrated test plan: written",
+    "Lists the systems, the scenarios, the expected responses, the extent of testing and the frequency"
+   ],
+   "requiresNumber": false,
+   "codeRef": "NFPA 4",
+   "explanation": "The owner names an integrated testing agent, who plans, schedules, documents, coordinates and carries out the test and must know how the installed systems interact. The test plan is written and lists the systems, the scenarios, the expected responses, the extent of testing and the frequency. The guide has not confirmed the sections, so check the edition the contract names.",
+   "followUps": [
+    {
+     "id": "C4-scn-04-f1",
+     "kind": "find-out",
+     "prompt": "Before you quote NFPA 4 to the team, what do you find out first?",
+     "beats": [
+      "Are NFPA 3 and NFPA 4 named in the contract documents, and in which edition?"
+     ],
+     "source": "OPR, BOD, Cx plan and Cx specifications › Ask on site",
+     "par": 30
+    },
+    {
+     "id": "C4-scn-04-f2",
+     "kind": "what-if",
+     "prompt": "What if nobody is ever named as integrated testing agent?",
+     "beats": [
+      "Each trade tests only up to its own terminal strip",
+      "Fix: name the role at the kickoff"
+     ],
+     "source": "Commissioning levels L1–L5 and who does what › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "One named agent, one written plan.",
+  "source": "Integrated testing and the cause-and-effect matrix › Key facts",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "C5-ord-01",
+  "topicId": "C5",
+  "type": "order",
+  "prompt": "Put the steps of getting a system through its AHJ acceptance test in order.",
+  "answer": {
+   "steps": [
+    "Learn the AHJ's procedure on day one",
+    "Confirm the permit and approved (stamped) drawings are on site",
+    "Pre-test everything, fully, with the contractor",
+    "Request the inspection with the notice the AHJ requires",
+    "Brief the inspector on the scope and have the contractor run the test",
+    "Get the result in writing",
+    "Correct, document, and request reinspection of the failed items"
+   ],
+   "codeRef": null,
+   "explanation": "Learn the procedure, confirm the permit and stamped drawings, pre-test fully, request the inspection, run the test with the contractor, get the result in writing, then correct and request reinspection. The mistake is booking the inspection before the pre-test and the paperwork are done."
+  },
+  "hook": "Pre-test and paperwork before you book the inspector.",
+  "source": "AHJ acceptance testing and witness tests › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C5-num-01",
+  "topicId": "C5",
+  "type": "number",
+  "prompt": "Who must be notified before any required acceptance test, and which fire code section says so?",
+  "answer": {
+   "fields": [
+    {
+     "label": "who must be notified",
+     "value": "fire code official",
+     "aliases": [
+      "the fire code official",
+      "code official"
+     ]
+    }
+   ],
+   "codeRef": "IFC-2024 §901.5",
+   "codeRefAliases": [
+    "IFC 901.5",
+    "IFC-2024 901.5",
+    "IFC §901.5",
+    "901.5"
+   ],
+   "explanation": "The fire code official must be notified before any required acceptance test, and each system is tested per its installation standard and approved by that official. The code does not say the official must witness the test: the AHJ's own procedure decides which tests they attend and how much notice they need."
+  },
+  "hook": "Notice before the test, always; attendance is the AHJ's choice.",
+  "source": "AHJ acceptance testing and witness tests › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C5-mat-01",
+  "topicId": "C5",
+  "type": "matrix",
+  "prompt": "Each of these is cited in the guide to one code. Mark whether the cited provision is in the fire code (IFC-2024) or the building code (IBC-2024).",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Acceptance tests per the installation standard, approved by the fire code official",
+     "Certificate of occupancy",
+     "Conditional (partial) occupancy",
+     "Temporary occupancy certificate",
+     "Failed work corrected, then resubmitted for inspection and test",
+     "No occupancy of a building or portion until its required systems are tested and approved"
+    ],
+    "outputs": [
+     "IFC",
+     "IBC"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "—"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Acceptance tests (IFC-2024 §901.5), no occupancy until tested and approved (§901.5.1), conditional occupancy (§105.3.4) and failed work (§110.2.1) are fire code; the certificate of occupancy (IBC-2024 §111.1) and the temporary certificate (§111.3) are issued by the building official under the building code. People mix up conditional occupancy under the fire code permit with the temporary certificate of occupancy."
+  },
+  "hook": "The fire code official approves the tests; the building official issues the certificate.",
+  "source": "AHJ acceptance testing and witness tests › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C5-def-01",
+  "topicId": "C5",
+  "type": "defect",
+  "prompt": "One line in this AHJ inspection close-out is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Permit and approved (stamped) drawings on site",
+    "Installation matches the stamped drawings, including approved revisions",
+    "Everything pre-tested, fully, with the contractor, days before the AHJ arrives",
+    "Paperwork assembled: material and test certificates, record of completion, pump test data",
+    "Inspection requested with the notice the AHJ requires, and confirmed the day before",
+    "Result taken verbally from the inspector; nothing in writing",
+    "Signed approvals filed in the turnover package"
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "Get the result in writing: approval, approval with conditions, or a correction list. Without it there is nothing to correct against and nothing to file in the turnover package."
+  },
+  "hook": "Approval, conditions or a correction list, always in writing.",
+  "source": "AHJ acceptance testing and witness tests › How it's tested",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C5-scn-01",
+  "topicId": "C5",
+  "type": "scenario",
+  "prompt": "Your pre-test shows a real problem and the AHJ inspection is already booked. Do you keep the booking and hope, or cancel?",
+  "fieldPhrasing": "The fire marshal is booked. Can we just try it and see?",
+  "answer": {
+   "beats": [
+    "If the pre-test shows a real problem, cancel early",
+    "A cancelled inspection costs days",
+    "A failed one costs credibility and often a full retest",
+    "Never use the AHJ as the pre-test"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Cancel early. A cancelled inspection costs days; a failed one costs credibility and often a full retest. The mistake is letting the first full run of a test happen in front of the AHJ.",
+   "followUps": [
+    {
+     "id": "C5-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if, during the test, the AHJ asks for more than the code or the design requires?",
+     "beats": [
+      "Do not argue at the riser",
+      "Record the request and ask for the code basis in writing",
+      "Take it to the engineer of record and the owner",
+      "The formal routes are an alternative-method or modification request or an appeal"
+     ],
+     "source": "AHJ acceptance testing and witness tests › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C5-scn-01-f2",
+     "kind": "own-it",
+     "prompt": "The inspector turns to you with a question about the design. What do you say?",
+     "beats": [
+      "You do not speak for the contractor or the engineer to the AHJ",
+      "Answer what you observed",
+      "Pass design questions to the engineer of record"
+     ],
+     "source": "AHJ acceptance testing and witness tests › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Cancel early: days are cheaper than credibility.",
+  "source": "AHJ acceptance testing and witness tests › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C5-scn-02",
+  "topicId": "C5",
+  "type": "scenario",
+  "prompt": "The owner wants to occupy the first data hall while the rest of the building is still under construction. What do you settle with the AHJ?",
+  "fieldPhrasing": "Can we move into hall one while they finish the rest?",
+  "answer": {
+   "beats": [
+    "Phased data centers are often accepted hall by hall",
+    "Agree with the AHJ what must be complete for each phase",
+    "Water supply, pump, alarm and monitoring for the occupied portion, exits, separations from construction areas",
+    "Get the conditions in writing"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Agree with the AHJ what must be complete for each phase (water supply, pump, alarm and monitoring for the occupied portion, exits, separations from construction areas) and get the conditions in writing. No portion may be occupied until its required systems are tested and approved.",
+   "followUps": [
+    {
+     "id": "C5-scn-02-f1",
+     "kind": "drill",
+     "prompt": "Which code provisions let part of a building be occupied early?",
+     "beats": [
+      "Conditional (partial) occupancy: IFC-2024 §105.3.4, if it can be done safely, with written limits",
+      "Temporary occupancy: IBC-2024 §111.3, a temporary certificate for portions that can be occupied safely"
+     ],
+     "source": "AHJ acceptance testing and witness tests › Key facts",
+     "par": 30
+    },
+    {
+     "id": "C5-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if the AHJ accepts something the OPR or the insurer does not?",
+     "beats": [
+      "It is still an open issue for the owner",
+      "AHJ approval does not waive the contract"
+     ],
+     "source": "AHJ acceptance testing and witness tests › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Hall by hall, with the conditions in writing.",
+  "source": "AHJ acceptance testing and witness tests › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C5-scn-03",
+  "topicId": "C5",
+  "type": "scenario",
+  "prompt": "You find the ceiling closed over work that has a required inspection still outstanding. What does the fire code say, and what should have happened?",
+  "answer": {
+   "beats": [
+    "Work must not go past an inspection point or be concealed without approval",
+    "The official can require it uncovered",
+    "The permit holder tells the official when work is ready and gives access"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Work must not go past an inspection point or be concealed without approval, and the official can require it uncovered. The permit holder is the one who tells the official when work is ready and gives access. On site this shows up as ceilings or walls closed before a required inspection, and the AHJ asking for them opened.",
+   "followUps": [
+    {
+     "id": "C5-scn-03-f1",
+     "kind": "what-if",
+     "prompt": "What if the installed system differs from the stamped drawings and the revision was never submitted?",
+     "beats": [
+      "Resubmit before the test, not after"
+     ],
+     "source": "AHJ acceptance testing and witness tests › What goes wrong",
+     "par": 30
+    },
+    {
+     "id": "C5-scn-03-f2",
+     "kind": "why-not",
+     "prompt": "Why not leave booking the AHJ to the contractor alone?",
+     "beats": [
+      "The contractor books the AHJ without telling the commissioning team",
+      "The supervising station, the owner or a prerequisite test is missed"
+     ],
+     "source": "AHJ acceptance testing and witness tests › What goes wrong",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Covered before inspection can mean uncovered again.",
+  "source": "AHJ acceptance testing and witness tests › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C5-scn-04",
+  "topicId": "C5",
+  "type": "scenario",
+  "prompt": "Before signing, the fire code official asks for the installer's written statement of compliance. Can the official require it, and what must it say?",
+  "fieldPhrasing": "I need the installer's statement of compliance before I sign anything.",
+  "answer": {
+   "beats": [
+    "The official may require the installer's written statement",
+    "It says the system matches the approved plans and was tested",
+    "With deviations noted",
+    "IFC-2024 §901.2.1"
+   ],
+   "requiresNumber": false,
+   "codeRef": "IFC-2024 §901.2.1",
+   "codeRefAliases": [
+    "IFC 901.2.1",
+    "IFC-2024 901.2.1",
+    "IFC §901.2.1",
+    "901.2.1"
+   ],
+   "explanation": "Yes: the official may require the installer's written statement that the system matches the approved plans and was tested, with deviations noted (IFC-2024 §901.2.1). It is the installer's statement, not yours. The mistake is a statement that hides deviations the inspector then finds.",
+   "followUps": [
+    {
+     "id": "C5-scn-04-f1",
+     "kind": "what-if",
+     "prompt": "What if the system works but the paperwork is not ready on the day?",
+     "beats": [
+      "The AHJ cannot sign even though the system works"
+     ],
+     "source": "AHJ acceptance testing and witness tests › What goes wrong",
+     "par": 30
+    },
+    {
+     "id": "C5-scn-04-f2",
+     "kind": "drill",
+     "prompt": "What paperwork do you assemble because the AHJ will ask for it?",
+     "beats": [
+      "Contractor's material and test certificates",
+      "Record of completion",
+      "Pump test data, calculations, product data",
+      "Special inspection reports"
+     ],
+     "source": "AHJ acceptance testing and witness tests › How it's tested",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Matches the approved plans, was tested, deviations noted.",
+  "source": "AHJ acceptance testing and witness tests › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C6-num-01",
+  "topicId": "C6",
+  "type": "number",
+  "prompt": "What minimum bond strength must sprayed fire-resistive material show under special inspection?",
+  "answer": {
+   "fields": [
+    {
+     "label": "bond strength, psf (at least)",
+     "value": 150
+    }
+   ],
+   "codeRef": "IBC-2024 §1705.15.6",
+   "codeRefAliases": [
+    "IBC 1705.15.6",
+    "IBC-2024 1705.15.6",
+    "IBC §1705.15.6",
+    "1705.15.6"
+   ],
+   "explanation": "At least 150 psf. The special inspection of sprayed fire-resistive material covers surface condition, application, thickness, density and bond strength. People remember thickness and forget that bond strength has its own number."
+  },
+  "hook": "Sprayed fireproofing has to hold on: 150 psf.",
+  "source": "Special inspections and third-party testing › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C6-ord-01",
+  "topicId": "C6",
+  "type": "order",
+  "prompt": "Put your steps for following the special inspections on a project in order.",
+  "answer": {
+   "steps": [
+    "Find the statement of special inspections in the permit set and list the FLS items on it",
+    "Confirm the agency and inspectors are approved before the work starts",
+    "Tell the agency when work is ready, before it is concealed",
+    "Read each report and log every discrepancy as an issue",
+    "Collect the final report for the turnover package"
+   ],
+   "codeRef": null,
+   "explanation": "Find the statement, confirm the agency is approved before work starts, call the agency before work is concealed, read and log, then collect the final report for the turnover package and the certificate of occupancy. The mistake is calling the agency after the work is covered."
+  },
+  "hook": "Statement, approval, call before cover, log, final report.",
+  "source": "Special inspections and third-party testing › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C6-def-01",
+  "topicId": "C6",
+  "type": "defect",
+  "prompt": "One line in this special inspection summary is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Special inspector hired by the owner or the owner's agent, not the contractor",
+    "Approved agency independent of the contractor doing the work",
+    "Statement of special inspections submitted with the permit application",
+    "Penetration firestops inspected by an approved agency to ASTM E2393",
+    "Sprayed fire-resistive material: surface condition, application, thickness, density and bond strength",
+    "Intumescent fire-resistive materials: special inspection required",
+    "Smoke control tested by a special inspector",
+    "Discrepancies go to the contractor first, then to the official if not corrected"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "Penetration firestops are inspected to ASTM E2174; ASTM E2393 is the standard for fire-resistant joint systems. The two are easy to swap because they sit in adjacent code sections."
+  },
+  "hook": "E2174 for penetrations, E2393 for joints.",
+  "source": "Special inspections and third-party testing › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C6-scn-01",
+  "topicId": "C6",
+  "type": "scenario",
+  "prompt": "To save time, the firestop contractor offers its own inspector to perform the special inspection. Do you accept?",
+  "fieldPhrasing": "Our own QC guy can inspect the firestop. That works, right?",
+  "answer": {
+   "beats": [
+    "The code wants an agency hired by the owner and independent of the contractor",
+    "A contractor's quality check is welcome but it is not the special inspection"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "No. The code wants an agency hired by the owner and independent of the contractor; a contractor's quality check is welcome but it is not the special inspection. The agency also documents each inspector's competence to the building official before work starts.",
+   "followUps": [
+    {
+     "id": "C6-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the code does not require firestop special inspection on this building at all?",
+     "beats": [
+      "Recommend sampling anyway where rated walls separate data halls, electrical rooms and battery rooms",
+      "Those separations are what limit a loss"
+     ],
+     "source": "Special inspections and third-party testing › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C6-scn-01-f2",
+     "kind": "why-not",
+     "prompt": "The special inspector has passed the work. Why is that not the end of your commissioning check?",
+     "beats": [
+      "Special inspection is not commissioning",
+      "The special inspector reports to the building official on specific code items",
+      "You still verify the system against the OPR"
+     ],
+     "source": "Special inspections and third-party testing › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Hired by the owner, independent of the contractor.",
+  "source": "Special inspections and third-party testing › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C6-scn-02",
+  "topicId": "C6",
+  "type": "scenario",
+  "prompt": "The smoke control special inspector is first brought to site just before occupancy. What has been missed, and what should that inspector be qualified in?",
+  "answer": {
+   "beats": [
+    "Testing during ductwork erection, before concealment: leakage, device locations",
+    "Testing before occupancy: pressure differences, flows, controls",
+    "Qualifications: expertise in fire protection engineering and mechanical engineering, and certification as an air balancer"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Smoke control is tested at two times: during ductwork erection before concealment (leakage, device locations) and before occupancy (pressure differences, flows, controls). Brought in only at the end, the inspector finds the duct leakage stage already concealed. The inspector needs expertise in fire protection engineering and mechanical engineering, and certification as an air balancer."
+  },
+  "hook": "Smoke control is inspected twice: before cover and before occupancy.",
+  "source": "Special inspections and third-party testing › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C6-scn-03",
+  "topicId": "C6",
+  "type": "scenario",
+  "prompt": "The firestop contractor says special inspection of firestopping is not required on this data center. How do you find out whether that is true?",
+  "fieldPhrasing": "We are not a high-rise. Nobody needs to inspect our firestop, right?",
+  "answer": {
+   "beats": [
+    "The code requires it for high-rise buildings, Risk Category III or IV buildings, and Group R fire areas with an occupant load over 250",
+    "Many data centers are neither high-rise nor Risk Category III or IV, so the code may not require it",
+    "Check the risk category on the code summary sheet",
+    "Then check the specifications, because owners and insurers often require it anyway"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Firestop and joint special inspection is required for high-rise buildings, Risk Category III or IV buildings, and Group R fire areas with an occupant load over 250 (IBC-2024 §1705.18). Many data centers are none of these, so check the risk category on the code summary sheet, then the specifications, because owners and insurers often require it anyway. The mistake is stopping at the code.",
+   "followUps": [
+    {
+     "id": "C6-scn-03-f1",
+     "kind": "what-if",
+     "prompt": "What if cable trays are re-penetrated during fit-out, after the firestop inspection?",
+     "beats": [
+      "They are never re-sealed",
+      "Fix: a penetration permit process and a final walk before turnover"
+     ],
+     "source": "Special inspections and third-party testing › What goes wrong",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Not required by code does not mean not required by the spec.",
+  "source": "Special inspections and third-party testing › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C7-num-01",
+  "topicId": "C7",
+  "type": "number",
+  "prompt": "For how long, at minimum, must inspection, test and maintenance records be kept on site or at an approved location?",
+  "answer": {
+   "fields": [
+    {
+     "label": "years (at least)",
+     "value": 3
+    }
+   ],
+   "codeRef": "IFC-2024 §110.3",
+   "codeRefAliases": [
+    "IFC 110.3",
+    "IFC-2024 110.3",
+    "IFC §110.3",
+    "110.3"
+   ],
+   "explanation": "At least 3 years, available to the fire code official. Initial system records are different: installer, component types, manufacturers, locations and manuals are kept for the life of the installation. People apply the short retention to the initial records too."
+  },
+  "hook": "Test records 3 years; initial records for the life of the installation.",
+  "source": "Issues log, punch list and turnover package › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C7-mat-01",
+  "topicId": "C7",
+  "type": "matrix",
+  "prompt": "Issues log or punch list: where does each of these belong?",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Pre-action zone 3: water delivery time exceeds the limit on trip test",
+     "Missing escutcheon, room 114",
+     "Owned by the commissioning agent",
+     "Closed by contractor sign-off and a back-check",
+     "Closed by evidence, then verification or retest",
+     "Found at a walk-through near substantial completion"
+    ],
+    "outputs": [
+     "Issues log",
+     "Punch list"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The issues log belongs to the commissioning agent and holds anything that fails a test or does not meet the OPR, BOD, documents or code; it closes on evidence, then verification or retest. The punch list holds incomplete or defective work items found at a walk-through and closes on contractor sign-off and a back-check. The mistake is letting a performance failure be closed like a punch item."
+  },
+  "hook": "Punch items get signed off; issues get retested.",
+  "source": "Issues log, punch list and turnover package › Issues log versus punch list",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C7-ord-01",
+  "topicId": "C7",
+  "type": "order",
+  "prompt": "Put the life of a commissioning issue in order, from discovery to closure.",
+  "answer": {
+   "steps": [
+    "Log the issue the day it is found",
+    "Assign one responsible party and a priority",
+    "The responsible party responds with a proposed correction",
+    "The correction is made and the party reports it complete with evidence",
+    "The commissioning agent verifies",
+    "Close the issue with the date, the verifier and the evidence"
+   ],
+   "codeRef": null,
+   "explanation": "Log it the day it is found, assign one responsible party and a priority, get a proposed correction, have it corrected with evidence, verify, then close with the date, the verifier and the evidence. The step people skip is verification: no closure without evidence the commissioning agent has seen."
+  },
+  "hook": "Log, assign, propose, correct, verify, close.",
+  "source": "Issues log, punch list and turnover package › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C7-def-01",
+  "topicId": "C7",
+  "type": "defect",
+  "prompt": "One line in this turnover package checklist is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Record drawings with device addresses and the as-tested cause-and-effect matrix",
+    "Fire alarm record of completion and the inspection and testing record",
+    "Site-specific software and passwords kept by the installer",
+    "Fire pump acceptance test data with the factory curve; controller settings",
+    "Clean agent: enclosure integrity test report and discharge-sequence test record",
+    "Aspirating detection: transport times and sensitivity settings as commissioned",
+    "Training records: who was trained, on what, by whom",
+    "Warranty certificates with start and end dates and the contact for each"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "A copy of the site-specific software and the passwords are handed to the owner. When the fire alarm program and passwords stay with the installer, the owner cannot change service companies."
+  },
+  "hook": "The program and the passwords go to the owner.",
+  "source": "Issues log, punch list and turnover package › Turnover package contents for FLS",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C7-scn-01",
+  "topicId": "C7",
+  "type": "scenario",
+  "prompt": "The contractor emails that a failed trip test \"is fixed\" and asks you to close the issue today. What has to happen first?",
+  "fieldPhrasing": "It is fixed. Can you close that one out so we hit the milestone?",
+  "answer": {
+   "beats": [
+    "No closure without evidence the commissioning agent has seen",
+    "The commissioning agent verifies: a retest for a functional failure",
+    "Close the issue with the date, the verifier and the evidence",
+    "Reopen it if the retest fails"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Issues are not closed on the contractor's word, without a retest. A functional failure is verified by a retest, then closed with the date, the verifier and the evidence, and reopened if the retest fails.",
+   "followUps": [
+    {
+     "id": "C7-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the issue fails its retest twice?",
+     "beats": [
+      "Escalate it rather than cycling it",
+      "Ask for a root-cause statement from the contractor",
+      "And a review by the engineer of record"
+     ],
+     "source": "Issues log, punch list and turnover package › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C7-scn-01-f2",
+     "kind": "why-not",
+     "prompt": "The contractor disputes another issue as \"not a code violation.\" Why does it not come off the log?",
+     "beats": [
+      "Say which document it misses",
+      "Many valid issues are OPR or specification misses, not code violations"
+     ],
+     "source": "Issues log, punch list and turnover package › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Closed on evidence, never on a promise.",
+  "source": "Issues log, punch list and turnover package › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C7-scn-02",
+  "topicId": "C7",
+  "type": "scenario",
+  "prompt": "The owner wants to take the building next week with issues still open. What may stay open, and how do you handle the rest?",
+  "fieldPhrasing": "We are taking the building Friday. What is still open?",
+  "answer": {
+   "beats": [
+    "Nothing that leaves a required system impaired, unmonitored or untested may stay open",
+    "Documentation and minor items may, with an owner and a date",
+    "Write down the risk and any interim measures plainly",
+    "Get the acceptance in writing"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Nothing that leaves a required system impaired, unmonitored or untested stays open; documentation and minor items may, with an owner and a date. If the owner still wants the building, write down the risk and any interim measures plainly and get the acceptance in writing. At turnover the open-issues list is published with owners and dates and goes in the final report.",
+   "followUps": [
+    {
+     "id": "C7-scn-02-f1",
+     "kind": "drill",
+     "prompt": "How is an issue closed when the owner chooses to accept it as-is?",
+     "beats": [
+      "Closed as \"accepted by owner\"",
+      "With the owner's written decision, never silently"
+     ],
+     "source": "Issues log, punch list and turnover package › Sequence",
+     "par": 30
+    },
+    {
+     "id": "C7-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if the cause-and-effect matrix in the turnover package is the design matrix?",
+     "beats": [
+      "It should be the one proven at the integrated test",
+      "Record drawings that are the design drawings with a new title block do not match the building"
+     ],
+     "source": "Issues log, punch list and turnover package › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Impaired, unmonitored or untested never stays open.",
+  "source": "Issues log, punch list and turnover package › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C7-scn-03",
+  "topicId": "C7",
+  "type": "scenario",
+  "prompt": "A test fails late in the day. What goes into the issues log entry, when, and what do you assign?",
+  "answer": {
+   "beats": [
+    "Log the issue the day it is found",
+    "Unique number, date, system, location, what was observed",
+    "The requirement it misses, with its source",
+    "Who found it",
+    "Assign one responsible party and a priority"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Log it the day it is found, with a unique number, date, system, location, what was observed, the requirement it misses (with its source) and who found it. Then assign one responsible party and a priority. The entry that gets disputed later is the one without the requirement and its source.",
+   "followUps": [
+    {
+     "id": "C7-scn-03-f1",
+     "kind": "drill",
+     "prompt": "Give the example priority levels for an issue, most urgent first.",
+     "beats": [
+      "Life safety or blocks energization",
+      "Blocks the next level",
+      "Must close before turnover",
+      "Minor"
+     ],
+     "source": "Issues log, punch list and turnover package › Sequence",
+     "par": 30
+    },
+    {
+     "id": "C7-scn-03-f2",
+     "kind": "what-if",
+     "prompt": "What if the issue turns out to be a design issue rather than an installation fault?",
+     "beats": [
+      "Design issues go to the engineer of record"
+     ],
+     "source": "Issues log, punch list and turnover package › Sequence",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Every issue names the requirement it misses.",
+  "source": "Issues log, punch list and turnover package › Sequence",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C8-num-01",
+  "topicId": "C8",
+  "type": "number",
+  "prompt": "How many checks does the impairment coordinator make before authorizing a planned impairment, and how many steps does restoration have?",
+  "answer": {
+   "fields": [
+    {
+     "label": "checks before a planned impairment",
+     "value": 8
+    },
+    {
+     "label": "restoration steps",
+     "value": 5
+    }
+   ],
+   "codeRef": "IFC-2024 §901.7.4",
+   "codeRefAliases": [
+    "IFC 901.7.4",
+    "IFC-2024 901.7.4",
+    "IFC §901.7.4",
+    "901.7.4"
+   ],
+   "explanation": "A planned impairment is authorized by the impairment coordinator after 8 checks (IFC-2024 §901.7.4); restoration has 5 steps before the coordinator confirms the system is back (IFC-2024 §901.7.6). An emergency impairment gets the same planned-impairment steps after you act to limit risk."
+  },
+  "hook": "8 checks to take it down, 5 steps to bring it back.",
+  "source": "Impairments, fire watch and system shutdowns › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C8-num-02",
+  "topicId": "C8",
+  "type": "number",
+  "prompt": "A water-based system is impaired. Beyond how many hours out of service, within what period, must the coordinator arrange evacuation, a fire watch, a temporary water supply or a program to control ignition sources and fuel?",
+  "answer": {
+   "fields": [
+    {
+     "label": "out of service for more than, h",
+     "value": 10
+    },
+    {
+     "label": "in a period of, h",
+     "value": 24
+    }
+   ],
+   "codeRef": "NFPA 25",
+   "codeRefAliases": [
+    "NFPA 25-2026",
+    "NFPA25",
+    "NFPA-25"
+   ],
+   "explanation": "More than 10 h in a 24 h period. The coordinator then arranges one of: evacuation, an approved fire watch, a temporary water supply, or a program to remove ignition sources and limit fuel. The threshold is cumulative within the 24 h period, and the guide flags it to confirm in the adopted edition."
+  },
+  "hook": "More than 10 h in 24 h: added measures.",
+  "source": "Impairments, fire watch and system shutdowns › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "C8-ord-01",
+  "topicId": "C8",
+  "type": "order",
+  "prompt": "Before a planned impairment the coordinator works through the fire code's checks. Put its six stages in the code's order.",
+  "answer": {
+   "steps": [
+    "The extent and expected duration of the impairment are known",
+    "The affected areas have been inspected and the added risk assessed",
+    "Recommendations have been given to management or the owner",
+    "The fire department, the insurance carrier, the alarm company, the owner, other AHJs and supervisors in the affected areas have been notified",
+    "The tag system is in place",
+    "Tools and materials are on site so the work is not delayed"
+   ],
+   "codeRef": "IFC-2024 §901.7.4",
+   "explanation": "Extent and duration, inspection and risk, recommendations, the notifications (fire department, insurer, alarm company, owner, other AHJs, supervisors), tags, then tools and materials. The last check is the one that keeps the impairment short: the work is not delayed once the valve closes."
+  },
+  "hook": "Know it, assess it, tell everyone, tag it, have the parts.",
+  "source": "Impairments, fire watch and system shutdowns › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C8-ord-02",
+  "topicId": "C8",
+  "type": "order",
+  "prompt": "The work is finished. Put the fire code's restoration steps in order.",
+  "answer": {
+   "steps": [
+    "Inspect and test to confirm the system is working",
+    "Tell supervisors that protection is back",
+    "Tell the fire department",
+    "Tell the owner, the insurance carrier, the alarm company and the others involved",
+    "Remove the impairment tags"
+   ],
+   "codeRef": "IFC-2024 §901.7.6",
+   "explanation": "Inspect and test first, then tell supervisors, the fire department, and the owner, insurer and alarm company, and remove the tags last. The common failure is an impairment that was called in but never called back as restored."
+  },
+  "hook": "Test it, tell everyone, tags off last.",
+  "source": "Impairments, fire watch and system shutdowns › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C8-def-01",
+  "topicId": "C8",
+  "type": "defect",
+  "prompt": "One line in this impairment record is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Impairment coordinator assigned by the owner",
+    "Fire department and the fire code official notified immediately",
+    "Tags at each fire department connection, system control valve and fire alarm control unit",
+    "Fire watch keeps constant patrols and also signs in deliveries",
+    "Fire watch has at least 1 approved means of notifying the fire department",
+    "Tags also at the fire alarm annunciator and fire command center",
+    "Each tag says what is out of service"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "A fire watch has only two duties: keep constant patrols and watch for fire; no other duties. A fire watch that is a person with other work to do, or one person for an area too large to patrol, is a known failure."
+  },
+  "hook": "A fire watch patrols and watches. Nothing else.",
+  "source": "Impairments, fire watch and system shutdowns › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C8-scn-01",
+  "topicId": "C8",
+  "type": "scenario",
+  "prompt": "A sprinkler zone over operating IT load has to be shut for a repair. Someone proposes a fire watch and nothing more. Is that enough?",
+  "fieldPhrasing": "We will put a fire watch on it. That covers us, right?",
+  "answer": {
+   "beats": [
+    "A fire watch replaces detection, not suppression",
+    "Also reduce the hazard: no hot work, remove combustibles",
+    "Shorten the duration",
+    "Never impair two layers of protection in the same space at once"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A fire watch replaces detection, not suppression. Where sprinklers are out over operating load, also reduce the hazard (no hot work, remove combustibles) and shorten the duration, and never impair two layers of protection in the same space at once. The mistake is treating a fire watch as a substitute for the sprinklers.",
+   "followUps": [
+    {
+     "id": "C8-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the contractor says the shutdown will only take \"an hour or two\"?",
+     "beats": [
+      "Plan and notify for the realistic duration",
+      "Have the parts, people and permits ready before the valve closes",
+      "Work continuously until protection is restored"
+     ],
+     "source": "Impairments, fire watch and system shutdowns",
+     "par": 45
+    },
+    {
+     "id": "C8-scn-01-f2",
+     "kind": "own-it",
+     "prompt": "Operations refuses the impairment window you need for a test. What happens?",
+     "beats": [
+      "The test waits",
+      "The owner owns the risk decision",
+      "You supply the plan and the consequences of not testing"
+     ],
+     "source": "Impairments, fire watch and system shutdowns › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "A fire watch sees a fire; it does not put one out.",
+  "source": "Impairments, fire watch and system shutdowns › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C8-scn-02",
+  "topicId": "C8",
+  "type": "scenario",
+  "prompt": "A control valve will be closed for a tie-in on a live site. How do you plan the return to service so the valve is not left closed?",
+  "fieldPhrasing": "Who is making sure that valve gets opened again tonight?",
+  "answer": {
+   "beats": [
+    "Plan the return: who reopens the valve, who verifies it, who re-arms releasing circuits",
+    "A main drain test after a control valve has been closed",
+    "Tag, log, and a physical valve walk at the end of every shift",
+    "Agree a back-out plan and a time at which operations is told the impairment is running long"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Plan who reopens the valve and who verifies it, with a main drain test after a control valve has been closed, and back it with tags, the log and a physical valve walk at the end of every shift. A control valve closed for a tie-in and left closed is the classic large-loss cause.",
+   "followUps": [
+    {
+     "id": "C8-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the impairment is not planned: a fitting breaks during the work?",
+     "beats": [
+      "Emergency impairment: act to limit risk",
+      "Then carry out the same planned-impairment steps"
+     ],
+     "source": "Impairments, fire watch and system shutdowns › Key facts",
+     "par": 45
+    },
+    {
+     "id": "C8-scn-02-f2",
+     "kind": "why-not",
+     "prompt": "For a one-detector job, why not bypass the whole panel and be done with it?",
+     "beats": [
+      "Disable the smallest thing that makes the work safe, and record it",
+      "A whole-panel bypass for a one-detector job is how a room ends up unprotected"
+     ],
+     "source": "Impairments, fire watch and system shutdowns › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Reopen, drain test, valve walk.",
+  "source": "Impairments, fire watch and system shutdowns › Planning a shutdown in a live data center",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C8-scn-03",
+  "topicId": "C8",
+  "type": "scenario",
+  "prompt": "Nobody on a site still under construction can tell you who the impairment coordinator is. Who is it by default, and what do you make sure of before turnover?",
+  "answer": {
+   "beats": [
+    "The impairment coordinator is assigned by the owner",
+    "If nobody is named, the owner is the coordinator",
+    "During construction before turnover, the contractor may hold the impairment role",
+    "Make the handover of that role to the owner a dated, explicit step"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The coordinator is assigned by the owner, and if nobody is named the owner is the coordinator. During construction the contractor may hold the role, so the handover to the owner must be a dated, explicit step. When several contractors impair the same system on the same day without knowing it, the fix is one coordinator and one log.",
+   "followUps": [
+    {
+     "id": "C8-scn-03-f1",
+     "kind": "what-if",
+     "prompt": "What if several contractors impair the same system on the same day without knowing it?",
+     "beats": [
+      "Fix: one coordinator, one log"
+     ],
+     "source": "Impairments, fire watch and system shutdowns › What goes wrong",
+     "par": 30
+    },
+    {
+     "id": "C8-scn-03-f2",
+     "kind": "drill",
+     "prompt": "Where does the fire code put impairment tags, and what must each say?",
+     "beats": [
+      "Each fire department connection and system control valve",
+      "Fire alarm control unit, fire alarm annunciator and fire command center",
+      "Saying what is out of service"
+     ],
+     "source": "Impairments, fire watch and system shutdowns › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "No name means the owner; one coordinator, one log.",
+  "source": "Impairments, fire watch and system shutdowns › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C9-num-01",
+  "topicId": "C9",
+  "type": "number",
+  "prompt": "Under the fire code, how long must the fire watch stay after hot work ends, at minimum?",
+  "answer": {
+   "fields": [
+    {
+     "label": "minutes after the work ends (at least)",
+     "value": 30
+    }
+   ],
+   "codeRef": "IFC-2024 §3504.2.1",
+   "codeRefAliases": [
+    "IFC 3504.2.1",
+    "IFC-2024 3504.2.1",
+    "IFC §3504.2.1",
+    "3504.2.1"
+   ],
+   "explanation": "At least 30 min after the work ends, and the official or the responsible manager can extend it. That is the legal minimum where the fire code is adopted; use the longest time that applies and write it on the permit. The classic failure is the fire watch leaving when the welder does."
+  },
+  "hook": "30 min is the floor, not the answer.",
+  "source": "Construction-phase fire safety and hot work › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C9-num-02",
+  "topicId": "C9",
+  "type": "number",
+  "prompt": "New construction needs a fire watch in nonworking hours above what height, or, if multistory, above what area per story?",
+  "answer": {
+   "fields": [
+    {
+     "label": "height above lowest adjacent grade, ft (over)",
+     "value": 40
+    },
+    {
+     "label": "area per story, sq ft (more than)",
+     "value": 50000
+    }
+   ],
+   "codeRef": "IFC-2024 §3303.5.1",
+   "codeRefAliases": [
+    "IFC 3303.5.1",
+    "IFC-2024 3303.5.1",
+    "IFC §3303.5.1",
+    "3303.5.1"
+   ],
+   "explanation": "New construction over 40 ft above lowest adjacent grade, or multistory with more than 50,000 sq ft per story, or as the official requires. A large multistory data center can meet the area trigger long before the height one. The mistake is assuming a fire watch is only a hot work or impairment measure."
+  },
+  "hook": "Over 40 ft, or over 50,000 sq ft a story: a fire watch after hours.",
+  "source": "Construction-phase fire safety and hot work › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C9-def-01",
+  "topicId": "C9",
+  "type": "defect",
+  "prompt": "One line in this pre-hot-work check is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Combustibles in the hot work area removed, or shielded from sparks, slag and heat",
+    "Wall, floor, duct and shaft openings covered or guarded so sparks cannot pass",
+    "Sprinklers shut off for the work, to be reopened afterwards",
+    "Approved precautions taken against unwanted alarms",
+    "At least one extinguisher, rated 2-A:20-B:C, within 30 ft",
+    "Pre-hot-work check done before work starts; report kept on site",
+    "Permit and check records available during the work and kept for 48 h after"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "Sprinklers must not be shut off for the work; nearby sprinklers may be shielded temporarily, and the shields must be removed afterwards (IFC-2024 §3504.1.8). Hot work while the sprinkler zone is shut for the same job means the two controls cancel each other."
+  },
+  "hook": "Shield a sprinkler if you must; never shut it for hot work.",
+  "source": "Construction-phase fire safety and hot work › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C9-ord-01",
+  "topicId": "C9",
+  "type": "order",
+  "prompt": "Put a hot work permit in order, start to finish.",
+  "answer": {
+   "steps": [
+    "Ask first whether the job can be done without hot work",
+    "The permit authorizing individual inspects the area and issues a permit",
+    "Clear or shield combustibles within 35 ft",
+    "Confirm sprinklers are in service",
+    "Post a trained fire watch with an extinguisher and a way to raise the alarm",
+    "Do the work; stop if conditions change",
+    "Keep the fire watch for the required time after the work ends",
+    "Restore any isolated detection, close the impairment, sign off and file the permit"
+   ],
+   "codeRef": null,
+   "explanation": "Avoid hot work if you can; otherwise permit, clear or shield within 35 ft, confirm sprinklers are in service, post the fire watch, work, keep the watch afterwards, then restore detection and file the permit. The first step is the one skipped: asking whether cold cutting or mechanical joints would do."
+  },
+  "hook": "First question: can it be done cold?",
+  "source": "Construction-phase fire safety and hot work › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C9-scn-01",
+  "topicId": "C9",
+  "type": "scenario",
+  "prompt": "A fitter is about to make \"a quick tack weld\" without a permit, and the sprinkler zone above has been shut off for the same job. What is wrong here?",
+  "fieldPhrasing": "It is one tack weld. Do we really need a permit for that?",
+  "answer": {
+   "beats": [
+    "No weld without a permit: a hot work permit is required, even for a quick tack weld",
+    "Short jobs cause as many fires as long ones",
+    "Sprinklers must not be shut off for the work: the two controls cancel each other",
+    "Nearby sprinklers may be shielded temporarily, and the shields must be removed afterwards"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "a quick tack weld",
+   "explanation": "The answer is no: short jobs cause as many fires as long ones, and a permit is required. Sprinklers must not be shut off for the work; nearby sprinklers may be shielded temporarily, and the shields removed afterwards. Hot work with the sprinkler zone shut for the same job cancels both controls.",
+   "followUps": [
+    {
+     "id": "C9-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the hot work is next to an operating data hall?",
+     "beats": [
+      "Treat the live side as the exposure",
+      "Smoke alone can damage IT equipment and trip aspirating detection",
+      "Consider additional shielding, isolating only the nearest sampling zone under an impairment, and a watch on the live side"
+     ],
+     "source": "Construction-phase fire safety and hot work › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C9-scn-01-f2",
+     "kind": "why-not",
+     "prompt": "Why not simply write the fire code's fire watch time on every permit?",
+     "beats": [
+      "The fire code's 30 min is the legal minimum where that code is adopted",
+      "NFPA 51B and insurers ask for longer",
+      "Use the longest that applies and write it on the permit"
+     ],
+     "source": "Construction-phase fire safety and hot work › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "No permit, no spark; and never with the sprinklers off.",
+  "source": "Construction-phase fire safety and hot work › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C9-scn-02",
+  "topicId": "C9",
+  "type": "scenario",
+  "prompt": "You arrive on a campus where a new building is going up next to operating halls. Who is responsible for construction fire safety on the site, and what document do you ask to see?",
+  "fieldPhrasing": "Who do I talk to about fire safety on the construction side?",
+  "answer": {
+   "beats": [
+    "The site safety plan: written, approved, in place before the building permit is issued",
+    "It includes the hot work permit plan, fire department vehicle access, waste control, and site security and fire watch",
+    "The site safety director: named by the owner, responsible for compliance with the plan",
+    "The site safety director inspects daily and keeps records"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Ask for the site safety plan: written, approved and in place before the building permit is issued, with changes resubmitted. The owner names a site safety director who is responsible for compliance with the plan, inspects daily and keeps records, and makes sure hot work and its permits follow the hot work chapter. The mistake is assuming the plan is the contractor's internal safety manual.",
+   "followUps": [
+    {
+     "id": "C9-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if detectors in a hall were bagged for dusty work and the dusty work is finished?",
+     "beats": [
+      "Smoke detectors in dusty work: covered or removed during the work; cleaned or replaced after",
+      "Temporary covers are removed as soon as work in that room or area is finished"
+     ],
+     "source": "Construction-phase fire safety and hot work › Key facts",
+     "par": 45
+    },
+    {
+     "id": "C9-scn-02-f2",
+     "kind": "drill",
+     "prompt": "When must combustible waste leave the building?",
+     "beats": [
+      "Removed from the building at the end of each shift"
+     ],
+     "source": "Construction-phase fire safety and hot work › Key facts",
+     "par": 20
+    }
+   ]
+  },
+  "hook": "One written plan, one named director, one inspection a day.",
+  "source": "Construction-phase fire safety and hot work › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C10-mat-01",
+  "topicId": "C10",
+  "type": "matrix",
+  "prompt": "FM Approvals or FM Global data sheets: which does each statement describe?",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "A product certification, like a listing",
+     "Design and installation guidance from the insurer",
+     "Applies to a specific product model",
+     "Applies to a facility, occupancy or hazard",
+     "Shown by the approval mark on the product and its entry in the online Approval Guide",
+     "Comparable to an NFPA installation standard, but written from a property-loss viewpoint"
+    ],
+    "outputs": [
+     "FM Approvals",
+     "FM Global data sheets"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "FM Approvals is the testing and certification arm: a product certification for a specific model, shown by the approval mark and the Approval Guide. The data sheets are the insurer's engineering guidelines for a facility, occupancy or hazard. A product can be FM Approved and still be installed in a way the data sheets do not accept."
+  },
+  "hook": "Approvals certify the product; data sheets judge the design.",
+  "source": "FM Global: approvals, data sheets, plan review and witness tests › FM Approvals versus FM Global data sheets",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C10-ord-01",
+  "topicId": "C10",
+  "type": "order",
+  "prompt": "Put the insurer's part in a project in order, from design to operation.",
+  "answer": {
+   "steps": [
+    "Drawings, calculations and product data go to the insurer's plan review office before fabrication",
+    "The insurer returns a letter: acceptance, or comments and recommendations",
+    "The engineer of record answers each comment",
+    "The insurer's field engineer visits, and asks for notice of key acceptance tests",
+    "The field engineer reports the results",
+    "The site runs the insurer's impairment (Red Tag) and hot work permit systems"
+   ],
+   "codeRef": null,
+   "explanation": "Plan review before fabrication, the letter, the engineer of record's answers, field visits and witnessed tests, the field engineer's report, then the permit systems in operation. The failure is the plan review letter arriving after pipe is fabricated, with its comments treated as optional."
+  },
+  "hook": "Plan review before fabrication, not after.",
+  "source": "FM Global: approvals, data sheets, plan review and witness tests › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C10-ord-02",
+  "topicId": "C10",
+  "type": "order",
+  "prompt": "Put the insurer's Red Tag Permit System stages for a planned impairment in order, from before the work to after it.",
+  "answer": {
+   "steps": [
+    "Fill in the permit, take the precautions on it and notify the insurer",
+    "Hang the red tag on the impaired equipment",
+    "Work continuously, with hot work and hazardous operations stopped in the area",
+    "Restore and test the system",
+    "Remove the tag",
+    "Notify the insurer that protection is restored"
+   ],
+   "codeRef": null,
+   "explanation": "Before: fill in the permit, take the precautions on it, notify the insurer, hang the red tag. During: work continuously. After: restore and test the system (including a drain test after a control valve was closed), remove the tag, and notify the insurer that protection is restored. The second notice is the one that gets forgotten. The steps are the insurer's and the guide has not confirmed them against the data sheet, so check the site's current permit."
+  },
+  "hook": "Permit, precautions, notice, tag; then test, tag off, notice again.",
+  "source": "FM Global: approvals, data sheets, plan review and witness tests › The Red Tag Permit System",
+  "par": 45,
+  "confirmInEdition": true
+ },
+ {
+  "id": "C10-def-01",
+  "topicId": "C10",
+  "type": "defect",
+  "prompt": "One line in this briefing note on the insurer is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "FM Approvals: the testing and certification arm",
+    "FM Global data sheets: the insurer's engineering guidelines for how to protect a property",
+    "Legal status: the data sheets are law wherever the fire code is adopted",
+    "When code and data sheet differ: meet both",
+    "The code is the legal minimum",
+    "A stricter insurer requirement is still allowed",
+    "The insurance carrier is notified before a planned impairment and on restoration"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "Neither FM Approvals nor the data sheets is law; they bind through the insurance relationship and through the owner's contract documents. The mistake is treating them either as code or as optional."
+  },
+  "hook": "Not law: it binds through the insurance and the contract.",
+  "source": "FM Global: approvals, data sheets, plan review and witness tests › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C10-scn-01",
+  "topicId": "C10",
+  "type": "scenario",
+  "prompt": "The insurer's plan review asks for more than the code requires, for example a higher design density. The contractor wants to ignore it. Whose decision is it, and what do you do?",
+  "fieldPhrasing": "It meets code. Why do we care what the insurance company wants?",
+  "answer": {
+   "beats": [
+    "It is not your decision or the contractor's",
+    "Put the requirement, the cost and the risk in front of the owner",
+    "Record the answer",
+    "When code and data sheet differ, meet both: the code is the legal minimum, the data sheet is the owner's insurer's requirement"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "It is not your decision or the contractor's: put the requirement, the cost and the risk in front of the owner, and record the answer. The default when code and data sheet differ is to meet both. The mistake is treating insurer comments as optional because they are not code.",
+   "followUps": [
+    {
+     "id": "C10-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the insurer wants something the code does not allow?",
+     "beats": [
+      "The code wins on legality",
+      "Ask the engineer of record to find a design that satisfies both",
+      "Or to seek an approved alternative from the AHJ"
+     ],
+     "source": "FM Global: approvals, data sheets, plan review and witness tests › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "C10-scn-01-f2",
+     "kind": "why-not",
+     "prompt": "The AHJ has approved the system. Why not assume the insurer is satisfied too?",
+     "beats": [
+      "The open insurer recommendations surface at the first renewal visit"
+     ],
+     "source": "FM Global: approvals, data sheets, plan review and witness tests › What goes wrong",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "More than code is the owner's call, in writing.",
+  "source": "FM Global: approvals, data sheets, plan review and witness tests › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C10-scn-02",
+  "topicId": "C10",
+  "type": "scenario",
+  "prompt": "A submittal substitutes a product that is listed, and the contractor says that is the same as FM Approved. The specification required approval. How do you review it?",
+  "fieldPhrasing": "It is listed. Same thing as FM Approved, right?",
+  "answer": {
+   "beats": [
+    "\"Listed\" and \"FM Approved\" are not the same thing",
+    "Check the submittal for the specific approval the specification asks for",
+    "Ask: is this exact model FM Approved for this use?",
+    "Approval is shown by the approval mark on the product and its entry in the online Approval Guide"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "\"Listed\" and \"FM Approved\" are not the same thing: check the submittal for the specific approval the specification asks for, for this exact model and this use. A data sheet can call for FM Approved equipment where the code would accept any listed product.",
+   "followUps": [
+    {
+     "id": "C10-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the insurer was not told about a key acceptance test?",
+     "beats": [
+      "The insurer did not witness it",
+      "And asks for it to be repeated"
+     ],
+     "source": "FM Global: approvals, data sheets, plan review and witness tests › What goes wrong",
+     "par": 30
+    },
+    {
+     "id": "C10-scn-02-f2",
+     "kind": "drill",
+     "prompt": "Which tests does the insurer typically witness?",
+     "beats": [
+      "Underground flushing and hydrostatic tests",
+      "Fire pump acceptance",
+      "Sprinkler hydrostatic tests",
+      "Pre-action trip tests",
+      "Gaseous system and enclosure integrity tests"
+     ],
+     "source": "FM Global: approvals, data sheets, plan review and witness tests › Sequence",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Listed is not Approved: check the exact model.",
+  "source": "FM Global: approvals, data sheets, plan review and witness tests",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C10-scn-03",
+  "topicId": "C10",
+  "type": "scenario",
+  "prompt": "An insurer comment cites a data sheet that has been revised since the design was accepted, and the contractor shrugs: \"FM never looks at that.\" How do you handle the comment and the test?",
+  "answer": {
+   "beats": [
+    "Ask the insurer which revision the acceptance was based on",
+    "Get that in writing",
+    "Test to the documents anyway",
+    "The insurer's engineer is not the only reader of your record"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "FM never looks at that.",
+   "explanation": "Ask the insurer which revision the acceptance was based on, and get that in writing. Test to the documents anyway; the insurer's engineer is not the only reader of your record. The mistake is scoping your testing to what you think one reviewer will check.",
+   "followUps": [
+    {
+     "id": "C10-scn-03-f1",
+     "kind": "what-if",
+     "prompt": "What if the engineer of record wants to decline one of the insurer's comments?",
+     "beats": [
+      "The engineer of record answers each comment",
+      "Accepted changes go into the BOD and the drawings",
+      "Anything declined is the owner's decision, in writing"
+     ],
+     "source": "FM Global: approvals, data sheets, plan review and witness tests › Sequence",
+     "par": 45
+    },
+    {
+     "id": "C10-scn-03-f2",
+     "kind": "drill",
+     "prompt": "What do you ask on site about the insurer's plan review and recommendations?",
+     "beats": [
+      "Ask whether the plan review acceptance letter has been issued for each system",
+      "Ask which open insurer recommendations the owner is tracking"
+     ],
+     "source": "FM Global: approvals, data sheets, plan review and witness tests › Ask on site",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Which revision was accepted? Get it in writing.",
+  "source": "FM Global: approvals, data sheets, plan review and witness tests › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ }
+]

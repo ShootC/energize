@@ -1,0 +1,236 @@
+[
+ {
+  "id": "P2-num-01",
+  "topicId": "P2",
+  "type": "number",
+  "prompt": "Dry and double-interlock air test — pressure, duration, allowed loss, and the section.",
+  "fieldPhrasing": "The 24-hour air test lost 3 psi. What next?",
+  "answer": {
+   "fields": [
+    {
+     "label": "psi",
+     "value": 40,
+     "tolerance": 0
+    },
+    {
+     "label": "hours",
+     "value": 24,
+     "tolerance": 0
+    },
+    {
+     "label": "max loss psi",
+     "value": 1.5,
+     "tolerance": 0.01
+    }
+   ],
+   "codeRef": "NFPA 13 §29.2.2",
+   "codeRefAliases": [
+    "13 29.2.2",
+    "NFPA 13 29.2.2",
+    "13 §29.2.2",
+    "29.2.2"
+   ],
+   "explanation": "40 psi for 24 h, loss ≤ 1.5 psi (NFPA 13 §29.2.2) — a 3 psi loss fails. Common leaks: grooved couplings and threaded joints."
+  },
+  "hook": "40 · 24 · 1.5 — forty for a day, lose a buck-fifty.",
+  "source": "Grader fixture › air test",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "P5-ord-01",
+  "topicId": "P5",
+  "type": "order",
+  "prompt": "Order the double-interlock L4 script, start to restore.",
+  "fieldPhrasing": "Walk me through your L4 functional test on a double-interlock pre-action system.",
+  "answer": {
+   "steps": [
+    "Prerequisites: hydro and air test passed, panel programmed, central station on test",
+    "Detection only: alarms annunciate, valve stays shut",
+    "Loss of air only: low-air supervisory, valve stays shut",
+    "Both: valve trips; record time to trip and time to water",
+    "Manual release per the design",
+    "Faults: solenoid and detection circuits, air, compressor, tamper, panel AC loss",
+    "Restore: drain, reset the valve, restore air, panel normal, sign-off"
+   ],
+   "codeRef": null,
+   "explanation": "Prerequisites → detection only (valve stays shut) → loss of air only (valve stays shut) → both: valve trips, record time to trip and time to water at the test connection → manual release → faults → restore."
+  },
+  "hook": "7 steps: prereqs, one input, the other, both, by hand, break it, put it back.",
+  "source": "Grader fixture › double-interlock script",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "P8-scn-01",
+  "topicId": "P8",
+  "type": "scenario",
+  "prompt": "Why double-interlock in a data hall, and what does it cost you?",
+  "fieldPhrasing": "Why double-interlock in a data hall, and what does it cost you?",
+  "answer": {
+   "beats": [
+    "One false detection signal alone can't put water on IT",
+    "One damaged sprinkler alone can't either (mechanical damage)",
+    "Cost: delivery time",
+    "Cost: design area — the 30% increase",
+    "Cost: complexity",
+    "You prove the delivery time at acceptance, not assume it"
+   ],
+   "requiresNumber": true,
+   "codeRef": "FM Data Sheet 5-32",
+   "codeRefAliases": [
+    "FM 5-32",
+    "FM DS 5-32",
+    "DS 5-32",
+    "5-32"
+   ],
+   "explanation": "Protection against a single false signal or mechanical damage, paid for in delivery time, design area and complexity — and you prove the delivery time at acceptance, not assume it. FM Data Sheet 5-32 cautions that double-interlock can delay control."
+  },
+  "hook": "Two keys to open, 30% more area to pay — and you time the water.",
+  "source": "Grader fixture › double-interlock trade-offs",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C3-def-01",
+  "topicId": "C3",
+  "type": "defect",
+  "prompt": "One line in this FPT script excerpt breaks a rule. Tap it.",
+  "answer": {
+   "lines": [
+    "1. Purpose and system; each acceptance criterion cites its code / BOD section.",
+    "2. Prerequisites: prior level signed off, AHJ notified, central station on test, impairment logged.",
+    "3. Safety isolation: actuators and solenoids replaced by test lamps or simulators; agent cylinders disconnected.",
+    "4. Shutdown circuits verified before anything is tripped.",
+    "5. Steps: expected result, actual result, pass/fail and initials on every line.",
+    "6. Return to normal: panel reset; test lamps stay in place for the next test.",
+    "7. Failure modes: open and ground faults on releasing circuits, loss of primary power, abort and manual release."
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "Line 6 — return to normal means every isolation reversed and verified. The most dangerous outcome of a test is a system left disabled."
+  },
+  "hook": "Step 6 is put-it-all-back: every isolation reversed, every one verified.",
+  "source": "Grader fixture › FPT script",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "C4-mat-01",
+  "topicId": "C4",
+  "type": "matrix",
+  "prompt": "Data hall IST matrix: for each input, does each output happen (●), must it not happen (—), or is it per BOD?",
+  "fieldPhrasing": "Turn this IST matrix into test steps — which outputs must not happen?",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "ASD Alert / Action, Hall 1",
+     "ASD Fire 1, Hall 1",
+     "ASD Fire 2 or 2nd detector, Hall 1",
+     "Pre-action waterflow, Hall 1"
+    ],
+    "outputs": [
+     "Building alarm",
+     "Central station",
+     "Release / trip",
+     "HVAC and dampers"
+    ],
+    "cells": [
+     [
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "●",
+      "●",
+      "—",
+      "per BOD"
+     ],
+     [
+      "●",
+      "●",
+      "●",
+      "per BOD"
+     ],
+     [
+      "●",
+      "●",
+      "—",
+      "per BOD"
+     ]
+    ],
+    "notes": [
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "Per BOD — halls often keep cooling running"
+     ],
+     [
+      "",
+      "",
+      "Pre-action solenoid (valve trips only on loss of air)",
+      "Per BOD"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Per BOD"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "ASD Alert / Action is an Ops alert only; Fire 1 alarms and reports but releases nothing; Fire 2 or a second detector opens the pre-action solenoid — the valve trips only on loss of air. Example only — the BOD decides every cell."
+  },
+  "hook": "Fire 1 talks, Fire 2 opens the solenoid, loss of air lets the water in.",
+  "source": "Grader fixture › IST matrix",
+  "par": 75,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X3-sty-01",
+  "topicId": "X3",
+  "type": "story",
+  "prompt": "Explain to a new technician why the Cx agent witnesses the pre-action trip test instead of accepting the installer’s report.",
+  "answer": {
+   "script": "A report tells you what someone saw; witnessing tells you what the system does.\n\nI witness the trip because the acceptance criteria are timed: time to trip and time to water at the test connection.\n\nThe test is only proven when the time is recorded on the form while I watch.\n\nThe lesson: you accept what you saw, not what you were told.",
+   "beats": [
+    {
+     "label": "Hook",
+     "kind": "hook",
+     "quote": "A report tells you what someone saw; witnessing tells you what the system does."
+    },
+    {
+     "label": "Decision with reason",
+     "kind": "decision",
+     "quote": "I witness the trip because the acceptance criteria are timed: time to trip and time to water at the test connection."
+    },
+    {
+     "label": "A number",
+     "kind": "number",
+     "quote": "The test is only proven when the time is recorded on the form while I watch."
+    },
+    {
+     "label": "Lesson",
+     "kind": "lesson",
+     "quote": "The lesson: you accept what you saw, not what you were told."
+    }
+   ],
+   "codeRef": null,
+   "explanation": "Hook → why witness (timed criteria) → the recorded number → the lesson."
+  },
+  "hook": "Accept what you saw, not what you were told.",
+  "source": "Grader fixture › witnessing",
+  "par": 120,
+  "confirmInEdition": false
+ }
+]

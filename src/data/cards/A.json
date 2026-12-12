@@ -1,0 +1,2897 @@
+[
+ {
+  "id": "A1-num-01",
+  "topicId": "A1",
+  "type": "number",
+  "prompt": "At acceptance, circuit integrity is proven by opening a connection at what share of the devices on every IDC, NAC and SLC?",
+  "answer": {
+   "fields": [
+    {
+     "label": "% of the devices, or more",
+     "value": 10
+    }
+   ],
+   "codeRef": "NFPA 72-2025 Table 14.4.3.2",
+   "codeRefAliases": [
+    "NFPA 72 Table 14.4.3.2",
+    "72 Table 14.4.3.2",
+    "Table 14.4.3.2",
+    "14.4.3.2"
+   ],
+   "explanation": "Open a connection at 10% or more of the devices on every IDC, NAC and SLC and confirm a trouble each time. One opened device per circuit is not the test, and a loop that works normally proves nothing about its class."
+  },
+  "hook": "Break it at 10% or more, on every circuit.",
+  "source": "Control units, circuits, pathway classes and survivability › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A1-num-02",
+  "topicId": "A1",
+  "type": "number",
+  "prompt": "Before devices are landed you meter the installation conductors. What is the most stray voltage allowed, unless the manufacturer says otherwise?",
+  "answer": {
+   "fields": [
+    {
+     "label": "V ac/dc",
+     "value": 1
+    }
+   ],
+   "codeRef": "NFPA 72-2025 Table 14.4.3.2",
+   "codeRefAliases": [
+    "NFPA 72 Table 14.4.3.2",
+    "72 Table 14.4.3.2",
+    "Table 14.4.3.2",
+    "14.4.3.2"
+   ],
+   "explanation": "Stray voltage on installation conductors is no more than 1 V ac/dc unless the manufacturer says otherwise. Meter for it, for grounds and for conductor-to-conductor shorts before devices are landed, not after the loop misbehaves."
+  },
+  "hook": "More than 1 V on a dead conductor is a finding.",
+  "source": "Control units, circuits, pathway classes and survivability › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A1-num-03",
+  "topicId": "A1",
+  "type": "number",
+  "prompt": "What is the most addressable devices a single SLC fault may take out?",
+  "answer": {
+   "fields": [
+    {
+     "label": "addressable devices",
+     "value": 50
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "No more than 50 addressable devices are lost to one SLC fault. In a data hall with hundreds of devices on one loop, ask how many devices one cut cable loses. Confirm the limit in the adopted edition."
+  },
+  "hook": "One fault, no more than 50 devices.",
+  "source": "Control units, circuits, pathway classes and survivability › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A1-mat-01",
+  "topicId": "A1",
+  "type": "matrix",
+  "prompt": "Pathway classes: mark which keep working past each single fault.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Class A",
+     "Class B",
+     "Class X"
+    ],
+    "outputs": [
+     "Past a single open",
+     "Past a single short circuit"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "—"
+     ],
+     [
+      "●",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Class A has a redundant return path and keeps working past a single open. Class B has no redundant path, so devices beyond a single open are lost. On a single wire-to-wire short only Class X is required to keep working: Class A is not required to survive a short and Class B does not. All three annunciate the fault as a trouble; confirm the definitions in the adopted edition."
+  },
+  "hook": "A rides through an open; only X rides through a short.",
+  "source": "Control units, circuits, pathway classes and survivability › Key facts",
+  "par": 60,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A1-num-04",
+  "topicId": "A1",
+  "type": "number",
+  "prompt": "On a Class N network pathway, a redundant path is needed wherever how many endpoint devices depend on it?",
+  "answer": {
+   "fields": [
+    {
+     "label": "endpoint devices, or more",
+     "value": 2
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "Class N needs a redundant path wherever 2 or more endpoint devices depend on the pathway, verified end to end, and the primary and redundant paths do not share a physical segment. Loss of communication is a trouble. Confirm in the adopted edition."
+  },
+  "hook": "Class N: 2 or more endpoints, two paths.",
+  "source": "Control units, circuits, pathway classes and survivability › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A1-ord-01",
+  "topicId": "A1",
+  "type": "order",
+  "prompt": "Put the circuit fault-test sequence in order, from bare conductors to the record, for a system that includes a Class X loop.",
+  "answer": {
+   "steps": [
+    "Meter every conductor for stray voltage, grounds and shorts, and record loop resistance",
+    "Confirm the as-built riser shows the class of every circuit",
+    "Open one conductor at a device",
+    "Short a Class X loop between two isolators",
+    "Ground one conductor",
+    "Repeat at 10% or more of the devices on every circuit and network link",
+    "Kill a network node",
+    "Record each fault test against the circuit number"
+   ],
+   "codeRef": null,
+   "explanation": "Meter first, read the riser, then break things on purpose: an open, a short between isolators, a ground, repeated at 10% or more of the devices, then a dead network node. Each fault test is recorded against the circuit number."
+  },
+  "hook": "Meter, read the riser, open, short, ground, repeat, kill a node, record.",
+  "source": "Control units, circuits, pathway classes and survivability › How it's tested",
+  "par": 45,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A1-def-01",
+  "topicId": "A1",
+  "type": "defect",
+  "prompt": "One line of this survivability summary is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Level 0: no survivability requirement",
+    "Level 1: fully sprinklered building, conductors in metal raceway or metal-armored cable",
+    "Level 2: 2 h rated cable, cable system or enclosure",
+    "Level 3: Level 2 protection in a fully sprinklered building",
+    "Level 4: 2 h rated cable or enclosure",
+    "2 h rated construction: Level 2 or Level 3",
+    "1 h rated construction: Level 4"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "Level 4 is 1 h rated cable or enclosure, added in the 2022 edition; the 2 h rating belongs to Level 2. Confirm the level definitions in the adopted edition."
+  },
+  "hook": "Level 4 is the 1 h level.",
+  "source": "Control units, circuits, pathway classes and survivability › Key facts",
+  "par": 40,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A1-scn-01",
+  "topicId": "A1",
+  "type": "scenario",
+  "prompt": "The contractor tells you the Class A loop in the data hall \"tested fine\": every device reports and the panel is normal. What do you ask for, and what do you do?",
+  "fieldPhrasing": "The loop tested fine. Can we close this out?",
+  "answer": {
+   "beats": [
+    "Ask for the fault-test sheet",
+    "A loop that works normally proves nothing about its class",
+    "Open a connection at 10% or more of the devices on every IDC, NAC and SLC and confirm a trouble",
+    "Check for T-taps and for outgoing and return conductors in the same conduit",
+    "Record each fault test against the circuit number"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "tested fine",
+   "explanation": "Class is proven by breaking the circuit on purpose. Ask for the fault-test sheet, and see connections opened at 10% or more of the devices with a trouble each time. Accepting a normal panel as proof is the mistake.",
+   "followUps": [
+    {
+     "id": "A1-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not accept a normal panel with every device reporting as proof of Class A?",
+     "beats": [
+      "T-taps on a Class A loop: the tapped branch has no return, so an open on it silently drops devices",
+      "Outgoing and return conductors in the same conduit: one event severs both"
+     ],
+     "source": "Control units, circuits, pathway classes and survivability › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "A1-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the loop is on a live releasing panel?",
+     "beats": [
+      "Fault testing is done with the release circuits disabled first"
+     ],
+     "source": "Control units, circuits, pathway classes and survivability › Judgment calls",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Normal operation proves nothing about class.",
+  "source": "Control units, circuits, pathway classes and survivability › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A1-scn-02",
+  "topicId": "A1",
+  "type": "scenario",
+  "prompt": "In a building of 2 h rated construction you find the voice riser run in ordinary cable in open tray. What is wrong and what would be acceptable?",
+  "answer": {
+   "beats": [
+    "Survivability level not met",
+    "2 h rated construction needs Level 2 or Level 3",
+    "Class N or Class X at Level 1 is an accepted alternative",
+    "Ask which circuits must meet a survivability level, and what product or enclosure provides it"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "Survivability comes from the emergency communications chapter: evacuation scheme, construction rating and pathway class. In 2 h rated construction that means Level 2 or Level 3, or Class N or Class X at Level 1. Ordinary cable in open tray is none of those.",
+   "followUps": [
+    {
+     "id": "A1-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the building were 1 h rated construction?",
+     "beats": [
+      "Level 4",
+      "Class N or Class X at Level 1 is an accepted alternative"
+     ],
+     "source": "Control units, circuits, pathway classes and survivability › Key facts",
+     "par": 30
+    },
+    {
+     "id": "A1-scn-02-f2",
+     "kind": "drill",
+     "prompt": "The system is tone-only but relocates or partially evacuates. Does survivability still apply?",
+     "beats": [
+      "Same survivability as voice systems"
+     ],
+     "source": "Control units, circuits, pathway classes and survivability › Key facts",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Ordinary cable in open tray is not a survivability level.",
+  "source": "Control units, circuits, pathway classes and survivability › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A2-num-01",
+  "topicId": "A2",
+  "type": "number",
+  "prompt": "Spot smoke detectors on a smooth ceiling with no performance-based design: what is the nominal spacing, and up to what ceiling height does prescriptive spacing apply?",
+  "answer": {
+   "fields": [
+    {
+     "label": "ft nominal spacing",
+     "value": 30
+    },
+    {
+     "label": "ft ceiling height limit",
+     "value": 40
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "30 ft nominal is the guide where no performance-based design is done, and it applies to ceilings up to 40 ft; above that a performance-based design is needed. The 40 ft limit is a 2025 change, and neither number accounts for high air movement. The 30 ft value needs confirming in the adopted edition."
+  },
+  "hook": "30 ft nominal, ceilings up to 40 ft.",
+  "source": "Smoke and heat detector selection, spacing and placement › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A2-num-02",
+  "topicId": "A2",
+  "type": "number",
+  "prompt": "Unless listed for it, a smoke detector is kept out of what temperature range limits and what air velocity?",
+  "answer": {
+   "fields": [
+    {
+     "label": "°F, not below",
+     "value": 32
+    },
+    {
+     "label": "°F, not above",
+     "value": 100
+    },
+    {
+     "label": "ft/min, air not faster than",
+     "value": 300
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "Not below 32°F, not above 100°F, not above 93% relative humidity and not in air faster than 300 ft/min unless listed for it. Under-floor and above-ceiling detectors in a data hall are where the velocity limit bites; confirm the values in the adopted edition."
+  },
+  "hook": "32°F to 100°F, and no faster than 300 ft/min.",
+  "source": "Smoke and heat detector selection, spacing and placement › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A2-num-03",
+  "topicId": "A2",
+  "type": "number",
+  "prompt": "Heat detectors: under the alternative spacing rule, every point on the ceiling is within what multiple of the listed spacing of a detector, and how far above the highest expected ceiling temperature is the temperature rating?",
+  "answer": {
+   "fields": [
+    {
+     "label": "times the listed spacing",
+     "value": 0.7
+    },
+    {
+     "label": "°F above the highest expected ceiling temperature, at least",
+     "value": 20
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "Every point on the ceiling within 0.7 times the listed spacing of a detector, and a rating at least 20°F above the highest expected ceiling temperature. The basic rule is the listed spacing between detectors and half the listed spacing from walls, reduced by a table for ceilings above 10 ft. Confirm in the adopted edition."
+  },
+  "hook": "0.7 times listed spacing; rated 20°F above the ceiling.",
+  "source": "Smoke and heat detector selection, spacing and placement › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A2-ord-01",
+  "topicId": "A2",
+  "type": "order",
+  "prompt": "Put the detector placement and test walk in order.",
+  "answer": {
+   "steps": [
+    "Walk the room against the approved shop drawings: count, address label and location",
+    "Check each location against the as-built ceiling",
+    "Check distance from supply diffusers and perforated tiles",
+    "Confirm detector type against the environment",
+    "Test each smoke detector in place with smoke or a listed aerosol",
+    "Test restorable heat detectors with a listed heat source",
+    "With the air handlers at design airflow, repeat a sample of smoke tests",
+    "Record sensitivity for every smoke detector as the baseline"
+   ],
+   "codeRef": null,
+   "explanation": "Location first, then environment, then function: drawings, as-built ceiling, diffusers, detector type, smoke in every smoke detector, heat on restorable heat detectors, a repeat sample at design airflow, and a sensitivity baseline. Skipping the design-airflow repeat is the common miss in a data hall."
+  },
+  "hook": "Drawings, ceiling, diffusers, type, smoke, heat, airflow, baseline.",
+  "source": "Smoke and heat detector selection, spacing and placement › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A2-def-01",
+  "topicId": "A2",
+  "type": "defect",
+  "prompt": "One line of this detector spacing checklist is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Smooth ceiling spot smoke spacing: 30 ft nominal",
+    "Every point on the ceiling within 21 ft of a detector",
+    "Prescriptive smoke spacing: ceilings up to 40 ft",
+    "Girder top within 4 in. of the ceiling: treated as a beam",
+    "60 air changes per hour: 900 sq ft per detector",
+    "30 air changes per hour: 250 sq ft per detector",
+    "Supply diffusers: 3 ft is the usual guidance"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "At 60 air changes per hour the spacing drops to 125 sq ft per detector. 900 sq ft per detector is the normal 30 ft grid, good only at 7.5 air changes per hour or fewer. Confirm the table in the adopted edition."
+  },
+  "hook": "60 air changes: 125 sq ft per detector.",
+  "source": "Smoke and heat detector selection, spacing and placement › Key facts",
+  "par": 40,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A2-scn-01",
+  "topicId": "A2",
+  "type": "scenario",
+  "prompt": "Aisle containment went into the data hall after the detection was installed and tested. What has changed, and what do you ask for?",
+  "fieldPhrasing": "Detection was signed off before containment went in. Is there a problem?",
+  "answer": {
+   "beats": [
+    "The detector grid was designed for an open hall",
+    "Cold aisles now have no detector inside",
+    "Hot-aisle ceilings trap heat",
+    "Fix: detection inside each contained volume",
+    "Ask whether the layout was re-checked after containment and overhead tray were added"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Containment makes new volumes that the open-hall grid never covered. The fix is detection inside each contained volume, coordinated with the containment design. Check each location against the as-built ceiling, not the reflected ceiling plan alone.",
+   "followUps": [
+    {
+     "id": "A2-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "The contractor says the design drawings were followed. Why is that not the end of it?",
+     "beats": [
+      "The question is whether the ceiling and airflow the designer assumed are what was built"
+     ],
+     "source": "Smoke and heat detector selection, spacing and placement › Judgment calls",
+     "par": 30
+    },
+    {
+     "id": "A2-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the re-check also finds detectors within a few feet of a supply grille?",
+     "beats": [
+      "Clean supply air washes the chamber and delays response",
+      "Detectors sit in the return air path where the design says so"
+     ],
+     "source": "Smoke and heat detector selection, spacing and placement › What goes wrong",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "New volume, new detection.",
+  "source": "Smoke and heat detector selection, spacing and placement › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A2-scn-02",
+  "topicId": "A2",
+  "type": "scenario",
+  "prompt": "A data hall runs at 60 air changes per hour and the spot smoke detectors are on 30 ft centers. What is wrong, and what should the spacing be?",
+  "answer": {
+   "beats": [
+    "Spacing was never reduced for air movement",
+    "At 60 air changes per hour: 125 sq ft per detector",
+    "900 sq ft per detector, the normal 30 ft grid, is for 7.5 air changes per hour or fewer",
+    "Ask what air-change rate the detector spacing was based on, and at what fan speed"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "High air movement dilutes smoke and carries it away from ceiling detectors, so spacing shrinks: 125 sq ft per detector at 60 air changes per hour, against 900 sq ft on the normal grid. The mistake is laying out a data hall like an office.",
+   "followUps": [
+    {
+     "id": "A2-scn-02-f1",
+     "kind": "find-out",
+     "prompt": "Where do you confirm the high-air-movement spacing before you reject the layout?",
+     "beats": [
+      "NFPA 72 Ch. 17 in the adopted edition: table number and values not confirmed",
+      "FM DS 5-48 gives its own spacing adjustments for air changes; confirm which table the insurer wants applied"
+     ],
+     "source": "Smoke and heat detector selection, spacing and placement › FM Global",
+     "par": 45
+    },
+    {
+     "id": "A2-scn-02-f2",
+     "kind": "why-not",
+     "prompt": "Why not just add spot detectors and call that the early-warning layer?",
+     "beats": [
+      "Spot detection alone is rarely the early-warning layer in a data hall",
+      "Aspirating detection at the return air path sees diluted smoke that ceiling detectors miss"
+     ],
+     "source": "Smoke and heat detector selection, spacing and placement › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "30 ft centers are for 7.5 air changes or fewer.",
+  "source": "Smoke and heat detector selection, spacing and placement › Key facts",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A3-num-01",
+  "topicId": "A3",
+  "type": "number",
+  "prompt": "Public mode audibility: how far above average ambient, how far above the maximum sound lasting 60 s or more, and measured at what height?",
+  "answer": {
+   "fields": [
+    {
+     "label": "dB above average ambient",
+     "value": 15
+    },
+    {
+     "label": "dB above the 60 s maximum",
+     "value": 5
+    },
+    {
+     "label": "ft above the floor",
+     "value": 5
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "15 dB above average ambient or 5 dB above the maximum sound lasting 60 s or more, whichever is greater, measured 5 ft above the floor. People remember 15 and forget that the 60 s maximum can govern. Confirm in the adopted edition."
+  },
+  "hook": "15 over average, 5 over the 60 s maximum, at 5 ft.",
+  "source": "Notification: audibility, intelligibility and visible signaling › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A3-num-02",
+  "topicId": "A3",
+  "type": "number",
+  "prompt": "What is the maximum total sound level, and above what average ambient are visible signals required?",
+  "answer": {
+   "fields": [
+    {
+     "label": "dBA maximum total sound level",
+     "value": 110
+    },
+    {
+     "label": "dBA average ambient, visible signals required above",
+     "value": 105
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "Total sound level tops out at 110 dBA at the minimum hearing distance, and above 105 dBA average ambient visible signals are required. In a loud space the fix is never a louder tap that breaches 110 dBA. Confirm in the adopted edition."
+  },
+  "hook": "110 dBA is the ceiling; above 105 dBA ambient, go visible.",
+  "source": "Notification: audibility, intelligibility and visible signaling › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A3-num-03",
+  "topicId": "A3",
+  "type": "number",
+  "prompt": "What sound level meter settings does the acceptance test call for: meter type, frequency weighting and time weighting?",
+  "answer": {
+   "fields": [
+    {
+     "label": "meter Type",
+     "value": 2
+    },
+    {
+     "label": "frequency weighting",
+     "value": "A-weighted",
+     "aliases": [
+      "A",
+      "A weighted",
+      "A-weighting"
+     ]
+    },
+    {
+     "label": "time weighting",
+     "value": "FAST",
+     "aliases": [
+      "fast"
+     ]
+    }
+   ],
+   "codeRef": "NFPA 72-2025 Table 14.4.3.2",
+   "codeRefAliases": [
+    "NFPA 72 Table 14.4.3.2",
+    "72 Table 14.4.3.2",
+    "Table 14.4.3.2",
+    "14.4.3.2"
+   ],
+   "explanation": "A Type 2 meter, A-weighted, on FAST time weighting, with levels compared against the documented design. A reading taken with the meter held at the horn is not an audibility test; readings are taken where people are."
+  },
+  "hook": "Type 2, A-weighted, FAST.",
+  "source": "Notification: audibility, intelligibility and visible signaling › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A3-ord-01",
+  "topicId": "A3",
+  "type": "order",
+  "prompt": "Put the notification test in order.",
+  "answer": {
+   "steps": [
+    "Get the design ambient levels and the required level for each space",
+    "Run the mechanical systems at normal operating load; close doors",
+    "Measure and record the ambient level in each space",
+    "Activate notification and measure in each space",
+    "Compare each reading with the larger of the two criteria",
+    "For voice systems, play the recorded message and a live page and judge intelligibility",
+    "Walk every visible appliance",
+    "Measure NAC voltage at the last appliance on the longest circuits, on battery"
+   ],
+   "codeRef": null,
+   "explanation": "Design numbers, then real ambient with the mechanical systems running and doors closed, then the alarm reading in every space, then voice, strobes and end-of-line voltage on battery. Measuring before the fans run is the classic failure."
+  },
+  "hook": "Design, load on, ambient, alarm, compare, voice, strobes, voltage.",
+  "source": "Notification: audibility, intelligibility and visible signaling › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A3-def-01",
+  "topicId": "A3",
+  "type": "defect",
+  "prompt": "One line of this audibility test record is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Mechanical systems at normal operating load, doors closed",
+    "Ambient level measured 5 ft above the floor",
+    "Public mode: 10 dB above average ambient, or 5 dB above the 60 s maximum, whichever is greater",
+    "Meter: Type 2, A-weighted, FAST time weighting",
+    "Total sound level no more than 110 dBA",
+    "Wall-mounted visible appliances: lens between 80 in. and 96 in. above the floor",
+    "NAC voltage measured at the last appliance on the longest circuits, on battery"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "Public mode is 15 dB above average ambient, or 5 dB above the 60 s maximum, whichever is greater. 10 dB above average ambient is the private mode figure. Confirm in the adopted edition."
+  },
+  "hook": "Public 15 dB, private 10 dB.",
+  "source": "Notification: audibility, intelligibility and visible signaling › Key facts",
+  "par": 40,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A3-scn-01",
+  "topicId": "A3",
+  "type": "scenario",
+  "prompt": "The contractor measured audibility in the data hall before it was energized and every room passed. What is the problem and what do you do?",
+  "fieldPhrasing": "Audibility passed last month. Why are you asking to redo it?",
+  "answer": {
+   "beats": [
+    "Ambient rises once the fans run",
+    "The horns no longer clear it by 15 dB",
+    "Measure with the mechanical systems at normal operating load and doors closed",
+    "If the AHJ accepts a shell-condition test, schedule a re-measurement at operating load and put it in the issues log"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "Audibility is a margin over ambient, so it has to be measured with the mechanical systems running. A shell test says nothing once the fans are on. If the AHJ took the shell test, log a re-measurement at operating load.",
+   "followUps": [
+    {
+     "id": "A3-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "The real ambient is higher than the design assumed. Why not just move the horns to a louder tap?",
+     "beats": [
+      "The fix is more appliances or visible signals",
+      "Not a louder tap that breaches 110 dBA",
+      "Ask for the ambient the design assumed"
+     ],
+     "source": "Notification: audibility, intelligibility and visible signaling › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "A3-scn-01-f2",
+     "kind": "find-out",
+     "prompt": "Where do you confirm the margin you are holding the contractor to?",
+     "beats": [
+      "The design documents give the design ambient and the required level for each space",
+      "NFPA 72 Ch. 18 in the adopted edition: sections not confirmed"
+     ],
+     "source": "Notification: audibility, intelligibility and visible signaling › How it's tested",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "An empty shell is not the ambient.",
+  "source": "Notification: audibility, intelligibility and visible signaling › What goes wrong",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A3-scn-02",
+  "topicId": "A3",
+  "type": "scenario",
+  "prompt": "Walking the finished data hall in alarm you see strobes behind cable tray, strobes in one aisle flashing out of step, and nothing audible or visible inside the hot aisle. What are the three findings?",
+  "answer": {
+   "beats": [
+    "Strobes blocked by cable tray, containment headers or busway installed later",
+    "Two NAC power supplies not synchronized",
+    "Appliances outside the containment doors only",
+    "Walk every visible appliance: flashing, synchronized, unobstructed, candela setting as drawn"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "All three are what later trades do to a notification design: obstruction, unsynchronized power supplies and containment with nothing inside it. The check is to walk every visible appliance and measure inside contained aisles, not only in the open hall.",
+   "followUps": [
+    {
+     "id": "A3-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the strobes are all visible and in step, but the candela switches were never touched?",
+     "beats": [
+      "Candela switches left at the factory setting instead of the drawing value",
+      "The candela setting must match the drawings"
+     ],
+     "source": "Notification: audibility, intelligibility and visible signaling › What goes wrong",
+     "par": 30
+    },
+    {
+     "id": "A3-scn-02-f2",
+     "kind": "drill",
+     "prompt": "The hall has clean agent. What do you ask about its signals?",
+     "beats": [
+      "Are the suppression pre-discharge signals distinct from the evacuation signal?"
+     ],
+     "source": "Notification: audibility, intelligibility and visible signaling › Ask on site",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Flashing, synchronized, unobstructed, candela as drawn.",
+  "source": "Notification: audibility, intelligibility and visible signaling › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A4-num-01",
+  "topicId": "A4",
+  "type": "number",
+  "prompt": "Secondary power: how long on standby, then how long in alarm, and how long in alarm for a voice system?",
+  "answer": {
+   "fields": [
+    {
+     "label": "h of standby",
+     "value": 24
+    },
+    {
+     "label": "min of alarm",
+     "value": 5
+    },
+    {
+     "label": "min of alarm, voice system",
+     "value": 15
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "24 h of standby load, then 5 min of alarm; voice systems run 15 min of alarm at maximum connected load. The alarm comes at the end of the standby period, not instead of it. Confirm in the adopted edition."
+  },
+  "hook": "24 h quiet, then 5 min loud; 15 min for voice.",
+  "source": "Secondary power and battery calculations › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A4-num-02",
+  "topicId": "A4",
+  "type": "number",
+  "prompt": "Semiannual battery tests: below what float voltage is a 12 V unit replaced, and how much hotter than the cabinet interior before a unit is replaced?",
+  "answer": {
+   "fields": [
+    {
+     "label": "V on float, 12 V unit",
+     "value": 13.26
+    },
+    {
+     "label": "°F hotter than the cabinet interior",
+     "value": 18
+    }
+   ],
+   "codeRef": "NFPA 72-2025 Table 14.4.3.2",
+   "codeRefAliases": [
+    "NFPA 72 Table 14.4.3.2",
+    "72 Table 14.4.3.2",
+    "Table 14.4.3.2",
+    "14.4.3.2"
+   ],
+   "explanation": "Replace a 12 V unit that reads below 13.26 V on float, and any unit more than 18°F (10°C) hotter than the cabinet interior. Both are semiannual checks, which is why they get missed on an annual-only contract."
+  },
+  "hook": "Below 13.26 V on float, or 18°F hot: replace.",
+  "source": "Secondary power and battery calculations › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A4-num-03",
+  "topicId": "A4",
+  "type": "number",
+  "prompt": "Semiannual ohmic test: what change from the baseline means the battery is replaced?",
+  "answer": {
+   "fields": [
+    {
+     "label": "% fall in conductance",
+     "value": 30
+    },
+    {
+     "label": "% rise in resistance or impedance",
+     "value": 40
+    }
+   ],
+   "codeRef": "NFPA 72-2025 Table 14.4.3.2",
+   "codeRefAliases": [
+    "NFPA 72 Table 14.4.3.2",
+    "72 Table 14.4.3.2",
+    "Table 14.4.3.2",
+    "14.4.3.2"
+   ],
+   "explanation": "Replace when conductance falls 30% or resistance or impedance rises 40% from the baseline. No baseline, no test: take the ohmic and float-voltage readings at acceptance. Semiannual ohmic testing replaced older checks in recent editions, so an older adopted edition may still call for the older test."
+  },
+  "hook": "Conductance down 30%, resistance up 40%.",
+  "source": "Secondary power and battery calculations › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A4-num-04",
+  "topicId": "A4",
+  "type": "number",
+  "prompt": "Battery calculation: standby load 1.8 A for 24 h, alarm load 6.0 A for 5 min, 20% margin on the load. What is the standby figure and the total with margin?",
+  "answer": {
+   "fields": [
+    {
+     "label": "Ah, standby",
+     "value": 43.2
+    },
+    {
+     "label": "Ah, with the 20% margin",
+     "value": 52.4
+    }
+   ],
+   "codeRef": null,
+   "explanation": "1.8 A for 24 h is 43.2 Ah; 6.0 A for 5 min is 0.5 Ah; the subtotal 43.7 Ah with a 20% margin on the load is 52.4 Ah, and the next standard size up is installed. How the margin is applied differs between editions, so confirm it before rejecting a calculation."
+  },
+  "hook": "43.2 Ah of standby dwarfs 0.5 Ah of alarm.",
+  "source": "Secondary power and battery calculations › Worked example",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A4-ord-01",
+  "topicId": "A4",
+  "type": "order",
+  "prompt": "Put the field test of secondary and primary power in order, starting with the system normal.",
+  "answer": {
+   "steps": [
+    "Open the primary power disconnect; confirm a trouble at the panel and at the supervising station",
+    "Measure standby current and compare with the calculation",
+    "Put the system into full alarm on battery; measure alarm current and run for 5 min",
+    "During the alarm, measure voltage at the last appliance of the longest NAC",
+    "Restore primary power; confirm the charger takes up the load and the trouble clears",
+    "Disconnect the batteries and repeat a full alarm on primary power alone"
+   ],
+   "codeRef": null,
+   "explanation": "Pull primary power, read standby current, run the full alarm on battery for the full time while measuring at the end of the longest NAC, restore, then prove primary power alone with the batteries disconnected. Then repeat for every remote power supply, amplifier and releasing panel."
+  },
+  "hook": "Pull power, standby, alarm, end-of-line volts, restore, batteries off.",
+  "source": "Secondary power and battery calculations › How it's tested",
+  "par": 45,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A4-def-01",
+  "topicId": "A4",
+  "type": "defect",
+  "prompt": "One line of this battery test schedule is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Battery temperature: replace a unit more than 18°F (10°C) hotter than the cabinet interior",
+    "Charger: float voltage within the manufacturer's range",
+    "Adjustable charger: 2.265 V per cell plus or minus 0.015 V at 77°F",
+    "Unit voltage: replace a 12 V unit that reads below 13.26 V on float",
+    "Ohmic: replace when conductance falls 30% from the baseline",
+    "Recharge: charger restores the batteries within 24 h",
+    "Replacement or load test: every 3 years"
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "The charger restores the batteries within 48 h. 24 h is the standby duration, not the recharge time. Confirm in the adopted edition."
+  },
+  "hook": "24 h to drain, 48 h to refill.",
+  "source": "Secondary power and battery calculations › Key facts",
+  "par": 40,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A4-scn-01",
+  "topicId": "A4",
+  "type": "scenario",
+  "prompt": "The fire alarm panel is on a generator-backed circuit, and the contractor says that is why the batteries are small. How do you respond?",
+  "fieldPhrasing": "It is on the generator. Why does it need big batteries?",
+  "answer": {
+   "beats": [
+    "A panel on generator power still needs its own batteries",
+    "The generator does not cover the transfer gap or a failed transfer",
+    "The calculation has to show it",
+    "Check the battery calculation against the as-built device count"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "A generator-backed circuit used as the excuse for small batteries",
+   "explanation": "Generator power does not replace batteries: it does not cover the transfer gap or a failed transfer. If the batteries are small, the calculation has to show why, and it has to match the as-built device count rather than the bid count.",
+   "followUps": [
+    {
+     "id": "A4-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if your measured standby current comes out higher than the calculation?",
+     "beats": [
+      "The calculation is wrong, not the meter",
+      "Get it re-issued before sign-off"
+     ],
+     "source": "Secondary power and battery calculations › Judgment calls",
+     "par": 30
+    },
+    {
+     "id": "A4-scn-01-f2",
+     "kind": "number",
+     "prompt": "The panel releases a pre-action system and is FM Approved for it. What standby can the listing require?",
+     "beats": [
+      "90 h of standby"
+     ],
+     "source": "Secondary power and battery calculations › FM Global",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "The generator does not cover the transfer gap.",
+  "source": "Secondary power and battery calculations › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A4-scn-02",
+  "topicId": "A4",
+  "type": "scenario",
+  "prompt": "At the witnessed test the contractor pulls primary power, sounds the horns on battery for a few seconds and calls it a pass. What should the test have been?",
+  "answer": {
+   "beats": [
+    "Measure standby current and compare with the calculation",
+    "Full alarm on battery for 5 min, 15 min for voice",
+    "During the alarm, measure voltage at the last appliance of the longest NAC",
+    "Repeat for every remote power supply, amplifier and releasing panel"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "The battery test is a measured one: standby current against the calculation, then a full alarm for the full duration, with voltage read at the end of the longest NAC. Each remote power supply, amplifier and releasing panel has its own batteries and gets the same test.",
+   "followUps": [
+    {
+     "id": "A4-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "The owner suggests a much longer battery discharge test the day before turnover. Why not?",
+     "beats": [
+      "It means a recharge period before the system is fully protected again",
+      "Plan it around the turnover date"
+     ],
+     "source": "Secondary power and battery calculations › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "A4-scn-02-f2",
+     "kind": "find-out",
+     "prompt": "Where do you confirm the alarm duration before you fail the test?",
+     "beats": [
+      "NFPA 72 Ch. 10 in the adopted edition: section not confirmed",
+      "The values are corroborated by the test table and FM Class 3010"
+     ],
+     "source": "Secondary power and battery calculations › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "A few seconds on battery is not the test.",
+  "source": "Secondary power and battery calculations › How it's tested",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A5-num-01",
+  "topicId": "A5",
+  "type": "number",
+  "prompt": "After you actuate a device, within what time must the correct signal be received at the supervising station?",
+  "answer": {
+   "fields": [
+    {
+     "label": "s",
+     "value": 90
+    }
+   ],
+   "codeRef": "NFPA 72-2025 Table 14.4.3.2",
+   "codeRefAliases": [
+    "NFPA 72 Table 14.4.3.2",
+    "72 Table 14.4.3.2",
+    "Table 14.4.3.2",
+    "14.4.3.2"
+   ],
+   "explanation": "The correct signal is received within 90 s of actuating the device. Time it, and have the operator read back the type and zone text; \"it came in\" is not a result."
+  },
+  "hook": "90 s, with the right type and text.",
+  "source": "Signals, supervising stations and transmission › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A5-num-02",
+  "topicId": "A5",
+  "type": "number",
+  "prompt": "Where there is only a single communication path to the supervising station, it is supervised at intervals of no more than how long?",
+  "answer": {
+   "fields": [
+    {
+     "label": "min",
+     "value": 60
+    }
+   ],
+   "codeRef": "NFPA 72-2025 §26.6.3.3",
+   "codeRefAliases": [
+    "NFPA 72 26.6.3.3",
+    "72 26.6.3.3",
+    "26.6.3.3"
+   ],
+   "explanation": "A single path is supervised at intervals of no more than 60 min, with failure annunciated within 60 min. With multiple paths each is supervised at no more than 6 h (§26.6.3.4), and one failure must not take down the others."
+  },
+  "hook": "One path, checked every 60 min.",
+  "source": "Signals, supervising stations and transmission › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A5-num-03",
+  "topicId": "A5",
+  "type": "number",
+  "prompt": "A valve supervisory switch must signal within how many turns of the handwheel, or what fraction of the valve's travel?",
+  "answer": {
+   "fields": [
+    {
+     "label": "turns of the handwheel",
+     "value": 2
+    },
+    {
+     "label": "fraction of the valve's travel",
+     "value": "one-fifth",
+     "aliases": [
+      "1/5",
+      "1/5th",
+      "one fifth",
+      "a fifth",
+      "fifth",
+      "20%"
+     ]
+    }
+   ],
+   "codeRef": "NFPA 72-2025 Table 14.4.3.2",
+   "codeRefAliases": [
+    "NFPA 72 Table 14.4.3.2",
+    "72 Table 14.4.3.2",
+    "Table 14.4.3.2",
+    "14.4.3.2"
+   ],
+   "explanation": "Within the first 2 turns of the handwheel or one-fifth of the valve's travel. A switch that trips at 5 turns, or resets when the valve reaches fully closed, fails."
+  },
+  "hook": "First 2 turns, or one-fifth of travel.",
+  "source": "Signals, supervising stations and transmission › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A5-mat-01",
+  "topicId": "A5",
+  "type": "matrix",
+  "prompt": "For each input, mark the panel indication and the local notification.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Smoke or heat detector, manual station",
+     "Sprinkler waterflow",
+     "Valve closed, low air, low temperature, tank level",
+     "Fire pump running, phase loss, controller trouble",
+     "Open circuit, ground fault, power loss, path failure"
+    ],
+    "outputs": [
+     "Panel indication",
+     "Local notification"
+    ],
+    "options": [
+     "Alarm",
+     "Supervisory",
+     "Trouble",
+     "Evacuation signal",
+     "Panel sounder only"
+    ],
+    "cells": [
+     [
+      "Alarm",
+      "Evacuation signal"
+     ],
+     [
+      "Alarm",
+      "Evacuation signal"
+     ],
+     [
+      "Supervisory",
+      "Panel sounder only"
+     ],
+     [
+      "Supervisory",
+      "Panel sounder only"
+     ],
+     [
+      "Trouble",
+      "Panel sounder only"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Detection, manual stations and waterflow are alarms and sound the evacuation signal. Off-normal fire protection conditions, including fire pump running, are supervisory; faults in the fire alarm system are troubles. Both sound the panel sounder only."
+  },
+  "hook": "Only alarms evacuate.",
+  "source": "Signals, supervising stations and transmission › Cause and effect",
+  "par": 60,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A5-ord-01",
+  "topicId": "A5",
+  "type": "order",
+  "prompt": "Put the off-site transmission test in order.",
+  "answer": {
+   "steps": [
+    "Agree the signal list with the designer",
+    "Call the supervising station, identify the account, and place the system on test",
+    "Actuate one alarm device; time receipt and confirm the type and zone text",
+    "Actuate one supervisory device and confirm it arrives as supervisory",
+    "Create one trouble and confirm it arrives as trouble",
+    "Disconnect one communication path; confirm the trouble and the path failure at the station",
+    "With one path failed, send an alarm and confirm it still arrives",
+    "Restore, confirm restoral signals, and take the system off test"
+   ],
+   "codeRef": null,
+   "explanation": "List first, account on test, then one of each signal type, then lose a path and prove an alarm still gets out, then restore and come off test with the operator's name and time recorded. Leaving the system on test overnight is the classic ending."
+  },
+  "hook": "List, on test, alarm, supervisory, trouble, drop a path, alarm again, off test.",
+  "source": "Signals, supervising stations and transmission › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A5-def-01",
+  "topicId": "A5",
+  "type": "defect",
+  "prompt": "One line of this point programming list is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Smoke detector: alarm",
+    "Sprinkler waterflow: alarm",
+    "Valve closed: supervisory",
+    "Fire pump running: alarm",
+    "Low air: supervisory",
+    "Ground fault: trouble",
+    "Suppression system discharge: alarm"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "Fire pump running is supervisory. Programmed as alarm, it evacuates the building on every weekly test."
+  },
+  "hook": "Pump running is supervisory, not alarm.",
+  "source": "Signals, supervising stations and transmission › Cause and effect",
+  "par": 40,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A5-scn-01",
+  "topicId": "A5",
+  "type": "scenario",
+  "prompt": "You close a sprinkler control valve to test its tamper switch and the signal comes in at 5 turns. What is the criterion, and what else do you check about that point?",
+  "answer": {
+   "beats": [
+    "Signal within the first 2 turns of the handwheel or one-fifth of the valve's travel",
+    "A switch that trips at 5 turns fails",
+    "It must not reset when the valve reaches fully closed",
+    "It arrives as supervisory, not alarm"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "The switch has to signal within the first 2 turns or one-fifth of travel and stay in through full closure. Then check the point type: valve tampers are supervisory, at the panel and at the station.",
+   "followUps": [
+    {
+     "id": "A5-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the switch trips in time but the panel reports it as a trouble?",
+     "beats": [
+      "Valve tamper switches programmed as trouble (or as alarm) instead of supervisory is a listed failure",
+      "Close a valve 2 turns and confirm it arrives as supervisory, not alarm"
+     ],
+     "source": "Signals, supervising stations and transmission › What goes wrong",
+     "par": 30
+    },
+    {
+     "id": "A5-scn-01-f2",
+     "kind": "number",
+     "prompt": "How quickly must that signal be received at the supervising station?",
+     "beats": [
+      "Within 90 s of actuating the device"
+     ],
+     "source": "Signals, supervising stations and transmission › Key facts",
+     "par": 20
+    }
+   ]
+  },
+  "hook": "Late at 5 turns; it has to be in by 2.",
+  "source": "Signals, supervising stations and transmission › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A5-scn-02",
+  "topicId": "A5",
+  "type": "scenario",
+  "prompt": "The monitoring company tells you the account \"looks fine\" after your test signals. What do you ask them for, and what are you worried about?",
+  "fieldPhrasing": "Monitoring says the account looks fine. Good enough?",
+  "answer": {
+   "beats": [
+    "Ask them to read back the exact text and time for each test signal",
+    "The station may be receiving a generic \"fire alarm\" with no zone because the point list was never sent to the monitoring company",
+    "Confirm the type and zone text they read back",
+    "Ask whether the point list at the station is the same revision as the as-built program"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "looks fine",
+   "explanation": "A signal that arrives without the right type, zone text and time has not passed. Have the operator read back each one, and check that the station's point list is the same revision as the as-built program.",
+   "followUps": [
+    {
+     "id": "A5-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the design shows two communication paths and you find both riding the same carrier equipment in the same room?",
+     "beats": [
+      "One failure must not take down the others",
+      "With one path failed, send an alarm and confirm it still arrives"
+     ],
+     "source": "Signals, supervising stations and transmission › Key facts",
+     "par": 45
+    },
+    {
+     "id": "A5-scn-02-f2",
+     "kind": "why-not",
+     "prompt": "It is late and testing resumes tomorrow. Why not leave the system on test at the station overnight?",
+     "beats": [
+      "System left on test at the supervising station overnight after a test day is a listed failure",
+      "Take the system off test with the operator's name and time recorded"
+     ],
+     "source": "Signals, supervising stations and transmission › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Make them read it back.",
+  "source": "Signals, supervising stations and transmission › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A6-num-01",
+  "topicId": "A6",
+  "type": "number",
+  "prompt": "After a site-specific software change, how much is retested: what share of affected functions, what share of unaffected initiating devices, and up to how many devices?",
+  "answer": {
+   "fields": [
+    {
+     "label": "% of affected functions",
+     "value": 100
+    },
+    {
+     "label": "% of unaffected initiating devices",
+     "value": 10
+    },
+    {
+     "label": "devices, upper limit",
+     "value": 50
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "100% of affected functions, plus 10% of unaffected initiating devices up to 50 devices, and a revised record of completion. Retesting only the item that was fixed is the mistake. Confirm in the adopted edition."
+  },
+  "hook": "All of what changed, 10% of what did not, up to 50.",
+  "source": "Fire alarm acceptance testing and the record of completion › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A6-num-02",
+  "topicId": "A6",
+  "type": "number",
+  "prompt": "Fire alarm records: how long are test records kept after the next test, and how long does the owner keep the permanent records?",
+  "answer": {
+   "fields": [
+    {
+     "label": "year after the next test",
+     "value": 1
+    },
+    {
+     "label": "permanent records kept for",
+     "value": "the life of the system",
+     "aliases": [
+      "life of the system",
+      "life of system",
+      "system life",
+      "the life of the installation"
+     ]
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "Test records are kept until the next test and 1 year after; permanent records are kept by the owner for the life of the system. The fire code adds its own record of installed components, kept for the life of the installation (IFC-2024 §901.6.3.1). Confirm the NFPA 72 sections in the adopted edition."
+  },
+  "hook": "Test records: next test plus 1 year. Permanent records: for life.",
+  "source": "Fire alarm acceptance testing and the record of completion › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A6-ord-01",
+  "topicId": "A6",
+  "type": "order",
+  "prompt": "Put these acceptance test stages in order.",
+  "answer": {
+   "steps": [
+    "Notify the AHJ, the owner, the supervising station, building occupants and every affected trade",
+    "Disable releasing circuits physically before any detector is touched",
+    "Test the control unit",
+    "Test every initiating device in place",
+    "Fault-test circuits",
+    "Prove every programmed output against the matrix, input by input",
+    "Run on battery",
+    "Restore every bypass and re-enable releasing circuits"
+   ],
+   "codeRef": null,
+   "explanation": "Notify, make safe, panel, inputs, circuits, outputs, power, restore. Releasing circuits are physically disabled before any detector is touched, and re-enabled only at the end with the panel normal."
+  },
+  "hook": "Notify, make safe, panel, inputs, circuits, outputs, battery, restore.",
+  "source": "Fire alarm acceptance testing and the record of completion › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A6-mat-01",
+  "topicId": "A6",
+  "type": "matrix",
+  "prompt": "In the acceptance sequence, which of these outputs run live during device testing, and which are bypassed and proven separately?",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Notification",
+     "Door release",
+     "Suppression release",
+     "Elevator recall and shunt trip",
+     "Data hall air handlers"
+    ],
+    "outputs": [
+     "During device testing"
+    ],
+    "options": [
+     "Runs live",
+     "Bypassed, proven separately"
+    ],
+    "cells": [
+     [
+      "Runs live"
+     ],
+     [
+      "Runs live"
+     ],
+     [
+      "Bypassed, proven separately"
+     ],
+     [
+      "Bypassed, proven separately"
+     ],
+     [
+      "Bypassed, proven separately"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Notification and door release run live. Suppression release, elevator recall and shunt trip, and data hall air handlers are bypassed and proven separately, one at a time under control. Every bypass goes on a list so it can be restored."
+  },
+  "hook": "Anything that can dump, trip or drop the hall is bypassed and proven separately.",
+  "source": "Fire alarm acceptance testing and the record of completion › How it's tested",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A6-def-01",
+  "topicId": "A6",
+  "type": "defect",
+  "prompt": "One line of this acceptance test close-out is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Visual inspection done before testing, against the inspection table",
+    "Test plan written, stating what is tested and what is not",
+    "Every initiating device tested in place; address, description and type confirmed at the panel and annunciator",
+    "Smoke detectors proven with a magnet and a panel walk-test",
+    "Circuits fault-tested: opens and grounds at 10% or more of devices on every circuit",
+    "Every programmed output proven against the matrix, input by input",
+    "Every bypass restored; panel normal with no disabled points"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "Smoke detectors are tested in place with smoke entering the chamber. Devices tested with a magnet or a panel walk-test only have not been tested."
+  },
+  "hook": "Smoke has to enter the chamber.",
+  "source": "Fire alarm acceptance testing and the record of completion › How it's tested",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A6-scn-01",
+  "topicId": "A6",
+  "type": "scenario",
+  "walkthrough": true,
+  "prompt": "Walk me through a fire alarm acceptance test, from the paperwork to the sign-off.",
+  "fieldPhrasing": "You are witnessing fire alarm acceptance next week. How will you run it?",
+  "answer": {
+   "beats": [
+    "Start with paper: approved drawings, the contractor's completed pre-test, the battery calculation and the input/output matrix",
+    "Notify the AHJ, the owner and the supervising station, and put the account on test",
+    "Make the test safe: releasing circuits disabled at the actuator, risky outputs bypassed and tagged, each bypass written on a list",
+    "Visual walk, then the panel basics: alarm, supervisory and trouble each indicate distinctly, a ground and an open each produce a trouble",
+    "Every initiating device tested in place: smoke into smoke detectors, heat on restorable heat detectors, each manual station, each waterflow switch by flowing water, each tamper within 2 turns",
+    "For each one, confirm the address and description at the panel and tick the outputs the matrix says should follow",
+    "Fault-test circuits at 10% or more of devices and confirm the class behaves as designed",
+    "Sound the building and measure: 15 dB over ambient with the mechanical systems running, strobes flashing in sync, voice intelligible",
+    "Pull primary power: standby current, then a full alarm on battery for 5 min, 15 min for voice, and check voltage at the end of the longest circuit",
+    "Prove alarm, supervisory and trouble at the supervising station, each within 90 s, and again with one path down",
+    "Prove the fire safety functions the bypasses were hiding, one at a time under control: elevator recall and shunt trip, air handler shutdown, release circuits into a test load",
+    "Restore every bypass from the list, confirm the panel is clear with nothing disabled, and take the account off test",
+    "Close with the signed record of completion, the device-by-device test record, as-builts and the program backup, and an issues log"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "Paper, notifications, make safe, visual, panel, every device against the matrix, circuits, notification, battery, off-site, the bypassed functions, restore, sign. The matrix is the test script, and the bypass list is what gets you back to normal. Confirm the audibility margin and the alarm duration in the adopted edition.",
+   "followUps": [
+    {
+     "id": "A6-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "The contractor says the matrix is proven because \"it's in the program\". Why is that not proof?",
+     "beats": [
+      "Prove every programmed output against the matrix, input by input",
+      "By observing each output"
+     ],
+     "source": "Fire alarm acceptance testing and the record of completion › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "A6-scn-01-f2",
+     "kind": "own-it",
+     "prompt": "The AHJ is content to witness a sample rather than 100%. What is your call?",
+     "beats": [
+      "The commissioning test is still 100%",
+      "The AHJ's sample is their decision, not the owner's standard"
+     ],
+     "source": "Fire alarm acceptance testing and the record of completion › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "The matrix is my test script.",
+  "source": "Fire alarm acceptance testing and the record of completion › Walk me through it",
+  "par": 120,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A6-scn-02",
+  "topicId": "A6",
+  "type": "scenario",
+  "prompt": "The day after a passed acceptance test the contractor changes the panel program to fix one item and tells you nothing else was touched. What has to happen?",
+  "fieldPhrasing": "It was a one-line program fix. Do we really need to retest?",
+  "answer": {
+   "beats": [
+    "Retest 100% of affected functions",
+    "Plus 10% of unaffected initiating devices, up to 50 devices",
+    "Revise the record of completion",
+    "Cheaper to retest that day than to discover it at integrated testing"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "A site-specific software change triggers reacceptance: all affected functions, a sample of unaffected initiating devices, and a revised record of completion. A program changed after the test with no reacceptance is one of the listed failures.",
+   "followUps": [
+    {
+     "id": "A6-scn-02-f1",
+     "kind": "find-out",
+     "prompt": "Where do you confirm the retest extent before you hold the contractor to it?",
+     "beats": [
+      "The reacceptance rules in NFPA 72 Chapter 14 of the adopted edition",
+      "Confirm it in the published edition, not the first draft"
+     ],
+     "source": "Fire alarm acceptance testing and the record of completion › Key facts",
+     "par": 45
+    },
+    {
+     "id": "A6-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if the change was not software: a device was removed instead?",
+     "beats": [
+      "Functionally test another device on the same circuit"
+     ],
+     "source": "Fire alarm acceptance testing and the record of completion › Key facts",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Change the program, retest the program.",
+  "source": "Fire alarm acceptance testing and the record of completion › Key facts",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A6-scn-03",
+  "topicId": "A6",
+  "type": "scenario",
+  "prompt": "The contractor says the system passed their pre-test and wants the AHJ invited for tomorrow. What do you do first?",
+  "fieldPhrasing": "We pre-tested everything. Call the inspector.",
+  "answer": {
+   "beats": [
+    "Ask for the signed pre-test sheets, device by device",
+    "Sample 10% yourself before inviting the AHJ",
+    "A failed sample means the pre-test is repeated, not the sample",
+    "Otherwise the witnessed test turns into the first test and fails within the hour"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "A pre-test that was not really done turns the witnessed test into the first test. Ask for the signed device sheets and sample 10% yourself; if the sample fails, the whole pre-test is repeated.",
+   "followUps": [
+    {
+     "id": "A6-scn-03-f1",
+     "kind": "what-if",
+     "prompt": "What if one item fails for the second time?",
+     "beats": [
+      "Stop fixing symptoms and ask for the cause",
+      "Wiring, device, program or design"
+     ],
+     "source": "Fire alarm acceptance testing and the record of completion › Judgment calls",
+     "par": 30
+    },
+    {
+     "id": "A6-scn-03-f2",
+     "kind": "why-not",
+     "prompt": "The office wing is finished. Why not let people move in while the fire alarm testing carries on?",
+     "beats": [
+      "A building or portion is not occupied until required systems are tested and approved (IFC-2024 §901.5.1)",
+      "Systems are tested per their installation standards and approved by the fire code official"
+     ],
+     "source": "Fire alarm acceptance testing and the record of completion › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Sample 10% before you call the AHJ.",
+  "source": "Fire alarm acceptance testing and the record of completion › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A7-mat-01",
+  "topicId": "A7",
+  "type": "matrix",
+  "prompt": "Mark the test frequency for each item.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Valve supervisory switches",
+     "Waterflow devices",
+     "Smoke detectors, functional test",
+     "Supervising station receiving equipment",
+     "Engine generator serving the system",
+     "Secondary power load test",
+     "Battery temperature, charger, unit voltage and ohmic tests",
+     "Battery replacement or capacity load test"
+    ],
+    "outputs": [
+     "Test frequency"
+    ],
+    "options": [
+     "Monthly",
+     "Semiannually",
+     "Annually",
+     "Every 3 years"
+    ],
+    "cells": [
+     [
+      "Semiannually"
+     ],
+     [
+      "Semiannually"
+     ],
+     [
+      "Annually"
+     ],
+     [
+      "Monthly"
+     ],
+     [
+      "Monthly"
+     ],
+     [
+      "Annually"
+     ],
+     [
+      "Semiannually"
+     ],
+     [
+      "Every 3 years"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Most functional tests are annual. Valve supervisory switches, waterflow devices and the battery checks are semiannual; supervising station receiving equipment and an engine generator serving the system are monthly; batteries are replaced or load tested every 3 years."
+  },
+  "hook": "Annual is the default; tampers, waterflow and batteries are not.",
+  "source": "Fire alarm inspection, testing and maintenance frequencies › Key facts",
+  "par": 60,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A7-num-01",
+  "topicId": "A7",
+  "type": "number",
+  "prompt": "Nonrestorable spot heat detectors: after how many years are they all replaced or sampled, how many per 100 go to the lab, and how often is that repeated?",
+  "answer": {
+   "fields": [
+    {
+     "label": "years, then replace all or lab-test",
+     "value": 15
+    },
+    {
+     "label": "detectors lab-tested per 100",
+     "value": 2
+    },
+    {
+     "label": "years between repeat lab tests",
+     "value": 5
+    }
+   ],
+   "codeRef": "NFPA 72-2025 Table 14.4.3.2",
+   "codeRefAliases": [
+    "NFPA 72 Table 14.4.3.2",
+    "72 Table 14.4.3.2",
+    "Table 14.4.3.2",
+    "14.4.3.2"
+   ],
+   "explanation": "After 15 years replace all, or lab-test 2 per 100 and repeat every 5 years. Nonrestorable detectors are tested electrically only, never with a heat source."
+  },
+  "hook": "15 years, then 2 per 100 every 5 years.",
+  "source": "Fire alarm inspection, testing and maintenance frequencies › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A7-num-02",
+  "topicId": "A7",
+  "type": "number",
+  "prompt": "Smoke detector sensitivity: tested within how long after installation, and to what interval can it stretch after two in-range tests?",
+  "answer": {
+   "fields": [
+    {
+     "label": "year after installation",
+     "value": 1
+    },
+    {
+     "label": "years, after two in-range tests",
+     "value": 5
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "Within 1 year of installation, then every alternate year, and it may stretch to 5 years after two in-range tests. A panel that monitors sensitivity continuously satisfies the test only if the result is documented. Confirm the intervals in the adopted edition."
+  },
+  "hook": "1 year, alternate years, then 5.",
+  "source": "Fire alarm inspection, testing and maintenance frequencies › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A7-ord-01",
+  "topicId": "A7",
+  "type": "order",
+  "prompt": "Put the periodic inspection and test visit in order, starting with the schedule.",
+  "answer": {
+   "steps": [
+    "Build the ITM schedule at turnover from the as-built device list, by frequency",
+    "Notify occupants and the supervising station, and agree which outputs are bypassed",
+    "Disable releasing circuits before testing any releasing input",
+    "Inspect visually first",
+    "Test by the listed method for each device type",
+    "Restore every bypass and verify each disabled interface device is back in service",
+    "Record results device by device and give deficiencies to the owner in writing"
+   ],
+   "codeRef": null,
+   "explanation": "Schedule, notify, make safe, look, test, restore, record. A damaged, painted, blocked or missing device is a finding before any test, and deficiencies and impairments go to the owner in writing."
+  },
+  "hook": "Schedule, notify, make safe, look, test, restore, record.",
+  "source": "Fire alarm inspection, testing and maintenance frequencies › Sequence",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A7-def-01",
+  "topicId": "A7",
+  "type": "defect",
+  "prompt": "One line of this ITM schedule is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Control unit functions, fuses, interfaces, lamps, power supply: annually",
+    "Off-premises transmission from the control unit: annually",
+    "Restorable heat detectors, manual stations: annually",
+    "Radiant energy (flame) detectors: annually",
+    "Emergency control function interfaces: annually",
+    "Circuit integrity: annually",
+    "Engine generator serving the system: monthly"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "Radiant energy (flame) detectors are tested semiannually. The semiannual items are the ones that get folded into an annual visit and done half as often as required."
+  },
+  "hook": "Flame detectors are semiannual.",
+  "source": "Fire alarm inspection, testing and maintenance frequencies › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A7-scn-01",
+  "topicId": "A7",
+  "type": "scenario",
+  "prompt": "The ITM contractor proposes one annual visit that covers every fire alarm test. What is wrong with that, and which items does it short?",
+  "fieldPhrasing": "One visit a year covers the fire alarm, right?",
+  "answer": {
+   "beats": [
+    "Semiannual items folded into an annual visit are done half as often as required",
+    "Valve supervisory switches and waterflow devices: semiannually",
+    "Battery temperature, charger, unit voltage and ohmic tests: semiannually",
+    "Build the ITM schedule from the as-built device list, by frequency"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "folded into an annual visit",
+   "explanation": "Most tests are annual, but valve tampers, waterflow devices and the battery checks are semiannual. One annual visit does those half as often as required. Build the schedule by frequency from the as-built device list at turnover.",
+   "followUps": [
+    {
+     "id": "A7-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if detectors were added during a tenant fit-out since turnover?",
+     "beats": [
+      "They may never have made it onto the ITM device list",
+      "Ask whether the contractor's device list matches the record of completion"
+     ],
+     "source": "Fire alarm inspection, testing and maintenance frequencies › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "A7-scn-01-f2",
+     "kind": "drill",
+     "prompt": "How often is the supervising station receiving equipment tested?",
+     "beats": [
+      "Monthly"
+     ],
+     "source": "Fire alarm inspection, testing and maintenance frequencies › Key facts",
+     "par": 20
+    }
+   ]
+  },
+  "hook": "The semiannual few are the ones that get missed.",
+  "source": "Fire alarm inspection, testing and maintenance frequencies › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A7-scn-02",
+  "topicId": "A7",
+  "type": "scenario",
+  "prompt": "In an operating data hall the owner wants to skip the annual functional tests that could drop cooling or release agent. What do you tell them?",
+  "fieldPhrasing": "We cannot risk the hall. Can we skip those tests this year?",
+  "answer": {
+   "beats": [
+    "The answer is a written method with bypasses and restoration checks, not skipping the test",
+    "Disable releasing circuits before testing any releasing input",
+    "Restore every bypass and verify each disabled interface device is back in service",
+    "Any time part of the system is out of service it is an impairment"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Skipping is not an option; a written method with bypasses and restoration checks is. Releasing circuits are disabled before any releasing input is tested, every bypass is restored and verified, and the out-of-service time is handled as an impairment (IFC-2024 §901.7).",
+   "followUps": [
+    {
+     "id": "A7-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not do the annual test by panel walk-test only, so no output ever operates?",
+     "beats": [
+      "Annual test done by panel walk-test with no check that outputs still operate is a listed failure",
+      "Emergency control function interfaces are tested annually"
+     ],
+     "source": "Fire alarm inspection, testing and maintenance frequencies › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "A7-scn-02-f2",
+     "kind": "own-it",
+     "prompt": "During the visit the technician sees new containment that blocks detectors. Is judging that their job?",
+     "beats": [
+      "Not required to judge the adequacy of an existing approved design",
+      "Building changes that affect performance are reported to the owner"
+     ],
+     "source": "Fire alarm inspection, testing and maintenance frequencies › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "A written method, not a skipped test.",
+  "source": "Fire alarm inspection, testing and maintenance frequencies › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A8-ord-01",
+  "topicId": "A8",
+  "type": "order",
+  "prompt": "Put the voice and mass notification test in order.",
+  "answer": {
+   "steps": [
+    "Confirm the notification zones on the drawings match the evacuation plan",
+    "Play each recorded message to each zone",
+    "Take a live page from the microphone",
+    "Measure sound levels and judge intelligibility in each designated space",
+    "Fault a speaker circuit and an amplifier",
+    "Run 15 min of full-load paging on battery",
+    "For mass notification, trigger each non-fire event"
+   ],
+   "codeRef": null,
+   "explanation": "Zones, recorded messages, live page, levels and intelligibility, faults, battery, then mass notification priority against a simultaneous fire alarm. The live page must override the recorded message, and the result is recorded zone by zone."
+  },
+  "hook": "Zones, messages, live page, intelligibility, faults, battery, priority.",
+  "source": "Emergency communications: voice evacuation and mass notification › How it's tested",
+  "par": 45,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A8-def-01",
+  "topicId": "A8",
+  "type": "defect",
+  "prompt": "One line of this voice system test record is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Each recorded message played to each zone: right message, right zone and no other",
+    "Live page from the microphone overrides the recorded message",
+    "Sound levels measured and intelligibility judged in each designated space with normal background noise",
+    "Speaker circuit and amplifier faulted: trouble confirmed",
+    "Backup amplifier takes over",
+    "Full-load paging on battery run for 5 min",
+    "Each non-fire event triggered and priority confirmed against a simultaneous fire alarm"
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "Voice systems run 15 min of full-load paging on battery, not 5 min."
+  },
+  "hook": "Voice runs 15 min on battery.",
+  "source": "Emergency communications: voice evacuation and mass notification › How it's tested",
+  "par": 40,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A8-scn-01",
+  "topicId": "A8",
+  "type": "scenario",
+  "prompt": "During the mass notification test, a non-fire event message overrides the fire evacuation message that was already playing. Is that acceptable, and what do you ask for?",
+  "fieldPhrasing": "The security message cut off the fire message. Is that how it should work?",
+  "answer": {
+   "beats": [
+    "Message priority is set by the risk analysis",
+    "Mass notification may override fire alarm only where the analysis says so",
+    "Ask whether there is a mass notification risk analysis, and who approved the message priorities",
+    "Trigger each non-fire event and confirm priority against a simultaneous fire alarm"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A documented risk analysis decides events, messages and priorities. An override is acceptable only if that analysis says so; mass notification overriding the fire evacuation message with no risk analysis on file is a listed failure.",
+   "followUps": [
+    {
+     "id": "A8-scn-01-f1",
+     "kind": "find-out",
+     "prompt": "Where do you confirm the priority rule?",
+     "beats": [
+      "The documented risk analysis for the building",
+      "NFPA 72 Ch. 24 in the adopted edition: section not confirmed"
+     ],
+     "source": "Emergency communications: voice evacuation and mass notification › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "No risk analysis, no override.",
+  "source": "Emergency communications: voice evacuation and mass notification › Key facts",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A8-scn-02",
+  "topicId": "A8",
+  "type": "scenario",
+  "prompt": "The voice system failed audibility in the data hall, so the contractor re-tapped every speaker at its highest wattage. What is wrong with that, and what should the design say about the hall?",
+  "fieldPhrasing": "We turned the speakers all the way up. Now it passes, yes?",
+  "answer": {
+   "beats": [
+    "It overloads the amplifier and wrecks intelligibility",
+    "Intelligibility in a running data hall is often not achievable",
+    "The design should say so and rely on tones and strobes there",
+    "Voice in corridors, offices and lobbies"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "Speakers tapped at the highest wattage to \"pass\" audibility",
+   "explanation": "Louder is not clearer: maximum taps overload the amplifier and reverberation and fan noise do the rest. The design should state that the hall relies on tones and strobes and put intelligible voice in corridors, offices and lobbies.",
+   "followUps": [
+    {
+     "id": "A8-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the owner wants campus-wide messaging over a system that is not listed?",
+     "beats": [
+      "Keep it separate from the fire alarm outputs",
+      "Say so in the documents"
+     ],
+     "source": "Emergency communications: voice evacuation and mass notification › Judgment calls",
+     "par": 30
+    },
+    {
+     "id": "A8-scn-02-f2",
+     "kind": "why-not",
+     "prompt": "Why not use the building paging system for the emergency messages?",
+     "beats": [
+      "Building paging system used for emergency messages without being listed or supervised is a listed failure"
+     ],
+     "source": "Emergency communications: voice evacuation and mass notification › What goes wrong",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Louder makes it worse.",
+  "source": "Emergency communications: voice evacuation and mass notification › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A8-scn-03",
+  "topicId": "A8",
+  "type": "scenario",
+  "prompt": "The drawings show a backup amplifier for the voice system. How do you prove it, and what do you find when it was never tested?",
+  "answer": {
+   "beats": [
+    "Fault a speaker circuit and an amplifier",
+    "Confirm a trouble",
+    "Confirm the backup amplifier takes over",
+    "Prove the backup under load"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Fault the amplifier and watch the backup take over while paging. The usual findings are no backup amplifier where the design shows one, or a backup never proven under load.",
+   "followUps": [
+    {
+     "id": "A8-scn-03-f1",
+     "kind": "drill",
+     "prompt": "During a recorded message you take a live page from the microphone. What should happen?",
+     "beats": [
+      "It overrides the recorded message",
+      "The message resumes or stops as designed"
+     ],
+     "source": "Emergency communications: voice evacuation and mass notification › How it's tested",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "A backup is not a backup until it has carried the load.",
+  "source": "Emergency communications: voice evacuation and mass notification › How it's tested",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A9-num-01",
+  "topicId": "A9",
+  "type": "number",
+  "prompt": "Under the 2025 edition, how far from the component it controls may an interface device be when its conductors are in metal raceway or metal-armored cable?",
+  "answer": {
+   "fields": [
+    {
+     "label": "ft",
+     "value": 20
+    }
+   ],
+   "codeRef": "NFPA 72-2025 §21.2.4.1",
+   "codeRefAliases": [
+    "NFPA 72 21.2.4.1",
+    "72 21.2.4.1",
+    "21.2.4.1"
+   ],
+   "explanation": "Up to 20 ft where the conductors are in metal raceway or metal-armored cable. It is a 2025 allowance, so check which edition is adopted before accepting it."
+  },
+  "hook": "20 ft, in metal, under the 2025 edition.",
+  "source": "Fire safety functions: elevator recall, shunt trip, door release › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A9-num-02",
+  "topicId": "A9",
+  "type": "number",
+  "prompt": "How close to the centerline of each elevator door in the bank it serves must the lobby recall detector be?",
+  "answer": {
+   "fields": [
+    {
+     "label": "ft from the centerline of each elevator door",
+     "value": 21
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "The lobby detector is within 21 ft of the centerline of each elevator door in the bank it serves. The 2025 edition lets lobby recall detectors be located per the general detector rules, which admits wall mounting. Confirm in the adopted edition."
+  },
+  "hook": "Lobby detector: within 21 ft of each door centerline.",
+  "source": "Fire safety functions: elevator recall, shunt trip, door release › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A9-mat-01",
+  "topicId": "A9",
+  "type": "matrix",
+  "prompt": "For each input, mark what the elevator does.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Lobby smoke detector, upper floor",
+     "Lobby smoke detector, designated level",
+     "Machine room or hoistway detector",
+     "Machine room heat detector at sprinkler"
+    ],
+    "outputs": [
+     "Elevator"
+    ],
+    "options": [
+     "Recall to designated level",
+     "Recall to alternate level",
+     "Recall plus in-car warning",
+     "Shunt trip main line power",
+     "None unless designed"
+    ],
+    "cells": [
+     [
+      "Recall to designated level"
+     ],
+     [
+      "Recall to alternate level"
+     ],
+     [
+      "Recall plus in-car warning"
+     ],
+     [
+      "Shunt trip main line power"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "A lobby detector recalls cars to the designated level, except the designated-level detector, which sends them to the alternate. A machine room or hoistway detector adds the in-car warning to the recall, and the heat detector at the sprinkler trips main line power. \"None unless designed\" is the answer for a general alarm from elsewhere. Confirm the recall logic in the adopted edition."
+  },
+  "hook": "Fire at the designated level sends cars to the alternate.",
+  "source": "Fire safety functions: elevator recall, shunt trip, door release › Cause and effect",
+  "par": 60,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A9-ord-01",
+  "topicId": "A9",
+  "type": "order",
+  "prompt": "Put the fire safety function tests in order.",
+  "answer": {
+   "steps": [
+    "Hold a pre-test meeting with the elevator contractor and inspector",
+    "Lobby detector at any floor except the designated level",
+    "Lobby detector at the designated level",
+    "Machine room or control space detector",
+    "Shunt trip: operate the machine room heat detector",
+    "Remove shunt trip control power",
+    "Door release",
+    "Reset and confirm doors, elevators and breakers are returned to normal by their own trades"
+   ],
+   "codeRef": null,
+   "explanation": "Meeting first, then recall to the designated level, recall to the alternate, the machine room warning, shunt trip, its control power supervision, door release, and a reset in which each trade returns its own equipment. Recall and shunt trip are never tested without the elevator contractor."
+  },
+  "hook": "Meet, recall, alternate, machine room, shunt trip, control power, doors, reset.",
+  "source": "Fire safety functions: elevator recall, shunt trip, door release › How it's tested",
+  "par": 45,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A9-def-01",
+  "topicId": "A9",
+  "type": "defect",
+  "prompt": "One line of this elevator and door test record is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Lobby detector, upper floor: cars return to the designated level, doors open, cars stay",
+    "Machine room detector: recall occurs and the in-car firefighter warning flashes",
+    "General alarm elsewhere: no recall unless the design says so",
+    "Machine room heat detector: the main line breaker trips and does not reset by itself",
+    "Shunt trip control power removed: a trouble signal appears at the panel",
+    "On alarm every held-open fire and smoke door releases and latches",
+    "Access-controlled egress doors: on alarm, and on loss of power, the locks release in the direction of egress"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "Loss of shunt trip control power is a supervisory signal, not a trouble. A shunt trip breaker with no supervision of its control voltage is one of the listed failures. Confirm in the adopted edition."
+  },
+  "hook": "Shunt trip control power lost: supervisory.",
+  "source": "Fire safety functions: elevator recall, shunt trip, door release › How it's tested",
+  "par": 40,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A9-scn-01",
+  "topicId": "A9",
+  "type": "scenario",
+  "prompt": "During the fire alarm test the recall relays operate on cue, and the contractor says elevator recall is proven. Is it?",
+  "fieldPhrasing": "The relay clicked. Recall is done, right?",
+  "answer": {
+   "beats": [
+    "The fire alarm test proves the interface relay operates",
+    "Proving the elevator actually responds is integrated testing",
+    "It needs the other trade present",
+    "Recall and shunt trip are tested with the elevator contractor and inspector, never without"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "passes the fire alarm test, fails integrated testing",
+   "explanation": "A relay operating proves the fire alarm side only. Whether the cars actually recall is integrated testing with the elevator contractor and inspector present. The classic failure is a relay that operates with nothing wired to it.",
+   "followUps": [
+    {
+     "id": "A9-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the elevator inspector and the fire inspector disagree on the sequence?",
+     "beats": [
+      "The elevator code governs the car's behavior",
+      "The fire alarm code governs the signals",
+      "Get both in the same room"
+     ],
+     "source": "Fire safety functions: elevator recall, shunt trip, door release › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "A9-scn-01-f2",
+     "kind": "why-not",
+     "prompt": "Why not program every detector in the building to recall the elevators, to be safe?",
+     "beats": [
+      "It strands cars on every nuisance alarm"
+     ],
+     "source": "Fire safety functions: elevator recall, shunt trip, door release › What goes wrong",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "A relay that clicks has recalled nothing.",
+  "source": "Fire safety functions: elevator recall, shunt trip, door release › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A9-scn-02",
+  "topicId": "A9",
+  "type": "scenario",
+  "prompt": "The elevator machine room is sprinklered. You find its shunt trip heat detector has the same temperature rating as the sprinkler beside it. What is wrong, and what should be there?",
+  "answer": {
+   "beats": [
+    "Water can reach live equipment first",
+    "Main line power is removed before water is applied",
+    "The heat detector has a lower temperature rating and faster response than the sprinkler",
+    "Within 24 in. of each sprinkler",
+    "Control power is monitored; loss of it is a supervisory signal"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "Shunt trip exists to remove main line power before water is applied, so the heat detector must beat the sprinkler: lower rating, faster response, within 24 in. of each sprinkler. The same rating is a coin toss. Confirm the detector rules in the adopted edition.",
+   "followUps": [
+    {
+     "id": "A9-scn-02-f1",
+     "kind": "find-out",
+     "prompt": "Where do you confirm the heat detector rule and the shutdown arrangement?",
+     "beats": [
+      "NFPA 72 Ch. 21 in the adopted edition: section not confirmed",
+      "The building code sends you to the fire alarm code's elevator shutdown rules: IBC-2024 §3005.5"
+     ],
+     "source": "Fire safety functions: elevator recall, shunt trip, door release › Key facts",
+     "par": 45
+    },
+    {
+     "id": "A9-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if this is a fire service access elevator?",
+     "beats": [
+      "Shunt trip not permitted",
+      "IBC-2024 §3007.4"
+     ],
+     "source": "Fire safety functions: elevator recall, shunt trip, door release › Key facts",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "The heat detector has to beat the sprinkler.",
+  "source": "Fire safety functions: elevator recall, shunt trip, door release › Key facts",
+  "par": 90,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A10-num-01",
+  "topicId": "A10",
+  "type": "number",
+  "prompt": "On an FM Approved releasing panel, what voltage range must the release circuit hold at the end of the circuit under all conditions?",
+  "answer": {
+   "fields": [
+    {
+     "label": "V dc, lowest",
+     "value": 20.4
+    },
+    {
+     "label": "V dc, highest",
+     "value": 26.4
+    }
+   ],
+   "codeRef": "FM Class 3010 (Sep 2021) §4.32",
+   "codeRefAliases": [
+    "FM Class 3010 4.32",
+    "FM 3010 4.32",
+    "3010 4.32",
+    "4.32"
+   ],
+   "explanation": "20.4 V to 26.4 V dc at the end of the circuit under all conditions. The release is also run on battery at the end of the standby calculation voltage, and a 12 V coil on a 24 V circuit is one of the listed failures."
+  },
+  "hook": "20.4 V to 26.4 V dc at the coil end.",
+  "source": "Releasing service: cross-zoning, abort and supervision › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A10-num-02",
+  "topicId": "A10",
+  "type": "number",
+  "prompt": "Outside the releasing zones, alarm verification on an FM Approved panel may delay an alarm by no more than how long?",
+  "answer": {
+   "fields": [
+    {
+     "label": "s",
+     "value": 60
+    }
+   ],
+   "codeRef": "FM Class 3010 (Sep 2021) §4.34",
+   "codeRefAliases": [
+    "FM Class 3010 4.34",
+    "FM 3010 4.34",
+    "3010 4.34",
+    "4.34"
+   ],
+   "explanation": "The delay is no more than 60 s, and a second device overrides it. In a cross-zoned releasing zone alarm verification is not used at all: the first detector gives a normal alarm."
+  },
+  "hook": "Verification: 60 s at most, and never on a cross-zone.",
+  "source": "Releasing service: cross-zoning, abort and supervision › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A10-num-03",
+  "topicId": "A10",
+  "type": "number",
+  "prompt": "Where release needs two detectors, detector spacing is reduced to what multiple of the normal linear spacing?",
+  "answer": {
+   "fields": [
+    {
+     "label": "times the normal linear spacing",
+     "value": 0.7
+    }
+   ],
+   "codeRef": "NFPA 72",
+   "codeRefAliases": [
+    "NFPA 72-2025",
+    "NFPA72",
+    "72"
+   ],
+   "explanation": "Spacing is reduced to 0.7 times the normal linear spacing, with at least 2 detectors in each protected space. A layout copied from the alarm-only areas is too sparse for release. Confirm in the adopted edition."
+  },
+  "hook": "Two-detector release: 0.7 times the spacing.",
+  "source": "Releasing service: cross-zoning, abort and supervision › Key facts",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A10-ord-01",
+  "topicId": "A10",
+  "type": "order",
+  "prompt": "Put the releasing panel test in order, from make-safe to restore.",
+  "answer": {
+   "steps": [
+    "Make safe: physically disconnect every actuator and connect a test lamp or test device",
+    "One detector, zone 1: alarm only, no countdown",
+    "One detector in each zone: countdown starts",
+    "Operate the abort during the countdown",
+    "Let the countdown finish: the test lamp lights",
+    "Operate the manual release from normal",
+    "Open the release circuit and remove the coil from the valve",
+    "Restore: reconnect actuators last"
+   ],
+   "codeRef": null,
+   "explanation": "Make safe first and reconnect last. In between: single detector, both zones, abort, full countdown into the test lamp, manual release, then supervision of the circuit and the coil. Actuators go back on with the panel normal and a second person verifying."
+  },
+  "hook": "Disconnect first, reconnect last.",
+  "source": "Releasing service: cross-zoning, abort and supervision › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A10-mat-01",
+  "topicId": "A10",
+  "type": "matrix",
+  "prompt": "For each input to the releasing panel, mark the notification in the protected space.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "First detector",
+     "Second detector, other zone",
+     "Abort held",
+     "Manual release",
+     "Disconnect switch off, coil removed, circuit open"
+    ],
+    "outputs": [
+     "Notification in the space"
+    ],
+    "options": [
+     "Alert signal",
+     "Pre-discharge signal, countdown",
+     "Abort indication",
+     "Discharge signal",
+     "None"
+    ],
+    "cells": [
+     [
+      "Alert signal"
+     ],
+     [
+      "Pre-discharge signal, countdown"
+     ],
+     [
+      "Abort indication"
+     ],
+     [
+      "Discharge signal"
+     ],
+     [
+      "None"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "One detector gives the alert signal; the second, in the other zone, gives the pre-discharge signal and starts the countdown. Abort held shows the abort indication, manual release goes to the discharge signal, and a disconnect, removed coil or open circuit sounds nothing in the space: it reports supervisory or trouble."
+  },
+  "hook": "One detector alerts; two start the clock.",
+  "source": "Releasing service: cross-zoning, abort and supervision › Cause and effect",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A10-def-01",
+  "topicId": "A10",
+  "type": "defect",
+  "prompt": "One line of this releasing panel test record is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Every actuator physically disconnected; test lamp connected",
+    "The disconnect gives a supervisory signal",
+    "One detector, zone 1: alarm only, no countdown",
+    "One detector in each zone: countdown starts; timed against the design",
+    "Abort switch, dead-man type: operating it restarts the countdown",
+    "Countdown finished: the test lamp lights; time recorded",
+    "Release circuit opened: trouble verified",
+    "Restore: actuators reconnected last, with the panel normal and a second person verifying"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "A dead-man abort holds the actuator de-energized past the countdown while it is held, and the actuator energizes when it is released. Restarting the countdown is the recycle type. The supervisory signal from the disconnect needs confirming in the adopted edition."
+  },
+  "hook": "Dead-man holds; recycle restarts.",
+  "source": "Releasing service: cross-zoning, abort and supervision › Key facts",
+  "par": 40,
+  "confirmInEdition": true
+ },
+ {
+  "id": "A10-scn-01",
+  "topicId": "A10",
+  "type": "scenario",
+  "prompt": "The contractor wants to test the cross-zone detection with the actuators still connected \"because the disconnect is off\". What do you say, and what is the make-safe you require?",
+  "fieldPhrasing": "The disconnect is off. Why can we not just test?",
+  "answer": {
+   "beats": [
+    "Refuse",
+    "The disconnect is a single point of failure during the one activity most likely to cause a release",
+    "Physically disconnect every actuator from its valve or cylinder",
+    "Connect a test lamp or the manufacturer's test device"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "dontSay": "because the disconnect is off",
+   "explanation": "An unwanted release in a data hall is a major loss event, so one switch is not the barrier. Every actuator comes off its valve or cylinder and a test lamp goes on before any detector is touched.",
+   "followUps": [
+    {
+     "id": "A10-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if the release test fails twice?",
+     "beats": [
+      "Stop and trace the circuit with the actuators still disconnected",
+      "Do not adjust timers or swap devices live"
+     ],
+     "source": "Releasing service: cross-zoning, abort and supervision › Judgment calls",
+     "par": 30
+    },
+    {
+     "id": "A10-scn-01-f2",
+     "kind": "why-not",
+     "prompt": "Testing is done. Why not reconnect the actuators straight away and reset the panel afterwards?",
+     "beats": [
+      "Actuators reconnected with the panel still in alarm: discharge on reconnection",
+      "Reconnect actuators last, with the panel normal and a second person verifying"
+     ],
+     "source": "Releasing service: cross-zoning, abort and supervision › What goes wrong",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "One switch is not a make-safe.",
+  "source": "Releasing service: cross-zoning, abort and supervision › Judgment calls",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A10-scn-02",
+  "topicId": "A10",
+  "type": "scenario",
+  "prompt": "For an earlier test someone lifted the solenoid coil off the pre-action valve. The releasing panel shows normal. What is wrong, and how is it tested?",
+  "answer": {
+   "beats": [
+    "The coil is not supervised: the panel shows normal while the system cannot release",
+    "Release circuits are supervised for opens and grounds, and for the presence of the releasing device",
+    "Open the release circuit and remove the coil from the valve",
+    "Verify a trouble or supervisory signal for each"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A panel that reads normal with the coil off the valve is not supervising the releasing device. The test is to open the circuit and to remove the coil, and to get a trouble or supervisory signal for each.",
+   "followUps": [
+    {
+     "id": "A10-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the abort turns out to be wired as a latching switch?",
+     "beats": [
+      "Someone presses it once and the system never releases",
+      "Operate the abort during the countdown and verify its type behaves as specified"
+     ],
+     "source": "Releasing service: cross-zoning, abort and supervision › What goes wrong",
+     "par": 45
+    },
+    {
+     "id": "A10-scn-02-f2",
+     "kind": "drill",
+     "prompt": "Both cross-zone detectors are on the same zone. What is the consequence?",
+     "beats": [
+      "One dirty detector region can count twice"
+     ],
+     "source": "Releasing service: cross-zoning, abort and supervision › What goes wrong",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Normal panel, no release: the coil is unsupervised.",
+  "source": "Releasing service: cross-zoning, abort and supervision › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A11-num-01",
+  "topicId": "A11",
+  "type": "number",
+  "prompt": "Responder radio coverage: what share of all areas and of critical areas on each floor?",
+  "answer": {
+   "fields": [
+    {
+     "label": "% of all areas",
+     "value": 95
+    },
+    {
+     "label": "% of critical areas",
+     "value": 99
+    }
+   ],
+   "codeRef": "IFC-2024 §510.4.1",
+   "codeRefAliases": [
+    "IFC 510.4.1",
+    "IFC 2024 510.4.1",
+    "IFC §510.4.1",
+    "510.4.1"
+   ],
+   "explanation": "95% of all areas and 99% of critical areas on each floor. Every critical area is tested individually, on top of the grid."
+  },
+  "hook": "95% everywhere, 99% where it matters.",
+  "source": "Emergency responder radio coverage (ERRCS / BDA) › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A11-num-02",
+  "topicId": "A11",
+  "type": "number",
+  "prompt": "What delivered audio quality must the signal into the building reach?",
+  "answer": {
+   "fields": [
+    {
+     "label": "DAQ, or better",
+     "value": 3
+    }
+   ],
+   "codeRef": "IFC-2024 §510.4.1.1",
+   "codeRefAliases": [
+    "IFC 510.4.1.1",
+    "IFC 2024 510.4.1.1",
+    "IFC §510.4.1.1",
+    "510.4.1.1"
+   ],
+   "explanation": "A delivered audio quality (DAQ) of 3.0 or better into the building; the signal out of the building has the same 3.0 requirement under §510.4.1.2. It is scored on a two-way voice call through the public safety system on the agency's radio."
+  },
+  "hook": "DAQ 3.0, both ways.",
+  "source": "Emergency responder radio coverage (ERRCS / BDA) › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A11-num-03",
+  "topicId": "A11",
+  "type": "number",
+  "prompt": "Responder radio system standby power: for how long, at what capacity?",
+  "answer": {
+   "fields": [
+    {
+     "label": "h",
+     "value": 12
+    },
+    {
+     "label": "% capacity",
+     "value": 100
+    }
+   ],
+   "codeRef": "IFC-2024 §510.4.2.3",
+   "codeRefAliases": [
+    "IFC 510.4.2.3",
+    "IFC 2024 510.4.2.3",
+    "IFC §510.4.2.3",
+    "510.4.2.3"
+   ],
+   "explanation": "Dedicated batteries, or 2 h batteries plus generator, running the system at 100% capacity for 12 h. A battery cabinet sized for 12 h of standby current, not 100% capacity, is the common error."
+  },
+  "hook": "12 h at 100% capacity, not at standby current.",
+  "source": "Emergency responder radio coverage (ERRCS / BDA) › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A11-ord-01",
+  "topicId": "A11",
+  "type": "order",
+  "prompt": "Put the responder radio acceptance test in order.",
+  "answer": {
+   "steps": [
+    "Prerequisites: envelope closed, interior walls and major equipment in place, permanent power, license holder's consent",
+    "Get the fire code official's technical criteria",
+    "Baseline survey with the booster off",
+    "Mark each floor plan with the 20-area grid and the critical areas",
+    "Turn the system on; check isolation and check for oscillation",
+    "At the center of each area make a two-way voice call and score DAQ in both directions",
+    "Trigger each supervisory condition",
+    "Submit the grid results, gain values and as-built drawings to the fire code official"
+   ],
+   "codeRef": null,
+   "explanation": "Prerequisites and criteria, a baseline with the booster off, the grid, switch on and check for oscillation, voice calls at each area center, supervisory signals, then submit. Testing before the envelope is closed gives a pass that later fails."
+  },
+  "hook": "Envelope closed, criteria, baseline, grid, power up, call, supervise, submit.",
+  "source": "Emergency responder radio coverage (ERRCS / BDA) › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A11-def-01",
+  "topicId": "A11",
+  "type": "defect",
+  "prompt": "One line of this responder radio acceptance report is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Coverage: 95% of all areas and 99% of critical areas on each floor",
+    "Signal quality: DAQ of 3.0 or better into and out of the building",
+    "Each floor divided into 20 roughly equal test areas",
+    "Test point: one location near the center of each area",
+    "Donor to indoor antenna isolation at least 20 dB above system gain",
+    "Booster components in NEMA 3R enclosures",
+    "Near-far check: one portable within 10 ft of an indoor antenna and one at the farthest point"
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "Booster components go in NEMA 4 enclosures. NEMA 3R or better is for the batteries."
+  },
+  "hook": "Boosters NEMA 4; batteries NEMA 3R or better.",
+  "source": "Emergency responder radio coverage (ERRCS / BDA) › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A11-scn-01",
+  "topicId": "A11",
+  "type": "scenario",
+  "prompt": "On one floor the 20-area grid test comes back with 2 failed areas. Does the floor pass, and what are the options?",
+  "fieldPhrasing": "Two bad spots out of twenty. That is a pass, right?",
+  "answer": {
+   "beats": [
+    "More than 1 failed area fails the floor",
+    "With 2 failures the floor may be re-divided into 40 areas",
+    "Up to 2 nonadjacent failures then pass",
+    "One test point near the center of each area; no second try elsewhere in the area"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "More than 1 failed area fails the floor on the 20-area grid. With 2 failures the floor may be re-divided into 40 areas, where up to 2 nonadjacent failures pass. Moving around inside an area to find signal is not allowed.",
+   "followUps": [
+    {
+     "id": "A11-scn-01-f1",
+     "kind": "own-it",
+     "prompt": "After the 40-area retest the contractor wants to re-grid again to get round a dead zone. What is your call?",
+     "beats": [
+      "The 40-area option is allowed once",
+      "Repeated re-gridding to dodge a dead zone is not the intent",
+      "Fix the antenna layout"
+     ],
+     "source": "Emergency responder radio coverage (ERRCS / BDA) › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "A11-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the AHJ's local criteria ask for a signal level in dBm instead of DAQ?",
+     "beats": [
+      "The local criteria document governs",
+      "Get it in writing on day one"
+     ],
+     "source": "Emergency responder radio coverage (ERRCS / BDA) › Judgment calls",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "More than 1 fails the floor.",
+  "source": "Emergency responder radio coverage (ERRCS / BDA) › Key facts",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A11-scn-02",
+  "topicId": "A11",
+  "type": "scenario",
+  "prompt": "The radio contractor wants to run the coverage test now, before the glazing and the interior partitions are finished, to get ahead of the schedule. What do you say?",
+  "fieldPhrasing": "Can we get the radio test out of the way early?",
+  "answer": {
+   "beats": [
+    "Coverage that passed then fails once low-emissivity glass and walls are in",
+    "Prerequisite: building envelope closed",
+    "Interior walls and major equipment in place, permanent power",
+    "The frequency license holder's written consent to activate"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The test is only valid on the finished building: envelope closed, interior walls and major equipment in place, permanent power. And without the license holder's written consent the system cannot legally be switched on for testing.",
+   "followUps": [
+    {
+     "id": "A11-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not skip the early baseline survey and just install the system?",
+     "beats": [
+      "A building that passes without amplification needs no system",
+      "One that fails needs conduit and risers planned before ceilings close"
+     ],
+     "source": "Emergency responder radio coverage (ERRCS / BDA) › Judgment calls",
+     "par": 45
+    },
+    {
+     "id": "A11-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if the battery cabinet was sized for 12 h of standby current?",
+     "beats": [
+      "It has to run the system at 100% capacity for 12 h"
+     ],
+     "source": "Emergency responder radio coverage (ERRCS / BDA) › Key facts",
+     "par": 30
+    }
+   ]
+  },
+  "hook": "Glass and walls change the answer.",
+  "source": "Emergency responder radio coverage (ERRCS / BDA) › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A12-num-01",
+  "topicId": "A12",
+  "type": "number",
+  "prompt": "Fire apparatus access road: what unobstructed width and what vertical clearance?",
+  "answer": {
+   "fields": [
+    {
+     "label": "ft unobstructed width",
+     "value": 20
+    },
+    {
+     "label": "vertical clearance",
+     "value": "13 ft 6 in.",
+     "aliases": [
+      "13 ft 6 in",
+      "13 feet 6 inches",
+      "13ft 6in",
+      "13.5",
+      "13.5 ft",
+      "13'6\""
+     ]
+    }
+   ],
+   "codeRef": "IFC-2024 §503.2.1",
+   "codeRefAliases": [
+    "IFC 503.2.1",
+    "IFC 2024 503.2.1",
+    "IFC §503.2.1",
+    "503.2.1"
+   ],
+   "explanation": "20 ft unobstructed, not counting shoulders, with 13 ft 6 in. of vertical clearance. The clearance is the one that gets lost, under a later pipe rack or cable bridge across the fire lane."
+  },
+  "hook": "20 ft wide, 13 ft 6 in. clear.",
+  "source": "Fire department access, fire command center and key boxes › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A12-ord-01",
+  "topicId": "A12",
+  "type": "order",
+  "prompt": "Put the fire department access check in order.",
+  "answer": {
+   "steps": [
+    "Drive the access route with the site plan",
+    "Operate every gate by its emergency means, on normal power and with power off",
+    "Open each key box with the fire department",
+    "Check address and building identification from the road, and room signs",
+    "In the command center, check each required indicator and control against a live signal",
+    "Confirm the building plans and information card are current as-builts",
+    "Record deficiencies"
+   ],
+   "codeRef": null,
+   "explanation": "Work from the road inward: route, gates, key boxes, signs, then the command center against live signals, then the plans. Access items are often conditions of the certificate of occupancy."
+  },
+  "hook": "Route, gates, key boxes, signs, command center, plans, record.",
+  "source": "Fire department access, fire command center and key boxes › How it's tested",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A12-def-01",
+  "topicId": "A12",
+  "type": "defect",
+  "prompt": "One line of this site access checklist is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Access road within 150 ft of all portions of the exterior walls of the first story",
+    "Road width 20 ft unobstructed, not counting shoulders",
+    "Dead ends longer than 150 ft need an approved turnaround",
+    "Address numbers at least 4 in. high with a 1/2 in. stroke",
+    "Elevator key box 5 ft 6 in. above the floor",
+    "On-site hydrants where any part of the building is more than 600 ft from a hydrant (400 ft where fully sprinklered)",
+    "Command center separated by a 1 h fire barrier or horizontal assembly"
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "On-site hydrants are needed where any part of the building is more than 400 ft from a hydrant, 600 ft where fully sprinklered. The line has the two distances swapped."
+  },
+  "hook": "400 ft, or 600 ft where fully sprinklered.",
+  "source": "Fire department access, fire command center and key boxes › Key facts",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "A12-scn-01",
+  "topicId": "A12",
+  "type": "scenario",
+  "prompt": "At turnover you open the key box with the fire department. It holds metal keys, but every door on the campus is on card access. What is the finding and what do you check?",
+  "fieldPhrasing": "There are keys in the box. What is the issue?",
+  "answer": {
+   "beats": [
+    "No card, or an expired one, in the box",
+    "Check keys and access cards against a list",
+    "Try them in the doors",
+    "Ask what the fire code official approved for gates, key boxes and access cards, and where it is written"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A key box only works if what is in it opens the doors. Open it with the fire department, check keys and cards against a list and try them. Contents are as the official directs, so the approval should be in writing.",
+   "followUps": [
+    {
+     "id": "A12-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if security added crash-rated gates after the permit?",
+     "beats": [
+      "Gates need an approved emergency means of operation kept working at all times",
+      "Operate every gate by its emergency means, on normal power and with power off"
+     ],
+     "source": "Fire department access, fire command center and key boxes › Key facts",
+     "par": 45
+    },
+    {
+     "id": "A12-scn-01-f2",
+     "kind": "own-it",
+     "prompt": "Security wants fewer ways in; the fire code wants assured ways in. How do you settle it?",
+     "beats": [
+      "A documented agreement with the fire code official on gates, key boxes and escorts",
+      "Not an informal understanding with the current shift"
+     ],
+     "source": "Fire department access, fire command center and key boxes › Judgment calls",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Try the keys and cards in the doors.",
+  "source": "Fire department access, fire command center and key boxes › What goes wrong",
+  "par": 90,
+  "confirmInEdition": false
+ }
+]

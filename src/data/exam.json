@@ -1,0 +1,3932 @@
+{
+ "blueprint": {
+  "source": "ASHRAE, BCxP Certification Exam Content Outline",
+  "date": "2026-10-12",
+  "scored": 120,
+  "domains": [
+   {
+    "id": 1,
+    "name": "Managing Commissioning Projects",
+    "weight": 15,
+    "questions": 18,
+    "tasks": [
+     {
+      "id": "A",
+      "text": "Identify the scope of the project",
+      "questions": 3
+     },
+     {
+      "id": "B",
+      "text": "Manage a commissioning team",
+      "questions": 3
+     },
+     {
+      "id": "C",
+      "text": "Manage a commissioning budget",
+      "questions": 2
+     },
+     {
+      "id": "D",
+      "text": "Define building systems in the commissioning scope",
+      "questions": 3
+     },
+     {
+      "id": "E",
+      "text": "Monitor the construction/project schedule for commissioning",
+      "questions": 2
+     },
+     {
+      "id": "F",
+      "text": "Participate in applicable project meetings, e.g. OAC (owner, architect, contractor) and preinstallation",
+      "questions": 2
+     },
+     {
+      "id": "G",
+      "text": "Verify the completion of scope",
+      "questions": 3
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Preparing Commissioning Documentation",
+    "weight": 20,
+    "questions": 24,
+    "tasks": [
+     {
+      "id": "A",
+      "text": "Create commissioning specifications",
+      "questions": 2
+     },
+     {
+      "id": "B",
+      "text": "Develop the commissioning plan",
+      "questions": 2
+     },
+     {
+      "id": "C",
+      "text": "Submit commissioning activities for schedule integration",
+      "questions": 2
+     },
+     {
+      "id": "D",
+      "text": "Create system/equipment list",
+      "questions": 2
+     },
+     {
+      "id": "E",
+      "text": "Create issues log",
+      "questions": 3
+     },
+     {
+      "id": "F",
+      "text": "Document commissioning meetings",
+      "questions": 2
+     },
+     {
+      "id": "G",
+      "text": "Create checklists",
+      "questions": 2
+     },
+     {
+      "id": "H",
+      "text": "Create commissioning test procedures",
+      "questions": 4
+     },
+     {
+      "id": "I",
+      "text": "Create commissioning reports",
+      "questions": 3
+     },
+     {
+      "id": "J",
+      "text": "Document end of warranty review process",
+      "questions": 1
+     },
+     {
+      "id": "K",
+      "text": "Create facility operations documents, e.g. facility guide, systems manual",
+      "questions": 1
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Conducting Commissioning Activities",
+    "weight": 23,
+    "questions": 28,
+    "tasks": [
+     {
+      "id": "A",
+      "text": "Support the owner's project requirements or current facility requirements development",
+      "questions": 3
+     },
+     {
+      "id": "B",
+      "text": "Maintain commissioning plan",
+      "questions": 2
+     },
+     {
+      "id": "C",
+      "text": "Review project documents including feedback",
+      "questions": 3
+     },
+     {
+      "id": "D",
+      "text": "Manage commissioning activities for all phases",
+      "questions": 4
+     },
+     {
+      "id": "E",
+      "text": "Facilitate the collection and documentation of checklists",
+      "questions": 3
+     },
+     {
+      "id": "F",
+      "text": "Witness commissioning test procedures",
+      "questions": 5
+     },
+     {
+      "id": "G",
+      "text": "Track issues and resolution log",
+      "questions": 5
+     },
+     {
+      "id": "H",
+      "text": "Facilitate commissioning meetings",
+      "questions": 3
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Support Closeout Activities",
+    "weight": 6,
+    "questions": 7,
+    "tasks": [
+     {
+      "id": "A",
+      "text": "Document that the owner's training requirements are met",
+      "questions": 2
+     },
+     {
+      "id": "B",
+      "text": "Disseminate training requirements and documentation",
+      "questions": 1
+     },
+     {
+      "id": "C",
+      "text": "Provide feedback on the contractor's training plan, e.g. agendas, materials, trainer qualifications and records",
+      "questions": 1
+     },
+     {
+      "id": "D",
+      "text": "Incorporate third party testing documentation into commissioning report",
+      "questions": 1
+     },
+     {
+      "id": "E",
+      "text": "Review the contractor's turnover package deliverables, e.g. O&M manuals, record documents, warranty",
+      "questions": 2
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "Post-Occupancy Operation Phase Activities",
+    "weight": 6,
+    "questions": 7,
+    "tasks": [
+     {
+      "id": "A",
+      "text": "Evaluate building performance, e.g. utilities, indoor environmental quality, trend data",
+      "questions": 1
+     },
+     {
+      "id": "B",
+      "text": "Facilitate seasonal or deferred testing",
+      "questions": 1
+     },
+     {
+      "id": "C",
+      "text": "Support troubleshooting facility issues",
+      "questions": 2
+     },
+     {
+      "id": "D",
+      "text": "Facilitate end of warranty meeting",
+      "questions": 1
+     },
+     {
+      "id": "E",
+      "text": "Support facilities staff with how to operate major equipment and systems",
+      "questions": 1
+     },
+     {
+      "id": "F",
+      "text": "Update final commissioning report",
+      "questions": 1
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Conducting Existing Building Commissioning",
+    "weight": 23,
+    "questions": 28,
+    "tasks": [
+     {
+      "id": "A",
+      "text": "Analyze facility documents, e.g. utility bills, current facility requirements",
+      "questions": 2
+     },
+     {
+      "id": "B",
+      "text": "Establish the scope of project",
+      "questions": 3
+     },
+     {
+      "id": "C",
+      "text": "Facilitate current facility requirements",
+      "questions": 2
+     },
+     {
+      "id": "D",
+      "text": "Prepare EBCx plan",
+      "questions": 2
+     },
+     {
+      "id": "E",
+      "text": "Conduct site investigation activities",
+      "questions": 3
+     },
+     {
+      "id": "F",
+      "text": "Conduct system testing",
+      "questions": 4
+     },
+     {
+      "id": "G",
+      "text": "Recommend corrective measures and improvements",
+      "questions": 3
+     },
+     {
+      "id": "H",
+      "text": "Oversee implementation of corrective measures and improvements",
+      "questions": 2
+     },
+     {
+      "id": "I",
+      "text": "Conduct performance verification",
+      "questions": 3
+     },
+     {
+      "id": "J",
+      "text": "Prepare EBCx reports",
+      "questions": 2
+     },
+     {
+      "id": "K",
+      "text": "Conduct training",
+      "questions": 2
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "Conducting Ongoing Commissioning",
+    "weight": 7,
+    "questions": 8,
+    "tasks": [
+     {
+      "id": "A",
+      "text": "Develop ongoing commissioning plan",
+      "questions": 1
+     },
+     {
+      "id": "B",
+      "text": "Evaluate building performance",
+      "questions": 2
+     },
+     {
+      "id": "C",
+      "text": "Develop recommended corrective actions or improvements",
+      "questions": 2
+     },
+     {
+      "id": "D",
+      "text": "Oversee implementation of corrective actions or improvements",
+      "questions": 1
+     },
+     {
+      "id": "E",
+      "text": "Provide ongoing commissioning report(s)",
+      "questions": 2
+     }
+    ]
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "BX-1A-01",
+   "domain": 1,
+   "task": "A",
+   "stem": "A commissioning provider (CxP) is hired during construction of a school. There is no owner's project requirements (OPR) document. What should the CxP do first?",
+   "options": [
+    "Treat the construction drawings as the OPR and begin writing test procedures",
+    "Ask the design engineer to issue the basis of design in place of an OPR",
+    "Decline to start until the contractor provides a written statement of intent",
+    "Work with the owner to document the requirements that can still be established"
+   ],
+   "answer": 3,
+   "rationale": "Hired late with no OPR, the CxP reconstructs the owner's requirements with the owner and records which earlier tasks were not done. The drawings are not the OPR, and the BOD answers the OPR rather than replacing it.",
+   "source": "1A. Identify the scope of the project › Watch for"
+  },
+  {
+   "id": "BX-1A-02",
+   "domain": 1,
+   "task": "A",
+   "stem": "The commissioning plan for a clinic says the mechanical contractor will return for seasonal testing, but the commissioning specifications are silent on it. The contractor refuses to return without extra payment. Why is the contractor's position hard to challenge?",
+   "options": [
+    "The commissioning plan was never approved by the code official",
+    "Seasonal tests are always the commissioning provider's own work",
+    "The contractor is bound by the specifications, not by the commissioning plan",
+    "The basis of design did not list seasonal testing as a design criterion"
+   ],
+   "answer": 2,
+   "rationale": "A contractor can be held only to what is in the construction contract; a duty that appears only in the Cx plan cannot be enforced. That is why scope must agree across the agreement, the plan and the specifications.",
+   "source": "1A. Identify the scope of the project › Watch for"
+  },
+  {
+   "id": "BX-1A-03",
+   "domain": 1,
+   "task": "A",
+   "stem": "Midway through design of an office building, the owner asks the CxP to add commissioning of the building enclosure, which is not in the CxP's agreement. What is the best response?",
+   "options": [
+    "Begin the enclosure reviews now and settle the fee at the final report",
+    "Agree the change in writing with the owner before starting the added work",
+    "Tell the architect to add the enclosure work to the architect's own scope",
+    "Add the enclosure to the commissioning plan and inform the contractor only"
+   ],
+   "answer": 1,
+   "rationale": "When scope changes, the CxP tells the owner before doing the work and gets the change in writing. Starting unasked-for or unpriced work, or changing only the plan, leaves the agreement and the plan out of step.",
+   "source": "1A. Identify the scope of the project › How it's done"
+  },
+  {
+   "id": "BX-1A-04",
+   "domain": 1,
+   "task": "A",
+   "stem": "On a new laboratory project, who decides which phases, systems and activities the commissioning process will cover?",
+   "options": [
+    "The owner, advised by the commissioning provider",
+    "The commissioning provider, based on its usual practice",
+    "The design engineer, as designer of record",
+    "The general contractor, when preparing its bid"
+   ],
+   "answer": 0,
+   "rationale": "The Cx scope is the owner's decision; the CxP helps the owner make it and then plans to it. The CxP does not set or expand the scope alone.",
+   "source": "1A. Identify the scope of the project › What it is"
+  },
+  {
+   "id": "BX-1A-05",
+   "domain": 1,
+   "task": "A",
+   "stem": "An owner plans a design-build data center and wants every proposer to price the commissioning duties. When must the OPR and commissioning scope be settled?",
+   "options": [
+    "During design development, once systems are selected",
+    "At the commissioning kickoff meeting in construction",
+    "At substantial completion, with the preliminary report",
+    "During project planning, before proposals are priced"
+   ],
+   "answer": 3,
+   "rationale": "On a design-build project the design-builder's price covers design and construction, so the OPR and Cx scope must be fixed in planning, before proposals. Later phases are too late for the price to include them.",
+   "source": "1A. Identify the scope of the project › Who and when"
+  },
+  {
+   "id": "BX-1A-06",
+   "domain": 1,
+   "task": "A",
+   "stem": "During a design review for a hospital, the CxP notices an exit arrangement that may not meet the building code. Which statement best describes the CxP's responsibility?",
+   "options": [
+    "Certify the design's code compliance in the commissioning review",
+    "Revise the drawings so that the exit arrangement meets the code",
+    "Comment on it, leaving compliance to the designers and code official",
+    "Leave it unmentioned, because the code is outside commissioning"
+   ],
+   "answer": 2,
+   "rationale": "The CxP reviews from a commissioning viewpoint; design responsibility and code compliance stay with the designers and the authority having jurisdiction. The CxP neither certifies nor redesigns, but an observed problem is still worth a comment.",
+   "source": "1A. Identify the scope of the project › Watch for"
+  },
+  {
+   "id": "BX-1B-01",
+   "domain": 1,
+   "task": "B",
+   "stem": "While witnessing a test, the CxP finds an air handler's control sequence programmed incorrectly. The controls technician offers to let the CxP change the program on the spot. What should the CxP do?",
+   "options": [
+    "Reprogram the controller, then note the change in the meeting minutes",
+    "Log the issue and have the contractor correct it through the agreed path",
+    "Stop all work on the floor until the design engineer visits the site",
+    "Rewrite the sequence of operation and issue it to the controls contractor"
+   ],
+   "answer": 1,
+   "rationale": "The CxP reports and logs deficiencies; the responsible contractor corrects them. A CxP who reprograms a controller or rewrites a sequence takes on construction or design responsibility, and the CxP has no authority to stop work.",
+   "source": "1B. Manage a commissioning team › Watch for"
+  },
+  {
+   "id": "BX-1B-02",
+   "domain": 1,
+   "task": "B",
+   "stem": "A commissioning firm proposing on a school project is a division of the project's mechanical design firm. What does good practice require?",
+   "options": [
+    "Written disclosure of the conflict and how it will be managed",
+    "Transfer of the commissioning contract to the general contractor",
+    "Approval of the arrangement by the authority having jurisdiction",
+    "Removal of the mechanical systems from the commissioning scope"
+   ],
+   "answer": 0,
+   "rationale": "When the CxP's firm holds another role on the project, the possible conflict of interest is disclosed in writing with a plan to manage it. Moving the contract to the contractor would make independence worse, not better.",
+   "source": "1B. Manage a commissioning team › Watch for"
+  },
+  {
+   "id": "BX-1B-03",
+   "domain": 1,
+   "task": "B",
+   "stem": "A mechanical subcontractor on an office project repeatedly misses dates for returning completed checklists. What is the CxP's best course?",
+   "options": [
+    "Complete the checklists for the subcontractor to keep the schedule",
+    "Direct the subcontractor's foreman to assign more staff to the task",
+    "Cancel the affected tests and note the systems as not commissioned",
+    "Report it to the owner and raise it with the general contractor"
+   ],
+   "answer": 3,
+   "rationale": "Non-performance is reported to the owner and handled along contract lines; the contractor's own management enforces the subcontract. The CxP does not direct subcontractors and does not do their checklists for them.",
+   "source": "1B. Manage a commissioning team › How it's done"
+  },
+  {
+   "id": "BX-1B-04",
+   "domain": 1,
+   "task": "B",
+   "stem": "Which tool, built early and updated as each firm is hired, best prevents commissioning tasks from being left unassigned?",
+   "options": [
+    "A basis of design narrative",
+    "A general contractor's submittal log",
+    "A roles and responsibilities matrix",
+    "A testing and balancing report"
+   ],
+   "answer": 2,
+   "rationale": "The roles and responsibilities matrix shows who does each Cx task and is updated as firms are contracted. The other documents serve design, submittal tracking and balancing.",
+   "source": "1B. Manage a commissioning team › How it's done"
+  },
+  {
+   "id": "BX-1B-05",
+   "domain": 1,
+   "task": "B",
+   "stem": "An owner hires the CxP through the construction manager's contract to reduce the number of contracts. What should that agreement still state?",
+   "options": [
+    "That the CxP may direct the trade contractors",
+    "That the CxP reports directly to the owner",
+    "That the CxP approves the contractor's payments",
+    "That the CxP is the designer of record for controls"
+   ],
+   "answer": 1,
+   "rationale": "If the CxP is hired through the designer or construction manager, the agreement should still say the CxP reports directly to the owner, to protect its role as the owner's impartial advocate.",
+   "source": "1B. Manage a commissioning team › Watch for"
+  },
+  {
+   "id": "BX-1B-06",
+   "domain": 1,
+   "task": "B",
+   "stem": "In the usual arrangement, what gives the commissioning process any hold over the general contractor's commissioning duties?",
+   "options": [
+    "The commissioning specifications in the construction contract",
+    "A direct contract between the contractor and the CxP",
+    "The commissioning provider's authority to stop the work on site",
+    "The basis of design accepted by the owner in design"
+   ],
+   "answer": 0,
+   "rationale": "The contractor normally has no contract with the CxP; it is bound by the Cx specifications in its construction contract with the owner. The CxP has no stop-work authority.",
+   "source": "1B. Manage a commissioning team › Key facts"
+  },
+  {
+   "id": "BX-1C-01",
+   "domain": 1,
+   "task": "C",
+   "stem": "A chilled-water system fails its functional test a third time because the controls were not finished. The CxP's fee assumed one retest, and the specifications make the contractor whose work failed responsible for the cost of further retests. What should the CxP do?",
+   "options": [
+    "Absorb the extra visits and recover the cost on the owner's next project",
+    "Invoice the controls contractor directly for the cost of the additional site visits",
+    "Mark the test as passed with exceptions so that no further visit is needed",
+    "Notify the owner before the next visit and cite the specifications' retest clause"
+   ],
+   "answer": 3,
+   "rationale": "Changes outside the fee's assumptions are raised with the owner before the cost is incurred; where the specifications say so, further retests are charged to the party whose work failed. The CxP has no contract with the contractor to invoice, and passing a failed test is never right.",
+   "source": "1C. Manage a commissioning budget › Watch for"
+  },
+  {
+   "id": "BX-1C-02",
+   "domain": 1,
+   "task": "C",
+   "stem": "An owner budgeting a new courthouse includes only the CxP's fee as the cost of commissioning. What has been overlooked?",
+   "options": [
+    "The review fee the code official charges to approve the commissioning plan",
+    "The premium for the commissioning provider's performance bond",
+    "Time the contractors, designers and owner's staff spend on commissioning",
+    "The cost of the design team's structural peer review"
+   ],
+   "answer": 2,
+   "rationale": "The CxP's fee is not the whole cost: contractors, designers and the owner's staff also spend time on Cx, and the contractors' share must be in the specifications so it is in their bids.",
+   "source": "1C. Manage a commissioning budget › Watch for"
+  },
+  {
+   "id": "BX-1C-03",
+   "domain": 1,
+   "task": "C",
+   "stem": "Late in construction, the contractor proposes dropping half the functional tests to recover schedule and cost. Who should decide, and on what basis?",
+   "options": [
+    "The CxP, based on the fee remaining in its budget",
+    "The owner, informed of the risk of each reduction",
+    "The contractor, since it owns the construction schedule",
+    "The design engineer, as author of the sequences"
+   ],
+   "answer": 1,
+   "rationale": "Cutting Cx activities to save time or money is the wrong default; if scope must be reduced, the owner decides, knowing the risk. The CxP advises but does not trade tests for fee.",
+   "source": "1C. Manage a commissioning budget › Watch for"
+  },
+  {
+   "id": "BX-1C-04",
+   "domain": 1,
+   "task": "C",
+   "stem": "A CxP is half-way through the construction phase by the calendar. Which comparison best shows whether its fee is on track?",
+   "options": [
+    "Hours spent against commissioning work actually completed",
+    "Hours spent against months elapsed since the contract",
+    "Fee invoiced against the contractor's billing to date",
+    "Number of issues logged against the number first forecast"
+   ],
+   "answer": 0,
+   "rationale": "Effort is tracked against progress, not against the calendar: a late job can burn fee while little Cx work is complete.",
+   "source": "1C. Manage a commissioning budget › How it's done"
+  },
+  {
+   "id": "BX-1D-01",
+   "domain": 1,
+   "task": "D",
+   "stem": "An owner must limit the systems commissioned in a new research laboratory. What should mainly drive the choice?",
+   "options": [
+    "The systems the commissioning provider knows best",
+    "The systems that are quickest and cheapest to test",
+    "The order in which the systems will be installed",
+    "The risk each system poses to meeting the OPR"
+   ],
+   "answer": 3,
+   "rationale": "Systems are chosen by risk to the OPR: how critical each is to the mission, how likely to fail, and what failure costs. Ease of testing and the CxP's familiarity are not the measure.",
+   "source": "1D. Define building systems in the commissioning scope › Watch for"
+  },
+  {
+   "id": "BX-1D-02",
+   "domain": 1,
+   "task": "D",
+   "stem": "A data center owner asks for commissioning of the cooling systems only. The OPR sets a strict uptime requirement. What should the CxP recommend?",
+   "options": [
+    "Limiting the scope further to the chillers and their pumps",
+    "Relying on the code official's acceptance test for the generators",
+    "Adding the electrical systems and an integrated loss-of-power test",
+    "Raising the cooling design margin to cover electrical failures"
+   ],
+   "answer": 2,
+   "rationale": "Uptime depends on generators, transfer switches and uninterruptible power acting together with cooling, so the CxP recommends including them and an integrated test; the owner decides. A code acceptance test does not stand in for commissioning, and design margin is a design answer to a scope question.",
+   "source": "1D. Define building systems in the commissioning scope › Example"
+  },
+  {
+   "id": "BX-1D-03",
+   "domain": 1,
+   "task": "D",
+   "stem": "During construction of a hotel, the owner asks to add the domestic hot water system to commissioning. It was not named in the commissioning specifications. What does this require?",
+   "options": [
+    "A revised system list issued by the commissioning provider to the contractor",
+    "A change to the construction contract for the contractor's added duties",
+    "A note in the next commissioning meeting's minutes",
+    "A new basis of design approved by the code official"
+   ],
+   "answer": 1,
+   "rationale": "A system left out of the Cx specifications cannot be added later without a contract change, because the contractor is bound only by its contract.",
+   "source": "1D. Define building systems in the commissioning scope › Watch for"
+  },
+  {
+   "id": "BX-1D-04",
+   "domain": 1,
+   "task": "D",
+   "stem": "Where should the list of systems to be commissioned first be recorded, and when?",
+   "options": [
+    "In the OPR and first commissioning plan, during pre-design",
+    "In the contractor's baseline schedule, after contract award",
+    "In the final commissioning report, at turnover",
+    "In the testing and balancing report, during start-up"
+   ],
+   "answer": 0,
+   "rationale": "The first pass at the commissioned systems is made in pre-design and belongs in the OPR and the first Cx plan; it is settled in design so the specifications can name the systems.",
+   "source": "1D. Define building systems in the commissioning scope › Who and when"
+  },
+  {
+   "id": "BX-1D-05",
+   "domain": 1,
+   "task": "D",
+   "stem": "A hospital's smoke control system is within the commissioning scope and passes its functional tests. What does this mean for the fire official's acceptance test?",
+   "options": [
+    "It may be waived on the commissioning provider's signature",
+    "It is replaced by the preliminary commissioning report",
+    "It becomes the responsibility of the commissioning provider",
+    "It is still required; neither test stands in for the other"
+   ],
+   "answer": 3,
+   "rationale": "A commissioned system still needs its code acceptance test by the authority having jurisdiction. Commissioning serves the owner's requirements and does not replace code approval.",
+   "source": "1D. Define building systems in the commissioning scope › Watch for"
+  },
+  {
+   "id": "BX-1D-06",
+   "domain": 1,
+   "task": "D",
+   "stem": "A commissioning scope for an office tower lists each fan, pump and chiller separately but says nothing about how they interact. What is most likely to be missed?",
+   "options": [
+    "Delivery and storage checks on the individual pieces of equipment",
+    "Manufacturer start-up of the chillers and the boilers",
+    "Integrated tests such as loss of power and fire alarm shutdown",
+    "Review of the equipment submittals for each item"
+   ],
+   "answer": 2,
+   "rationale": "Defining scope by single pieces of equipment misses the integrated tests of how systems respond together. Component checks and start-up would still be covered.",
+   "source": "1D. Define building systems in the commissioning scope › Watch for"
+  },
+  {
+   "id": "BX-1E-01",
+   "domain": 1,
+   "task": "E",
+   "stem": "Four weeks before turnover of a university building, equipment start-up is three weeks late but the occupancy date has not moved. What should the CxP do?",
+   "options": [
+    "Begin functional tests on the unfinished systems so that the dates are kept",
+    "Report the squeeze on testing time to the owner and contractor, with options",
+    "Cut the test list to the critical systems and tell the owner afterward",
+    "Revise the contractor's schedule to move the occupancy date back"
+   ],
+   "answer": 1,
+   "rationale": "When prerequisites slip and the end date holds, the CxP flags the compression early and gives the owner options. Testing unready systems wastes visits, cutting tests is the owner's decision to make beforehand, and the schedule belongs to the contractor.",
+   "source": "1E. Monitor the construction/project schedule for commissioning › Watch for"
+  },
+  {
+   "id": "BX-1E-02",
+   "domain": 1,
+   "task": "E",
+   "stem": "On a design-bid-build office project, who owns and maintains the construction schedule that contains the commissioning activities?",
+   "options": [
+    "The contractor",
+    "The commissioning provider",
+    "The design engineer",
+    "The facility manager"
+   ],
+   "answer": 0,
+   "rationale": "The contractor or construction manager owns the schedule. The CxP supplies Cx activities and prerequisites, then monitors and reports.",
+   "source": "1E. Monitor the construction/project schedule for commissioning › Who and when"
+  },
+  {
+   "id": "BX-1E-03",
+   "domain": 1,
+   "task": "E",
+   "stem": "A look-ahead schedule shows functional tests of the air systems starting next week while testing and balancing has two more weeks to run. What should the CxP tell the team?",
+   "options": [
+    "The tests can proceed since balancing affects only comfort complaints",
+    "The balancing work should be cancelled to protect the test dates",
+    "The tests should be replaced by a review of the balancing report",
+    "The tests should wait until balancing and controls checkout are complete"
+   ],
+   "answer": 3,
+   "rationale": "Functional testing normally follows testing and balancing and controls completion; tests run on systems that are not ready produce failures that are not real findings.",
+   "source": "1E. Monitor the construction/project schedule for commissioning › Key facts"
+  },
+  {
+   "id": "BX-1E-04",
+   "domain": 1,
+   "task": "E",
+   "stem": "At turnover of a school, the emergency generator cannot be load-tested because the rented load bank has not arrived. Which statement about postponing the test is correct?",
+   "options": [
+    "It is removed from the scope because the equipment is not on site",
+    "It is recorded as passed on the basis of the start-up report",
+    "It is deferred with the owner's approval and tracked until done",
+    "It is handed to the facility staff to perform when convenient"
+   ],
+   "answer": 2,
+   "rationale": "A test postponed for a missing prerequisite is a deferred test: a planned, documented postponement approved by the owner that stays on the issues log and in reports until performed. A test waiting for the right weather is a seasonal test, tracked the same way.",
+   "source": "1E. Monitor the construction/project schedule for commissioning › Watch for"
+  },
+  {
+   "id": "BX-1F-01",
+   "domain": 1,
+   "task": "F",
+   "stem": "At an owner-architect-contractor (OAC) meeting, the contractor asks the CxP to approve relocating a control valve so the meeting can move on. What should the CxP do?",
+   "options": [
+    "Approve the relocation, since the valve belongs to a commissioned system",
+    "Give its commissioning view and leave the decision to the designer and owner",
+    "Refuse to discuss it, since OAC meetings are not commissioning meetings",
+    "Direct the contractor to install the valve exactly as it was drawn"
+   ],
+   "answer": 1,
+   "rationale": "In the OAC meeting the CxP informs and advises; it does not direct the contractor or accept changes. Design decisions rest with the design team and owner.",
+   "source": "1F. Participate in applicable project meetings › Watch for"
+  },
+  {
+   "id": "BX-1F-02",
+   "domain": 1,
+   "task": "F",
+   "stem": "Before piping installation begins on a hospital, the contractor calls a preinstallation meeting. What is the most useful thing for the CxP to bring?",
+   "options": [
+    "The construction checklists and the access and test-port needs",
+    "The final commissioning report format and its list of appendices",
+    "The warranty review plan for the tenth month of occupancy",
+    "The completed functional test data for the piping systems"
+   ],
+   "answer": 0,
+   "rationale": "A preinstallation meeting is where the installer learns what will be checked before work starts: checklists, access and clearances, test ports, start-up plan. Test data cannot exist yet.",
+   "source": "1F. Participate in applicable project meetings › How it's done"
+  },
+  {
+   "id": "BX-1F-03",
+   "domain": 1,
+   "task": "F",
+   "stem": "In an OAC meeting the CxP mentions that a damper actuator is undersized. The contractor nods and the meeting moves on. What must the CxP still do?",
+   "options": [
+    "Wait for the next OAC meeting",
+    "Issue a change order for the actuator",
+    "Add the item to the basis of design",
+    "Enter the item in the issues log"
+   ],
+   "answer": 3,
+   "rationale": "Raising an issue in a meeting does not track it; issues go in the issues log, and meetings are where they are discussed. The CxP cannot issue change orders.",
+   "source": "1F. Participate in applicable project meetings › Watch for"
+  },
+  {
+   "id": "BX-1F-04",
+   "domain": 1,
+   "task": "F",
+   "stem": "Which of these meetings does the commissioning provider lead?",
+   "options": [
+    "The OAC meeting",
+    "The preinstallation meeting",
+    "The commissioning kickoff meeting",
+    "The contractor's safety meeting"
+   ],
+   "answer": 2,
+   "rationale": "The CxP leads the Cx meetings: kickoff, progress, pre-test and design review meetings. OAC and preinstallation meetings are run by the contractor, construction manager or architect.",
+   "source": "1F. Participate in applicable project meetings › Key facts"
+  },
+  {
+   "id": "BX-1G-01",
+   "domain": 1,
+   "task": "G",
+   "stem": "A contractor emails that a failed economizer sequence has been corrected and asks the CxP to close the item. When is the item complete?",
+   "options": [
+    "When the contractor's email is filed in the commissioning record",
+    "When the CxP has verified the correction, usually by retest",
+    "When the architect certifies substantial completion",
+    "When the item has been open for more than thirty days"
+   ],
+   "answer": 1,
+   "rationale": "Closed means the fix was verified; a contractor's statement that an item is fixed is not verification.",
+   "source": "1G. Verify the completion of scope › Watch for"
+  },
+  {
+   "id": "BX-1G-02",
+   "domain": 1,
+   "task": "G",
+   "stem": "At turnover of a laboratory, one exhaust system has an unresolved control issue that does not affect safety. Who may accept the system with the issue open?",
+   "options": [
+    "The owner",
+    "The commissioning provider",
+    "The controls contractor",
+    "The design engineer"
+   ],
+   "answer": 0,
+   "rationale": "Only the owner can accept a system with an open issue; the CxP recommends, and the acceptance is recorded in writing.",
+   "source": "1G. Verify the completion of scope › Who and when"
+  },
+  {
+   "id": "BX-1G-03",
+   "domain": 1,
+   "task": "G",
+   "stem": "The architect certifies substantial completion of an office building in July. What does that mean for commissioning?",
+   "options": [
+    "It is finished, because substantial completion closes all contract work",
+    "It is finished for the CxP, with the rest passing to the contractor",
+    "It is suspended until the owner signs a new commissioning agreement",
+    "It continues; occupancy-phase activities and the final report remain"
+   ],
+   "answer": 3,
+   "rationale": "Substantial completion is a contract milestone and does not mean commissioning is finished: seasonal and deferred tests, the warranty review and the final report follow.",
+   "source": "1G. Verify the completion of scope › Watch for"
+  },
+  {
+   "id": "BX-1G-04",
+   "domain": 1,
+   "task": "G",
+   "stem": "A CxP is closing out its work on a school. Against which document does it check that every promised commissioning activity was done?",
+   "options": [
+    "The basis of design",
+    "The contractor's punch list",
+    "The commissioning plan",
+    "The O&M manuals"
+   ],
+   "answer": 2,
+   "rationale": "Completion of scope is checked against the Cx plan's list of promised activities and the agreement's deliverables. The punch list covers incomplete construction work, not Cx activities.",
+   "source": "1G. Verify the completion of scope › How it's done"
+  },
+  {
+   "id": "BX-1G-05",
+   "domain": 1,
+   "task": "G",
+   "stem": "During construction of a clinic, the owner cancelled a planned humidifier test after deleting the humidifier from the design. How should the CxP treat this at closeout?",
+   "options": [
+    "Leave the test blank in the completion summary",
+    "Record the test as not performed, with the reason",
+    "Record the test as passed by default",
+    "Delete all mention of the test from the record"
+   ],
+   "answer": 1,
+   "rationale": "A scope item that could not be done is recorded as such with the reason, not left blank or shown as passed.",
+   "source": "1G. Verify the completion of scope › Watch for"
+  },
+  {
+   "id": "BX-1G-06",
+   "domain": 1,
+   "task": "G",
+   "stem": "A final commissioning report for a hospital wing states only that all systems were commissioned according to the plan. What essential content is missing?",
+   "options": [
+    "Whether each system meets the OPR, and what does not",
+    "The contractor's schedule of values for the mechanical work",
+    "The structural engineer's calculations for equipment supports",
+    "The occupancy permit issued by the code official"
+   ],
+   "answer": 0,
+   "rationale": "The final report must state plainly whether each system meets the OPR and list what does not; a bare statement that commissioning occurred does not verify the scope.",
+   "source": "1G. Verify the completion of scope › Watch for"
+  },
+  {
+   "id": "BX-2A-01",
+   "domain": 2,
+   "task": "A",
+   "stem": "Which document makes a mechanical contractor contractually responsible for performing functional tests under the CxP's direction?",
+   "options": [
+    "The commissioning plan",
+    "The owner's project requirements",
+    "The basis of design",
+    "The commissioning specifications"
+   ],
+   "answer": 3,
+   "rationale": "The Cx specifications are part of the construction contract and are the only Cx document that binds contractors. The plan describes the process but is not contract language.",
+   "source": "2A. Create commissioning specifications › Watch for"
+  },
+  {
+   "id": "BX-2A-02",
+   "domain": 2,
+   "task": "A",
+   "stem": "When must the commissioning specifications for a new library be complete?",
+   "options": [
+    "At the commissioning kickoff meeting in construction",
+    "After submittals for commissioned equipment are approved",
+    "In the design phase, before the project is bid",
+    "At substantial completion, with the preliminary report"
+   ],
+   "answer": 2,
+   "rationale": "Cx specifications are written in design, before bidding, so that contractors price their Cx duties. Detailed test steps may be finalized later, but the contract requirements cannot.",
+   "source": "2A. Create commissioning specifications › Who and when"
+  },
+  {
+   "id": "BX-2A-03",
+   "domain": 2,
+   "task": "A",
+   "stem": "Reviewing 95% documents for a courthouse, the CxP sees that the commissioning section requires functional testing but does not say who pays when a test must be repeated. What should the CxP recommend?",
+   "options": [
+    "Recording the retest rules only in the commissioning plan after award",
+    "Adding retest rules and cost responsibility to the specifications before bidding",
+    "Leaving the question to be negotiated with the contractor when the first test fails",
+    "Asking the code official to rule on retest cost at final inspection"
+   ],
+   "answer": 1,
+   "rationale": "Retest cost, the number of retests and the duty to return for seasonal tests must be in the specifications, or the owner pays or goes without. The plan alone does not bind the contractor.",
+   "source": "2A. Create commissioning specifications › Example"
+  },
+  {
+   "id": "BX-2A-04",
+   "domain": 2,
+   "task": "A",
+   "stem": "Where are the commissioning provider's own obligations to the owner defined?",
+   "options": [
+    "In the CxP's agreement with the owner",
+    "In the construction specifications",
+    "In the contractor's subcontracts",
+    "In the basis of design"
+   ],
+   "answer": 0,
+   "rationale": "The CxP's duties to the owner are in its own agreement; the construction specifications describe the CxP's role only so contractors know whom they will work with.",
+   "source": "2A. Create commissioning specifications › Watch for"
+  },
+  {
+   "id": "BX-2B-01",
+   "domain": 2,
+   "task": "B",
+   "stem": "Who writes the commissioning plan, and who accepts it?",
+   "options": [
+    "The contractor writes it; the CxP accepts it",
+    "The design team writes it; the code official accepts it",
+    "The owner writes it; the contractor accepts it",
+    "The CxP writes it; the owner accepts it"
+   ],
+   "answer": 3,
+   "rationale": "The Cx plan is the CxP's document, reviewed and accepted by the owner, with input from the team. It is not a contractor document and is not approved by the code official.",
+   "source": "2B. Develop the commissioning plan › Who and when"
+  },
+  {
+   "id": "BX-2B-02",
+   "domain": 2,
+   "task": "B",
+   "stem": "An owner new to commissioning asks how the OPR and the commissioning plan differ. Which answer is best?",
+   "options": [
+    "The OPR binds the contractors; the plan binds only the design team",
+    "The OPR records the design calculations; the plan records the functional test results",
+    "The OPR states what the owner needs; the plan states how the process will verify it",
+    "The OPR is written at turnover; the plan is written during pre-design"
+   ],
+   "answer": 2,
+   "rationale": "The OPR is the owner's requirements; the Cx plan describes how the Cx process will verify them. Design calculations belong to the BOD, and neither document is the contract language for contractors.",
+   "source": "2B. Develop the commissioning plan › Watch for"
+  },
+  {
+   "id": "BX-2B-03",
+   "domain": 2,
+   "task": "B",
+   "stem": "A CxP issued a commissioning plan during design of a laboratory. The construction contract has now been awarded. What should happen to the plan?",
+   "options": [
+    "Leave it unchanged, because the owner already reviewed and accepted it during design",
+    "Update it with the contractors, activities and schedule, and present it at kickoff",
+    "Replace it with the contractor's quality control plan",
+    "Convert it into an addendum to the construction specifications"
+   ],
+   "answer": 1,
+   "rationale": "The plan is a living document: after award the CxP adds the contractors, fits the Cx activities to the construction schedule and presents the plan at the kickoff meeting.",
+   "source": "2B. Develop the commissioning plan › How it's done"
+  },
+  {
+   "id": "BX-2B-04",
+   "domain": 2,
+   "task": "B",
+   "stem": "Which of the following belongs in a commissioning plan?",
+   "options": [
+    "The communication protocols for the commissioning team",
+    "The load calculations for each air-handling unit",
+    "The manufacturer's maintenance instructions for the chillers",
+    "The contractor's unit prices for additional work"
+   ],
+   "answer": 0,
+   "rationale": "The plan holds scope, team and roles, communication protocols, process, required documents and schedule. Load calculations belong with the BOD and maintenance instructions with the O&M manuals.",
+   "source": "2B. Develop the commissioning plan › Inputs and outputs"
+  },
+  {
+   "id": "BX-2C-01",
+   "domain": 2,
+   "task": "C",
+   "stem": "A contractor's schedule for a school shows one two-week activity labeled \"commissioning\" just before turnover. What should the CxP ask for?",
+   "options": [
+    "The same single activity moved one month earlier to leave room for retests",
+    "Removal of commissioning from the schedule to avoid confusion",
+    "A second single activity labeled \"retesting\" after turnover",
+    "Separate activities for each system's tests, tied to their prerequisites"
+   ],
+   "answer": 3,
+   "rationale": "A single bar is not integration; each system's Cx activities need their own durations and logic ties to prerequisites such as start-up, balancing and controls completion.",
+   "source": "2C. Submit commissioning activities for schedule integration › Watch for"
+  },
+  {
+   "id": "BX-2C-02",
+   "domain": 2,
+   "task": "C",
+   "stem": "When should the CxP submit its commissioning activities for inclusion in the construction schedule?",
+   "options": [
+    "Once equipment start-up has been completed and the dates are firm",
+    "After the first functional test has been attempted",
+    "As soon as possible after the construction contract is awarded",
+    "With the final commissioning report after occupancy"
+   ],
+   "answer": 2,
+   "rationale": "The activities are submitted right after award so the baseline schedule includes commissioning, then refined as submittals and sequences firm up.",
+   "source": "2C. Submit commissioning activities for schedule integration › Who and when"
+  },
+  {
+   "id": "BX-2C-03",
+   "domain": 2,
+   "task": "C",
+   "stem": "Which sequence of activities for an air-handling system is in the correct order?",
+   "options": [
+    "Functional tests, checklists and start-up, balancing, integrated tests",
+    "Checklists and start-up, balancing, functional tests, integrated tests",
+    "Balancing, integrated tests, checklists and start-up, functional tests",
+    "Integrated tests, functional tests, balancing, checklists and start-up"
+   ],
+   "answer": 1,
+   "rationale": "Checklists and start-up come first, then balancing and controls completion, then functional tests of the system, then integrated tests with other systems.",
+   "source": "2C. Submit commissioning activities for schedule integration › Watch for"
+  },
+  {
+   "id": "BX-2C-04",
+   "domain": 2,
+   "task": "C",
+   "stem": "When listing functional tests for the contractor's scheduler, how should the CxP express when each test occurs?",
+   "options": [
+    "By its prerequisites, so that it moves when they move",
+    "By a fixed calendar date taken from the bid schedule",
+    "By the date the CxP's staff are next available",
+    "By the date of the next OAC meeting on site"
+   ],
+   "answer": 0,
+   "rationale": "Stating prerequisites lets the scheduler tie each test to the work it depends on, rather than to a calendar date that becomes wrong as soon as the job slips.",
+   "source": "2C. Submit commissioning activities for schedule integration › How it's done"
+  },
+  {
+   "id": "BX-2D-01",
+   "domain": 2,
+   "task": "D",
+   "stem": "After a value-engineering change, two rooftop units on a retail project were replaced by a single larger unit. The system and equipment list was last issued in design. What is the main risk?",
+   "options": [
+    "The contractor's warranty on the new unit will be void",
+    "The owner's project requirements will become unenforceable",
+    "The code official will reject the commissioning plan",
+    "Checklists and tests will not match the equipment installed"
+   ],
+   "answer": 3,
+   "rationale": "The checklists, test procedures and completion check all start from the list; a list not updated after design changes will not match what was installed.",
+   "source": "2D. Create system/equipment list › Watch for"
+  },
+  {
+   "id": "BX-2D-02",
+   "domain": 2,
+   "task": "D",
+   "stem": "An office building has 400 identical terminal units and two chillers. Where is sampling most appropriate?",
+   "options": [
+    "The chillers, since each is costly and slow to test at full load",
+    "Both, at the same rate, to keep the method consistent",
+    "The terminal units, at an agreed rate with a rule for failures",
+    "Neither, because sampling is not a commissioning method"
+   ],
+   "answer": 2,
+   "rationale": "Sampling suits many identical items, not one-of-a-kind or critical equipment. The rate and the rule for failures are agreed in advance and stated in the plan and specifications.",
+   "source": "2D. Create system/equipment list › Watch for"
+  },
+  {
+   "id": "BX-2D-03",
+   "domain": 2,
+   "task": "D",
+   "stem": "Which sources does the CxP mainly use to build the first system and equipment list during design?",
+   "options": [
+    "The contractor's punch list and daily site reports",
+    "The commissioning scope and the equipment schedules on the drawings",
+    "The manufacturer's start-up reports and the contractor's warranty forms",
+    "The operators' work orders and occupant complaints"
+   ],
+   "answer": 1,
+   "rationale": "The first list is built in design from the Cx scope in the OPR and plan, the drawings' equipment schedules, the specifications and the BOD; it is refined later from submittals.",
+   "source": "2D. Create system/equipment list › Inputs and outputs"
+  },
+  {
+   "id": "BX-2D-04",
+   "domain": 2,
+   "task": "D",
+   "stem": "How does creating the system and equipment list differ from defining the systems in the commissioning scope?",
+   "options": [
+    "Scope names the systems; the list details each item and what is done to it",
+    "Scope is set by the contractor at award; the list is set later by the owner",
+    "Scope covers construction; the list covers only occupancy",
+    "Scope is a contract document; the list is a code submittal"
+   ],
+   "answer": 0,
+   "rationale": "Defining scope decides which systems are commissioned; the list turns that into a working inventory of each system and piece of equipment with its checklist, test and sampling.",
+   "source": "2D. Create system/equipment list › What it is"
+  },
+  {
+   "id": "BX-2E-01",
+   "domain": 2,
+   "task": "E",
+   "stem": "On a new office building, when does the issues log normally begin?",
+   "options": [
+    "With the first failed functional test",
+    "With the architect's punch list at turnover",
+    "With the first occupant complaint",
+    "With the first design review comments"
+   ],
+   "answer": 3,
+   "rationale": "The log starts with the first design review comments and runs through construction, occupancy and the warranty review.",
+   "source": "2E. Create issues log › Who and when"
+  },
+  {
+   "id": "BX-2E-02",
+   "domain": 2,
+   "task": "E",
+   "stem": "During a commissioning meeting, the team discusses a leaking reheat valve and the contractor agrees to replace it. The discussion is captured in the minutes only. What is wrong?",
+   "options": [
+    "The minutes should not mention deficiencies in commissioned systems",
+    "The valve should have been added to the basis of design first",
+    "The deficiency should also be tracked in the issues log to verified closure",
+    "The discussion should have been held in the contractor's OAC meeting instead"
+   ],
+   "answer": 2,
+   "rationale": "Minutes record what was discussed and who will act; the issues log tracks each deficiency from discovery to verified closure. An issue kept only in minutes gets lost.",
+   "source": "2E. Create issues log › Watch for"
+  },
+  {
+   "id": "BX-2E-03",
+   "domain": 2,
+   "task": "E",
+   "stem": "A contractor disputes an issues log entry about duct leakage and asks the CxP to delete it. What should the CxP do?",
+   "options": [
+    "Delete the entry, since a disputed item is not a confirmed deficiency",
+    "Keep the entry, record the dispute, and refer the decision to the owner",
+    "Move the entry to the meeting minutes until the dispute is settled",
+    "Close the entry and note that the contractor accepts responsibility"
+   ],
+   "answer": 1,
+   "rationale": "Items are not deleted when disputed or resolved; they stay with their status, and the owner decides on disputed items.",
+   "source": "2E. Create issues log › Watch for"
+  },
+  {
+   "id": "BX-2E-04",
+   "domain": 2,
+   "task": "E",
+   "stem": "How does the issues log differ from the punch list prepared at substantial completion?",
+   "options": [
+    "The log records the CxP's findings in all phases; the punch list covers incomplete contract work at turnover",
+    "The log is kept by the architect at substantial completion; the punch list is kept by the CxP in early design",
+    "The log covers only design comments; the punch list covers only failed functional tests",
+    "The log is a contract document for bidders; the punch list is an appendix to the OPR"
+   ],
+   "answer": 0,
+   "rationale": "The punch list is the architect's and contractor's list of incomplete or defective contract work at substantial completion; the issues log is the CxP's running record of findings across all phases.",
+   "source": "2E. Create issues log › Watch for"
+  },
+  {
+   "id": "BX-2E-05",
+   "domain": 2,
+   "task": "E",
+   "stem": "A CxP logs that a hospital isolation room does not hold its required pressure. Which field of the entry assigns the work of resolving it?",
+   "options": [
+    "Implications",
+    "Actions taken and dates",
+    "Location",
+    "Responsible party"
+   ],
+   "answer": 3,
+   "rationale": "The responsible party field names who must resolve the item. Implications record the effect on cost, schedule or operation and the priority; actions taken record the history; location gives traceability. None of them assigns the work.",
+   "source": "2E. Create issues log › Inputs and outputs"
+  },
+  {
+   "id": "BX-2E-06",
+   "domain": 2,
+   "task": "E",
+   "stem": "A CxP finds that a pump cannot meet design flow. Which issues log entry is written correctly?",
+   "options": [
+    "A statement that the installer was careless with the piping",
+    "An instruction to the contractor to replace the impeller today",
+    "Measured flow against the specified flow, with a recommendation",
+    "A note that the pump is unacceptable, with no further detail"
+   ],
+   "answer": 2,
+   "rationale": "An entry describes the observed condition against a requirement and may recommend; it does not assign blame or direct the fix, which the responsible party chooses.",
+   "source": "2E. Create issues log › Watch for"
+  },
+  {
+   "id": "BX-2F-01",
+   "domain": 2,
+   "task": "F",
+   "stem": "At a commissioning meeting for a data center, the owner agrees to defer the full-load cooling test until load banks arrive. Where should this decision be recorded?",
+   "options": [
+    "In the basis of design and the O&M manuals",
+    "In the meeting minutes and in the issues log",
+    "In the construction checklists for the chillers",
+    "In the contractor's submittal log only"
+   ],
+   "answer": 1,
+   "rationale": "An owner's decision to defer a test or accept an open issue belongs in the minutes and in the issues log, so it is both recorded and tracked.",
+   "source": "2F. Document commissioning meetings › Watch for"
+  },
+  {
+   "id": "BX-2F-02",
+   "domain": 2,
+   "task": "F",
+   "stem": "Draft minutes of a commissioning meeting include the line \"Controls checkout to be finished soon.\" What is missing for this to be a usable action item?",
+   "options": [
+    "A named person and a due date",
+    "The cost of the checkout work",
+    "The code section that applies",
+    "The owner's signature"
+   ],
+   "answer": 0,
+   "rationale": "An action item states what, who and by when; without a name and a date it is not an action item.",
+   "source": "2F. Document commissioning meetings › Watch for"
+  },
+  {
+   "id": "BX-2F-03",
+   "domain": 2,
+   "task": "F",
+   "stem": "Who should receive the minutes of a commissioning progress meeting?",
+   "options": [
+    "The people who attended the meeting, since they agreed the actions",
+    "The owner, who then decides what to pass on",
+    "The contractors with open action items, since they must act",
+    "All commissioning team members, including those who were absent"
+   ],
+   "answer": 3,
+   "rationale": "Minutes are issued promptly to all Cx team members, including those who did not attend, and filed in the Cx record.",
+   "source": "2F. Document commissioning meetings › Who and when"
+  },
+  {
+   "id": "BX-2F-04",
+   "domain": 2,
+   "task": "F",
+   "stem": "In a commissioning meeting, a subcontractor agrees to add trend points that are not in its contract, and the CxP records this in the minutes. What is the status of the added work?",
+   "options": [
+    "Binding, because the minutes were sent to the whole team",
+    "Binding, because the commissioning provider wrote it down",
+    "Recorded, but it still needs the contract's change process",
+    "Void, because minutes may not mention any added work"
+   ],
+   "answer": 2,
+   "rationale": "Minutes are a record, not a contract change; a change in a contractor's scope still goes through the contract's change process.",
+   "source": "2F. Document commissioning meetings › Watch for"
+  },
+  {
+   "id": "BX-2G-01",
+   "domain": 2,
+   "task": "G",
+   "stem": "On a typical project, who develops the construction checklists and who completes them?",
+   "options": [
+    "The contractors develop them; the CxP completes them",
+    "The CxP develops them; the installing contractors complete them",
+    "The design team develops them; the owner completes them",
+    "The manufacturer develops them; the code official completes them"
+   ],
+   "answer": 1,
+   "rationale": "The CxP develops the checklists and the installers complete them as work proceeds; the CxP then reviews and spot-checks them.",
+   "source": "2G. Create checklists › Who and when"
+  },
+  {
+   "id": "BX-2G-02",
+   "domain": 2,
+   "task": "G",
+   "stem": "Which item belongs on a construction checklist rather than in a functional test procedure?",
+   "options": [
+    "Nameplate data matches the approved submittal",
+    "Supply fan speed tracks the duct pressure setpoint",
+    "Unit restarts in sequence after a power failure",
+    "Economizer modulates as outdoor conditions change"
+   ],
+   "answer": 0,
+   "rationale": "A checklist is static and component-based: the right equipment, installed and started correctly. Behavior in operation, mode by mode, is what a test procedure verifies.",
+   "source": "2G. Create checklists › Watch for"
+  },
+  {
+   "id": "BX-2G-03",
+   "domain": 2,
+   "task": "G",
+   "stem": "A CxP drafted boiler checklists during design. The approved submittal is for a different manufacturer's boiler. What should the CxP do before installation?",
+   "options": [
+    "Issue the design-phase checklists unchanged to keep the work on schedule",
+    "Ask the contractor to resubmit the originally specified boiler",
+    "Drop the checklists and rely on the functional test alone",
+    "Update the checklists to the approved equipment and its instructions"
+   ],
+   "answer": 3,
+   "rationale": "Checklists are finalized from approved submittals and manufacturers' instructions; one written before approval may describe the wrong equipment and must be updated.",
+   "source": "2G. Create checklists › Watch for"
+  },
+  {
+   "id": "BX-2G-04",
+   "domain": 2,
+   "task": "G",
+   "stem": "The CxP receives completed checklists for twenty fan coil units in a hotel. What is the CxP's appropriate next step?",
+   "options": [
+    "Fill in any unanswered items from the approved submittals",
+    "Accept them as final proof that the units perform as required",
+    "Review them and spot-check a sample of the units on site",
+    "Return them and complete a fresh set personally for every unit"
+   ],
+   "answer": 2,
+   "rationale": "The contractor fills in the checklists; the CxP verifies, often by sampling. Checklists show installation and start-up, not performance, and the CxP does not complete them for the contractor.",
+   "source": "2G. Create checklists › Watch for"
+  },
+  {
+   "id": "BX-2H-01",
+   "domain": 2,
+   "task": "H",
+   "stem": "On a typical new construction project, who writes the functional test procedures and who executes the tests?",
+   "options": [
+    "The contractors write them; the owner executes them",
+    "The CxP writes them; the contractors execute them",
+    "The design engineer writes them; the CxP executes them",
+    "The manufacturer writes them; the code official executes them"
+   ],
+   "answer": 1,
+   "rationale": "The CxP writes the procedures, the designer and contractors review them, and the contractors execute the tests while the CxP directs and witnesses.",
+   "source": "2H. Create commissioning test procedures › Who and when"
+  },
+  {
+   "id": "BX-2H-02",
+   "domain": 2,
+   "task": "H",
+   "stem": "A draft test procedure for a heating water system states the expected result of each step as \"system operates properly.\" What is the main defect?",
+   "options": [
+    "The acceptance criteria are not measurable",
+    "The procedure lists too many steps",
+    "The procedure names the participants",
+    "The prerequisites are stated in advance"
+   ],
+   "answer": 0,
+   "rationale": "Acceptance criteria must be written before the test and be measurable, with numbers and tolerances; \"operates properly\" is not a criterion.",
+   "source": "2H. Create commissioning test procedures › Watch for"
+  },
+  {
+   "id": "BX-2H-03",
+   "domain": 2,
+   "task": "H",
+   "stem": "A test procedure for an air handler in a school covers occupied start-up and normal operation only. What is the most important gap?",
+   "options": [
+    "The nameplate data and storage condition of the new air handler",
+    "The manufacturer's warranty terms for the fan motor",
+    "The contractor's unit prices for replacement filters",
+    "Failure, safety and emergency modes and the return to normal"
+   ],
+   "answer": 3,
+   "rationale": "A procedure must exercise every mode, including alarms and safeties, component failure, loss and restoration of power and fire alarm response. Testing only normal operation is the common gap.",
+   "source": "2H. Create commissioning test procedures › Watch for"
+  },
+  {
+   "id": "BX-2H-04",
+   "domain": 2,
+   "task": "H",
+   "stem": "During a functional test, a chilled water valve fails to close on unit shutdown as the sequence requires. The contractor suggests changing the procedure's expected response to match. What should the CxP do?",
+   "options": [
+    "Edit the expected response so that the step can be passed",
+    "Skip the step and note that the remainder of the test passed",
+    "Record the failure, log the issue and retest after correction",
+    "Close the valve by hand and record the step as acceptable"
+   ],
+   "answer": 2,
+   "rationale": "A failed step becomes an issues log entry and a retest; the procedure is not edited to match the result, because its criteria come from the OPR and contract documents.",
+   "source": "2H. Create commissioning test procedures › Watch for"
+  },
+  {
+   "id": "BX-2H-05",
+   "domain": 2,
+   "task": "H",
+   "stem": "Where should the acceptance criteria in a functional test procedure come from?",
+   "options": [
+    "The values the equipment shows on the day of the test",
+    "The OPR, the basis of design and the contract documents",
+    "The commissioning provider's personal preferences",
+    "The contractor's estimate of what is achievable"
+   ],
+   "answer": 1,
+   "rationale": "Criteria are taken from the OPR, BOD and contract documents and stated as numbers with tolerances, not from what the equipment happens to do or the CxP's preference.",
+   "source": "2H. Create commissioning test procedures › How it's done"
+  },
+  {
+   "id": "BX-2H-06",
+   "domain": 2,
+   "task": "H",
+   "stem": "A contractor asks to run functional tests on a laboratory exhaust system before balancing is complete, to gain time. Why should the CxP object?",
+   "options": [
+    "Completed balancing and controls checkout are prerequisites for the test",
+    "Functional tests may only be run after the building is occupied",
+    "Balancing reports must first be approved by the code official",
+    "The test procedure cannot be issued until the final report is drafted"
+   ],
+   "answer": 0,
+   "rationale": "Tests are run only after checklists, start-up, balancing and controls checkout are complete; the procedure lists these as prerequisites.",
+   "source": "2H. Create commissioning test procedures › Who and when"
+  },
+  {
+   "id": "BX-2H-07",
+   "domain": 2,
+   "task": "H",
+   "stem": "A freeze-protection sequence must be tested on a mild day in a hospital. Which approach is acceptable?",
+   "options": [
+    "Record the sequence as passed because the freezestat is factory-set",
+    "Delete the step, since the real condition cannot be created",
+    "Lower the acceptance criteria until the step can be observed",
+    "Simulate the low-temperature signal and record what was simulated"
+   ],
+   "answer": 3,
+   "rationale": "Simulated signals are an accepted way to force a condition that cannot be created safely or in season, provided the procedure says what was simulated.",
+   "source": "2H. Create commissioning test procedures › Key facts"
+  },
+  {
+   "id": "BX-2H-08",
+   "domain": 2,
+   "task": "H",
+   "stem": "Which element of a test procedure tells the team how to leave the system once testing is finished?",
+   "options": [
+    "Initial conditions",
+    "Prerequisites",
+    "Return to normal",
+    "Participants"
+   ],
+   "answer": 2,
+   "rationale": "The return-to-normal element says how to restore the system after the test; initial conditions set it up before the test, and prerequisites are what must be complete beforehand.",
+   "source": "2H. Create commissioning test procedures › Inputs and outputs"
+  },
+  {
+   "id": "BX-2I-01",
+   "domain": 2,
+   "task": "I",
+   "stem": "A school opens in August with cooling tests complete, heating tests deferred and three issues open. Which report should the CxP issue at this point?",
+   "options": [
+    "A final commissioning report at turnover",
+    "A preliminary commissioning report",
+    "A warranty review report",
+    "A design review report"
+   ],
+   "answer": 1,
+   "rationale": "The preliminary report is issued at turnover and lists what is verified, open and deferred. The final report waits for the seasonal and deferred tests.",
+   "source": "2I. Create commissioning reports › Watch for"
+  },
+  {
+   "id": "BX-2I-02",
+   "domain": 2,
+   "task": "I",
+   "stem": "A facility manager asks how the final commissioning report differs from the systems manual. Which answer is best?",
+   "options": [
+    "The report records what the process did and found; the manual tells operators how to run the building",
+    "The report tells operators how to run the building; the manual records what commissioning did and found",
+    "The report holds manufacturers' data; the manual holds the issues log and test data",
+    "The report is issued in design; the manual is issued after the warranty ends"
+   ],
+   "answer": 0,
+   "rationale": "The Cx report is a record of the process and its findings; the systems manual is an operating tool. The reversed answer swaps the two. The report is commonly included in or referenced by the manual.",
+   "source": "2I. Create commissioning reports › Watch for"
+  },
+  {
+   "id": "BX-2I-03",
+   "domain": 2,
+   "task": "I",
+   "stem": "Which item belongs in a monthly commissioning progress report during construction?",
+   "options": [
+    "The final issues log with all items closed",
+    "Results of the ten-month warranty review",
+    "The owner's written acceptance of the final report",
+    "Tests deferred and the reason for deferring each"
+   ],
+   "answer": 3,
+   "rationale": "A progress report gives status and look-ahead, systems not performing, the current issues log, tests done, and tests deferred with reasons. The other items belong to later reports.",
+   "source": "2I. Create commissioning reports › Inputs and outputs"
+  },
+  {
+   "id": "BX-2I-04",
+   "domain": 2,
+   "task": "I",
+   "stem": "An energy code requires evidence of commissioning before final approval of a new office building. To whom does the CxP address its report?",
+   "options": [
+    "The code official, who forwards a copy to the owner",
+    "The contractor, who includes it in the closeout binders",
+    "The owner, who provides it to the code official as required",
+    "The design engineer, who seals it before it is issued"
+   ],
+   "answer": 2,
+   "rationale": "Cx reports are addressed to the owner; where a code requires it, the owner provides the report or evidence of it to the authority having jurisdiction.",
+   "source": "2I. Create commissioning reports › Who and when"
+  },
+  {
+   "id": "BX-2I-05",
+   "domain": 2,
+   "task": "I",
+   "stem": "In a final commissioning report for a laboratory, one fume exhaust system does not meet an OPR criterion and the owner has chosen to accept it. How should the report treat this?",
+   "options": [
+    "Omit the system so the report shows full compliance",
+    "State the exception and record the owner's acceptance",
+    "Show the system as passed, with a private note to the owner",
+    "Hold the report indefinitely until the criterion is met"
+   ],
+   "answer": 1,
+   "rationale": "The final report says whether each system meets the OPR and lists what does not, including the owner's acceptance of any item left open. The CxP reports facts; acceptance is the owner's.",
+   "source": "2I. Create commissioning reports › Watch for"
+  },
+  {
+   "id": "BX-2I-06",
+   "domain": 2,
+   "task": "I",
+   "stem": "What is the best way to make sure a final commissioning report is complete and accurate?",
+   "options": [
+    "Build it from the commissioning record as the project proceeds",
+    "Write it from memory in the week after the last test",
+    "Ask each contractor to write the report section on its own work",
+    "Copy the preliminary report and change the title and date"
+   ],
+   "answer": 0,
+   "rationale": "The final report is assembled from the Cx record as the project goes, with conclusions first and evidence in appendices, not reconstructed at the end.",
+   "source": "2I. Create commissioning reports › How it's done"
+  },
+  {
+   "id": "BX-2J-01",
+   "domain": 2,
+   "task": "J",
+   "stem": "A clinic has a twelve-month contractor warranty. When should the end-of-warranty review normally take place, and why?",
+   "options": [
+    "About month two: problems are fresh and the contractor is still nearby",
+    "About month twelve: the full warranty period can then be assessed",
+    "About month fourteen: all seasonal testing will have been finished",
+    "About month ten: operating history exists and claims can still be made"
+   ],
+   "answer": 3,
+   "rationale": "About ten months into a twelve-month warranty is late enough to have operating history through the seasons and early enough to make claims before expiry.",
+   "source": "2J. Document end of warranty review process › Who and when"
+  },
+  {
+   "id": "BX-2J-02",
+   "domain": 2,
+   "task": "J",
+   "stem": "During a warranty review of a school, the CxP finds a failed damper actuator that is covered by warranty. What are the proper roles?",
+   "options": [
+    "The CxP repairs it, the owner pays, the contractor inspects",
+    "The CxP claims, the contractor documents, the owner repairs",
+    "The CxP documents it, the owner claims, the contractor repairs",
+    "The CxP ignores it, since the review covers energy use only"
+   ],
+   "answer": 2,
+   "rationale": "The CxP identifies and documents warranty items; the owner makes the claim and the contractor makes the repair.",
+   "source": "2J. Document end of warranty review process › Watch for"
+  },
+  {
+   "id": "BX-2K-01",
+   "domain": 2,
+   "task": "K",
+   "stem": "At turnover of a laboratory, the contractor delivers binders of manufacturers' literature labeled \"systems manual.\" What is the best description of what was delivered?",
+   "options": [
+    "A complete systems manual, since it covers every item of equipment",
+    "The O&M manuals, which are only one part of a systems manual",
+    "The facility guide, which replaces the need for a systems manual",
+    "The final commissioning report, compiled by the contractor"
+   ],
+   "answer": 1,
+   "rationale": "O&M manuals are equipment-level manufacturers' data; the systems manual is system-level and also holds the OPR, BOD, final sequences, operating procedures and Cx record, with the O&M manuals as one section.",
+   "source": "2K. Create facility operations documents › Watch for"
+  },
+  {
+   "id": "BX-2K-02",
+   "domain": 2,
+   "task": "K",
+   "stem": "A systems manual for an office building reproduces the sequences of operation from the bid documents. Several sequences were changed during testing. Why is this a problem?",
+   "options": [
+    "The manual must reflect the final commissioned condition",
+    "The manual should not contain sequences of operation at all",
+    "The bid documents may not be copied into owner records",
+    "The sequences belong only in the commissioning plan"
+   ],
+   "answer": 0,
+   "rationale": "The systems manual must show the as-built, as-commissioned condition; sequences copied from design documents before field changes mislead operators.",
+   "source": "2K. Create facility operations documents › Watch for"
+  },
+  {
+   "id": "BX-3A-01",
+   "domain": 3,
+   "task": "A",
+   "stem": "During an OPR workshop for a new office building, the tenant's representatives want individual temperature control in every office, while the owner's finance staff want the lowest first cost. What should the commissioning provider do?",
+   "options": [
+    "Record both positions and take the conflict to the owner to decide",
+    "Choose the option that gives the best energy performance",
+    "Ask the design team to settle the question in the basis of design",
+    "Leave both requirements in the OPR for the contractor to price"
+   ],
+   "answer": 0,
+   "rationale": "The CxP facilitates the OPR and records conflicts, but the owner owns the document and decides. Handing the decision to the designer puts an owner's choice in the wrong hands.",
+   "source": "3A. Support the owner's project requirements or current facility requirements development › How it's done"
+  },
+  {
+   "id": "BX-3A-02",
+   "domain": 3,
+   "task": "A",
+   "stem": "A draft OPR for a laboratory contains the statement \"Provide a variable-volume air system with hot-water reheat.\" What is the best comment from the commissioning provider?",
+   "options": [
+    "It is acceptable because it can be verified by inspection",
+    "It should be moved into the commissioning specifications",
+    "It should be restated with the reheat coil capacities added",
+    "It is a design solution and belongs in the basis of design"
+   ],
+   "answer": 3,
+   "rationale": "The OPR states what the owner needs in measurable terms; how the design meets it is recorded in the BOD. Adding capacities would make it even more of a design statement.",
+   "source": "3A. Support the owner's project requirements or current facility requirements development › Watch for"
+  },
+  {
+   "id": "BX-3A-03",
+   "domain": 3,
+   "task": "A",
+   "stem": "A commissioning provider is hired at the end of design development and finds that no OPR was ever written, although the engineer has a basis of design. What should the CxP do first?",
+   "options": [
+    "Review the drawings against the engineer's basis of design alone",
+    "Write the OPR from the basis of design and issue it to the team",
+    "Help the owner document the OPR before reviewing the design against it",
+    "Begin writing test procedures from the design development drawings"
+   ],
+   "answer": 2,
+   "rationale": "Everything in the process is measured against the OPR, so a late-hired CxP first helps the owner document one. Deriving it from the BOD reverses the relationship and leaves the owner out.",
+   "source": "3A. Support the owner's project requirements or current facility requirements development › Who and when"
+  },
+  {
+   "id": "BX-3A-04",
+   "domain": 3,
+   "task": "A",
+   "stem": "During construction of a clinic, the owner decides that one wing will operate 24 hours a day instead of 12. Which sequence is correct?",
+   "options": [
+    "The engineer revises the BOD, and the OPR is left unchanged as the record of original intent",
+    "The owner approves the change, the OPR is revised, then the BOD, plan and tests are updated",
+    "The CxP revises the test procedures, and the OPR is corrected at project closeout",
+    "The contractor reprograms the schedules, and the CxP notes it in meeting minutes"
+   ],
+   "answer": 1,
+   "rationale": "The OPR is a living document: the owner approves the change, it is recorded with date and reason, and the BOD, commissioning plan and affected tests follow. Leaving the OPR untouched creates a silent mismatch.",
+   "source": "3A. Support the owner's project requirements or current facility requirements development › Watch for"
+  },
+  {
+   "id": "BX-3A-05",
+   "domain": 3,
+   "task": "A",
+   "stem": "An existing school is about to be retro-commissioned. Which set of inputs is most useful for developing its current facility requirements?",
+   "options": [
+    "The original bid documents, the approved contractor submittals, punch lists and warranty certificates",
+    "Interviews with staff and occupants, present space use and schedules, complaint logs, utility data",
+    "The engineer's load calculations, equipment selections and original control drawings",
+    "The latest energy code, the adopted mechanical code and the local amendments to both"
+   ],
+   "answer": 1,
+   "rationale": "The CFR describes what the owner and occupants need from the building now, so it is built from current use, operating data and the people in the building. Original design records help but describe past intent, not current need.",
+   "source": "3A. Support the owner's project requirements or current facility requirements development › How it's done"
+  },
+  {
+   "id": "BX-3A-06",
+   "domain": 3,
+   "task": "A",
+   "stem": "Which statement is a properly written OPR requirement?",
+   "options": [
+    "Offices are held at 21 to 24 °C during occupied hours of 7:00 to 18:00",
+    "Offices shall be comfortable for occupants throughout the whole year",
+    "Offices are served by fan coil units with four-pipe changeover valves",
+    "Offices shall have the best air quality that the budget can provide"
+   ],
+   "answer": 0,
+   "rationale": "An OPR requirement is measurable and verifiable, such as a temperature range during stated hours. Fan coil units are a design solution for the BOD, and 'comfortable' cannot be tested.",
+   "source": "3A. Support the owner's project requirements or current facility requirements development › How it's done"
+  },
+  {
+   "id": "BX-3B-01",
+   "domain": 3,
+   "task": "B",
+   "stem": "Midway through construction of a courthouse, the owner approves adding a rainwater harvesting system to the commissioning scope. What should the commissioning provider do with the commissioning plan?",
+   "options": [
+    "Leave it unchanged, since the plan was accepted at the end of design",
+    "Revise it and instruct the plumbing contractor to perform the added tests",
+    "Replace it with the commissioning specifications for the added system",
+    "Revise it, log the revision, get the owner's acceptance and distribute it"
+   ],
+   "answer": 3,
+   "rationale": "A scope change is a trigger to update the plan, record the revision, have the owner accept it and distribute it. The plan does not bind the contractor, so the CxP cannot use it to order added work.",
+   "source": "3B. Maintain commissioning plan › How it's done"
+  },
+  {
+   "id": "BX-3B-02",
+   "domain": 3,
+   "task": "B",
+   "stem": "An updated commissioning plan now shows the electrical contractor performing additional tests that are not in its contract. What is the correct way for that work to become the contractor's obligation?",
+   "options": [
+    "Through distribution of the updated commissioning plan to the team",
+    "Through an action item recorded in the commissioning meeting minutes",
+    "Through the owner's contract change process, such as a change order",
+    "Through a new entry assigned to the contractor on the issues log"
+   ],
+   "answer": 2,
+   "rationale": "The commissioning specifications and the contract bind contractors; the plan describes the process. Added contractor work must go through the owner's contract change process, not the plan or the minutes.",
+   "source": "3B. Maintain commissioning plan › Watch for"
+  },
+  {
+   "id": "BX-3B-03",
+   "domain": 3,
+   "task": "B",
+   "stem": "Which change belongs in the construction-phase update of the commissioning plan?",
+   "options": [
+    "Adding the results of opposite-season tests and of the end-of-warranty review to the record",
+    "Adding the owner's ranked priorities as they were recorded at the predesign workshop",
+    "Adding the contractors to the team directory and tying milestones to the construction schedule",
+    "Adding the engineer's design assumptions and the equipment selection criteria used"
+   ],
+   "answer": 2,
+   "rationale": "At the construction phase the plan gains the contractors, the integrated schedule, the checklist and test list and communication protocols. Design assumptions belong in the BOD, and owner priorities in the OPR.",
+   "source": "3B. Maintain commissioning plan › Who and when"
+  },
+  {
+   "id": "BX-3B-04",
+   "domain": 3,
+   "task": "B",
+   "stem": "During functional testing on a data center, the commissioning plan still lists the design-phase team and a schedule that was superseded months ago. Which statement best describes the situation?",
+   "options": [
+    "The plan is acceptable; it is a predesign document and is not meant to change",
+    "The plan is out of date; the CxP should have updated it at each phase and trigger",
+    "The plan is acceptable; the construction schedule replaces it once testing starts",
+    "The plan is out of date; the general contractor should have kept it current"
+   ],
+   "answer": 1,
+   "rationale": "The plan is a living document maintained by the CxP and updated at each phase and whenever a trigger occurs. The contractor maintains the construction schedule, not the commissioning plan.",
+   "source": "3B. Maintain commissioning plan › Watch for"
+  },
+  {
+   "id": "BX-3C-01",
+   "domain": 3,
+   "task": "C",
+   "stem": "In a design development review, the commissioning provider commented that the chilled-water plant had no flow meter. The engineer replied in writing, \"Will comply.\" When should the comment be closed?",
+   "options": [
+    "When the meter is seen in the next design submission at the back-check",
+    "When the engineer's written response is received and filed in the log",
+    "When the owner's representative acknowledges the engineer's response",
+    "When the meter is found installed during construction site observation"
+   ],
+   "answer": 0,
+   "rationale": "A written response is not closure; the comment is closed when the back-check verifies the change in the next submission. Waiting until construction would let the documents go to bid unverified.",
+   "source": "3C. Review project documents including feedback › Watch for"
+  },
+  {
+   "id": "BX-3C-02",
+   "domain": 3,
+   "task": "C",
+   "stem": "A boiler submittal proposes a substitute with a lower turndown ratio than the basis of design, which may affect the OPR's part-load efficiency requirement. What should the commissioning provider do?",
+   "options": [
+    "Reject the submittal and return it directly to the contractor",
+    "Approve the submittal on condition that efficiency is tested later",
+    "Hold the comment for the issues log after the boiler is installed",
+    "Send a comment to the design team, which holds approval authority"
+   ],
+   "answer": 3,
+   "rationale": "The CxP reviews submittals concurrently and comments to the design team, which approves or rejects under its contract. The CxP does not approve or reject submittals, and waiting until installation is too late.",
+   "source": "3C. Review project documents including feedback › Watch for"
+  },
+  {
+   "id": "BX-3C-03",
+   "domain": 3,
+   "task": "C",
+   "stem": "What is the main purpose of the commissioning provider's review of the design drawings and specifications?",
+   "options": [
+    "To confirm that the engineer's load calculations and selected equipment sizes are correct",
+    "To certify that the design complies with the adopted building and energy codes",
+    "To approve the drawings and specifications on the owner's behalf before bidding",
+    "To check that the design meets the OPR and can be commissioned, operated and maintained"
+   ],
+   "answer": 3,
+   "rationale": "The commissioning design review measures the design against the OPR and BOD and looks at commissionability, operability and maintainability. It is not a peer review or a code review, and the designer stays responsible for the design.",
+   "source": "3C. Review project documents including feedback › Watch for"
+  },
+  {
+   "id": "BX-3C-04",
+   "domain": 3,
+   "task": "C",
+   "stem": "The commissioning provider and the mechanical engineer cannot agree on a review comment about maintenance access to rooftop equipment. What should happen next?",
+   "options": [
+    "The CxP directs the engineer to revise the drawings",
+    "The comment is withdrawn because the engineer owns the design",
+    "The disagreement is taken to the owner for a decision",
+    "The comment is deferred until the equipment is installed"
+   ],
+   "answer": 2,
+   "rationale": "Disputed comments go to the owner; the CxP states the concern and the requirement it relates to but does not direct the designer. Withdrawing the comment would drop an OPR concern without a decision.",
+   "source": "3C. Review project documents including feedback › How it's done"
+  },
+  {
+   "id": "BX-3C-05",
+   "domain": 3,
+   "task": "C",
+   "stem": "When should the commissioning provider review the contractor's submittals for commissioned systems?",
+   "options": [
+    "After the design team has approved them, to keep the reviews independent",
+    "Concurrently with the design team's review, before the submittal is returned",
+    "After the equipment is delivered, when it can be compared with the submittal",
+    "Before the design team receives them, so that the CxP can screen them first"
+   ],
+   "answer": 1,
+   "rationale": "Concurrent review lets the CxP's comments reach the design team before it acts on the submittal. A review after approval comes too late to influence what is ordered.",
+   "source": "3C. Review project documents including feedback › Who and when"
+  },
+  {
+   "id": "BX-3C-06",
+   "domain": 3,
+   "task": "C",
+   "stem": "A commissioning provider is reviewing construction documents for a hospital wing. Which finding is most clearly within the scope of a commissioning design review?",
+   "options": [
+    "The sequence of operation does not say what happens on loss of normal power",
+    "The supply duct sizing calculations use a friction rate above common practice",
+    "The structural framing under the air handler may need to be heavier",
+    "The engineer's fee proposal omits construction administration visits"
+   ],
+   "answer": 0,
+   "rationale": "Unclear or incomplete sequences of operation are exactly what the review looks for, because the system cannot be tested or operated against the OPR without them. Checking sizing calculations is peer review, not commissioning review.",
+   "source": "3C. Review project documents including feedback › How it's done"
+  },
+  {
+   "id": "BX-3D-01",
+   "domain": 3,
+   "task": "D",
+   "stem": "To recover schedule on a school project, the mechanical contractor asks the commissioning provider to begin functional testing of the air handlers before start-up and balancing are complete. What is the best response?",
+   "options": [
+    "Decline, because checklists, start-up and balancing are prerequisites for the tests",
+    "Agree, and repeat any steps that fail once balancing has been completed",
+    "Agree, provided the contractor signs a statement accepting the test results",
+    "Decline, and instruct the balancing agency to work overtime to recover the lost time"
+   ],
+   "answer": 0,
+   "rationale": "Testing ahead of its prerequisites wastes the test, so the sequence is held. The CxP also has no authority to direct the balancing agency's work.",
+   "source": "3D. Manage commissioning activities for all phases › Watch for"
+  },
+  {
+   "id": "BX-3D-02",
+   "domain": 3,
+   "task": "D",
+   "stem": "The owner of an office building moves the occupancy date forward by a month, leaving too little time for all planned functional tests. What should the commissioning provider do?",
+   "options": [
+    "Shorten each test procedure so that all systems receive at least some testing",
+    "Test the critical systems and remove the remaining tests from the plan",
+    "Tell the contractor that occupancy cannot occur until all tests are complete",
+    "Explain the risk and options to the owner, who decides which tests to defer"
+   ],
+   "answer": 3,
+   "rationale": "The CxP does not silently drop or shorten tests; it informs the owner of the risk and options, the owner decides, and each deferral is recorded with its reason.",
+   "source": "3D. Manage commissioning activities for all phases › Watch for"
+  },
+  {
+   "id": "BX-3D-03",
+   "domain": 3,
+   "task": "D",
+   "stem": "While on site, the commissioning provider sees ductwork being installed in a way that conflicts with the contract drawings but poses no safety hazard. What should the CxP do?",
+   "options": [
+    "Tell the sheet metal foreman to stop work and remove the ductwork installed so far",
+    "Issue a change order so that the drawings match the installed ductwork",
+    "Document the observation and report it to the owner through the agreed channel",
+    "Wait until functional testing to see whether performance is affected"
+   ],
+   "answer": 2,
+   "rationale": "The CxP observes, documents and reports to the owner; it has no authority to direct or stop a contractor's work or to approve changes. Waiting until testing lets the error be repeated.",
+   "source": "3D. Manage commissioning activities for all phases › Watch for"
+  },
+  {
+   "id": "BX-3D-04",
+   "domain": 3,
+   "task": "D",
+   "stem": "Which sequence of construction-phase activities is correct?",
+   "options": [
+    "Installation, start-up, functional tests, installation checklists, TAB and controls checkout, integrated tests",
+    "Installation, installation checklists, start-up, TAB and controls checkout, functional tests, integrated tests",
+    "Installation, TAB and controls checkout, start-up, integrated tests, installation checklists, functional tests",
+    "Installation, installation checklists, functional tests, start-up, integrated tests, TAB and controls checkout"
+   ],
+   "answer": 1,
+   "rationale": "Each step is a prerequisite for the next: checklists before start-up, start-up before TAB and controls checkout, then equipment and system tests, with integrated tests between systems last.",
+   "source": "3D. Manage commissioning activities for all phases › How it's done"
+  },
+  {
+   "id": "BX-3D-05",
+   "domain": 3,
+   "task": "D",
+   "stem": "On a hotel project, the fire alarm system has passed the acceptance test witnessed by the authority having jurisdiction. The OPR also requires specific smoke-control interactions with the air handling systems. What does the passed acceptance test mean for commissioning?",
+   "options": [
+    "It completes commissioning of the fire alarm system and its interfaces",
+    "It is used as evidence, but meeting the OPR still has to be verified",
+    "It must be repeated in full by the CxP before it can be relied upon",
+    "It replaces the integrated tests listed in the commissioning plan"
+   ],
+   "answer": 1,
+   "rationale": "The CxP coordinates with code acceptance tests and uses their results instead of duplicating them, but passing the authority's test does not show the system meets the OPR.",
+   "source": "3D. Manage commissioning activities for all phases › Watch for"
+  },
+  {
+   "id": "BX-3D-06",
+   "domain": 3,
+   "task": "D",
+   "stem": "Who owns and updates the construction schedule into which the commissioning milestones are integrated?",
+   "options": [
+    "The contractor, with commissioning activities supplied by the CxP",
+    "The CxP, with construction activities supplied by the contractor",
+    "The design team, with input from the contractor and the CxP",
+    "The owner's facility manager, with input from the whole team"
+   ],
+   "answer": 0,
+   "rationale": "The contractor owns the construction schedule; the CxP provides the commissioning activities with durations and predecessors and coordinates.",
+   "source": "3D. Manage commissioning activities for all phases › How it's done"
+  },
+  {
+   "id": "BX-3D-07",
+   "domain": 3,
+   "task": "D",
+   "stem": "A hospital has 300 identical patient-room terminal units. When should the commissioning provider begin site observation of their installation?",
+   "options": [
+    "After all units are installed, so that every unit can be seen in one visit",
+    "During functional testing, when installation errors show as test failures",
+    "At substantial completion, together with the architect's punch-list walk",
+    "When the first few are in, so that errors are caught before they are repeated"
+   ],
+   "answer": 3,
+   "rationale": "Observing the first installation of a repeated item, or a mock-up, catches an error before it is copied hundreds of times. Later visits find the same error at far greater cost.",
+   "source": "3D. Manage commissioning activities for all phases › How it's done"
+  },
+  {
+   "id": "BX-3D-08",
+   "domain": 3,
+   "task": "D",
+   "stem": "Which item should a commissioning progress report to the owner include?",
+   "options": [
+    "The contractor's cost breakdown for the current pay application",
+    "The engineer's revised load calculations for the central plant",
+    "Tests that have been deferred and the reason for each deferral",
+    "The architect's list of finishes not yet accepted in each room"
+   ],
+   "answer": 2,
+   "rationale": "Progress reports cover status and look-ahead, systems not meeting the OPR, open issues and deferred tests with reasons. The other items are not commissioning reporting.",
+   "source": "3D. Manage commissioning activities for all phases › How it's done"
+  },
+  {
+   "id": "BX-3E-01",
+   "domain": 3,
+   "task": "E",
+   "stem": "Who completes the construction checklists for the air handling units on a new laboratory building?",
+   "options": [
+    "The commissioning provider, during periodic site observation visits",
+    "The design engineer, during the substantial completion inspection",
+    "The installing contractor, as each stage of the work is finished",
+    "The owner's facility staff, during their acceptance walk-through"
+   ],
+   "answer": 2,
+   "rationale": "The people doing the work complete, sign and date the checklists as the work progresses; the CxP verifies a sample. A CxP who fills them in has taken over the contractor's quality control.",
+   "source": "3E. Facilitate the collection and documentation of checklists › Who and when"
+  },
+  {
+   "id": "BX-3E-02",
+   "domain": 3,
+   "task": "E",
+   "stem": "The commissioning provider field-checks 10 of 100 completed checklists for variable air volume boxes and finds that several do not match the installation. What should the CxP do next?",
+   "options": [
+    "Have the contractor correct the units sampled and accept the remaining checklists",
+    "Check a larger sample, and return the batch to the contractor if it shows the same",
+    "Correct the checklists to match the field conditions and file them in the record",
+    "Proceed to functional testing, which will reveal any remaining installation errors"
+   ],
+   "answer": 1,
+   "rationale": "When a sample shows significant differences the sample is widened, and if the pattern holds the whole batch goes back to the contractor and an issue is logged. Fixing only the sampled units ignores what the sample says about the rest.",
+   "source": "3E. Facilitate the collection and documentation of checklists › How it's done"
+  },
+  {
+   "id": "BX-3E-03",
+   "domain": 3,
+   "task": "E",
+   "stem": "A contractor asks to begin functional testing of a pump system. Its construction checklists are complete and signed. Besides the checklists, what should the commissioning provider confirm before testing starts?",
+   "options": [
+    "The contractor's written statement that the system is ready for testing",
+    "The design engineer's signature on each page of the completed checklists",
+    "The owner's written acceptance of the pump system installation",
+    "The authority having jurisdiction's approval of the checklists"
+   ],
+   "answer": 0,
+   "rationale": "Before testing, the CxP confirms that the checklists are complete and that the contractor has stated in writing that the system is ready. The checklists are the installer's record, signed by the installer.",
+   "source": "3E. Facilitate the collection and documentation of checklists › How it's done"
+  },
+  {
+   "id": "BX-3E-04",
+   "domain": 3,
+   "task": "E",
+   "stem": "Which statement best distinguishes a construction checklist from a functional test procedure?",
+   "options": [
+    "The checklist is completed by the CxP on site; the test procedure is completed by the design engineer",
+    "The checklist confirms performance in each mode; the test confirms correct delivery and installation",
+    "The checklist is a binding contract document; the test procedure is an informal field record",
+    "The checklist confirms correct installation and readiness; the test confirms performance in each mode"
+   ],
+   "answer": 3,
+   "rationale": "Checklists are static delivery, installation and start-up checks and a prerequisite for testing; test procedures show how the system performs in every operating mode. A completed checklist is not proof of performance.",
+   "source": "3E. Facilitate the collection and documentation of checklists › Watch for"
+  },
+  {
+   "id": "BX-3E-05",
+   "domain": 3,
+   "task": "E",
+   "stem": "Two days before testing begins on an office tower, the contractor delivers every construction checklist for the project, all signed with the same date by a project engineer in the site office. What is the main concern?",
+   "options": [
+    "They were not countersigned by the commissioning provider on each checklist page",
+    "They were delivered before the O&M manuals had been submitted",
+    "They were signed by the contractor instead of by the design team",
+    "They were not completed at the equipment as each stage of work was finished"
+   ],
+   "answer": 3,
+   "rationale": "Checklists completed all at once from the office defeat their purpose; they are meant to be filled in at the equipment as each stage is finished. The CxP would verify a sample in the field.",
+   "source": "3E. Facilitate the collection and documentation of checklists › Watch for"
+  },
+  {
+   "id": "BX-3E-06",
+   "domain": 3,
+   "task": "E",
+   "stem": "A returned start-up checklist for a chiller has two lines marked \"not acceptable\" and no manufacturer's start-up report attached. What should the commissioning provider do?",
+   "options": [
+    "Mark the lines acceptable once the contractor explains them by phone",
+    "Complete the manufacturer's start-up steps during the next visit",
+    "Enter the open items on the issues log with a responsible party",
+    "File the checklist as received and note it in the final report"
+   ],
+   "answer": 2,
+   "rationale": "Items marked incomplete or not acceptable go on the issues log with a responsible party, and a required start-up report is part of a complete checklist. The CxP does not fill in or complete the contractor's checklist work.",
+   "source": "3E. Facilitate the collection and documentation of checklists › How it's done"
+  },
+  {
+   "id": "BX-3F-01",
+   "domain": 3,
+   "task": "F",
+   "stem": "The commissioning provider arrives for a scheduled functional test of a boiler plant and finds the controls programming unfinished. What should the CxP do?",
+   "options": [
+    "Start the test and record every unfinished function as a failed step",
+    "Not start the test, record the issue, report to the owner and reschedule",
+    "Help the controls technician finish the programming so testing can begin",
+    "Test the plant in manual mode and accept that as the functional test"
+   ],
+   "answer": 1,
+   "rationale": "When the contractor is not ready the test is not started; the issue is recorded, reported to the owner and the test rescheduled. Helping to finish the programming makes the CxP do the contractor's work.",
+   "source": "3F. Witness commissioning test procedures › Key facts"
+  },
+  {
+   "id": "BX-3F-02",
+   "domain": 3,
+   "task": "F",
+   "stem": "During a functional test, an exhaust fan fails to start on command. The electrician on site finds a loose control wire that can be fixed in five minutes. What is the correct handling?",
+   "options": [
+    "Pause, let the contractor fix it, record the failure and fix, and repeat the affected steps",
+    "Stop the test for the day and have the whole procedure rescheduled to run from the beginning",
+    "Mark the step as passed, because the cause was found and corrected right away",
+    "Continue the test and leave the failure off the record, since it was only minor"
+   ],
+   "answer": 0,
+   "rationale": "A quick fix by the people present is allowed, but the failure and the correction are recorded and the step and anything the fix affects are repeated. A step passes only when it is seen to pass.",
+   "source": "3F. Witness commissioning test procedures › Key facts"
+  },
+  {
+   "id": "BX-3F-03",
+   "domain": 3,
+   "task": "F",
+   "stem": "Who normally operates and manipulates the equipment during a functional performance test?",
+   "options": [
+    "The installing and controls contractors, with the CxP directing and witnessing",
+    "The commissioning provider, with the contractors witnessing each step",
+    "The owner's facility operators, with the design engineer directing each test step",
+    "The design engineer, with the commissioning provider recording results"
+   ],
+   "answer": 0,
+   "rationale": "The contractors execute the tests; the CxP directs, witnesses and documents, and the owner's staff are invited to attend. The exact roles are stated in the commissioning specifications.",
+   "source": "3F. Witness commissioning test procedures › Who and when"
+  },
+  {
+   "id": "BX-3F-04",
+   "domain": 3,
+   "task": "F",
+   "stem": "A humidifier control valve fails its test step. The controls contractor says the tuning will be corrected tonight and asks that the step be recorded as passed. How should the step be recorded?",
+   "options": [
+    "As passed, with a note that the tuning correction is still pending",
+    "As not applicable, with the step removed from the test procedure",
+    "As deferred, with the step moved to the seasonal testing list",
+    "As failed, with a retest after the contractor reports the correction"
+   ],
+   "answer": 3,
+   "rationale": "A failed step is recorded as failed even when a fix is promised, and it passes only when retested and seen to pass. Deferral is for missing conditions, not for a deficiency.",
+   "source": "3F. Witness commissioning test procedures › Watch for"
+  },
+  {
+   "id": "BX-3F-05",
+   "domain": 3,
+   "task": "F",
+   "stem": "After a deficiency in an air handler's economizer sequence is corrected, what should the retest cover?",
+   "options": [
+    "Only the single step that failed during the original test",
+    "The entire procedure for every air handler in the building",
+    "The failed steps and every step the correction could have affected",
+    "A sample of steps chosen by the controls contractor that made the fix"
+   ],
+   "answer": 2,
+   "rationale": "A retest repeats the failed steps plus any step the correction could have affected. Retesting only the failed step can miss side effects of the fix.",
+   "source": "3F. Witness commissioning test procedures › Sampling and retests"
+  },
+  {
+   "id": "BX-3F-06",
+   "domain": 3,
+   "task": "F",
+   "stem": "A building has 400 identical terminal units with fixed, application-specific controllers and one central chilled-water plant. Which testing approach is consistent with good practice?",
+   "options": [
+    "Test a sample of the terminal units and a sample of the plant equipment",
+    "Test the plant in full; sample the terminal units as the plan allows",
+    "Test every terminal unit in full; sample the plant's modes as the plan allows",
+    "Test whichever units the contractor reports as ready on the test date"
+   ],
+   "answer": 1,
+   "rationale": "Major and critical systems are tested in full; sampling suits many identical units with fixed controls when the commissioning plan allows it.",
+   "source": "3F. Witness commissioning test procedures › Sampling and retests"
+  },
+  {
+   "id": "BX-3F-07",
+   "domain": 3,
+   "task": "F",
+   "stem": "In a sample of 20 terminal units, the number of failures exceeds the threshold stated in the commissioning plan. What happens next?",
+   "options": [
+    "The failed units are corrected and the remaining units are accepted",
+    "The sample is expanded or every unit is tested, as the plan states",
+    "The threshold is raised so that the sample result becomes acceptable",
+    "The CxP reprograms the failed units and repeats the same sample"
+   ],
+   "answer": 1,
+   "rationale": "The plan states the sample size and the consequence of failure: beyond the threshold the sample is expanded or all units are tested. Changing the criterion after seeing the result is not testing.",
+   "source": "3F. Witness commissioning test procedures › Sampling and retests"
+  },
+  {
+   "id": "BX-3F-08",
+   "domain": 3,
+   "task": "F",
+   "stem": "A cooling plant is tested in winter. The control logic for chiller staging is proven by overriding sensor values. How should this be handled?",
+   "options": [
+    "Record the simulation, and defer the performance check that needs real load",
+    "Record the staging test as complete for both logic and peak performance",
+    "Reject simulation as a test method and cancel the staging test entirely",
+    "Record the result as failed, because real conditions were not present"
+   ],
+   "answer": 0,
+   "rationale": "Simulated conditions are acceptable and are recorded, but performance that needs real weather or load is deferred. A valid simulated step is not a failure.",
+   "source": "3F. Witness commissioning test procedures › Key facts"
+  },
+  {
+   "id": "BX-3F-09",
+   "domain": 3,
+   "task": "F",
+   "stem": "A functional test in a laboratory shows that the installed system works exactly as designed but cannot hold the room pressure the OPR requires. What should the commissioning provider do?",
+   "options": [
+    "Pass the test, because the installation matches the contract documents",
+    "Revise the OPR pressure criterion to match the measured performance",
+    "Direct the contractor to install a larger exhaust fan at its own cost",
+    "Log the issue; the design team responds and the owner decides the outcome"
+   ],
+   "answer": 3,
+   "rationale": "A failure caused by the design is still logged; the design team responds and the owner chooses to change the system or to accept the condition and revise the OPR. The CxP does neither on its own.",
+   "source": "3F. Witness commissioning test procedures › Watch for"
+  },
+  {
+   "id": "BX-3F-10",
+   "domain": 3,
+   "task": "F",
+   "stem": "At the end of a functional test in which several points were overridden, which action completes the test correctly?",
+   "options": [
+    "Leave the overrides in place so the controls contractor can study the test conditions later",
+    "Hand the unsigned test record to the contractor to finish filling in at the office",
+    "Release overrides, restore setpoints, and have the record signed by performer and witness",
+    "Release overrides and leave the record unsigned until the final report is assembled"
+   ],
+   "answer": 2,
+   "rationale": "The system is returned to normal and the test record is signed and dated by the person who performed the test and by the witness.",
+   "source": "3F. Witness commissioning test procedures › How it's done"
+  },
+  {
+   "id": "BX-3G-01",
+   "domain": 3,
+   "task": "G",
+   "stem": "A mechanical contractor emails that a leaking valve on the issues log has been replaced. What should the commissioning provider do with the issue?",
+   "options": [
+    "Close it, attaching the contractor's email as the evidence of correction",
+    "Delete it, since the contractor has confirmed the valve was replaced",
+    "Mark it corrected and awaiting verification, then verify before closing it",
+    "Leave it open until the end-of-warranty review confirms no further leak"
+   ],
+   "answer": 2,
+   "rationale": "The CxP closes an issue only after verifying the resolution; a contractor's statement is a reason to verify, not to close. Entries are never deleted.",
+   "source": "3G. Track issues and resolution log › Watch for"
+  },
+  {
+   "id": "BX-3G-02",
+   "domain": 3,
+   "task": "G",
+   "stem": "The owner of a warehouse office reviews an issue showing sound levels slightly above the OPR limit in a storage room and accepts it in writing. How is the issue handled on the log?",
+   "options": [
+    "Deleted, because the owner no longer considers it to be a deficiency",
+    "Closed as accepted by the owner, with the owner's name and the date",
+    "Kept open permanently, because the OPR criterion has not been met",
+    "Moved to the architect's punch list for the contractor to resolve later"
+   ],
+   "answer": 1,
+   "rationale": "The owner's documented decision to accept a condition is a legitimate closure, recorded with name and date. The entry is kept, not deleted.",
+   "source": "3G. Track issues and resolution log › Watch for"
+  },
+  {
+   "id": "BX-3G-03",
+   "domain": 3,
+   "task": "G",
+   "stem": "The contractor insists that a control sequence was programmed as designed, while the commissioning provider believes it does not meet the specification. What should the CxP do?",
+   "options": [
+    "Record both positions on the log and take the matter to the owner",
+    "Withdraw the issue, because the contractor is responsible for the work",
+    "Direct the contractor to reprogram the sequence before the next visit",
+    "Reprogram the sequence personally so that testing can move forward"
+   ],
+   "answer": 0,
+   "rationale": "A disputed issue is not dropped; both positions are recorded and the matter goes to the owner. The CxP recommends but does not direct the fix.",
+   "source": "3G. Track issues and resolution log › Watch for"
+  },
+  {
+   "id": "BX-3G-04",
+   "domain": 3,
+   "task": "G",
+   "stem": "Which statement best distinguishes the issues log from the punch list?",
+   "options": [
+    "The log is prepared at substantial completion and covers incomplete or defective items",
+    "The log is kept by the contractor and covers only items found by the architect",
+    "The log records meeting discussions and covers decisions and action items",
+    "The log runs the whole project and covers design, performance, documents and training"
+   ],
+   "answer": 3,
+   "rationale": "The issues log is the commissioning record for the whole project. The punch list is the contract closeout list of incomplete or defective work prepared at substantial completion.",
+   "source": "3G. Track issues and resolution log › Watch for"
+  },
+  {
+   "id": "BX-3G-05",
+   "domain": 3,
+   "task": "G",
+   "stem": "The issues log for a hotel shows the same condensate-trap defect on five separate fan coil units. What is the best next step?",
+   "options": [
+    "Close the five entries one at a time as the contractor corrects each unit",
+    "Combine the five entries into one and reduce the priority of the issue",
+    "Wait to see whether the defect appears on more units during testing",
+    "Have the other units of that type checked, since the cause is likely systemic"
+   ],
+   "answer": 3,
+   "rationale": "The same defect on several identical units points to a systemic cause, so the other units of that type are checked instead of closing entries one by one.",
+   "source": "3G. Track issues and resolution log › Watch for"
+  },
+  {
+   "id": "BX-3G-06",
+   "domain": 3,
+   "task": "G",
+   "stem": "A new issues log entry reads: \"AHU-3 damper problem.\" Which addition would make the entry usable by someone who was not there?",
+   "options": [
+    "The manufacturer's catalog number for the actuator",
+    "The contractor's estimated cost to correct the item",
+    "What was observed and the requirement it departs from",
+    "The name of the engineer who designed the system"
+   ],
+   "answer": 2,
+   "rationale": "An entry is written so that someone who was not there can understand it: what was observed and which OPR, drawing, specification or sequence requirement it departs from.",
+   "source": "3G. Track issues and resolution log › Inputs and outputs"
+  },
+  {
+   "id": "BX-3G-07",
+   "domain": 3,
+   "task": "G",
+   "stem": "At turnover of a university building, six issues remain open. Where should they appear?",
+   "options": [
+    "In the O&M manuals, under the equipment that each one concerns",
+    "In the commissioning report, each with a plan for its resolution",
+    "In the OPR, as revisions to the requirements that were not met",
+    "In the commissioning specifications, as added contractor duties"
+   ],
+   "answer": 1,
+   "rationale": "Issues still open at turnover are listed in the commissioning report with the plan for resolving each.",
+   "source": "3G. Track issues and resolution log › How it's done"
+  },
+  {
+   "id": "BX-3G-08",
+   "domain": 3,
+   "task": "G",
+   "stem": "Resolving an issue on a clinic project will require a larger pump than the one specified. How should the resolution proceed?",
+   "options": [
+    "Through the design team and the owner's contract process, such as a change order",
+    "Through the CxP's written instruction to the mechanical contractor on site",
+    "Through a written agreement between the CxP and the pump supplier's representative",
+    "Through an action item recorded in the commissioning meeting minutes"
+   ],
+   "answer": 0,
+   "rationale": "A resolution that changes design, cost or schedule goes through the design team and the owner's contract process. The CxP recommends; it does not direct the fix.",
+   "source": "3G. Track issues and resolution log › Watch for"
+  },
+  {
+   "id": "BX-3G-09",
+   "domain": 3,
+   "task": "G",
+   "stem": "Which evidence is appropriate for closing an issue that recorded a failed alarm function?",
+   "options": [
+    "A retest in which the alarm function is seen to work",
+    "A revised submittal for the alarm device concerned",
+    "A statement from the contractor's project manager",
+    "A note in the minutes that the item was discussed"
+   ],
+   "answer": 0,
+   "rationale": "Verification is proportionate to the issue: a failed function is retested, a corrected installation is looked at, a corrected document is read. A statement alone is not verification.",
+   "source": "3G. Track issues and resolution log › How it's done"
+  },
+  {
+   "id": "BX-3G-10",
+   "domain": 3,
+   "task": "G",
+   "stem": "Several issues are entered on the same day on a hospital project. Which should be given the highest priority?",
+   "options": [
+    "A mislabeled valve tag in the mechanical room pipework",
+    "A missing page in a draft operation and maintenance manual",
+    "A paint finish that does not match the approved color sample",
+    "A missing guard on a belt drive that staff will work beside"
+   ],
+   "answer": 3,
+   "rationale": "Safety and health issues, and issues that block testing or occupancy, come first.",
+   "source": "3G. Track issues and resolution log › How it's done"
+  },
+  {
+   "id": "BX-3H-01",
+   "domain": 3,
+   "task": "H",
+   "stem": "When should the construction-phase commissioning kickoff meeting be held?",
+   "options": [
+    "In predesign, as soon as the owner has engaged the commissioning provider",
+    "Just before functional testing, when the installed systems are complete and running",
+    "Early in construction, once the contractors and key subcontractors are on board",
+    "At substantial completion, when the turnover documents are being assembled"
+   ],
+   "answer": 2,
+   "rationale": "The construction-phase kickoff is held early in construction when the contractors can attend; it should not wait until testing is about to start.",
+   "source": "3H. Facilitate commissioning meetings › Who and when"
+  },
+  {
+   "id": "BX-3H-02",
+   "domain": 3,
+   "task": "H",
+   "stem": "At a commissioning progress meeting, the team verbally agrees to add an additional sensor and trend point that will increase the controls contractor's cost. How is that decision carried out?",
+   "options": [
+    "Through the minutes, once they are distributed to the team",
+    "Through the owner's formal contract change process",
+    "Through a new entry assigned on the issues log",
+    "Through the next update of the commissioning plan"
+   ],
+   "answer": 1,
+   "rationale": "Minutes record decisions but do not change contracts; anything affecting cost, time or design is carried out through the owner's formal process.",
+   "source": "3H. Facilitate commissioning meetings › Watch for"
+  },
+  {
+   "id": "BX-3H-03",
+   "domain": 3,
+   "task": "H",
+   "stem": "During a commissioning meeting, the electrical subcontractor mentions that a transfer switch failed to retransfer during start-up. Where should the commissioning provider record this?",
+   "options": [
+    "In the minutes only, with an action item for the next meeting",
+    "In the minutes as discussed, and on the issues log as a deficiency",
+    "In the commissioning plan, as a revision to the test schedule",
+    "In the construction checklist for the switch, as a note by the CxP"
+   ],
+   "answer": 1,
+   "rationale": "Minutes record discussion, decisions and action items, while a deficiency raised in a meeting is entered on the issues log so it is tracked.",
+   "source": "3H. Facilitate commissioning meetings › Watch for"
+  },
+  {
+   "id": "BX-3H-04",
+   "domain": 3,
+   "task": "H",
+   "stem": "A subcontractor sends an apprentice with no authority to agree to dates to the commissioning progress meetings. Why is this a problem?",
+   "options": [
+    "Attendees must be able to make commitments for their firms",
+    "Apprentices may attend only with a supervisor present",
+    "The general contractor should speak for its subcontractors",
+    "Minutes need a company officer's signature to be valid"
+   ],
+   "answer": 0,
+   "rationale": "Attendees need the authority to commit their firms; otherwise the meeting produces action items that nobody owns.",
+   "source": "3H. Facilitate commissioning meetings › How it's done"
+  },
+  {
+   "id": "BX-3H-05",
+   "domain": 3,
+   "task": "H",
+   "stem": "The controls subcontractor on a school project refuses to attend commissioning meetings, saying they are not in its scope. What determines whether it is obliged to attend?",
+   "options": [
+    "The commissioning plan distributed by the commissioning provider",
+    "The meeting schedule printed in earlier meeting minutes",
+    "The owner's project requirements approved in predesign",
+    "The commissioning specifications in its contract documents"
+   ],
+   "answer": 3,
+   "rationale": "The contractors' duty to attend commissioning meetings comes from the commissioning specifications. The plan and the minutes do not bind them.",
+   "source": "3H. Facilitate commissioning meetings › Watch for"
+  },
+  {
+   "id": "BX-3H-06",
+   "domain": 3,
+   "task": "H",
+   "stem": "Which agenda order is most appropriate for a regular commissioning progress meeting?",
+   "options": [
+    "New issues, lessons learned, warranty items, owner's requirements workshop, adjournment",
+    "Design review comments, basis of design changes, bid results, value engineering proposals",
+    "Previous action items, schedule and look-ahead, open issues, new issues, readiness for testing",
+    "Pay application review, pending change order pricing, punch list status, final payment schedule"
+   ],
+   "answer": 2,
+   "rationale": "A progress meeting reviews earlier action items first, then the schedule, the issues and readiness for the next activities.",
+   "source": "3H. Facilitate commissioning meetings › Who and when"
+  },
+  {
+   "id": "BX-4A-01",
+   "domain": 4,
+   "task": "A",
+   "stem": "The contractor on a hospital project reports that all training is complete and submits sign-in sheets. What should the commissioning provider do before documenting that the owner's training requirements are met?",
+   "options": [
+    "Accept the sign-in sheets as sufficient evidence and close the training item",
+    "Deliver the training again personally to confirm that it was adequate",
+    "Compare the session records with the approved plan and check effectiveness",
+    "Ask the design engineer to certify that the training was acceptable"
+   ],
+   "answer": 2,
+   "rationale": "The CxP compares what was delivered with the plan and specified requirements and makes some check that the training worked. A sign-in sheet proves attendance, not understanding.",
+   "source": "4A. Document that the owner's training requirements are met › Watch for"
+  },
+  {
+   "id": "BX-4A-02",
+   "domain": 4,
+   "task": "A",
+   "stem": "Training records for a chilled-water plant show that only day-shift operators attended, and the session ran half the specified hours. What is the correct action?",
+   "options": [
+    "Record the requirement as met, since a session was held",
+    "Log the shortfall as an issue and follow it to make-up sessions",
+    "Reduce the specified hours in the OPR to match the session",
+    "Train the night-shift operators personally at the next visit"
+   ],
+   "answer": 1,
+   "rationale": "Shortfalls such as absent staff or a shortened session go on the issues log and are followed to a make-up session. The CxP verifies training; it is not the trainer.",
+   "source": "4A. Document that the owner's training requirements are met › How it's done"
+  },
+  {
+   "id": "BX-4A-03",
+   "domain": 4,
+   "task": "A",
+   "stem": "When should most equipment training for operations staff be delivered on a new building?",
+   "options": [
+    "Late in construction, after the systems are tested and the manuals are available",
+    "Early in construction, before the major equipment has been delivered to the job site",
+    "After the warranty expires, when the staff have come to know the building",
+    "During design, as soon as the major equipment has been selected"
+   ],
+   "answer": 0,
+   "rationale": "Most training is given before substantial completion and occupancy, once systems work and the O&M and systems manuals are there to teach from.",
+   "source": "4A. Document that the owner's training requirements are met › Who and when"
+  },
+  {
+   "id": "BX-4A-04",
+   "domain": 4,
+   "task": "A",
+   "stem": "Which record best shows that operators can actually perform what they were trained to do?",
+   "options": [
+    "An attendance sheet signed by each of the trainees",
+    "A copy of the agenda issued before the session",
+    "A letter from the contractor stating that training is complete",
+    "A hands-on demonstration or quiz completed by the trainees"
+   ],
+   "answer": 3,
+   "rationale": "An evaluation, quiz or demonstration shows whether staff can do the task; the sign-in sheet shows only who attended and the agenda only what was covered.",
+   "source": "4A. Document that the owner's training requirements are met › Key facts"
+  },
+  {
+   "id": "BX-4B-01",
+   "domain": 4,
+   "task": "B",
+   "stem": "On a laboratory project, when and how should the commissioning provider first make the training requirements known to the subcontractors who will deliver training?",
+   "options": [
+    "At substantial completion, by forwarding the specification section by email",
+    "After occupancy, when the facility manager asks for training to be arranged",
+    "During predesign, by adding the subcontractors' names to the OPR document",
+    "Early in construction, at the kickoff meeting and a training planning meeting"
+   ],
+   "answer": 3,
+   "rationale": "Dissemination starts early in construction so trainers have lead time and the owner can schedule staff. Late notice is a common cause of weak training.",
+   "source": "4B. Disseminate training requirements and documentation › How it's done"
+  },
+  {
+   "id": "BX-4B-02",
+   "domain": 4,
+   "task": "B",
+   "stem": "After training is complete on a new school, where should the training agendas, materials and recordings end up?",
+   "options": [
+    "With the contractor, filed in its own closeout records in case of a later warranty dispute",
+    "With the design team, attached to the basis of design as a project record",
+    "With the owner, referenced in the commissioning report and kept with the systems manual",
+    "With the commissioning provider only, as backup for the final invoice"
+   ],
+   "answer": 2,
+   "rationale": "Training documentation is delivered to the owner and kept with or referenced from the systems manual so that future staff can find it.",
+   "source": "4B. Disseminate training requirements and documentation › How it's done"
+  },
+  {
+   "id": "BX-4C-01",
+   "domain": 4,
+   "task": "C",
+   "stem": "A contractor's training plan for a building automation system lists a single session title, a date and the name of the manufacturer's sales representative as instructor. What is the best feedback from the commissioning provider?",
+   "options": [
+    "Accept the plan, because the session date falls before the substantial completion date",
+    "Request objectives, agenda, duration and an instructor who knows the installed system",
+    "Rewrite the plan in full and return it to the contractor for its signature",
+    "Approve the plan on the owner's behalf on condition that it is recorded"
+   ],
+   "answer": 1,
+   "rationale": "A plan with only titles and dates cannot be checked against the requirements, and a sales representative is not a qualified O&M trainer. The CxP gives feedback; it does not write or approve the plan.",
+   "source": "4C. Provide feedback on the contractor's training plan › Watch for"
+  },
+  {
+   "id": "BX-4C-02",
+   "domain": 4,
+   "task": "C",
+   "stem": "When is the right time for the commissioning provider to review the contractor's training plan?",
+   "options": [
+    "During construction, well before the first training session",
+    "At the first session, by observing how it is delivered",
+    "After training, by comparing attendance with the plan",
+    "At the end of warranty, with the facility staff present"
+   ],
+   "answer": 0,
+   "rationale": "The plan is reviewed before any training is given so there is time to revise it. Finding problems after a session leads to a repeat session.",
+   "source": "4C. Provide feedback on the contractor's training plan › Who and when"
+  },
+  {
+   "id": "BX-4D-01",
+   "domain": 4,
+   "task": "D",
+   "stem": "The testing, adjusting and balancing report for an office building arrives. How should the commissioning provider treat it?",
+   "options": [
+    "Review it against the acceptance criteria, spot-check as scoped, and include it",
+    "Repeat all of the balancing measurements so that the CxP can certify the report",
+    "Include it in the report without review, since the agency is responsible for it",
+    "Correct the readings that look wrong and reissue the corrected report to the owner"
+   ],
+   "answer": 0,
+   "rationale": "The CxP incorporates third-party work: it reviews the report, may verify a sample, and summarizes and includes it. It does not redo the whole test or edit another firm's report.",
+   "source": "4D. Incorporate third party testing documentation into commissioning report › Watch for"
+  },
+  {
+   "id": "BX-4D-02",
+   "domain": 4,
+   "task": "D",
+   "stem": "An electrical testing firm's report lists three breakers that failed testing, with no record of correction. What should the commissioning provider do?",
+   "options": [
+    "Treat the report as passing, since most breakers passed",
+    "Leave the electrical report out of the commissioning report",
+    "Change the three results to pass after calling the firm",
+    "Enter the uncorrected deficiencies on the issues log"
+   ],
+   "answer": 3,
+   "rationale": "A report with open deficiencies is not a passing report; deficiencies not corrected and retested go on the issues log. The CxP does not edit another firm's report.",
+   "source": "4D. Incorporate third party testing documentation into commissioning report › How it's done"
+  },
+  {
+   "id": "BX-4E-01",
+   "domain": 4,
+   "task": "E",
+   "stem": "The O&M manual submitted for a courthouse's air handlers is a catalog covering the manufacturer's whole product range, with no options marked and no serial numbers. What should the commissioning provider do?",
+   "options": [
+    "Accept it, since it contains the manufacturer's official literature",
+    "Mark up the catalog personally to show the installed options",
+    "Return comments asking for data specific to the installed units",
+    "Reject the manual formally on behalf of the design team"
+   ],
+   "answer": 2,
+   "rationale": "O&M manuals must be specific to the installed equipment; generic literature with unmarked options is not an O&M manual. The CxP comments, while acceptance stays with the design team and owner.",
+   "source": "4E. Review the contractor's turnover package deliverables › How it's done"
+  },
+  {
+   "id": "BX-4E-02",
+   "domain": 4,
+   "task": "E",
+   "stem": "A facility manager asks where operators will find the final sequences of operation together with the design intent and the OPR. Which document is that?",
+   "options": [
+    "The O&M manuals",
+    "The systems manual",
+    "The record drawings",
+    "The warranty binder"
+   ],
+   "answer": 1,
+   "rationale": "The systems manual is system-focused and holds the OPR and BOD, system descriptions, sequences and setpoints. O&M manuals are equipment-focused.",
+   "source": "4E. Review the contractor's turnover package deliverables › Watch for"
+  },
+  {
+   "id": "BX-4E-03",
+   "domain": 4,
+   "task": "E",
+   "stem": "A chiller was started six months before substantial completion to provide temporary cooling during construction. What should the commissioning provider raise during review of the warranties?",
+   "options": [
+    "The warranty begins only when the final payment is made",
+    "The manufacturer's warranty may have begun early and will end early",
+    "The contractor's warranty on the chiller is void",
+    "The chiller's warranty period restarts at each seasonal functional test"
+   ],
+   "answer": 1,
+   "rationale": "Warranties normally start at substantial completion, but equipment started early for temporary use can carry a manufacturer's warranty that began earlier. The CxP raises it so the owner and contractor settle it.",
+   "source": "4E. Review the contractor's turnover package deliverables › Watch for"
+  },
+  {
+   "id": "BX-4E-04",
+   "domain": 4,
+   "task": "E",
+   "stem": "Reviewing record drawings for a university laboratory, the commissioning provider knows that a change order relocated several isolation valves. Which check is most appropriate?",
+   "options": [
+    "Confirm the drawings show the changed items where they were actually installed",
+    "Confirm the drawings carry the same dates as the original design set",
+    "Confirm the drawings were sealed again by the engineer of record",
+    "Confirm the drawings match the approved product submittals for the relocated valves"
+   ],
+   "answer": 0,
+   "rationale": "Record drawings must show what was built, including change order revisions and actual locations. Comparing them with known field changes exposes drawings that were never updated.",
+   "source": "4E. Review the contractor's turnover package deliverables › How it's done"
+  },
+  {
+   "id": "BX-5A-01",
+   "domain": 5,
+   "task": "A",
+   "stem": "Eight months after opening, a library uses 30% more electricity than the energy model predicted. What should the commissioning provider do first?",
+   "options": [
+    "Report a warranty defect to the contractor and request corrective work",
+    "Advise the owner that the design-phase energy model was wrong and can be disregarded",
+    "Lower the space temperature setpoints to bring the consumption down",
+    "Adjust for actual weather, occupancy and hours, then review trend data for causes"
+   ],
+   "answer": 3,
+   "rationale": "Higher use than predicted is a finding, not yet a defect; the comparison is normalized first and trends are used to find causes. Many causes turn out to be operational, not warranty items.",
+   "source": "5A. Evaluate building performance › Watch for"
+  },
+  {
+   "id": "BX-5A-02",
+   "domain": 5,
+   "task": "A",
+   "stem": "Why is trend data from the building automation system preferred over spot measurements when evaluating an occupied office building?",
+   "options": [
+    "It is more accurate than a calibrated handheld instrument",
+    "It replaces most of the need to interview operators",
+    "It shows behavior over time, including nights and weekends",
+    "It is needed before utility bills can be interpreted"
+   ],
+   "answer": 2,
+   "rationale": "Trends reveal what a one-time measurement cannot: behavior over time, at night and at weekends. Interviews and utility data remain part of the evaluation.",
+   "source": "5A. Evaluate building performance › Watch for"
+  },
+  {
+   "id": "BX-5B-01",
+   "domain": 5,
+   "task": "B",
+   "stem": "A school is turned over in August, and heating plant performance could not be tested under load. What most reliably obliges the contractors to come back in winter for the seasonal test?",
+   "options": [
+    "The commissioning provider's verbal request made at turnover",
+    "The facility staff's work order issued when cold weather arrives",
+    "The requirement to return was written into the contract documents",
+    "The final commissioning report's list of recommendations"
+   ],
+   "answer": 2,
+   "rationale": "Seasonal testing is identified in the commissioning plan and the contractors' duty to return is written into the contract documents; without that, getting a contractor back after final payment is difficult.",
+   "source": "5B. Facilitate seasonal or deferred testing › How it's done"
+  },
+  {
+   "id": "BX-5B-02",
+   "domain": 5,
+   "task": "B",
+   "stem": "A functional test of a tenant floor's air system was deferred because the floor was not yet fitted out. Which statement is correct?",
+   "options": [
+    "It is treated as waived once the turnover commissioning report has been issued to the owner",
+    "It stays open, recorded with its reason, until done or until the owner decides otherwise",
+    "It becomes the facility staff's responsibility to perform without the CxP present",
+    "It is replaced by the balancing report for the remainder of the building"
+   ],
+   "answer": 1,
+   "rationale": "Deferred does not mean waived: the test is recorded with its reason and stays open until it is done or the owner formally decides otherwise.",
+   "source": "5B. Facilitate seasonal or deferred testing › Watch for"
+  },
+  {
+   "id": "BX-5C-01",
+   "domain": 5,
+   "task": "C",
+   "stem": "Operators of an office building report that one zone overheats every afternoon. After defining the problem, what should the commissioning provider establish before testing possible causes?",
+   "options": [
+    "What the system should do, from the OPR and the sequences of operation",
+    "Which contractor installed the zone's terminal equipment and its controls",
+    "How much a replacement terminal unit for the zone would cost",
+    "Whether the occupants of the zone can be moved elsewhere"
+   ],
+   "answer": 0,
+   "rationale": "Troubleshooting starts from what the system is supposed to do, taken from the OPR, the sequences and the original test results. Without the intended sequence it becomes guesswork.",
+   "source": "5C. Support troubleshooting facility issues › How it's done"
+  },
+  {
+   "id": "BX-5C-02",
+   "domain": 5,
+   "task": "C",
+   "stem": "During the warranty period, the commissioning provider traces a recurring low-temperature alarm to a control sequence that was never programmed as specified. What should the CxP recommend?",
+   "options": [
+    "That the facility staff rewrite the sequence in the controller",
+    "That the alarm be disabled so that it stops annoying the operators",
+    "That the OPR be revised so the alarm limit no longer applies",
+    "That the owner make a warranty request to the controls contractor"
+   ],
+   "answer": 3,
+   "rationale": "A defect in installation or programming within the warranty is corrected by the contractor on the owner's warranty claim. Disabling the alarm treats the symptom, and staff repairs can put the warranty at risk.",
+   "source": "5C. Support troubleshooting facility issues › Key facts"
+  },
+  {
+   "id": "BX-5C-03",
+   "domain": 5,
+   "task": "C",
+   "stem": "A comfort complaint in a laboratory is traced to the room now holding twice the equipment load it was designed for, because its use has changed. Who acts first?",
+   "options": [
+    "The contractor, by correcting the work under warranty",
+    "The CxP, by installing additional cooling capacity",
+    "The original design team, at its own expense",
+    "The owner, by updating the OPR or CFR for the new use"
+   ],
+   "answer": 3,
+   "rationale": "When the use of a space changes, the owner updates the requirements and the system may then need modification. It is not a warranty defect.",
+   "source": "5C. Support troubleshooting facility issues › Key facts"
+  },
+  {
+   "id": "BX-5C-04",
+   "domain": 5,
+   "task": "C",
+   "stem": "Facility staff have placed a heating valve in permanent manual override to stop cold complaints in one area. What is the commissioning provider's best advice?",
+   "options": [
+    "Keep the override, since the complaints have now stopped",
+    "Apply the same override to the adjacent areas as a precaution",
+    "Find and correct the root cause, then release the override",
+    "Remove the valve actuator so the override cannot be changed"
+   ],
+   "answer": 2,
+   "rationale": "A permanent override hides the problem and usually creates an energy or control problem elsewhere. The root cause is confirmed and fixed, not just the symptom.",
+   "source": "5C. Support troubleshooting facility issues › Watch for"
+  },
+  {
+   "id": "BX-5D-01",
+   "domain": 5,
+   "task": "D",
+   "stem": "A clinic has a one-year warranty that began at substantial completion. When is the end-of-warranty review generally held?",
+   "options": [
+    "At about thirteen months, so that a full year of operating trend data is available",
+    "At about ten months, leaving time to submit claims before the warranty expires",
+    "At about one month, while the contractor's crews are still working on site",
+    "At about six months, to coincide with opposite-season functional testing"
+   ],
+   "answer": 1,
+   "rationale": "With a one-year warranty the review is generally held at about ten months so defects can be claimed while the contractor is still obliged to correct them. A review after expiry has lost its main purpose.",
+   "source": "5D. Facilitate end of warranty meeting › Who and when"
+  },
+  {
+   "id": "BX-5D-02",
+   "domain": 5,
+   "task": "D",
+   "stem": "At the end-of-warranty meeting for a school, the team agrees on a list of defective items. Who submits the warranty claims to the contractor?",
+   "options": [
+    "The owner, with the CxP facilitating and documenting",
+    "The CxP, acting under its commissioning agreement",
+    "The design team, as part of contract administration",
+    "The facility staff, through the maintenance work orders"
+   ],
+   "answer": 0,
+   "rationale": "The warranty is part of the contract between the owner and the contractor, so the owner makes the claim and the contractor corrects. The CxP facilitates and documents.",
+   "source": "5D. Facilitate end of warranty meeting › Watch for"
+  },
+  {
+   "id": "BX-5E-01",
+   "domain": 5,
+   "task": "E",
+   "stem": "Four months after occupancy of a museum, operators have switched humidity control to manual because they do not understand the reset sequence. What should the commissioning provider do?",
+   "options": [
+    "Explain the sequence, show it working on trends, and help them return it to automatic",
+    "Take over operation of the humidity control until the warranty period has ended",
+    "Rewrite the sequence in a simpler form and load it into the controller",
+    "Report the operators to the owner and require the controls contractor to retrain the staff"
+   ],
+   "answer": 0,
+   "rationale": "The CxP coaches the operators and explains the reasons behind sequences; it does not operate the building or make the changes itself.",
+   "source": "5E. Support facilities staff with how to operate major equipment and systems › How it's done"
+  },
+  {
+   "id": "BX-5E-02",
+   "domain": 5,
+   "task": "E",
+   "stem": "Facility staff at a data center have changed several setpoints and schedules since turnover. Which practice should the commissioning provider encourage?",
+   "options": [
+    "Returning every value to the design figure whatever the reason",
+    "Locking the operators out of the automation system entirely",
+    "Recording the changes only in the next annual utility review",
+    "Keeping a change log and updating the systems manual to match"
+   ],
+   "answer": 3,
+   "rationale": "A log of each change with date, person and reason keeps changes deliberate, and the systems manual is updated when operation changes so that it still matches the building.",
+   "source": "5E. Support facilities staff with how to operate major equipment and systems › How it's done"
+  },
+  {
+   "id": "BX-5F-01",
+   "domain": 5,
+   "task": "F",
+   "stem": "A commissioning report issued at turnover of a research building lists winter heating tests as pending. A year later, what should the updated final report add?",
+   "options": [
+    "The contractor's final pay application, retainage release and closeout cost summary",
+    "The complete O&M manuals for each piece of commissioned equipment",
+    "Seasonal test results, issue status, warranty review results and lessons learned",
+    "A new basis of design written by the commissioning provider"
+   ],
+   "answer": 2,
+   "rationale": "The update adds what happened after turnover: seasonal and deferred test results, the status of issues, the performance evaluation, the end-of-warranty review, added training and lessons learned.",
+   "source": "5F. Update final commissioning report › How it's done"
+  },
+  {
+   "id": "BX-5F-02",
+   "domain": 5,
+   "task": "F",
+   "stem": "When the final commissioning report is updated, three issues remain unresolved. How should they be handled in the report?",
+   "options": [
+    "Left out, so that the report shows a completed project",
+    "Listed as open, each with a recommendation for the owner",
+    "Shown as closed, since the warranty period has ended",
+    "Moved into the OPR as requirements for future projects"
+   ],
+   "answer": 1,
+   "rationale": "Open issues are listed with a recommendation so that the owner can decide; they are not left out to make the report look clean.",
+   "source": "5F. Update final commissioning report › Watch for"
+  },
+  {
+   "id": "BX-6A-01",
+   "domain": 6,
+   "task": "A",
+   "stem": "An 80,000 ft² school used 800,000 kWh of electricity and 12,704 therms of gas last year. Using 1 kWh = 3.412 kBtu and 1 therm = 100 kBtu, what is its site energy use intensity?",
+   "options": [
+    "About 34 kBtu/ft²·yr",
+    "About 50 kBtu/ft²·yr",
+    "About 16 kBtu/ft²·yr",
+    "About 10 kBtu/ft²·yr"
+   ],
+   "answer": 1,
+   "rationale": "Electricity is 2,729,600 kBtu and gas is 1,270,400 kBtu, 4,000,000 kBtu in all; divided by 80,000 ft² that is 50. About 34 counts only the electricity.",
+   "source": "6A. Analyze facility documents › Example"
+  },
+  {
+   "id": "BX-6A-02",
+   "domain": 6,
+   "task": "A",
+   "stem": "The first benchmark of an office building shows an energy use intensity well above that of similar buildings. What does this tell the commissioning provider at this stage?",
+   "options": [
+    "Which systems are wasting the energy",
+    "That the building needs a capital retrofit of its HVAC equipment",
+    "That the building probably has opportunity worth investigating",
+    "That the original design did not meet the energy code"
+   ],
+   "answer": 2,
+   "rationale": "Benchmarking shows whether a building probably has opportunity, not where it is; finding the systems responsible is the job of the investigation.",
+   "source": "6A. Analyze facility documents › Watch for"
+  },
+  {
+   "id": "BX-6A-03",
+   "domain": 6,
+   "task": "A",
+   "stem": "An owner hands the commissioning provider the last four months of electric bills to start an existing building commissioning project. What should the provider ask for?",
+   "options": [
+    "At least 12 consecutive months of bills for every fuel",
+    "The same four months of bills from the previous year",
+    "The last 24 months of electric bills only",
+    "The design energy model in place of the bills"
+   ],
+   "answer": 0,
+   "rationale": "At least 12 consecutive months for every fuel are needed to see a full year; 24 to 36 months is better. Four months, even paired with last year, cannot show the annual pattern.",
+   "source": "6A. Analyze facility documents › How it's done"
+  },
+  {
+   "id": "BX-6A-04",
+   "domain": 6,
+   "task": "A",
+   "stem": "During the document review for a hospital wing, the commissioning provider finds that no sequences of operation exist for the air handlers. What is the best way to treat this?",
+   "options": [
+    "Stop the project until the original designer supplies them",
+    "Record it as a finding and propose re-creating them as scope",
+    "Assume the systems run as the equipment manufacturer intended",
+    "Leave it out, since missing documents are the owner's concern"
+   ],
+   "answer": 1,
+   "rationale": "Missing or outdated documents are a finding in themselves, and re-creating them may need to be added to the scope; the project does not stop and the gap is not ignored.",
+   "source": "6A. Analyze facility documents › Watch for"
+  },
+  {
+   "id": "BX-6B-01",
+   "domain": 6,
+   "task": "B",
+   "stem": "On an existing building commissioning project, who decides which systems are in scope and how much is spent?",
+   "options": [
+    "The commissioning provider",
+    "The controls contractor",
+    "The building operators",
+    "The owner"
+   ],
+   "answer": 3,
+   "rationale": "The owner defines the scope and budget; the commissioning provider screens the building, advises and writes the scope down.",
+   "source": "6B. Establish the scope of project › Watch for"
+  },
+  {
+   "id": "BX-6B-02",
+   "domain": 6,
+   "task": "B",
+   "stem": "An owner wants to retro-commission an office building this year. The document review shows the central plant and all air handlers are to be replaced in a major renovation next year. What should the commissioning provider advise?",
+   "options": [
+    "Retro-commission now so the new plant is sized correctly",
+    "Commission the renovation work instead of the old systems",
+    "Limit the project to benchmarking for now",
+    "Proceed, but test only a sample of the air handlers"
+   ],
+   "answer": 1,
+   "rationale": "A building about to get a major renovation is a poor EBCx candidate now; the better use of the money is to commission the new work.",
+   "source": "6B. Establish the scope of project › How it's done"
+  },
+  {
+   "id": "BX-6B-03",
+   "domain": 6,
+   "task": "B",
+   "stem": "A ten-year-old laboratory building was commissioned when it was built. Its use has changed and its energy use has drifted upward. A one-time project to restore its performance is best described as:",
+   "options": [
+    "Retro-commissioning",
+    "A commercial energy audit",
+    "Re-commissioning",
+    "New-construction commissioning"
+   ],
+   "answer": 2,
+   "rationale": "Re-commissioning applies to a building that was commissioned before; retro-commissioning is for one that never was.",
+   "source": "6B. Establish the scope of project › How it's done"
+  },
+  {
+   "id": "BX-6B-04",
+   "domain": 6,
+   "task": "B",
+   "stem": "An owner proposes a scope that ends when the commissioning provider delivers the investigation report. What is the main risk the provider should point out?",
+   "options": [
+    "The findings may never be implemented",
+    "The current facility requirements cannot be written",
+    "The utility bills cannot be benchmarked",
+    "The operators cannot be interviewed"
+   ],
+   "answer": 0,
+   "rationale": "A scope that stops at the investigation report often produces a list nobody acts on; how measures will be funded and carried out should be agreed at the start.",
+   "source": "6B. Establish the scope of project › Watch for"
+  },
+  {
+   "id": "BX-6B-05",
+   "domain": 6,
+   "task": "B",
+   "stem": "Which building is the BEST candidate for existing building commissioning?",
+   "options": [
+    "One with failed chillers and boilers awaiting replacement funding",
+    "One with no automation system and no operating staff",
+    "One scheduled for a new central plant next year",
+    "One with a working BAS, sound equipment and supportive staff"
+   ],
+   "answer": 3,
+   "rationale": "Good candidates have a working building automation system, equipment with useful life left and supportive operators; EBCx is not a substitute for replacing worn-out equipment.",
+   "source": "6B. Establish the scope of project › How it's done"
+  },
+  {
+   "id": "BX-6B-06",
+   "domain": 6,
+   "task": "B",
+   "stem": "The facility manager suggests leaving the building operators out of the project team until the final training session, to save their time. What is the best response?",
+   "options": [
+    "Agree, because operators only need the final report",
+    "Agree, but send them the meeting minutes",
+    "Include them from the start of the project",
+    "Replace them on the team with the controls contractor"
+   ],
+   "answer": 2,
+   "rationale": "Operators belong on the team from the first day: they know the building's history, and they are the ones who keep or lose the savings afterwards.",
+   "source": "6B. Establish the scope of project › Watch for"
+  },
+  {
+   "id": "BX-6C-01",
+   "domain": 6,
+   "task": "C",
+   "stem": "A system in an existing office operates exactly as the original design documents describe, but the floor it serves has since become a call center running two shifts. In existing building commissioning, the system is judged against:",
+   "options": [
+    "The original basis of design",
+    "The current facility requirements",
+    "The original sequences of operation",
+    "The energy code in force when it was built"
+   ],
+   "answer": 1,
+   "rationale": "EBCx findings are judged against the current facility requirements; a system that matches the original design can still fail them when the use of the space has changed.",
+   "source": "6C. Facilitate current facility requirements › Watch for"
+  },
+  {
+   "id": "BX-6C-02",
+   "domain": 6,
+   "task": "C",
+   "stem": "While the current facility requirements for a school are being developed, the principal wants the gym conditioned every evening and the energy manager wants it off after 4 p.m. What should the commissioning provider do?",
+   "options": [
+    "Choose the option that saves the most energy",
+    "Record the principal's request, since occupants come first",
+    "Ask the facility manager to settle it and record the result",
+    "Put both requests to the owner to decide, then record the decision"
+   ],
+   "answer": 3,
+   "rationale": "The provider facilitates and drafts; the owner provides the content, settles conflicts and approves the document.",
+   "source": "6C. Facilitate current facility requirements › Who and when"
+  },
+  {
+   "id": "BX-6C-03",
+   "domain": 6,
+   "task": "C",
+   "stem": "No current facility requirements document exists for a laboratory building, and the owner wants trending and testing to start immediately. Why should the document be written first?",
+   "options": [
+    "Without it there is no yardstick for judging what counts as a problem",
+    "Without it the utility will not release the billing and interval data",
+    "Without it the controls contractor cannot set up trends",
+    "Without it the utility bills cannot be analyzed"
+   ],
+   "answer": 0,
+   "rationale": "The CFR is the yardstick for the investigation; without it there is nothing to say whether an observed condition is a problem.",
+   "source": "6C. Facilitate current facility requirements › Watch for"
+  },
+  {
+   "id": "BX-6C-04",
+   "domain": 6,
+   "task": "C",
+   "stem": "Which item belongs in the current facility requirements?",
+   "options": [
+    "The step-by-step procedure for testing the economizer",
+    "The list of findings with costs and paybacks",
+    "Occupied and unoccupied temperature requirements by area",
+    "The project team's roles and communication protocol"
+   ],
+   "answer": 2,
+   "rationale": "The CFR states what the building must do, such as hours and temperature and humidity requirements; test procedures, findings and team protocols belong in other documents.",
+   "source": "6C. Facilitate current facility requirements › Inputs and outputs"
+  },
+  {
+   "id": "BX-6D-01",
+   "domain": 6,
+   "task": "D",
+   "stem": "Which document sets out the team's roles, the schedule, the investigation methods and how findings will be approved on an existing building commissioning project?",
+   "options": [
+    "The current facility requirements",
+    "The findings log",
+    "The final report",
+    "The EBCx plan"
+   ],
+   "answer": 3,
+   "rationale": "The EBCx plan describes how the process will run. The CFR says what the building must achieve, the findings log what was found and the report the results.",
+   "source": "6D. Prepare EBCx plan › Watch for"
+  },
+  {
+   "id": "BX-6D-02",
+   "domain": 6,
+   "task": "D",
+   "stem": "The investigation of a hospital is finished and the owner has selected twelve measures. What should happen to the EBCx plan?",
+   "options": [
+    "It is closed, because the planning step is now complete",
+    "It is updated with the implementation and verification approach",
+    "It is replaced by the findings log, which now tracks the measures",
+    "It is merged into the current facility requirements"
+   ],
+   "answer": 1,
+   "rationale": "The plan is a living document updated at the end of each step; after the investigation it gains the implementation and verification approach for the selected measures.",
+   "source": "6D. Prepare EBCx plan › How it's done"
+  },
+  {
+   "id": "BX-6D-03",
+   "domain": 6,
+   "task": "D",
+   "stem": "Who normally writes the EBCx plan, and who accepts it?",
+   "options": [
+    "The commissioning provider writes it; the owner accepts it",
+    "The owner writes it; the commissioning provider accepts it",
+    "The controls contractor writes it; the operators accept it",
+    "The facility manager writes it; the code official accepts it"
+   ],
+   "answer": 0,
+   "rationale": "The commissioning provider writes the plan in the planning step and the owner accepts it; it is then presented at the kick-off meeting.",
+   "source": "6D. Prepare EBCx plan › Who and when"
+  },
+  {
+   "id": "BX-6D-04",
+   "domain": 6,
+   "task": "D",
+   "stem": "In new construction, contractors are bound to their commissioning duties by the commissioning specifications. On an existing building project there is usually no such contract language. What follows from this?",
+   "options": [
+    "Service contractors have no part in the project",
+    "The commissioning provider may then direct the service contractors itself",
+    "The plan and the owner's agreements must make responsibilities clear",
+    "The original construction specifications apply again"
+   ],
+   "answer": 2,
+   "rationale": "With no commissioning specifications, the EBCx plan and the owner's agreements with service contractors have to spell out who does what; the provider still has no contract with them.",
+   "source": "6D. Prepare EBCx plan › Watch for"
+  },
+  {
+   "id": "BX-6E-01",
+   "domain": 6,
+   "task": "E",
+   "stem": "During a walk-through, the commissioning provider finds a chilled-water valve in manual and fully open. The savings from the project are to be verified later. What should the provider do first?",
+   "options": [
+    "Have the operator return the valve to automatic at once",
+    "Leave it unrecorded until the functional tests",
+    "Ask the controls contractor to replace the valve",
+    "Record the as-found condition before anything is changed"
+   ],
+   "answer": 3,
+   "rationale": "The as-found condition is observed and recorded before any change; if savings are to be verified, baseline data must exist before the fix.",
+   "source": "6E. Conduct site investigation activities › Watch for"
+  },
+  {
+   "id": "BX-6E-02",
+   "domain": 6,
+   "task": "E",
+   "stem": "A rooftop exhaust fan has no point on the building automation system, and the commissioning provider needs to know when it runs. What is the best way to find out?",
+   "options": [
+    "Ask the operator what the exhaust fan's schedule is supposed to be",
+    "Install a portable data logger on the fan for the monitoring period",
+    "Read the run hours from the fan motor nameplate",
+    "Take one spot measurement of the fan's current during the walk-through"
+   ],
+   "answer": 1,
+   "rationale": "Portable data loggers are used where there is no BAS point. A spot measurement shows one moment, and the intended schedule is not evidence of actual operation.",
+   "source": "6E. Conduct site investigation activities › How it's done"
+  },
+  {
+   "id": "BX-6E-03",
+   "domain": 6,
+   "task": "E",
+   "stem": "Operators of an office building have overridden several air handlers to run continuously. How should the commissioning provider treat the overrides?",
+   "options": [
+    "As symptoms of unsolved problems, and ask why each was made",
+    "As operator errors to be reported to the owner",
+    "As normal operation outside the project scope",
+    "As settings to release immediately during the walk-through"
+   ],
+   "answer": 0,
+   "rationale": "An override is usually a symptom of a problem that was never solved; the operators are the best source for the reason, and the finding includes the root cause.",
+   "source": "6E. Conduct site investigation activities › Watch for"
+  },
+  {
+   "id": "BX-6E-04",
+   "domain": 6,
+   "task": "E",
+   "stem": "A diagnostic monitoring plan for a school's air handlers trends the points from 9 a.m. to 3 p.m. on one Tuesday. What is its main weakness?",
+   "options": [
+    "The sampling should be done by data loggers only",
+    "It should wait until functional testing is complete",
+    "It misses unoccupied hours and the weekend",
+    "It should trend utility meters, not equipment"
+   ],
+   "answer": 2,
+   "rationale": "The monitoring period must be long enough to show occupied and unoccupied hours, weekdays and a weekend; many problems show up at night and on weekends.",
+   "source": "6E. Conduct site investigation activities › How it's done"
+  },
+  {
+   "id": "BX-6E-05",
+   "domain": 6,
+   "task": "E",
+   "stem": "What is the difference between diagnostic monitoring and functional testing in an existing building?",
+   "options": [
+    "Monitoring is done by the owner; testing by the contractor",
+    "Monitoring uses interval meters; testing uses the monthly utility bills",
+    "Monitoring comes after testing to confirm the results only",
+    "Monitoring watches normal operation; testing makes the system respond"
+   ],
+   "answer": 3,
+   "rationale": "Trending and loggers are passive and watch normal operation; functional testing is active. Monitoring usually comes first and shows what to test.",
+   "source": "6E. Conduct site investigation activities › Watch for"
+  },
+  {
+   "id": "BX-6E-06",
+   "domain": 6,
+   "task": "E",
+   "stem": "Trend data shows the mixed-air temperature of an air handler reading higher than both the outdoor-air and the return-air temperatures. What should the commissioning provider do before drawing conclusions?",
+   "options": [
+    "Log an economizer failure and estimate the savings",
+    "Check the calibration of the three sensors",
+    "Recommend replacing the mixed-air dampers",
+    "Lengthen the trend period by two weeks"
+   ],
+   "answer": 1,
+   "rationale": "A BAS value is only as good as its sensor; the sensors that conclusions depend on are checked before the data is interpreted.",
+   "source": "6E. Conduct site investigation activities › How it's done"
+  },
+  {
+   "id": "BX-6F-01",
+   "domain": 6,
+   "task": "F",
+   "stem": "During existing building commissioning of an office, a functional test of the chiller staging sequence fails. No construction contract or warranty covers the plant. What happens next?",
+   "options": [
+    "The installing contractor must correct it under warranty",
+    "The commissioning provider reprograms the staging sequence on the spot",
+    "It is logged as a finding with a recommended measure for the owner",
+    "The test is repeated until the staging sequence passes"
+   ],
+   "answer": 2,
+   "rationale": "In an existing building a failed test is a finding: it goes on the findings log with a recommendation and the owner decides whether to fund the fix. There is usually no construction contract to send it back under.",
+   "source": "6F. Conduct system testing › Watch for"
+  },
+  {
+   "id": "BX-6F-02",
+   "domain": 6,
+   "task": "F",
+   "stem": "During functional testing of an existing hospital air handler, who should operate the equipment and the building automation system?",
+   "options": [
+    "The facility operators or the controls contractor",
+    "The commissioning provider who wrote the procedure",
+    "The hospital's clinical department staff",
+    "The original design engineer of record"
+   ],
+   "answer": 0,
+   "rationale": "The commissioning provider writes the procedures and directs and documents the tests; those who normally operate the equipment operate it.",
+   "source": "6F. Conduct system testing › Who and when"
+  },
+  {
+   "id": "BX-6F-03",
+   "domain": 6,
+   "task": "F",
+   "stem": "A commissioning provider overrode the outdoor-air temperature input to test an economizer in winter, and the test is complete. What is the essential last step?",
+   "options": [
+    "Leave the override in place so the owner can see the result firsthand",
+    "Recalibrate the outdoor-air sensor against a reference",
+    "Trend the unit for two weeks before releasing anything",
+    "Release the override and confirm normal operation with the operator"
+   ],
+   "answer": 3,
+   "rationale": "Every simulated value must be released and the system returned to normal, confirmed with the operator; a forgotten override is a new problem created by the test.",
+   "source": "6F. Conduct system testing › How it's done"
+  },
+  {
+   "id": "BX-6F-04",
+   "domain": 6,
+   "task": "F",
+   "stem": "A commissioning provider plans a test of the cooling plant's response to a power failure in an operating data center. What is required before the test?",
+   "options": [
+    "A verbal go-ahead from the shift lead on duty and an agreed start time",
+    "Owner's written approval, a step-by-step procedure and a back-out plan",
+    "The EBCx plan already issued and a confirmed test date",
+    "Testing a sample of the terminal units first"
+   ],
+   "answer": 1,
+   "rationale": "In critical facilities, tests that could interrupt service need the owner's written approval, a step-by-step procedure, a back-out method and often an off-hours window.",
+   "source": "6F. Conduct system testing › Watch for"
+  },
+  {
+   "id": "BX-6F-05",
+   "domain": 6,
+   "task": "F",
+   "stem": "An office building has 300 identical variable-air-volume terminal units. What is the usual approach to testing them in existing building commissioning?",
+   "options": [
+    "Test a sample and widen it if the sample shows problems",
+    "Test all of them before any other system",
+    "Leave them out of scope because there are too many to test",
+    "Rely on the test and balance report from construction"
+   ],
+   "answer": 0,
+   "rationale": "Repeated equipment is tested by sampling, and the sample is widened if it shows problems.",
+   "source": "6F. Conduct system testing › Key facts"
+  },
+  {
+   "id": "BX-6F-06",
+   "domain": 6,
+   "task": "F",
+   "stem": "Which function of an existing system is most suited to active testing rather than passive monitoring?",
+   "options": [
+    "The daily start and stop schedule",
+    "The supply-air temperature reset over a week",
+    "The freeze-protection safety shutdown",
+    "The night setback temperatures"
+   ],
+   "answer": 2,
+   "rationale": "Active testing suits modes that seldom occur in normal operation, such as safeties; schedules, resets and setbacks show up in trends.",
+   "source": "6F. Conduct system testing › Key facts"
+  },
+  {
+   "id": "BX-6F-07",
+   "domain": 6,
+   "task": "F",
+   "stem": "While testing a school air handler, the commissioning provider sees that a supply-air temperature setpoint is plainly wrong and could be corrected in seconds. What should be done first?",
+   "options": [
+    "Correct it and note the new value only",
+    "Finish the test and mention it at hand-off",
+    "Ask the owner to hire a controls contractor",
+    "Record the as-found result before any adjustment"
+   ],
+   "answer": 3,
+   "rationale": "The as-found result is recorded before any adjustment, even when the fix is easy, so there is a baseline and a record of the finding.",
+   "source": "6F. Conduct system testing › Watch for"
+  },
+  {
+   "id": "BX-6F-08",
+   "domain": 6,
+   "task": "F",
+   "stem": "Which item is NOT a normal part of a written functional test procedure for an existing system?",
+   "options": [
+    "The expected response and acceptance criteria",
+    "The estimated payback of the likely repair",
+    "The steps to return the system to normal",
+    "The prerequisites for the test"
+   ],
+   "answer": 1,
+   "rationale": "A procedure has its purpose, prerequisites, steps, expected response, acceptance criteria and the return to normal. Cost and payback are not part of it.",
+   "source": "6F. Conduct system testing › How it's done"
+  },
+  {
+   "id": "BX-6G-01",
+   "domain": 6,
+   "task": "G",
+   "stem": "Repairing the economizers on a laboratory support building would cost $6,000 and save $4,000 a year. What is the simple payback?",
+   "options": [
+    "1.5 years",
+    "0.67 year",
+    "2.4 years",
+    "10 years"
+   ],
+   "answer": 0,
+   "rationale": "Simple payback is implementation cost divided by annual cost savings: 6,000 ÷ 4,000 = 1.5 years. Dividing the other way gives 0.67.",
+   "source": "6G. Recommend corrective measures and improvements › Key facts"
+  },
+  {
+   "id": "BX-6G-02",
+   "domain": 6,
+   "task": "G",
+   "stem": "During retro-commissioning of an office, the commissioning provider finds that the chiller is at the end of its life. How should this be handled?",
+   "options": [
+    "Leave it out, because EBCx covers operational measures only",
+    "Stop the project until the chiller is replaced",
+    "Record it and refer it to the owner's capital plan",
+    "Replace it within the EBCx implementation budget"
+   ],
+   "answer": 2,
+   "rationale": "Capital projects found along the way are recorded and referred to the owner's capital planning or an energy audit; they are neither dropped nor forced into the EBCx budget.",
+   "source": "6G. Recommend corrective measures and improvements › Watch for"
+  },
+  {
+   "id": "BX-6G-03",
+   "domain": 6,
+   "task": "G",
+   "stem": "The findings log for a hospital includes an operating-room pressurization problem that would save no energy if corrected. Should it stay on the list?",
+   "options": [
+    "No, because the findings log is for energy-saving measures",
+    "No, it belongs only in the meeting minutes",
+    "Yes, but only if the fix costs nothing",
+    "Yes, because it affects the current facility requirements"
+   ],
+   "answer": 3,
+   "rationale": "Findings that save no energy still belong on the list when they affect the CFR, such as comfort, ventilation, safety or reliability.",
+   "source": "6G. Recommend corrective measures and improvements › Watch for"
+  },
+  {
+   "id": "BX-6G-04",
+   "domain": 6,
+   "task": "G",
+   "stem": "The investigation of a school is complete and the findings log is ready. Who selects the measures to implement?",
+   "options": [
+    "The commissioning provider",
+    "The owner",
+    "The controls contractor",
+    "The building operators"
+   ],
+   "answer": 1,
+   "rationale": "The commissioning provider diagnoses, estimates and recommends; the owner selects. A provider who implements before the owner has selected has overstepped.",
+   "source": "6G. Recommend corrective measures and improvements › Who and when"
+  },
+  {
+   "id": "BX-6G-05",
+   "domain": 6,
+   "task": "G",
+   "stem": "A commissioning provider estimates savings separately for a supply-air temperature reset and for a static-pressure reset on the same air handlers, then adds the two. What is wrong with this?",
+   "options": [
+    "The measures interact, so the sum overstates the savings",
+    "Savings may only be estimated for capital measures",
+    "Savings must be taken from utility bills at this stage",
+    "The two measures cannot be implemented together"
+   ],
+   "answer": 0,
+   "rationale": "Measures that affect each other must be accounted for together; adding measure-by-measure savings counts some savings twice.",
+   "source": "6G. Recommend corrective measures and improvements › How it's done"
+  },
+  {
+   "id": "BX-6G-06",
+   "domain": 6,
+   "task": "G",
+   "stem": "Which record holds every finding of an existing building commissioning project with its recommended measure, cost, savings, priority and status?",
+   "options": [
+    "The EBCx plan",
+    "The kick-off meeting minutes",
+    "The findings log",
+    "The current facility requirements"
+   ],
+   "answer": 2,
+   "rationale": "The findings log, or master list of findings, is the record of every finding and its status; meeting minutes are not a substitute.",
+   "source": "6G. Recommend corrective measures and improvements › Inputs and outputs"
+  },
+  {
+   "id": "BX-6H-01",
+   "domain": 6,
+   "task": "H",
+   "stem": "The controls contractor emails that a new optimal-start sequence has been programmed on all air handlers of an office building. When does the commissioning provider close the finding?",
+   "options": [
+    "On receipt of the contractor's email and updated sequence",
+    "When the owner approves and pays the contractor's invoice",
+    "At the next annual review of the building",
+    "After inspection and a retest or trend confirm it works"
+   ],
+   "answer": 3,
+   "rationale": "Implemented is not verified: a measure is closed on the log only after the commissioning provider has confirmed that it works.",
+   "source": "6H. Oversee implementation of corrective measures and improvements › Watch for"
+  },
+  {
+   "id": "BX-6H-02",
+   "domain": 6,
+   "task": "H",
+   "stem": "During implementation, the commissioning provider sees that a service contractor's repair does not match the agreed scope of work. What should the provider do?",
+   "options": [
+    "Instruct the contractor to redo the work",
+    "Report it to the owner with a recommendation",
+    "Withhold the contractor's payment",
+    "Correct the work itself and note it in the log"
+   ],
+   "answer": 1,
+   "rationale": "The provider has no contract with the contractors; direction and payment go through the owner, and the provider reports and recommends.",
+   "source": "6H. Oversee implementation of corrective measures and improvements › Watch for"
+  },
+  {
+   "id": "BX-6H-03",
+   "domain": 6,
+   "task": "H",
+   "stem": "The owner of a school defers four selected measures to next year's budget. What happens to them in the project records?",
+   "options": [
+    "They stay on the log as deferred and go into the final report",
+    "They are removed from the findings log until the owner funds them",
+    "They are moved to the current facility requirements",
+    "They are recorded only in the meeting minutes"
+   ],
+   "answer": 0,
+   "rationale": "Deferred measures are kept on the log with their status and reason and carried into the final report; they are not deleted.",
+   "source": "6H. Oversee implementation of corrective measures and improvements › Watch for"
+  },
+  {
+   "id": "BX-6H-04",
+   "domain": 6,
+   "task": "H",
+   "stem": "After a revised static-pressure reset sequence is implemented and verified at a laboratory building, which follow-up matters most for keeping the change?",
+   "options": [
+    "Issuing a new EBCx plan to the whole project team",
+    "Re-benchmarking the building against its peers",
+    "Updating the sequences and backing up the BAS program",
+    "Repeating the interviews with the operators"
+   ],
+   "answer": 2,
+   "rationale": "Documentation is updated after implementation: sequences, setpoint lists, control drawings and a BAS backup. Undocumented changes are lost when a controller is reloaded or staff change.",
+   "source": "6H. Oversee implementation of corrective measures and improvements › How it's done"
+  },
+  {
+   "id": "BX-6I-01",
+   "domain": 6,
+   "task": "I",
+   "stem": "The winter after a retro-commissioning project at an office, the gas bills are 6% lower than the winter before, and the facility manager wants to report 6% savings. That winter was much milder. What should the commissioning provider do?",
+   "options": [
+    "Report the 6% as verified savings",
+    "Report no savings until three years of bills exist",
+    "Use the estimated savings and ignore the bills",
+    "Adjust the baseline to the same weather before comparing"
+   ],
+   "answer": 3,
+   "rationale": "Comparing bills year to year without adjusting for weather is the classic error; a mild winter can look like savings. Baseline and post-project use must be put on the same conditions.",
+   "source": "6I. Conduct performance verification › Watch for"
+  },
+  {
+   "id": "BX-6I-02",
+   "domain": 6,
+   "task": "I",
+   "stem": "A set of scheduling fixes at a hospital is expected to save about 2% of the building's electricity. Which verification approach fits best?",
+   "options": [
+    "Whole-building utility bill analysis, before and after",
+    "Measurement at the affected systems, before and after",
+    "A comparison of ENERGY STAR scores",
+    "A calibrated simulation of the whole campus"
+   ],
+   "answer": 1,
+   "rationale": "Savings of a few percent are lost in the normal variation of a whole-building meter, so measure-level methods (Options A and B, or before-and-after trends) are the better fit.",
+   "source": "6I. Conduct performance verification › Watch for"
+  },
+  {
+   "id": "BX-6I-03",
+   "domain": 6,
+   "task": "I",
+   "stem": "A lighting-controls measure is verified by measuring the fixture power and estimating the hours of operation. Which M&V option is this?",
+   "options": [
+    "Option A",
+    "Option B",
+    "Option C",
+    "Option D"
+   ],
+   "answer": 0,
+   "rationale": "Option A isolates one measure, measures the key parameter and estimates the rest. Option B would measure all the parameters, including the hours.",
+   "source": "6I. Conduct performance verification › Key facts"
+  },
+  {
+   "id": "BX-6I-04",
+   "domain": 6,
+   "task": "I",
+   "stem": "A building's weather-adjusted baseline for the reporting period is 1,000,000 kWh. Actual use was 880,000 kWh, and a new server room added during the period used 30,000 kWh. What are the savings from the commissioning measures?",
+   "options": [
+    "90,000 kWh",
+    "120,000 kWh",
+    "150,000 kWh",
+    "30,000 kWh"
+   ],
+   "answer": 2,
+   "rationale": "Savings are baseline minus reporting-period energy, with a non-routine adjustment for the added load: 1,000,000 − (880,000 − 30,000) = 150,000 kWh. 120,000 ignores the server room.",
+   "source": "6I. Conduct performance verification › Key facts"
+  },
+  {
+   "id": "BX-6I-05",
+   "domain": 6,
+   "task": "I",
+   "stem": "When must the baseline data for verifying an EBCx measure be collected?",
+   "options": [
+    "During the hand-off step",
+    "Within a year after implementation",
+    "At any time, since it can be recreated",
+    "Before the measure is implemented"
+   ],
+   "answer": 3,
+   "rationale": "Baseline data must be gathered before the measures go in; once the system is changed, the earlier behavior cannot be recreated.",
+   "source": "6I. Conduct performance verification › Watch for"
+  },
+  {
+   "id": "BX-6I-06",
+   "domain": 6,
+   "task": "I",
+   "stem": "After a chilled-water reset is implemented at a university building, a retest shows the sequence works exactly as written. What has this established?",
+   "options": [
+    "That the measure is producing its estimated energy savings",
+    "That the measure operates correctly, but not its savings",
+    "That no further trending of the plant is needed",
+    "That the baseline data was collected correctly"
+   ],
+   "answer": 1,
+   "rationale": "Verifying that a measure operates correctly is not the same as verifying its savings; a project normally needs both.",
+   "source": "6I. Conduct performance verification › Watch for"
+  },
+  {
+   "id": "BX-6J-01",
+   "domain": 6,
+   "task": "J",
+   "stem": "A retro-commissioning project at an office ends with 15 measures implemented, 5 deferred and 2 declined by the owner. What should the final report show?",
+   "options": [
+    "All 22 findings with their final status and reasons",
+    "The 15 implemented measures only",
+    "The implemented and deferred measures only",
+    "A summary of savings without the findings log"
+   ],
+   "answer": 0,
+   "rationale": "The final report carries the complete findings log with the status of every finding; leaving out deferred and declined items hides what the owner still has to decide.",
+   "source": "6J. Prepare EBCx reports › Watch for"
+  },
+  {
+   "id": "BX-6J-02",
+   "domain": 6,
+   "task": "J",
+   "stem": "Where should the revised sequences of operation produced by an EBCx project be placed so that operators use them from day to day?",
+   "options": [
+    "In the EBCx plan, as an appendix",
+    "In the minutes of the kick-off meeting",
+    "In the systems manual, and in the report",
+    "In the utility bill analysis file"
+   ],
+   "answer": 2,
+   "rationale": "The report is a record of the project; the systems manual is the building's operating reference, so updated sequences and setpoints go there too.",
+   "source": "6J. Prepare EBCx reports › Watch for"
+  },
+  {
+   "id": "BX-6J-03",
+   "domain": 6,
+   "task": "J",
+   "stem": "How does the investigation report differ from the final EBCx report?",
+   "options": [
+    "The investigation report is written by the owner; the final report is not",
+    "The final report is issued before implementation begins",
+    "The investigation report replaces the findings log entirely",
+    "The investigation report recommends; the final report records what was done"
+   ],
+   "answer": 3,
+   "rationale": "The investigation report closes the investigation step with recommendations; the final report, a hand-off deliverable, records what was actually done and the results.",
+   "source": "6J. Prepare EBCx reports › Watch for"
+  },
+  {
+   "id": "BX-6J-04",
+   "domain": 6,
+   "task": "J",
+   "stem": "Which item should the final EBCx report contain so that the benefits of the project last?",
+   "options": [
+    "The original construction specifications and drawings",
+    "Recommendations for tracking and ongoing commissioning",
+    "The contractors' invoices for the work",
+    "The manufacturers' equipment manuals"
+   ],
+   "answer": 1,
+   "rationale": "The final report includes recommendations for keeping the benefits: what to track, how often and who is responsible, including a plan for ongoing commissioning.",
+   "source": "6J. Prepare EBCx reports › Inputs and outputs"
+  },
+  {
+   "id": "BX-6K-01",
+   "domain": 6,
+   "task": "K",
+   "stem": "Six months after an EBCx project at an office, several of the new control strategies have been overridden by the operators. What is the most likely gap in the hand-off?",
+   "options": [
+    "The operators were not taught why the changes were made",
+    "The final report had no executive summary",
+    "The findings log had no payback column",
+    "The EBCx plan was not updated at the end of implementation"
+   ],
+   "answer": 0,
+   "rationale": "Savings fade when operators do not know why a change was made and override it at the first complaint; explaining the reason matters as much as the procedure.",
+   "source": "6K. Conduct training › Watch for"
+  },
+  {
+   "id": "BX-6K-02",
+   "domain": 6,
+   "task": "K",
+   "stem": "The facility manager of a hospital proposes that only the day-shift lead attend the hand-off training. What should the commissioning provider recommend?",
+   "options": [
+    "Accept, since the lead can brief the night and weekend shifts",
+    "Send the final report to the other shifts instead",
+    "Train all shifts and record the sessions for future staff",
+    "Postpone training until the next project"
+   ],
+   "answer": 2,
+   "rationale": "Training only one shift leaves the people who answer night calls untrained, and handing over the report is not training; recordings and materials serve later staff.",
+   "source": "6K. Conduct training › Watch for"
+  },
+  {
+   "id": "BX-6K-03",
+   "domain": 6,
+   "task": "K",
+   "stem": "What is the best way to confirm that hand-off training on a revised chiller plant sequence was effective?",
+   "options": [
+    "Count the hours of training delivered",
+    "Collect the signed attendance sheets for the final report",
+    "Give each operator a copy of the revised sequence",
+    "Have operators demonstrate the task, and follow up later"
+   ],
+   "answer": 3,
+   "rationale": "Effectiveness is checked by having operators demonstrate a task and by following up later; attendance records show only that people were present.",
+   "source": "6K. Conduct training › How it's done"
+  },
+  {
+   "id": "BX-6K-04",
+   "domain": 6,
+   "task": "K",
+   "stem": "Which approach to hand-off training for building operators is most effective?",
+   "options": [
+    "A classroom lecture on commissioning theory and energy codes",
+    "Hands-on sessions at the building's own BAS and equipment",
+    "A written summary distributed by email",
+    "A guided tour of a similar building nearby"
+   ],
+   "answer": 1,
+   "rationale": "Training is taught on the building's own systems and BAS screens, tied to the changes made, not only in a classroom.",
+   "source": "6K. Conduct training › How it's done"
+  },
+  {
+   "id": "BX-7A-01",
+   "domain": 7,
+   "task": "A",
+   "stem": "An owner starting an ongoing commissioning program wants to buy analytics software first and decide later what to track. What should the commissioning provider advise?",
+   "options": [
+    "Buy the software with the most features, then pick indicators",
+    "Define the indicators first, then choose tools to suit them",
+    "Track only the monthly utility bills for now",
+    "Wait for the next retro-commissioning project"
+   ],
+   "answer": 1,
+   "rationale": "The indicators and analytics are defined first and the tools are specified or improved to suit them, not the other way round.",
+   "source": "7A. Develop ongoing commissioning plan › Watch for"
+  },
+  {
+   "id": "BX-7A-02",
+   "domain": 7,
+   "task": "A",
+   "stem": "An ongoing commissioning plan for a school lists indicators, tools and a reporting cycle, but names no responsible person and has no budget. What is the most likely result?",
+   "options": [
+    "The savings from the earlier project will fade",
+    "The preventive maintenance program will stop",
+    "The current facility requirements will become invalid",
+    "The utility will stop providing meter data"
+   ],
+   "answer": 0,
+   "rationale": "The plan needs a named owner on the facility side and a budget; a plan with no one responsible is the usual reason savings fade.",
+   "source": "7A. Develop ongoing commissioning plan › Watch for"
+  },
+  {
+   "id": "BX-7B-01",
+   "domain": 7,
+   "task": "B",
+   "stem": "A facility team wants software that automatically applies rules to building automation system data to flag a leaking heating valve. Which tool does this?",
+   "options": [
+    "Utility bill analysis",
+    "Benchmarking",
+    "Fault detection and diagnostics",
+    "An energy information system"
+   ],
+   "answer": 2,
+   "rationale": "FDD applies rules to BAS data to detect faults and suggest causes. An energy information system works on meter data and shows when and how much, not which component.",
+   "source": "7B. Evaluate building performance › Key facts"
+  },
+  {
+   "id": "BX-7B-02",
+   "domain": 7,
+   "task": "B",
+   "stem": "An energy information system shows the night base load of an office building rising steadily over a month while total monthly energy has barely changed. What should the energy manager do?",
+   "options": [
+    "Wait until the monthly total exceeds its target",
+    "Reset the baseline to the new night load",
+    "Replace the interval meter",
+    "Log it as an issue and look at system-level trends"
+   ],
+   "answer": 3,
+   "rationale": "The indicator has deviated from its baseline even though the total has not; the issue is logged and BAS trends are used to find which system is responsible.",
+   "source": "7B. Evaluate building performance › Example"
+  },
+  {
+   "id": "BX-7B-03",
+   "domain": 7,
+   "task": "B",
+   "stem": "A newly installed monitoring system at a laboratory reports dozens of faults in its first week. What should be confirmed before acting on them?",
+   "options": [
+    "That the sensors are calibrated and the data is reliable",
+    "That the faults have been sent to the owner",
+    "That the building's ENERGY STAR score has changed",
+    "That the operators have been retrained on the new software"
+   ],
+   "answer": 0,
+   "rationale": "Bad data produces false faults; critical sensors are calibrated and data quality checked, in effect commissioning the monitoring system, before it is trusted.",
+   "source": "7B. Evaluate building performance › How it's done"
+  },
+  {
+   "id": "BX-7B-04",
+   "domain": 7,
+   "task": "B",
+   "stem": "A hospital's monthly energy use has held at its target for a year. What can the ongoing commissioning team conclude?",
+   "options": [
+    "The building is meeting its current facility requirements",
+    "Energy is on target; systems and CFR items still need tracking",
+    "No faults exist anywhere in the HVAC systems",
+    "Monitoring can be reduced to annual benchmarking"
+   ],
+   "answer": 1,
+   "rationale": "A stable energy total can hide faults that cancel each other or comfort that has been given up; system tracking and the CFR items are needed as well as energy tracking.",
+   "source": "7B. Evaluate building performance › Watch for"
+  },
+  {
+   "id": "BX-7C-01",
+   "domain": 7,
+   "task": "C",
+   "stem": "A fault detection tool at a university building raises an alert for simultaneous heating and cooling at an air handler. What should come before a corrective action is recommended?",
+   "options": [
+    "A work order to replace the heating and cooling control valves",
+    "A report to the owner requesting capital funds",
+    "Finding the root cause through trends and a look at the unit",
+    "Disabling the rule that raised the alert"
+   ],
+   "answer": 2,
+   "rationale": "Detection is not diagnosis: the alert says something is wrong, and the recommendation has to rest on the cause found through trends, programming and field inspection.",
+   "source": "7C. Develop recommended corrective actions or improvements › Watch for"
+  },
+  {
+   "id": "BX-7C-02",
+   "domain": 7,
+   "task": "C",
+   "stem": "Operators at an office tower have started ignoring a fault detection tool because it produces hundreds of low-value alerts a week. What is the best corrective step?",
+   "options": [
+    "Remove the tool and go back to reviewing the monthly bills",
+    "Require operators to acknowledge every alert",
+    "Send all the alerts to the owner each week",
+    "Limit rules to priority systems and tune the thresholds"
+   ],
+   "answer": 3,
+   "rationale": "Too many low-value alerts make operators ignore all of them; limiting rules to priority systems at first and tuning thresholds is part of the work.",
+   "source": "7C. Develop recommended corrective actions or improvements › Watch for"
+  },
+  {
+   "id": "BX-7C-03",
+   "domain": 7,
+   "task": "C",
+   "stem": "Ongoing tracking shows a school wing running warm in the evenings. The cause is that the wing is now used for evening classes, outside the hours in the current facility requirements. What is the right course?",
+   "options": [
+    "Have the owner update the CFR, then retune the schedule and tracking",
+    "Have the operator override the air handler each evening classes are held",
+    "Log it as a false alarm and close the issue",
+    "Recommend a larger air handler to carry the wing's evening load"
+   ],
+   "answer": 0,
+   "rationale": "When an issue arises because the use of the space changed, the answer may be to update the CFR, which is the owner's decision, then retune the system and the tracking.",
+   "source": "7C. Develop recommended corrective actions or improvements › Watch for"
+  },
+  {
+   "id": "BX-7C-04",
+   "domain": 7,
+   "task": "C",
+   "stem": "How are issues in an ongoing commissioning issues log normally ranked for action?",
+   "options": [
+    "By equipment tag, so that each system's faults are handled together",
+    "By impact on occupants and the CFR, against the cost to correct",
+    "By which trade would carry out the repair",
+    "By the age of the equipment involved"
+   ],
+   "answer": 1,
+   "rationale": "Issues are ranked by severity and cost, giving weight to effects on occupants and on the current facility requirements.",
+   "source": "7C. Develop recommended corrective actions or improvements › How it's done"
+  },
+  {
+   "id": "BX-7D-01",
+   "domain": 7,
+   "task": "D",
+   "stem": "A work order to repair a stuck outdoor-air damper at an office is marked complete in the maintenance system. When is the issue closed in the ongoing commissioning issues log?",
+   "options": [
+    "When the work order is marked complete",
+    "At the next quarterly report",
+    "When trends confirm that the fix worked",
+    "When the contractor's invoice is approved"
+   ],
+   "answer": 2,
+   "rationale": "An issue is closed when the fix is verified against the trend or indicator that showed the problem, not when the work order is marked complete.",
+   "source": "7D. Oversee implementation of corrective actions or improvements › Watch for"
+  },
+  {
+   "id": "BX-7D-02",
+   "domain": 7,
+   "task": "D",
+   "stem": "A repaired heat-recovery sequence at a laboratory has been verified. What further step best helps the improvement persist?",
+   "options": [
+    "Removing the issue from the issues log at once",
+    "Extending the warranty on the equipment",
+    "Benchmarking the whole building again",
+    "Adding a rule or indicator that flags a relapse"
+   ],
+   "answer": 3,
+   "rationale": "Every fix should leave behind a way of detecting its failure, such as an FDD rule, alarm or KPI; that is what makes the improvement persist.",
+   "source": "7D. Oversee implementation of corrective actions or improvements › How it's done"
+  },
+  {
+   "id": "BX-7E-01",
+   "domain": 7,
+   "task": "E",
+   "stem": "How does an ongoing commissioning report differ from the final report of a commissioning project?",
+   "options": [
+    "It is periodic and compares the building with its own targets",
+    "It is written by the owner for the service contractors to act on",
+    "It contains only the alerts produced by the software",
+    "It replaces the current facility requirements"
+   ],
+   "answer": 0,
+   "rationale": "An OCx report is issued at regular intervals and tracks the building against its targets; a project's final report is issued once and records that project.",
+   "source": "7E. Provide ongoing commissioning report(s) › Watch for"
+  },
+  {
+   "id": "BX-7E-02",
+   "domain": 7,
+   "task": "E",
+   "stem": "A quarterly ongoing commissioning report for a hospital includes a failed heat-recovery system that has been open for six months and needs capital funding. How should it be presented?",
+   "options": [
+    "Left out of the report until capital funding is approved",
+    "Listed in an appendix among closed issues",
+    "Shown up front with the decision needed from the owner",
+    "Moved to the preventive maintenance schedule"
+   ],
+   "answer": 2,
+   "rationale": "Open and overdue issues are reported, and decisions needed from the owner go near the front; showing only savings hides the items that need a decision.",
+   "source": "7E. Provide ongoing commissioning report(s) › Example"
+  },
+  {
+   "id": "BX-7E-03",
+   "domain": 7,
+   "task": "E",
+   "stem": "Which item would NOT normally appear in a periodic ongoing commissioning report?",
+   "options": [
+    "Indicator results against targets for the period",
+    "Issues found, corrected and verified",
+    "Open issues with their age and priority",
+    "Every alert the monitoring software produced"
+   ],
+   "answer": 3,
+   "rationale": "A report is for decisions: it gives indicator results, issues resolved and open, and recommendations. Listing every alert the software produced is not a report.",
+   "source": "7E. Provide ongoing commissioning report(s) › Watch for"
+  },
+  {
+   "id": "BX-7E-04",
+   "domain": 7,
+   "task": "E",
+   "stem": "An ongoing commissioning program at a university issues quarterly reports. What is the annual report also used for?",
+   "options": [
+    "Repeating the original functional tests in full on the main systems",
+    "Reviewing whether the CFR, targets and indicators are still right",
+    "Replacing the systems manual",
+    "Rebidding the service contracts for the coming year"
+   ],
+   "answer": 1,
+   "rationale": "The annual report is used to review the program itself: whether the CFR, the targets and the tracked indicators are still right.",
+   "source": "7E. Provide ongoing commissioning report(s) › How it's done"
+  }
+ ]
+}

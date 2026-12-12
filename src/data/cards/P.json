@@ -1,0 +1,1975 @@
+[
+  {
+    "id": "P1-num-01",
+    "topicId": "P1",
+    "type": "number",
+    "prompt": "What is the largest number of sprinklers one pre-action valve may control on a single interlock or non-interlock system?",
+    "answer": {
+      "fields": [
+        {
+          "label": "sprinklers",
+          "value": 1000
+        }
+      ],
+      "codeRef": "NFPA 13",
+      "codeRefAliases": [
+        "NFPA 13-2025",
+        "NFPA13",
+        "13"
+      ],
+      "explanation": "One pre-action valve controls no more than 1000 sprinklers on a single interlock or non-interlock system; a double interlock is sized by volume and delivery time. Whether the count applies to single and non-interlock systems only is not confirmed, so read the wording in the edition the project is on. People apply the sprinkler count to a double interlock and miss the volume check."
+    },
+    "hook": "1000 sprinklers per valve; double interlock is sized by volume and delivery time.",
+    "source": "Pre-action system types and when each is used › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P1-num-02",
+    "topicId": "P1",
+    "type": "number",
+    "prompt": "Above how many sprinklers must a pre-action system have its piping and detection automatically supervised?",
+    "answer": {
+      "fields": [
+        {
+          "label": "sprinklers",
+          "value": 20
+        }
+      ],
+      "codeRef": "NFPA 13",
+      "codeRefAliases": [
+        "NFPA 13-2025",
+        "NFPA13",
+        "13"
+      ],
+      "explanation": "A pre-action system with more than 20 sprinklers must have its piping and detection automatically supervised. In practice that is every data hall system. The section number is confirmed only for the 2019 edition, so check it in the edition the project is on."
+    },
+    "hook": "More than 20 sprinklers: piping and detection are supervised.",
+    "source": "Pre-action system types and when each is used › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P1-mat-01",
+    "topicId": "P1",
+    "type": "matrix",
+    "prompt": "Pre-action cause and effect: for each input, mark what each system type does.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "Detection only (release condition met)",
+          "Sprinkler opens or pipe breaks, no detection",
+          "Emergency manual release at the valve (on most trim)"
+        ],
+        "outputs": [
+          "Single interlock",
+          "Non-interlock",
+          "Double interlock"
+        ],
+        "options": [
+          "Valve opens",
+          "Alarm only; valve stays shut",
+          "Low-air supervisory only"
+        ],
+        "cells": [
+          [
+            "Valve opens",
+            "Valve opens",
+            "Alarm only; valve stays shut"
+          ],
+          [
+            "Low-air supervisory only",
+            "Valve opens",
+            "Low-air supervisory only"
+          ],
+          [
+            "Valve opens",
+            "Valve opens",
+            "Valve opens"
+          ]
+        ]
+      },
+      "explanation": "Single interlock opens on detection only; non-interlock opens on detection or loss of air; double interlock needs both, so detection alone gives alarm only and a broken sprinkler alone gives a low-air supervisory only. The emergency manual release opens all three: on a double interlock the hydraulic release bypasses both interlocks on most trim, so confirm against the listing. The usual mistake is expecting a broken sprinkler to trip a single interlock: it gives a low-air supervisory only.",
+      "codeRef": null
+    },
+    "hook": "Single: detection. Non: either. Double: both.",
+    "source": "Pre-action system types and when each is used › Cause and effect",
+    "par": 60,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P1-ord-01",
+    "topicId": "P1",
+    "type": "order",
+    "prompt": "Put the release sequence of a single interlock pre-action system in order, from the first event to water leaving the pipe.",
+    "answer": {
+      "steps": [
+        "Detection operates",
+        "The releasing panel energizes the solenoid",
+        "The valve opens",
+        "The pipe fills",
+        "Water leaves only through sprinklers that have fused"
+      ],
+      "explanation": "Detection operates, the releasing panel energizes the solenoid, the valve opens and the pipe fills; water leaves only through sprinklers that have fused. By the time a sprinkler opens, the system behaves like a wet system. People picture a discharge on detection, which is a deluge system, not pre-action.",
+      "codeRef": null
+    },
+    "hook": "Detection fills the pipe; only a fused sprinkler lets water out.",
+    "source": "Pre-action system types and when each is used",
+    "par": 45,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P1-scn-01",
+    "topicId": "P1",
+    "type": "scenario",
+    "prompt": "On a double interlock with electric/electric trim, the detection-only leg of the test trips the valve and fills the pipe. What has gone wrong, and what do you require?",
+    "fieldPhrasing": "We only did the detection test and the valve tripped. Is that not what it is supposed to do?",
+    "answer": {
+      "beats": [
+        "Electric/electric double-interlock logic programmed as single interlock",
+        "The low-air switch is wired as supervisory only",
+        "Reprogram and repeat every leg"
+      ],
+      "requiresNumber": false,
+      "explanation": "The electric/electric logic has been programmed as single interlock: the low-air switch is wired as supervisory only, so detection alone energizes the solenoid. The fix is to reprogram and repeat every leg, not just the one that failed. The mistake is retesting only the detection-only leg.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P1-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if, on the correctly programmed double interlock, a sprinkler is broken with no detection?",
+          "beats": [
+            "A broken sprinkler alone gives a low-air supervisory signal and no water",
+            "Both events are needed"
+          ],
+          "source": "Pre-action system types and when each is used",
+          "par": 45
+        },
+        {
+          "id": "P1-scn-01-f2",
+          "kind": "drill",
+          "prompt": "What are the two kinds of double-interlock valve trim, and how does each work?",
+          "beats": [
+            "Electric/pneumatic: a solenoid plus a pneumatic actuator in series",
+            "Electric/electric: the panel sees a detector and a low-air pressure switch and then energizes one solenoid"
+          ],
+          "source": "Pre-action system types and when each is used",
+          "par": 30
+        }
+      ]
+    },
+    "hook": "Detection alone tripped a double interlock: it was programmed as a single.",
+    "source": "Pre-action system types and when each is used › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P1-scn-02",
+    "topicId": "P1",
+    "type": "scenario",
+    "prompt": "You are asked to write the trip-test script for a data hall system. The drawings say only \"pre-action\". What do you do before writing a step?",
+    "fieldPhrasing": "It is a pre-action system. What more do you need to write the test?",
+    "answer": {
+      "beats": [
+        "There are 3 types: single interlock, non-interlock, double interlock; plans must state which",
+        "Get the type, the trim model and the releasing matrix on one submittal before the test script is written",
+        "Ask whether double-interlock trim is electric/electric or electric/pneumatic",
+        "Ask what the detection input is and whether it is cross-zoned"
+      ],
+      "requiresNumber": false,
+      "explanation": "The type is defined by what has to happen before the valve opens, so it decides every test step. Get the type, the trim model and the releasing matrix on one submittal before writing the script, and ask about the trim and the detection input. The mistake is writing a generic script and finding the delivered trim does not match the sequence of operations.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P1-scn-02-f1",
+          "kind": "why-not",
+          "prompt": "Why is single interlock, not non-interlock, the usual choice for a data hall?",
+          "beats": [
+            "Single interlock guards against accidental discharge from mechanical damage without delaying water in a real fire",
+            "On a non-interlock, a broken sprinkler or a knocked-off fitting floods the pipe and discharges"
+          ],
+          "source": "Pre-action system types and when each is used",
+          "par": 45
+        },
+        {
+          "id": "P1-scn-02-f2",
+          "kind": "what-if",
+          "prompt": "What if the releasing panel loses both primary and standby power: which type still releases automatically?",
+          "beats": [
+            "Non-interlock still releases on loss of air",
+            "Single interlock and double interlock: no automatic release"
+          ],
+          "source": "Pre-action system types and when each is used › Cause and effect",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "No type on the drawings, no test script.",
+    "source": "Pre-action system types and when each is used › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P1-def-01",
+    "topicId": "P1",
+    "type": "defect",
+    "prompt": "One line in this pre-action submittal summary is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Recognized types: single interlock, non-interlock, double interlock; plans state which",
+        "Single interlock: valve opens on detection only",
+        "Non-interlock: valve opens on detection OR a sprinkler operating (loss of air)",
+        "Double interlock: valve opens on detection OR a sprinkler operating (loss of air)",
+        "Single interlock: by the time a sprinkler opens, the system behaves like a wet system",
+        "Double-interlock valve trim: electric/pneumatic or electric/electric",
+        "Deluge, for contrast: open sprinklers or nozzles, no supervisory air"
+      ],
+      "defectIndex": 3,
+      "explanation": "A double interlock opens on detection AND a sprinkler operating (loss of air); it is the non-interlock that opens on either. Mixing the two up reverses the whole test script: on a double interlock each event alone must leave the pipe dry.",
+      "codeRef": null
+    },
+    "hook": "Non-interlock is OR; double interlock is AND.",
+    "source": "Pre-action system types and when each is used › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P1-scn-03",
+    "topicId": "P1",
+    "type": "scenario",
+    "prompt": "A pre-action system releases on heat detectors that carry the same temperature rating as the sprinklers, and one room fed by the system has no release detectors at all. What do you raise?",
+    "answer": {
+      "beats": [
+        "Heat-actuated release devices are rated to operate at a lower temperature than the sprinklers",
+        "Release detection covers every area the pre-action system protects",
+        "The sections are confirmed only for the 2019 edition, so check the edition the project is on"
+      ],
+      "requiresNumber": false,
+      "explanation": "Heat-actuated release devices are rated to operate at a lower temperature than the sprinklers, and release detection covers every area the pre-action system protects. A sprinkler that fuses before the detection operates, or in a room with no detection, opens onto pipe the valve is still holding dry. The sections are confirmed only for the 2019 edition, so check the edition the project is on.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P1-scn-03-f1",
+          "kind": "what-if",
+          "prompt": "What if the detection is fine, but the solenoid's coil voltage or model is not the one the releasing panel is listed with?",
+          "beats": [
+            "Check the panel's compatibility list, not just that the valve opens",
+            "The releasing control unit is listed for releasing service, with listed compatible releasing devices"
+          ],
+          "source": "Pre-action system types and when each is used",
+          "par": 45
+        },
+        {
+          "id": "P1-scn-03-f2",
+          "kind": "find-out",
+          "prompt": "Where do you look these two rules up?",
+          "beats": [
+            "NFPA 13-2019 §8.3.1.6.2 and §8.3.1.6.3",
+            "In the 2025 edition, Ch. 8: the sections are confirmed only for the 2019 edition"
+          ],
+          "source": "Pre-action system types and when each is used › Key facts",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Detection first, and everywhere the pipe goes.",
+    "source": "Pre-action system types and when each is used › Key facts",
+    "par": 90,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P1-scn-04",
+    "topicId": "P1",
+    "type": "scenario",
+    "prompt": "Walking a data hall after the first trip test, you see pendent sprinklers threaded straight into the steel pre-action branch lines above the racks. Why does it matter, and what is the fix?",
+    "answer": {
+      "beats": [
+        "They trap water after the first trip",
+        "Pendent sprinklers go on return bends or listed dry pendents, so water is not trapped in drops",
+        "Drain every drop that was flooded"
+      ],
+      "requiresNumber": false,
+      "explanation": "Pendent sprinklers threaded straight into branch lines trap water after the first trip. On steel pre-action pipe they go on return bends or listed dry pendents, and every drop that was flooded is drained. The section and its exceptions are not confirmed, so check the edition the project is on.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P1-scn-04-f1",
+          "kind": "what-if",
+          "prompt": "What if the water is simply left in the drops and low points?",
+          "beats": [
+            "In a data hall that is the future leak and the future corrosion site",
+            "Walk every auxiliary drain"
+          ],
+          "source": "Trip test and water delivery time › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "P1-scn-04-f2",
+          "kind": "find-out",
+          "prompt": "Where do you confirm the rule for pendent sprinklers on pre-action pipe?",
+          "beats": [
+            "NFPA 13-2025 Ch. 8",
+            "The section is not confirmed: check return bends, dry pendents and the exceptions"
+          ],
+          "source": "Pre-action system types and when each is used › Key facts",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Return bends or dry pendents: no water left in the drops.",
+    "source": "Pre-action system types and when each is used › What goes wrong",
+    "par": 90,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P2-num-01",
+    "topicId": "P2",
+    "type": "number",
+    "prompt": "What is the minimum supervisory pressure, air or nitrogen, in pre-action piping?",
+    "answer": {
+      "fields": [
+        {
+          "label": "psi",
+          "value": 7
+        }
+      ],
+      "codeRef": "NFPA 13",
+      "codeRefAliases": [
+        "NFPA 13-2025",
+        "NFPA13",
+        "13"
+      ],
+      "explanation": "The minimum supervisory pressure is 7 psi; the 2016 text applied it to non-interlock and double-interlock systems, and which types it covers now is not confirmed. On a double interlock the low-air switch must also sit well above the pressure at which the pneumatic actuator releases, per the valve data sheet. Set below it, the first sign of a leak is a half-tripped valve."
+    },
+    "hook": "7 psi minimum, and the low-air signal well above the trip point.",
+    "source": "Supervisory air or nitrogen: pressure, leakage and restoration › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P2-num-02",
+    "topicId": "P2",
+    "type": "number",
+    "prompt": "Acceptance air test on dry and double-interlock pre-action piping: what pressure, for how long, and above what loss must leaks be fixed?",
+    "answer": {
+      "fields": [
+        {
+          "label": "psi test pressure",
+          "value": 40
+        },
+        {
+          "label": "h duration",
+          "value": 24
+        },
+        {
+          "label": "psi maximum loss",
+          "value": 1.5
+        }
+      ],
+      "codeRef": "NFPA 13",
+      "codeRefAliases": [
+        "NFPA 13-2025",
+        "NFPA13",
+        "13"
+      ],
+      "explanation": "The acceptance air test is 40 psi for 24 h, and leaks are fixed if the loss exceeds 1.5 psi. It is run with the air supply isolated. People confuse it with the periodic leakage test, which is 2 h with a 3 psi allowance."
+    },
+    "hook": "40 psi, 24 h, 1.5 psi.",
+    "source": "Supervisory air or nitrogen: pressure, leakage and restoration › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P2-num-03",
+    "topicId": "P2",
+    "type": "number",
+    "prompt": "Periodic air leakage test on a pre-action system: how often, how long at 40 psi, and how much pressure loss is allowed?",
+    "answer": {
+      "fields": [
+        {
+          "label": "years between tests",
+          "value": 3
+        },
+        {
+          "label": "h at 40 psi",
+          "value": 2
+        },
+        {
+          "label": "psi maximum loss",
+          "value": 3
+        }
+      ],
+      "codeRef": "NFPA 25",
+      "codeRefAliases": [
+        "NFPA 25-2026",
+        "NFPA25",
+        "25"
+      ],
+      "explanation": "Every 3 years: 40 psi for 2 h with no more than 3 psi loss. The alternative is to shut the air supply off for 4 h at normal pressure with no low-air signal. Do not carry the acceptance figures (24 h, 1.5 psi) into the periodic test or the reverse."
+    },
+    "hook": "Every 3 years: 2 h, 3 psi. Or 4 h with no low-air signal.",
+    "source": "Supervisory air or nitrogen: pressure, leakage and restoration › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P2-num-04",
+    "topicId": "P2",
+    "type": "number",
+    "prompt": "What friction-loss C value may the designer use for a pre-action system with listed nitrogen, vapor corrosion inhibitor or vacuum corrosion mitigation?",
+    "answer": {
+      "fields": [
+        {
+          "label": "C value",
+          "value": 120
+        }
+      ],
+      "codeRef": "NFPA 13-2025 §28.3.4.8.1",
+      "codeRefAliases": [
+        "NFPA 13 28.3.4.8.1",
+        "13 28.3.4.8.1",
+        "28.3.4.8.1",
+        "NFPA 13 §28.3.4.8.1"
+      ],
+      "explanation": "C = 120 is allowed where the corrosion mitigation is listed. NFPA 13-2022 allowed C = 120 for nitrogen only; NFPA 13-2025 extends it to vapor corrosion inhibitor and vacuum systems. The mistake is treating the nitrogen generator as optional equipment when the hydraulic calculation depends on it."
+    },
+    "hook": "Listed corrosion mitigation buys C = 120.",
+    "source": "Supervisory air or nitrogen: pressure, leakage and restoration › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P2-ord-01",
+    "topicId": "P2",
+    "type": "order",
+    "prompt": "Put the supervisory air acceptance sequence in order, from the prerequisite to the air supply check.",
+    "answer": {
+      "steps": [
+        "Confirm the hydrostatic test is complete and the piping has been drained",
+        "Pressurize, isolate the air supply, record pressure and ambient temperature",
+        "Read again at 24 h",
+        "Set normal supervisory pressure through the air maintenance device",
+        "Bleed air slowly and record the pressure at which the low-air supervisory signal arrives",
+        "Restore normal pressure and confirm the restoration signal clears",
+        "Time the compressor or nitrogen generator from the low-air setpoint back to normal"
+      ],
+      "explanation": "Drain first, then the isolated leakage test, then normal pressure through the air maintenance device, then the low-air setpoint, the restoration signal and the air supply timing. The low-air signal must arrive as supervisory, not alarm or trouble. People skip the restoration signal, which has to clear at the panel and at the supervising station. The 24 h duration is not confirmed, so check it in the edition the project is on.",
+      "codeRef": null
+    },
+    "hook": "Drain, pressurize and isolate, read, set, bleed, restore, time.",
+    "source": "Supervisory air or nitrogen: pressure, leakage and restoration › How it's tested",
+    "par": 45,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P2-scn-01",
+    "topicId": "P2",
+    "type": "scenario",
+    "prompt": "The 24 h air test started at 40 psi and the gauge now reads 38 psi. The contractor says the loss is \"just temperature\" and asks you to sign. What do you say?",
+    "fieldPhrasing": "It dropped a couple of psi overnight because the shell got cold. Can we call it a pass?",
+    "answer": {
+      "beats": [
+        "A loss above 1.5 psi fails",
+        "Accept temperature only with a logged temperature drop that accounts for it",
+        "Otherwise repeat the test over a stable period",
+        "Soap-test the fittings, repair and repeat the full 24 h"
+      ],
+      "requiresNumber": true,
+      "explanation": "A loss above 1.5 psi fails. Temperature is an acceptable explanation only with a logged temperature drop that accounts for the loss; otherwise the test is repeated over a stable period, and leaks are soap-tested, repaired and the full 24 h repeated. The mistake is accepting the explanation without the temperature record.",
+      "dontSay": "just temperature",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P2-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if you learn the compressor was still connected during the 24 h test?",
+          "beats": [
+            "A test run with the compressor still connected proves nothing",
+            "Witness the isolation, or lock it"
+          ],
+          "source": "Supervisory air or nitrogen: pressure, leakage and restoration › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "P2-scn-01-f2",
+          "kind": "find-out",
+          "prompt": "Where do you confirm the acceptance air test figures before you hold the contractor to them?",
+          "beats": [
+            "NFPA 13-2025 Ch. 29",
+            "Re-check it when the project is on the 2022 or 2019 edition, before holding the contractor to it"
+          ],
+          "source": "Supervisory air or nitrogen: pressure, leakage and restoration › Key facts",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "No temperature log, no temperature excuse.",
+    "source": "Supervisory air or nitrogen: pressure, leakage and restoration › Judgment calls",
+    "par": 90,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P2-scn-02",
+    "topicId": "P2",
+    "type": "scenario",
+    "prompt": "Walking the riser room of a system in service, you find the air compressor's fast-fill bypass valve open. Why does it matter, and what do you require?",
+    "answer": {
+      "beats": [
+        "A compressor left on the fast-fill bypass can feed an open sprinkler and mask the pressure drop",
+        "Bypass closed and tagged after filling",
+        "Normal pressure is set through the air maintenance device (regulator and restricted orifice), not through the bypass"
+      ],
+      "requiresNumber": false,
+      "explanation": "On the fast-fill bypass the compressor can feed an open sprinkler and mask the pressure drop, so the low-air signal never arrives. The bypass is closed and tagged after filling, and normal pressure is held through the air maintenance device with its regulator and restricted orifice. People leave the bypass open because the system fills faster that way.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P2-scn-02-f1",
+          "kind": "what-if",
+          "prompt": "What if the compressor is short-cycling instead?",
+          "beats": [
+            "A leak, a failed check valve in the air line or a waterlogged trim",
+            "Count starts per hour before calling it normal"
+          ],
+          "source": "Supervisory air or nitrogen: pressure, leakage and restoration › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "P2-scn-02-f2",
+          "kind": "own-it",
+          "prompt": "The owner wants to run the supervisory air at the low end to limit compressor wear. Does your answer depend on the system type?",
+          "beats": [
+            "On a single interlock the air is supervision only",
+            "On a double interlock the pressure also sets how quickly the low-air leg responds",
+            "Follow the valve manufacturer's table"
+          ],
+          "source": "Supervisory air or nitrogen: pressure, leakage and restoration › Judgment calls",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Bypass closed and tagged; the restricted orifice does the supervising.",
+    "source": "Supervisory air or nitrogen: pressure, leakage and restoration › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P2-def-01",
+    "topicId": "P2",
+    "type": "defect",
+    "prompt": "One line in this supervisory air test record is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Hydrostatic test complete; piping drained, including every auxiliary drain and low point",
+        "Air supply isolated for the leakage test; isolation witnessed",
+        "Pressure and ambient temperature recorded; gauge tagged",
+        "Normal supervisory pressure set through the air maintenance device, not through the bypass",
+        "Low-air signal arrives at the panel as trouble",
+        "Restoration signal clears at the panel and at the supervising station",
+        "Compressor run time and cut-in and cut-out pressures recorded"
+      ],
+      "defectIndex": 4,
+      "explanation": "The low-air signal has to arrive as supervisory, not alarm or trouble. Record the pressure at which it arrives while bleeding air slowly, and then confirm the restoration signal clears.",
+      "codeRef": null
+    },
+    "hook": "Low air is a supervisory signal, not alarm and not trouble.",
+    "source": "Supervisory air or nitrogen: pressure, leakage and restoration › How it's tested",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P3-num-01",
+    "topicId": "P3",
+    "type": "number",
+    "prompt": "A double-interlock pre-action system above what volume must be shown to deliver water, and within how many seconds?",
+    "answer": {
+      "fields": [
+        {
+          "label": "gal system volume",
+          "value": 500
+        },
+        {
+          "label": "s to deliver water",
+          "value": 60
+        }
+      ],
+      "codeRef": "NFPA 13-2025 §8.3.2.3.1.2",
+      "codeRefAliases": [
+        "NFPA 13 8.3.2.3.1.2",
+        "13 8.3.2.3.1.2",
+        "8.3.2.3.1.2",
+        "NFPA 13 §8.3.2.3.1.2"
+      ],
+      "explanation": "A double-interlock system larger than 500 gal must be shown to deliver water within 60 s. The alternative is a delivery time by hazard from the dry-pipe delivery table. Single and non-interlock systems have no delivery time limit in NFPA 13."
+    },
+    "hook": "Over 500 gal: water in 60 s.",
+    "source": "Trip test and water delivery time › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P3-num-02",
+    "topicId": "P3",
+    "type": "number",
+    "prompt": "What hydrostatic test must be complete before any pre-action trip test, on a system whose working pressure is not over 150 psi: what pressure, for how long?",
+    "answer": {
+      "fields": [
+        {
+          "label": "psi",
+          "value": 200
+        },
+        {
+          "label": "h",
+          "value": 2
+        }
+      ],
+      "codeRef": "NFPA 13",
+      "codeRefAliases": [
+        "NFPA 13-2025",
+        "NFPA13",
+        "13"
+      ],
+      "explanation": "The hydrostatic test is 200 psi for 2 h, or 50 psi above working pressure where that is over 150 psi, and it is signed off before any trip test. The trip test puts water in the pipe over the data hall, so the piping has to be proven tight first. The mistake is quoting 200 psi on a system whose working pressure is over 150 psi."
+    },
+    "hook": "Hydro before trip: 200 psi for 2 h.",
+    "source": "Trip test and water delivery time › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P3-num-03",
+    "topicId": "P3",
+    "type": "number",
+    "prompt": "After turnover: how often is the full-flow trip test with the control valve fully open, and what growth in delivery time over the acceptance result triggers an obstruction investigation?",
+    "answer": {
+      "fields": [
+        {
+          "label": "years between full-flow trips",
+          "value": 3
+        },
+        {
+          "label": "% growth in delivery time",
+          "value": 25
+        }
+      ],
+      "codeRef": "NFPA 25",
+      "codeRefAliases": [
+        "NFPA 25-2026",
+        "NFPA25",
+        "25"
+      ],
+      "explanation": "The trip test is annual, with a full-flow trip with the control valve fully open every 3 years. Delivery time that has grown by 25% over the acceptance result triggers an obstruction investigation. That is why the acceptance trip result has to be recorded properly: later tests are compared with it."
+    },
+    "hook": "Every 3 years full flow; 25% slower means look for an obstruction.",
+    "source": "Trip test and water delivery time › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P3-mat-01",
+    "topicId": "P3",
+    "type": "matrix",
+    "prompt": "Dry-pipe delivery table, used as the alternative for a double interlock: mark the delivery time for each hazard, with the table's remote sprinklers open.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "Light hazard",
+          "Ordinary hazard",
+          "Extra hazard",
+          "High-piled storage"
+        ],
+        "outputs": [
+          "Delivery time"
+        ],
+        "options": [
+          "60 s",
+          "50 s",
+          "45 s",
+          "40 s"
+        ],
+        "cells": [
+          [
+            "60 s"
+          ],
+          [
+            "50 s"
+          ],
+          [
+            "45 s"
+          ],
+          [
+            "40 s"
+          ]
+        ]
+      },
+      "explanation": "Light 60 s, ordinary 50 s, extra 45 s, high-piled storage 40 s, measured to the trip test connection or test manifold with 1, 2, 4 and 4 remote sprinklers open. The higher the hazard, the less time is allowed. The table number is confirmed for the 2025 edition but the values are not, so check them in the project edition.",
+      "codeRef": null
+    },
+    "hook": "60, 50, 45, 40: the worse the hazard, the faster the water.",
+    "source": "Trip test and water delivery time › Key facts",
+    "par": 60,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P3-scn-01",
+    "topicId": "P3",
+    "type": "scenario",
+    "prompt": "Walk me through witnessing the trip test of a double-interlock pre-action system over a data hall, from the paperwork to the record.",
+    "fieldPhrasing": "You are witnessing the pre-action trip tomorrow. Talk me through what you will do.",
+    "answer": {
+      "beats": [
+        "Paperwork: hydrostatic signed, the air test passed, detection and releasing panel pre-tested with the solenoid disconnected",
+        "Confirm which type it is, because that decides the steps",
+        "Notify the supervising station and the witnesses; set the downstream functions as the script requires and log each bypass",
+        "Record static water pressure, supervisory air pressure and the low-air setpoint",
+        "Prove it holds back: detection on its own gives alarm and no water; air on its own gives a low-air supervisory signal and no trip",
+        "Real trip: release condition and the inspector's test connection opened fully at the same moment, stopwatch running",
+        "Note valve trip and solid water at the test connection: within 60 s over 500 gal, or the table time the designer used",
+        "Confirm the waterflow alarm, prove the manual releases, restore and drain, take off every bypass, and record trip time, delivery time and pressures on the test certificate"
+      ],
+      "requiresNumber": true,
+      "explanation": "Paperwork and type first, then notifications and bypasses, baseline readings, the two hold-back legs, the timed trip, the alarms, the manual releases, restoration and the record. Over 500 gal, solid water has to reach the test connection within 60 s or the table time the designer used. The usual mistake is going straight to the trip without proving each hold-back leg on its own.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P3-scn-01-f1",
+          "kind": "why-not",
+          "prompt": "Why not start the stopwatch when the valve trips, or stop it at first spray?",
+          "beats": [
+            "Both flatter the result",
+            "The clock starts when the test connection is opened",
+            "It stops at full water flow (not air and spray)"
+          ],
+          "source": "Trip test and water delivery time",
+          "par": 45
+        },
+        {
+          "id": "P3-scn-01-f2",
+          "kind": "own-it",
+          "prompt": "It fails at 68 s. The contractor offers to retest with a bigger test orifice. Your call?",
+          "beats": [
+            "Do not accept a retest at higher air-compressor bleed or with a bigger test orifice",
+            "Real fixes: lower supervisory pressure within the valve's range, a faster-acting release, subdividing the system or re-routing mains",
+            "Each goes back to the designer"
+          ],
+          "source": "Trip test and water delivery time › Judgment calls",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Prove it holds back, then prove it delivers.",
+    "source": "Trip test and water delivery time › Walk me through it",
+    "par": 120,
+    "walkthrough": true,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P3-scn-02",
+    "topicId": "P3",
+    "type": "scenario",
+    "prompt": "You arrive to witness a trip test and the contractor says the system passed last week, unwitnessed, and there is no need to flood the pipe again. What do you do?",
+    "fieldPhrasing": "We tripped it last week and it was fine. Why flood the hall pipework twice?",
+    "answer": {
+      "beats": [
+        "The trip time is a recorded acceptance value with pressures",
+        "Without the record and the witness it did not happen",
+        "Re-trip"
+      ],
+      "requiresNumber": false,
+      "explanation": "The trip time is a recorded acceptance value with pressures; without the record and the witness it did not happen, so the system is tripped again. Later periodic tests are compared with this result. The mistake is accepting a verbal pass to save a drain-down.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P3-scn-02-f1",
+          "kind": "what-if",
+          "prompt": "What if, on the day, the fire pump is off and the system is on a temporary supply?",
+          "beats": [
+            "Low water supply pressure on the day stretches the delivery time",
+            "Record the supply condition and retest on the permanent supply"
+          ],
+          "source": "Trip test and water delivery time › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "P3-scn-02-f2",
+          "kind": "why-not",
+          "prompt": "Why not let the detection leg be proven by forcing the output at the panel?",
+          "beats": [
+            "The script has to operate real detectors or sampling points"
+          ],
+          "source": "Trip test and water delivery time › What goes wrong",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "No record, no witness, no test.",
+    "source": "Trip test and water delivery time › Judgment calls",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P3-scn-03",
+    "topicId": "P3",
+    "type": "scenario",
+    "prompt": "The AHJ asks for a water delivery test on a single interlock system. The contractor objects that no time limit applies. Who is right, and what do you agree?",
+    "answer": {
+      "beats": [
+        "There is no NFPA 13 time to meet on a single interlock",
+        "Confirm that reading in the edition the project is on",
+        "Agree a recorded baseline anyway",
+        "It costs nothing while the pipe is being flooded"
+      ],
+      "requiresNumber": false,
+      "explanation": "As the guide reads it, there is no NFPA 13 time to meet on a single interlock, but the scope wording behind that is not confirmed, so check the edition the project is on. Agree a recorded baseline anyway, because it costs nothing while the pipe is being flooded. The mistake is inventing a pass or fail time the standard does not contain.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P3-scn-03-f1",
+          "kind": "what-if",
+          "prompt": "What if the inspector's test connection is not at the hydraulically most remote point, or its orifice is larger than the smallest sprinkler?",
+          "beats": [
+            "The time measured is not the system's time"
+          ],
+          "source": "Trip test and water delivery time › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "P3-scn-03-f2",
+          "kind": "find-out",
+          "prompt": "Where do you check whether a single interlock really has no delivery time limit?",
+          "beats": [
+            "NFPA 13-2025 §8.3.2.2",
+            "The section is confirmed; the scope wording (single and non-interlock only) is not"
+          ],
+          "source": "Trip test and water delivery time › Key facts",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "No time to meet on a single interlock, but record a baseline.",
+    "source": "Trip test and water delivery time › Judgment calls",
+    "par": 90,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P3-ord-01",
+    "topicId": "P3",
+    "type": "order",
+    "prompt": "The valve has tripped and the times are recorded. Put the restoration steps in order.",
+    "answer": {
+      "steps": [
+        "Close the control valve",
+        "Open the main drain and every auxiliary drain",
+        "Reset the valve per the manufacturer's procedure, restoring priming water and the solenoid",
+        "Re-establish supervisory air",
+        "Reopen the control valve slowly",
+        "Confirm no leakage past the seat and run a main drain test",
+        "Restore every bypass and clear the panel",
+        "Complete the material and test certificate with the trip and delivery times"
+      ],
+      "explanation": "Shut the water off and drain, reset the valve, put the air back, then reopen the control valve slowly and run a main drain test; bypasses and the certificate come last. Air goes on before the control valve is reopened. People forget the auxiliary drains, and in a data hall trapped water is the future leak and the future corrosion site.",
+      "codeRef": null
+    },
+    "hook": "Close, drain, reset, air, open slowly, main drain, bypasses, certificate.",
+    "source": "Trip test and water delivery time › How it's tested",
+    "par": 45,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P3-def-01",
+    "topicId": "P3",
+    "type": "defect",
+    "prompt": "One line in this double-interlock trip test record is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Detection and releasing panel pre-tested point by point with the solenoid disconnected",
+        "Supervising station, building operator and witness notified; each bypass recorded",
+        "Detection alone: alarm, no valve trip",
+        "Air dropped alone: supervisory, no trip",
+        "Stopwatch started when the valve tripped",
+        "Time stopped at full water flow, not air and spray, at the inspector's test connection",
+        "Waterflow alarm at the panel, local bell sounded, supervising station received it",
+        "Emergency manual release and manual release station operated as separate trips"
+      ],
+      "defectIndex": 4,
+      "explanation": "The stopwatch starts when the release condition is started and the inspector's test connection is fully opened at the same moment, not when the valve trips. Taking the time from valve trip flatters the result.",
+      "codeRef": null
+    },
+    "hook": "The clock starts at the test connection, not at the valve.",
+    "source": "Trip test and water delivery time › How it's tested",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P4-num-01",
+    "topicId": "P4",
+    "type": "number",
+    "prompt": "By what percentage does the design area go up for a double-interlock pre-action system, and what does a 2000 ft² design area become?",
+    "answer": {
+      "fields": [
+        {
+          "label": "% increase",
+          "value": 30
+        },
+        {
+          "label": "ft² design area",
+          "value": 2600
+        }
+      ],
+      "codeRef": "NFPA 13-2025 §19.2.3.2.6",
+      "codeRefAliases": [
+        "NFPA 13 19.2.3.2.6",
+        "13 19.2.3.2.6",
+        "19.2.3.2.6",
+        "NFPA 13 §19.2.3.2.6"
+      ],
+      "explanation": "The design area goes up 30% with no change in density, so 2000 ft² becomes 2600 ft² and 1500 ft² becomes 1950 ft². It applies to dry-pipe and double-interlock pre-action systems. The mistake is running the calculation at the wet-system design area."
+    },
+    "hook": "30% more area, same density.",
+    "source": "Double-interlock trade-offs and design penalties › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P4-mat-01",
+    "topicId": "P4",
+    "type": "matrix",
+    "prompt": "Single interlock against double interlock in a non-storage occupancy: mark which one gets or carries each NFPA 13 design rule.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "30% design area increase",
+          "Water delivery time above 500 gal",
+          "Quick-response design area reduction allowed"
+        ],
+        "outputs": [
+          "Single interlock",
+          "Double interlock"
+        ],
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "cells": [
+          [
+            "No",
+            "Yes"
+          ],
+          [
+            "No",
+            "Yes"
+          ],
+          [
+            "No",
+            "No"
+          ]
+        ]
+      },
+      "explanation": "The double interlock takes the 30% increase and the delivery time above 500 gal; the single interlock has no 30% increase and no delivery time in NFPA 13 for non-storage occupancies. The quick-response reduction is for wet-pipe systems only, so no pre-action system gets it. The chapter 19 sections are not confirmed, so check them in the project edition.",
+      "codeRef": null
+    },
+    "hook": "Double interlock pays twice; nobody on pre-action gets the quick-response credit.",
+    "source": "Double-interlock trade-offs and design penalties › Key facts",
+    "par": 60,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P4-scn-01",
+    "topicId": "P4",
+    "type": "scenario",
+    "prompt": "The owner insists on double interlock for the white space despite the insurer's doubts. You did not choose it, but you have to prove it. What do you confirm, and what do you record?",
+    "fieldPhrasing": "We are keeping the double interlock. What do you need from us to accept it?",
+    "answer": {
+      "beats": [
+        "The 30% area and C value in the calculations",
+        "The system volume and delivery method on the plans",
+        "The non-gridded layout",
+        "A witnessed delivery test",
+        "Record the owner's decision against the insurer's position in the issues log"
+      ],
+      "requiresNumber": true,
+      "explanation": "Confirm the penalties were designed in: the 30% area and C value in the calculations, the system volume and delivery method on the plans, the non-gridded layout, and a witnessed delivery test. Then record the owner's decision against the insurer's position in the issues log. The mistake is arguing the choice instead of verifying its consequences.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P4-scn-01-f1",
+          "kind": "why-not",
+          "prompt": "Why is a double interlock not needed just to protect against a broken sprinkler?",
+          "beats": [
+            "The same hold-back protection against a broken sprinkler exists on a single interlock (no detection, no water)",
+            "What the double interlock adds is protection against a false detection filling the pipe",
+            "Filled pipe with closed sprinklers discharges nothing"
+          ],
+          "source": "Double-interlock trade-offs and design penalties › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "P4-scn-01-f2",
+          "kind": "number",
+          "prompt": "What does the larger design area do to the flow and the equipment?",
+          "beats": [
+            "About 30% more sprinkler flow",
+            "Bigger mains and sometimes a bigger fire pump"
+          ],
+          "source": "Double-interlock trade-offs and design penalties",
+          "par": 30
+        }
+      ]
+    },
+    "hook": "If the owner insists: prove the penalties, log the decision.",
+    "source": "Double-interlock trade-offs and design penalties › Judgment calls",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P4-scn-02",
+    "topicId": "P4",
+    "type": "scenario",
+    "prompt": "Late in the project the team agrees to change a hall from double interlock to single interlock. The fire alarm contractor says it is a programming change and will be done by Friday. What do you tell the team?",
+    "fieldPhrasing": "It is only logic. Can they not just reprogram the panel?",
+    "answer": {
+      "beats": [
+        "The valve trim changes",
+        "The releasing matrix changes",
+        "The calculations change",
+        "The test scripts change",
+        "It is not a programming-only change"
+      ],
+      "requiresNumber": false,
+      "explanation": "Changing to single interlock late changes the valve trim, the releasing matrix, the calculations and the test scripts. It is not a programming-only change. The mistake is letting the panel be reprogrammed while the trim, the calculations and the scripts still describe a double interlock.",
+      "dontSay": "programming-only change",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P4-scn-02-f1",
+          "kind": "what-if",
+          "prompt": "What if an electric/electric double interlock treats a low-air switch trouble (open circuit) as the low-air condition?",
+          "beats": [
+            "It quietly turns the system into a single interlock"
+          ],
+          "source": "Double-interlock trade-offs and design penalties › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "P4-scn-02-f2",
+          "kind": "drill",
+          "prompt": "Why does the design area go up on a double interlock in the first place?",
+          "beats": [
+            "After the sprinkler opens, air has to bleed down, the valve has to trip and water has to travel",
+            "The fire grows for that whole time"
+          ],
+          "source": "Double-interlock trade-offs and design penalties › Judgment calls",
+          "par": 30
+        }
+      ]
+    },
+    "hook": "Trim, matrix, calculations, scripts: four changes, not one.",
+    "source": "Double-interlock trade-offs and design penalties › Judgment calls",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P4-scn-03",
+    "topicId": "P4",
+    "type": "scenario",
+    "prompt": "You are reviewing the sprinkler submittal for a double-interlock data hall that sits next to a wet-pipe hall by the same designer. What errors do you look for?",
+    "answer": {
+      "beats": [
+        "Calculations run at the wet-system design area: look for the 30% on the hydraulic summary sheet",
+        "A gridded layout carried over from the wet-system design of the neighboring hall",
+        "System volume not stated on the plans, so nobody can tell whether the 60 s rule applies"
+      ],
+      "requiresNumber": true,
+      "explanation": "Look for the 30% on the hydraulic summary sheet, a gridded layout carried over from the neighboring wet hall, and a system volume on the plans so the 60 s rule can be applied. Each is a penalty that a copied wet design will not have. The mistake is checking the test results and never the design they are supposed to prove.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P4-scn-03-f1",
+          "kind": "what-if",
+          "prompt": "What if the insurer or the AHJ may object to double interlock in a data hall?",
+          "beats": [
+            "Ask early; do not discover this at plan review",
+            "Ask whether the insurer has accepted it in writing",
+            "Record the owner's decision against the insurer's position in the issues log"
+          ],
+          "source": "Double-interlock trade-offs and design penalties › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "P4-scn-03-f2",
+          "kind": "drill",
+          "prompt": "How does a double interlock fail to deliver water where a single interlock would not?",
+          "beats": [
+            "Like a single interlock, it does not release automatically if it loses its detection or releasing panel",
+            "A double interlock also fails if the low-air leg fails",
+            "Each added condition is another way to get no water"
+          ],
+          "source": "Double-interlock trade-offs and design penalties › Judgment calls",
+          "par": 30
+        }
+      ]
+    },
+    "hook": "Copied from the wet hall: no 30%, a grid, no volume.",
+    "source": "Double-interlock trade-offs and design penalties › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P4-sty-01",
+    "topicId": "P4",
+    "type": "story",
+    "prompt": "Talk it through: what does a double interlock buy over a data hall, and what does it cost the design?",
+    "answer": {
+      "script": "A double interlock buys protection against one thing, water entering the pipe when there is no fire, and pays for it in design area, pipe layout, delivery time and reliability. The commissioning engineer is usually not the one who chose it, but is the one who has to prove the penalties were designed in.\n\nA 30% larger design area at the same density means about 30% more sprinkler flow, bigger mains and sometimes a bigger fire pump.\n\nNo grids means tree or looped layouts with larger pipe, which is harder to route above containment and cable trays.\n\nThe 500 gal threshold and the 60 s limit push designers to split a hall into several small systems, each with its own valve, trim, releasing zone and air supply. More systems means more things to test and maintain.\n\nThe delay is real: after the sprinkler opens, air has to bleed down, the valve has to trip and water has to travel. The fire grows for that whole time, which is why the design area goes up.",
+      "beats": [
+        {
+          "label": "What it buys",
+          "kind": "hook",
+          "quote": "A double interlock buys protection against one thing, water entering the pipe when there is no fire"
+        },
+        {
+          "label": "30% larger design area",
+          "kind": "number",
+          "quote": "A 30% larger design area at the same density means about 30% more sprinkler flow"
+        },
+        {
+          "label": "No grids",
+          "kind": "beat",
+          "quote": "No grids means tree or looped layouts with larger pipe"
+        },
+        {
+          "label": "500 gal and 60 s split the hall",
+          "kind": "number",
+          "quote": "The 500 gal threshold and the 60 s limit push designers to split a hall into several small systems"
+        },
+        {
+          "label": "The delay grows the fire",
+          "kind": "beat",
+          "quote": "The fire grows for that whole time, which is why the design area goes up."
+        },
+        {
+          "label": "Your job",
+          "kind": "lesson",
+          "quote": "the one who has to prove the penalties were designed in"
+        }
+      ],
+      "explanation": "A double interlock buys one thing: no water in the pipe when there is no fire. It pays in a 30% larger design area, no grids, a 60 s delivery limit above 500 gal, and a real delay while air bleeds down. The commissioning engineer has to prove those penalties were designed in.",
+      "codeRef": null
+    },
+    "hook": "It buys one thing and pays four ways.",
+    "source": "Double-interlock trade-offs and design penalties",
+    "par": 120,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P4-def-01",
+    "topicId": "P4",
+    "type": "defect",
+    "prompt": "One line in this double-interlock design review checklist is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Design area increased 30%, with no change in density",
+        "Example: 1500 ft² becomes 1950 ft²",
+        "Piping layout: gridded, carried over from the neighboring hall",
+        "Water delivery above 500 gal: 60 s, or the dry-pipe table time",
+        "System volume stated on the plans",
+        "Delivery method stated on the plans",
+        "Delivery proven by a witnessed delivery test"
+      ],
+      "defectIndex": 2,
+      "explanation": "Double-interlock piping is not gridded. A gridded layout carried over from the wet-system design of the neighboring hall is a known error; the layout has to be tree or looped.",
+      "codeRef": null
+    },
+    "hook": "No grids on a double interlock.",
+    "source": "Double-interlock trade-offs and design penalties",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P5-num-01",
+    "topicId": "P5",
+    "type": "number",
+    "prompt": "FM Approvals water mist standard, data processing rooms: what is the maximum water delivery delay, and what water supply duration is required?",
+    "answer": {
+      "fields": [
+        {
+          "label": "s maximum water delivery delay",
+          "value": 30
+        },
+        {
+          "label": "min water supply duration",
+          "value": 60
+        }
+      ],
+      "codeRef": "FM Class 5560 (Jan 2021) §1.2.3.13",
+      "codeRefAliases": [
+        "FM Class 5560 1.2.3.13",
+        "FM 5560 1.2.3.13",
+        "5560 1.2.3.13",
+        "1.2.3.13"
+      ],
+      "explanation": "The pre-action arrangement is single interlock only, with a water delivery delay of no more than 30 s and a 60 min water supply, above or below the raised floor. This is the water mist approval standard, not the data center data sheet. A later edition may exist, so confirm against the current one."
+    },
+    "hook": "Water mist in a data room: single interlock, 30 s, 60 min.",
+    "source": "Data center protection under FM Global › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P5-ord-01",
+    "topicId": "P5",
+    "type": "order",
+    "prompt": "An FM-insured data hall: put the commissioning steps that the insurer's involvement adds in order.",
+    "answer": {
+      "steps": [
+        "Get the insurer's plan review letter and its open recommendations before writing scripts",
+        "Check the equipment submittals for FM Approval, not just a listing",
+        "Invite the FM field engineer to the trip test and the integrated test",
+        "Close each insurer recommendation in the issues log with evidence, and include the closure in the turnover package"
+      ],
+      "explanation": "Letter first, because each open recommendation is an acceptance criterion; then the submittals, then the witnessed tests, then closure of each recommendation with evidence. Throughout, every shutdown uses the insurer's impairment procedure alongside the site's own. The mistake is meeting the insurer for the first time at the trip test.",
+      "codeRef": null
+    },
+    "hook": "Letter, submittals, witness, closure.",
+    "source": "Data center protection under FM Global",
+    "par": 45,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P5-scn-01",
+    "topicId": "P5",
+    "type": "scenario",
+    "prompt": "In an FM-insured, sprinklered building the designer proposes protecting a small IT room with clean agent only and deleting its sprinklers. What is your position?",
+    "fieldPhrasing": "We have clean agent in that room. Why do we still need sprinklers in there?",
+    "answer": {
+      "beats": [
+        "Under NFPA 75 in a sprinklered building, the sprinklers stay",
+        "FM treats automatic sprinklers as the base protection",
+        "A gaseous system is an addition to limit equipment damage, not a replacement",
+        "Confirm FM's position against the owner's current copy of FM DS 5-32"
+      ],
+      "requiresNumber": false,
+      "explanation": "The sprinklers stay: NFPA 75 requires an IT room in a sprinklered building to be sprinklered, and FM treats sprinklers as the base protection with a gaseous system as an addition, not a replacement. The FM wording could not be checked publicly, so confirm it against the owner's current copy. The mistake is treating the clean agent as a substitute for the sprinklers.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P5-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if the designer points to an NFPA 75 risk assessment that supports the alternative?",
+          "beats": [
+            "NFPA 75 lets a risk assessment shape the protection; FM does not adopt that flexibility",
+            "When the two differ, the owner decides",
+            "A recommendation left open affects the insurance, so get the decision in writing"
+          ],
+          "source": "Data center protection under FM Global › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "P5-scn-01-f2",
+          "kind": "find-out",
+          "prompt": "What do you look up before you quote FM's position, and where?",
+          "beats": [
+            "The owner's current copy of FM DS 5-32",
+            "Which revision the insurer reviewed against"
+          ],
+          "source": "Data center protection under FM Global",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Gas is an addition, not a replacement.",
+    "source": "Data center protection under FM Global › Judgment calls",
+    "par": 90,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P5-scn-02",
+    "topicId": "P5",
+    "type": "scenario",
+    "prompt": "On one test the AHJ and the insurer hold different acceptance criteria. How do you write the test script, and what do you collect first?",
+    "answer": {
+      "beats": [
+        "The test script has to satisfy both",
+        "Write the stricter criterion and note the source",
+        "Get the insurer's plan review letter and its open recommendations before writing scripts",
+        "Each recommendation is an acceptance criterion"
+      ],
+      "requiresNumber": false,
+      "explanation": "An AHJ can accept what FM will not, and the reverse, so the script has to satisfy both: write the stricter criterion and note the source. Start from the insurer's plan review letter, because each open recommendation is an acceptance criterion. The mistake is writing to the code alone and finding the insurer's recommendation still open at turnover.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P5-scn-02-f1",
+          "kind": "what-if",
+          "prompt": "What if the designer cites an older revision of FM DS 5-32?",
+          "beats": [
+            "Ask which revision the insurer reviewed against",
+            "Interim revisions change details without changing the headline rules"
+          ],
+          "source": "Data center protection under FM Global › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "P5-scn-02-f2",
+          "kind": "drill",
+          "prompt": "Which equipment submittals do you check for FM Approval, not just a listing?",
+          "beats": [
+            "Pre-action valve and trim",
+            "Releasing panel and its compatibility with the solenoid",
+            "Detectors and sprinklers"
+          ],
+          "source": "Data center protection under FM Global",
+          "par": 30
+        }
+      ]
+    },
+    "hook": "Two authorities, one script: the stricter criterion, with its source.",
+    "source": "Data center protection under FM Global › Judgment calls",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P5-scn-03",
+    "topicId": "P5",
+    "type": "scenario",
+    "prompt": "The owner asks you directly: \"Will FM reject our double-interlock pre-action system in the data hall?\" What can you say, and what can you not?",
+    "fieldPhrasing": "Is FM going to throw out our double interlock?",
+    "answer": {
+      "beats": [
+        "Wet or pre-action is acceptable to FM",
+        "Where pre-action is used FM has preferred non-interlock or single interlock",
+        "Confirm the current wording before telling an owner the insurer will reject it",
+        "Ask whether the insurer has accepted it in writing"
+      ],
+      "requiresNumber": false,
+      "explanation": "FM accepts wet or pre-action and has preferred non-interlock or single interlock, but that is a position, not a quotation: confirm the current wording against the owner's current copy, and ask whether the insurer has accepted the design in writing. The mistake is telling an owner the insurer will reject the design without having read the current revision.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P5-scn-03-f1",
+          "kind": "find-out",
+          "prompt": "What do you ask on site to settle it?",
+          "beats": [
+            "Is the site FM-insured, or built to FM data sheets by owner standard",
+            "Which revision of FM DS 5-32 applies",
+            "Is there a plan review letter, and are any recommendations still open"
+          ],
+          "source": "Data center protection under FM Global › Ask on site",
+          "par": 45
+        },
+        {
+          "id": "P5-scn-03-f2",
+          "kind": "what-if",
+          "prompt": "What if the hall were protected by an FM Approved water mist system instead: what pre-action arrangement is allowed?",
+          "beats": [
+            "Single interlock only",
+            "Maximum water delivery delay 30 s"
+          ],
+          "source": "Data center protection under FM Global › Key facts",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "FM has preferred single or non-interlock; confirm before you say \"reject\".",
+    "source": "Data center protection under FM Global › FM Global",
+    "par": 90,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P5-def-01",
+    "topicId": "P5",
+    "type": "defect",
+    "prompt": "One line in this commissioning plan for an FM-insured data hall is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Insurer's plan review letter and open recommendations obtained before scripts are written",
+        "Each open recommendation treated as an acceptance criterion",
+        "Equipment submittals checked for FM Approval, not just a listing",
+        "FM field engineer invited to the trip test and the integrated test",
+        "Insurer's impairment procedure used for every shutdown, in place of the site's own",
+        "Each insurer recommendation closed in the issues log with evidence",
+        "Closures included in the turnover package"
+      ],
+      "defectIndex": 4,
+      "explanation": "The insurer's impairment procedure (permit and notification) is used for every shutdown alongside the site's own, not in place of it. Both run for every shutdown.",
+      "codeRef": null
+    },
+    "hook": "Two impairment procedures, side by side.",
+    "source": "Data center protection under FM Global",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P6-num-01",
+    "topicId": "P6",
+    "type": "number",
+    "prompt": "With containment, how much return air opening area may each detector or sampling port cover at most?",
+    "answer": {
+      "fields": [
+        {
+          "label": "ft² per detector or sampling port",
+          "value": 4
+        }
+      ],
+      "codeRef": "NFPA 75",
+      "codeRefAliases": [
+        "NFPA 75-2024",
+        "NFPA75",
+        "75"
+      ],
+      "explanation": "Each detector or sampling port covers no more than 4 ft² of return air opening. With containment, smoke goes to the return path, so detection is needed in the exhaust or return air stream in addition to ceiling level. Do not confuse this 4 ft² with the 4 ft obstruction width; confirm the section against the published edition."
+    },
+    "hook": "4 ft² of return opening per port.",
+    "source": "Hot and cold aisle containment, obstructions and cable trays › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P6-num-02",
+    "topicId": "P6",
+    "type": "number",
+    "prompt": "NFPA 75's annex gives two hot-aisle temperatures to check sprinkler and detector ratings against: about what is possible in normal operation, and what has been seen after a cooling failure?",
+    "answer": {
+      "fields": [
+        {
+          "label": "°F in normal operation",
+          "value": 100
+        },
+        {
+          "label": "°F after cooling failure",
+          "value": 150
+        }
+      ],
+      "codeRef": "NFPA 75",
+      "codeRefAliases": [
+        "NFPA 75-2024",
+        "NFPA75",
+        "75"
+      ],
+      "explanation": "About 100°F is possible in normal operation and 150°F has been seen after cooling failure. Check sprinkler and detector ratings against the design hot-aisle temperature and the cooling-failure case. Ordinary-temperature sprinklers and detectors listed to 100°F in a hotter aisle give nuisance operation or drift. These are annex figures, not limits: the design hot-aisle temperature comes from the project."
+    },
+    "hook": "Hot aisle: 100°F on a normal day, 150°F when cooling fails.",
+    "source": "Hot and cold aisle containment, obstructions and cable trays › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P6-def-01",
+    "topicId": "P6",
+    "type": "defect",
+    "prompt": "A containment submittal claims the drop-away panel exception. One line of its compliance statement is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Automatic smoke detection removes the obstruction before the suppression system operates",
+        "Removal does not compromise means of egress",
+        "The level of protection is not reduced from what existed before containment",
+        "The releasing devices are listed for the application",
+        "Only the obstruction nearest the alarming detector is removed",
+        "Detection is provided in the exhaust or return air stream, in addition to ceiling level"
+      ],
+      "defectIndex": 4,
+      "explanation": "Every removable obstruction in the suppression zone is removed, not just the one nearest the detector. All 5 conditions have to be met for the exception to apply.",
+      "codeRef": null
+    },
+    "hook": "The whole suppression zone drops, not one panel.",
+    "source": "Hot and cold aisle containment, obstructions and cable trays › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P6-scn-01",
+    "topicId": "P6",
+    "type": "scenario",
+    "prompt": "The hot aisle has a solid containment roof of drop-away panels held by fusible links rated at the sprinkler temperature, with no sprinklers below. Is it acceptable?",
+    "fieldPhrasing": "The panels fall out when it gets hot. Why is that not good enough?",
+    "answer": {
+      "beats": [
+        "The sprinkler operates onto a closed roof",
+        "Thermal release alone does not meet the smoke-detection condition",
+        "Automatic smoke detection has to remove the obstruction before the suppression system operates",
+        "Fix: sprinklers in the aisle, or a listed release arrangement tied to detection"
+      ],
+      "requiresNumber": false,
+      "explanation": "No. Links rated at or above the sprinkler temperature mean the sprinkler operates onto a closed roof, and thermal release alone does not meet the smoke-detection condition. The fix is sprinklers in the aisle or a listed release arrangement tied to detection. The mistake is accepting any panel that falls as a drop-away panel.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P6-scn-01-f1",
+          "kind": "why-not",
+          "prompt": "The containment vendor says the panels are \"sprinkler compliant\". Why is that not enough, and what do you ask for?",
+          "beats": [
+            "Ask for the listing or approval",
+            "Ask for the installation limits: maximum panel size, minimum clearance, release temperature or signal",
+            "Compare them with what is installed"
+          ],
+          "source": "Hot and cold aisle containment, obstructions and cable trays › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "P6-scn-01-f2",
+          "kind": "own-it",
+          "prompt": "Sprinklers in the aisle or drop-away panels: how do you weigh it?",
+          "beats": [
+            "Sprinklers under the roof are passive and need no release logic",
+            "Panels save pipe but add a releasing function",
+            "It must be listed, supervised, tested and maintained for the life of the room"
+          ],
+          "source": "Hot and cold aisle containment, obstructions and cable trays › Judgment calls",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "A fusible link is not smoke detection.",
+    "source": "Hot and cold aisle containment, obstructions and cable trays › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P6-scn-02",
+    "topicId": "P6",
+    "type": "scenario",
+    "prompt": "Months after sprinkler acceptance you walk the hall and find a new stack of cable trays and busway over the racks, wider than 4 ft in total, with nothing below it. What do you raise?",
+    "answer": {
+      "beats": [
+        "Fixed obstructions wider than 4 ft need sprinklers beneath",
+        "Changes to the room must be evaluated for their effect on detection and suppression, and corrected",
+        "Check that tray and containment hangers are not attached to sprinkler pipe"
+      ],
+      "requiresNumber": true,
+      "explanation": "Tray stacks, ducts and containment roofs wider than 4 ft are fixed obstructions that need sprinklers beneath, and NFPA 75 requires the effect of room changes on detection and suppression to be evaluated and corrected. Check the hangers too. The mistake is treating sprinkler acceptance as the end: trays, busway and raceway added afterward are obstructions like any other.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P6-scn-02-f1",
+          "kind": "what-if",
+          "prompt": "What if operations later adds curtains and blanking instead?",
+          "beats": [
+            "Curtains and blanking added by operations later are obstructions too",
+            "The turnover package should state the rule so the room is not quietly changed"
+          ],
+          "source": "Hot and cold aisle containment, obstructions and cable trays › Judgment calls",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Wider than 4 ft with nothing below: sprinklers beneath.",
+    "source": "Hot and cold aisle containment, obstructions and cable trays › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P7-num-01",
+    "topicId": "P7",
+    "type": "number",
+    "prompt": "What door rating does rated IT room construction need in a 2 h wall, and in a 1 h wall?",
+    "answer": {
+      "fields": [
+        {
+          "label": "h door in 2 h construction",
+          "value": 1.5
+        },
+        {
+          "label": "h door in 1 h construction",
+          "value": 0.75
+        }
+      ],
+      "codeRef": "NFPA 75",
+      "codeRefAliases": [
+        "NFPA 75-2024",
+        "NFPA75",
+        "75"
+      ],
+      "explanation": "1.5 h doors in 2 h construction and 0.75 h doors in 1 h construction. The room separation itself is matched to the exposure and is not less than 1 h. People check the wall rating and never read the door label. Confirm the section against the published edition."
+    },
+    "hook": "2 h wall, 1.5 h door; 1 h wall, 0.75 h door.",
+    "source": "IT equipment rooms and raised floors › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P7-num-02",
+    "topicId": "P7",
+    "type": "number",
+    "prompt": "Aspirating detection transport time: what does NFPA 72 allow, and what does NFPA 75's annex suggest staying under in IT areas?",
+    "answer": {
+      "fields": [
+        {
+          "label": "s allowed by NFPA 72",
+          "value": 120
+        },
+        {
+          "label": "s suggested by NFPA 75 annex",
+          "value": 90
+        }
+      ],
+      "codeRef": "NFPA 75",
+      "codeRefAliases": [
+        "NFPA 75-2024",
+        "NFPA75",
+        "75"
+      ],
+      "explanation": "NFPA 72 allows 120 s; NFPA 75's annex suggests under 90 s in IT areas. The annex figure is a suggestion, so the acceptance criterion comes from the basis of design. The mistake is failing a result against annex text nobody adopted."
+    },
+    "hook": "120 s allowed, under 90 s suggested.",
+    "source": "IT equipment rooms and raised floors › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P7-mat-01",
+    "topicId": "P7",
+    "type": "matrix",
+    "prompt": "Signal cable under a raised floor: mark which cable listings are permitted in each underfloor air space.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "Unprotected underfloor air space, exposed to airflow",
+          "Protected underfloor air space"
+        ],
+        "outputs": [
+          "Plenum",
+          "Riser",
+          "General-purpose"
+        ],
+        "options": [
+          "Permitted",
+          "Not permitted"
+        ],
+        "cells": [
+          [
+            "Permitted",
+            "Not permitted",
+            "Not permitted"
+          ],
+          [
+            "Permitted",
+            "Permitted",
+            "Permitted"
+          ]
+        ]
+      },
+      "explanation": "In an unprotected underfloor air space, signal cable exposed to airflow is plenum-listed only; in a protected underfloor air space, plenum, riser or general-purpose listed cable is permitted. The cable type is tied to the suppression decision. The common defect is general-purpose cable laid loose under an unprotected floor after turnover.",
+      "codeRef": null
+    },
+    "hook": "No protection under the floor: plenum cable only.",
+    "source": "IT equipment rooms and raised floors › Key facts",
+    "par": 60,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P7-scn-01",
+    "topicId": "P7",
+    "type": "scenario",
+    "prompt": "Before turnover you lift tiles in a raised-floor IT room that claims compliance with NFPA 75. What do you check under the floor, and how do you test the detection there?",
+    "answer": {
+      "beats": [
+        "Cable types against the suppression decision",
+        "Abandoned cable removed",
+        "Detection where there are cables",
+        "Underfloor detection tested with airflow running",
+        "Smoke introduced at the far end must reach a detector or sampling port"
+      ],
+      "requiresNumber": false,
+      "explanation": "Check cable types against the suppression decision, that abandoned cable is removed and that there is detection where there are cables, then test the underfloor detection with airflow running: smoke introduced at the far end must reach a detector or sampling port. The mistake is testing underfloor detectors with the air handlers off.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P7-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if the hall is slab-on-grade with overhead cabling?",
+          "beats": [
+            "There is no underfloor hazard, which removes several rules at once",
+            "Do not import raised-floor requirements into a hall that has none"
+          ],
+          "source": "IT equipment rooms and raised floors › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "P7-scn-01-f2",
+          "kind": "number",
+          "prompt": "How long may power cords under a raised floor be?",
+          "beats": [
+            "Up to 15 ft"
+          ],
+          "source": "IT equipment rooms and raised floors › Key facts",
+          "par": 30
+        }
+      ]
+    },
+    "hook": "Lift the tiles; test the underfloor detection with the air running.",
+    "source": "IT equipment rooms and raised floors",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P7-def-01",
+    "topicId": "P7",
+    "type": "defect",
+    "prompt": "One line in this IT equipment room checklist is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Room separation rating matched to the exposure, and not less than 1 h",
+        "Raised floor decking noncombustible, or with a flame spread of 25 or less",
+        "IT room in a sprinklered building is sprinklered",
+        "Sprinkler control valve for the IT area located inside the room",
+        "Listed smoke detection at ceiling level throughout",
+        "Smoke detection below a raised floor that contains cables",
+        "Power cords under the raised floor up to 15 ft"
+      ],
+      "defectIndex": 3,
+      "explanation": "Sprinkler systems for IT areas are valved separately from other systems, with the valve outside the room, accessible and labeled. A valve inside the room cannot be reached during the event it is there for.",
+      "codeRef": null
+    },
+    "hook": "Valved separately, valve outside the room.",
+    "source": "IT equipment rooms and raised floors › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P7-scn-02",
+    "topicId": "P7",
+    "type": "scenario",
+    "prompt": "You are reviewing the power-down design for an IT equipment room built to NFPA 75, which has a gaseous system under the raised floor only. What must the disconnecting means do, and which agents are allowed under the floor?",
+    "answer": {
+      "beats": [
+        "An approved means to disconnect power to the electronic equipment",
+        "And to the dedicated HVAC",
+        "Fire and smoke dampers close on HVAC disconnect",
+        "A gaseous system under the raised floor only must be carbon dioxide or an inert gas"
+      ],
+      "requiresNumber": false,
+      "explanation": "NFPA 75 requires an approved means to disconnect power to the electronic equipment and to the dedicated HVAC, with the fire and smoke dampers closing on HVAC disconnect. A gaseous system under the raised floor only must be carbon dioxide or an inert gas. The mistake is testing the power disconnect and never checking that the HVAC stops and the dampers close.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P7-scn-02-f1",
+          "kind": "drill",
+          "prompt": "What do you ask on site about the disconnecting means?",
+          "beats": [
+            "Where is the disconnecting means",
+            "What does it shut down"
+          ],
+          "source": "IT equipment rooms and raised floors › Ask on site",
+          "par": 30
+        }
+      ]
+    },
+    "hook": "Power off, dedicated HVAC off, dampers closed.",
+    "source": "IT equipment rooms and raised floors",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P8-num-01",
+    "topicId": "P8",
+    "type": "number",
+    "prompt": "What pitch do pre-action branch lines and pre-action mains need in a space that is not refrigerated, in inches per 10 ft?",
+    "answer": {
+      "fields": [
+        {
+          "label": "in. per 10 ft, branch lines",
+          "value": 0.5
+        },
+        {
+          "label": "in. per 10 ft, mains",
+          "value": 0.25
+        }
+      ],
+      "codeRef": "NFPA 13",
+      "codeRefAliases": [
+        "NFPA 13-2025",
+        "NFPA13",
+        "13"
+      ],
+      "explanation": "Branch lines pitch 0.5 in. per 10 ft and mains 0.25 in. per 10 ft, so the pipe drains after a trip. Water left in the pipe is the future leak and the future corrosion site. The values and sections are not confirmed, so check them in the project edition."
+    },
+    "hook": "Branches 0.5 in., mains 0.25 in., per 10 ft.",
+    "source": "Preventing false trips and accidental water delivery › Key facts",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P8-mat-01",
+    "topicId": "P8",
+    "type": "matrix",
+    "prompt": "Pre-action system in a running data hall: mark the signal each event should give at the panel.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "One detector in alarm (cross-zoned release)",
+          "Detector trouble or wiring fault",
+          "Low supervisory air",
+          "Release disconnect switch operated"
+        ],
+        "outputs": [
+          "What should happen"
+        ],
+        "options": [
+          "Alarm",
+          "Trouble",
+          "Supervisory"
+        ],
+        "cells": [
+          [
+            "Alarm"
+          ],
+          [
+            "Trouble"
+          ],
+          [
+            "Supervisory"
+          ],
+          [
+            "Supervisory"
+          ]
+        ]
+      },
+      "explanation": "One detector of a cross-zoned pair gives alarm and investigation, never a release; a fault gives trouble; low air and the release disconnect switch each give a supervisory signal. What must not happen when the disconnect switch is operated is a normal panel. The mistake is accepting a panel that stays normal with the release disabled. The disconnect switch rule is confirmed only for the 2019 edition of NFPA 72.",
+      "codeRef": null
+    },
+    "hook": "Anything that disables the system must show on the panel.",
+    "source": "Preventing false trips and accidental water delivery › Cause and effect",
+    "par": 60,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P8-scn-01",
+    "topicId": "P8",
+    "type": "scenario",
+    "prompt": "A technician needs to test smoke detectors in a live data hall protected by a single interlock pre-action system. How do you make the system safe for the work, and what do you refuse to do?",
+    "fieldPhrasing": "We are doing detector testing in the hall tonight. Do we just shut the valve?",
+    "answer": {
+      "beats": [
+        "For detector work, the disconnect switch with the valve open keeps manual release available",
+        "Operate the release disconnect and confirm the supervisory signal",
+        "A closed valve stops everything, including fire protection",
+        "Never bypass valve supervision for a test",
+        "It is an impairment with an owner and a restore time"
+      ],
+      "requiresNumber": false,
+      "explanation": "For detector work the default is the release disconnect switch with the valve open: it stops an electrical release but keeps the manual release available, where a closed valve stops everything, including fire protection. The closed valve is the second barrier, used only where the script calls for it. Confirm the supervisory signal, never bypass valve supervision, and treat it as an impairment with an owner and a restore time. The disconnect switch rule is confirmed only for the 2019 edition of NFPA 72.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P8-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if the script also calls for the control valve to be closed?",
+          "beats": [
+            "Close the control valve as a second barrier only where the script calls for it, as a logged impairment",
+            "Every barrier used is logged and restored",
+            "A control valve closed for testing and left closed is the worse failure"
+          ],
+          "source": "Preventing false trips and accidental water delivery",
+          "par": 45
+        },
+        {
+          "id": "P8-scn-01-f2",
+          "kind": "what-if",
+          "prompt": "What if the system false-trips during the work and the pipe floods?",
+          "beats": [
+            "Find the cause before resetting: which detectors, which zone, what was happening in the room",
+            "Drain every auxiliary drain and low point, then again a day or two later"
+          ],
+          "source": "Preventing false trips and accidental water delivery",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Disconnect switch for detector work; a closed valve stops everything.",
+    "source": "Preventing false trips and accidental water delivery › Judgment calls",
+    "par": 90,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P8-scn-02",
+    "topicId": "P8",
+    "type": "scenario",
+    "prompt": "On a walk-down you find the solenoid unplugged from a pre-action valve. The releasing panel shows normal. What does that tell you, and what do you do?",
+    "answer": {
+      "beats": [
+        "Removing the solenoid must show as an impairment at the releasing panel",
+        "If the panel shows normal, the supervision is defective",
+        "It was unplugged \"to be safe\" and left unplugged",
+        "Restore: solenoid connected and the panel clear"
+      ],
+      "requiresNumber": false,
+      "explanation": "Removing or unplugging the solenoid must show as an impairment at the releasing panel, so a normal panel means the supervision is defective. That is two defects: a system that cannot release, and a panel that does not say so. The section is not confirmed, so check the edition the project is on.",
+      "dontSay": "to be safe",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P8-scn-02-f1",
+          "kind": "find-out",
+          "prompt": "Where does the solenoid-removal indication come from, and since when?",
+          "beats": [
+            "NFPA 13-2019 Ch. 8",
+            "New in the 2019 edition, effective 1 January 2021"
+          ],
+          "source": "Pre-action system types and when each is used › Key facts",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Solenoid off and a normal panel: two defects, not one.",
+    "source": "Preventing false trips and accidental water delivery › What goes wrong",
+    "par": 90,
+    "confirmInEdition": true
+  },
+  {
+    "id": "P8-scn-03",
+    "topicId": "P8",
+    "type": "scenario",
+    "prompt": "The owner asks for water detection rope under the pre-action mains, wired so that a leak alarm stops the pre-action release. What do you say?",
+    "answer": {
+      "beats": [
+        "It is reasonable as an operational alarm",
+        "It is not part of the fire system",
+        "It must not be wired to stop the release"
+      ],
+      "requiresNumber": false,
+      "explanation": "Water detection rope is reasonable as an operational alarm, but it is not part of the fire system and must not be wired to stop the release. The mistake is letting a leak sensor hold back the sprinkler system in a fire.",
+      "codeRef": null,
+      "followUps": [
+        {
+          "id": "P8-scn-03-f1",
+          "kind": "why-not",
+          "prompt": "The owner then asks for an abort or delay on the pre-action release, because the gaseous system has one. Why not?",
+          "beats": [
+            "Delaying water is not the same decision",
+            "Take it back to the designer and the AHJ"
+          ],
+          "source": "Preventing false trips and accidental water delivery › What goes wrong",
+          "par": 45
+        }
+      ]
+    },
+    "hook": "Leak rope may alarm; it may never stop the release.",
+    "source": "Preventing false trips and accidental water delivery › Judgment calls",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "P8-def-01",
+    "topicId": "P8",
+    "type": "defect",
+    "prompt": "One line in this end-of-test restoration walk-down is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Control valve open",
+        "Valve tamper switch left bypassed for the next test",
+        "Release disconnect switch normal",
+        "Solenoid connected",
+        "Supervisory air normal",
+        "Panel clear",
+        "Every auxiliary drain and low point drained, then again a day or two later"
+      ],
+      "defectIndex": 1,
+      "explanation": "Never bypass valve supervision for a test. A control valve closed for testing and left closed is the worse failure, and the system looks normal locally if the tamper switch is bypassed.",
+      "codeRef": null
+    },
+    "hook": "Never bypass valve supervision for a test.",
+    "source": "Preventing false trips and accidental water delivery",
+    "par": 40,
+    "confirmInEdition": false
+  }
+]

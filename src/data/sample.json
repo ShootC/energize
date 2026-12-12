@@ -1,0 +1,180 @@
+[
+ {
+  "id": "X1-num-01",
+  "topicId": "X1",
+  "type": "number",
+  "prompt": "BCxP exam blueprint: how many scored questions in all, and how many come from Domain 6, existing building commissioning?",
+  "answer": {
+   "fields": [
+    { "label": "scored questions", "value": 120 },
+    { "label": "Domain 6 questions", "value": 28 }
+   ],
+   "codeRef": null,
+   "explanation": "120 scored questions in seven domains. Domain 6, Conducting Existing Building Commissioning, carries 28 of them (23%), tied with Domain 3 as the largest."
+  },
+  "hook": "120 on the sheet; 28 of them are EBCx.",
+  "source": "About the exam",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X1-ord-01",
+  "topicId": "X1",
+  "type": "order",
+  "prompt": "Put the seven BCxP exam domains in blueprint order, Domain 1 first.",
+  "answer": {
+   "steps": [
+    "Managing Commissioning Projects",
+    "Preparing Commissioning Documentation",
+    "Conducting Commissioning Activities",
+    "Support Closeout Activities",
+    "Post-Occupancy Operation Phase Activities",
+    "Conducting Existing Building Commissioning",
+    "Conducting Ongoing Commissioning"
+   ],
+   "codeRef": null,
+   "explanation": "Domains 1–5 follow a project from start to post-occupancy; Domains 6 and 7 cover existing buildings and ongoing commissioning."
+  },
+  "hook": "Manage, document, conduct, close out, occupy — then existing buildings, then ongoing.",
+  "source": "About the exam",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X1-mat-01",
+  "topicId": "X1",
+  "type": "matrix",
+  "prompt": "BCxP blueprint weights: mark each domain that is 20% or more of the exam, and each that carries 28 questions.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "1. Managing Commissioning Projects",
+     "2. Preparing Commissioning Documentation",
+     "3. Conducting Commissioning Activities",
+     "4. Support Closeout Activities",
+     "5. Post-Occupancy Operation Phase Activities",
+     "6. Conducting Existing Building Commissioning",
+     "7. Conducting Ongoing Commissioning"
+    ],
+    "outputs": ["20% or more", "28 questions"],
+    "options": ["●", "—"],
+    "cells": [
+     ["—", "—"],
+     ["●", "—"],
+     ["●", "●"],
+     ["—", "—"],
+     ["—", "—"],
+     ["●", "●"],
+     ["—", "—"]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Domain 2 is 20% (24 questions); Domains 3 and 6 are 23% (28 questions each). Every other domain is 15% or less."
+  },
+  "hook": "The big three: documentation 20%, activities 23%, EBCx 23%.",
+  "source": "About the exam",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X1-def-01",
+  "topicId": "X1",
+  "type": "defect",
+  "prompt": "One line in this blueprint summary is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "1. Managing Commissioning Projects — 15%, 18 questions",
+    "2. Preparing Commissioning Documentation — 20%, 24 questions",
+    "3. Conducting Commissioning Activities — 23%, 28 questions",
+    "4. Support Closeout Activities — 6%, 7 questions",
+    "5. Post-Occupancy Operation Phase Activities — 16%, 19 questions",
+    "6. Conducting Existing Building Commissioning — 23%, 28 questions",
+    "7. Conducting Ongoing Commissioning — 7%, 8 questions"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "Domain 5, Post-Occupancy Operation Phase Activities, is 6% of the exam with 7 questions, the same as Domain 4."
+  },
+  "hook": "Domains 4 and 5 are twins: 6% and 7 questions each.",
+  "source": "About the exam",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X6-scn-01",
+  "topicId": "X6",
+  "type": "scenario",
+  "prompt": "Domain 3, Conducting Commissioning Activities, is your weakest domain with a week to go. Which of its tasks do you study first, and why?",
+  "fieldPhrasing": "Where would you put your last week of BCxP study?",
+  "answer": {
+   "beats": [
+    "Witness commissioning test procedures — 5 questions",
+    "Track issues and resolution log — 5 questions",
+    "Manage commissioning activities for all phases — 4 questions",
+    "Domain 3 is 23% of the exam, 28 questions"
+   ],
+   "requiresNumber": true,
+   "codeRef": null,
+   "explanation": "Start where the questions are: witnessing test procedures and tracking the issues and resolution log carry 5 questions each, then managing commissioning activities for all phases at 4. Domain 3 is 23% of the exam, 28 questions.",
+   "followUps": [
+    {
+     "id": "X6-scn-01-f1",
+     "kind": "number",
+     "prompt": "How many questions does Domain 3 carry, and what share of the exam is that?",
+     "beats": ["28 questions", "23% of the exam"],
+     "source": "Domain 3 — Conducting Commissioning Activities",
+     "par": 20
+    },
+    {
+     "id": "X6-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if your weakest domain were Domain 7, ongoing commissioning, instead?",
+     "beats": [
+      "Domain 7 is 7% of the exam, 8 questions",
+      "Its 2-question tasks: evaluate building performance, develop recommended corrective actions or improvements, provide ongoing commissioning reports"
+     ],
+     "source": "Domain 7 — Conducting Ongoing Commissioning",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Witness and track: 10 of Domain 3's 28.",
+  "source": "Domain 3 — Conducting Commissioning Activities",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X9-scn-01",
+  "topicId": "X9",
+  "type": "scenario",
+  "walkthrough": true,
+  "prompt": "Walk through the existing building commissioning tasks in Domain 6, start to finish.",
+  "fieldPhrasing": "An owner asks what an EBCx project involves. Walk them through it.",
+  "answer": {
+   "beats": [
+    "Analyze facility documents (utility bills, current facility requirements) and establish the scope",
+    "Facilitate the current facility requirements and prepare the EBCx plan",
+    "Site investigation, then system testing",
+    "Recommend corrective measures and improvements, then oversee their implementation",
+    "Performance verification, EBCx reports, training"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Domain 6 runs A to K: analyze facility documents, establish the scope of project, facilitate current facility requirements, prepare EBCx plan, conduct site investigation activities, conduct system testing, recommend corrective measures and improvements, oversee implementation, conduct performance verification, prepare EBCx reports, conduct training.",
+   "followUps": [
+    {
+     "id": "X9-scn-01-f1",
+     "kind": "number",
+     "prompt": "How much of the exam is Domain 6?",
+     "beats": ["23% of the exam", "28 questions"],
+     "source": "Domain 6 — Conducting Existing Building Commissioning",
+     "par": 20
+    }
+   ]
+  },
+  "hook": "Read the bills, plan, investigate, test, fix, verify, report, teach.",
+  "source": "Domain 6 — Conducting Existing Building Commissioning",
+  "par": 120,
+  "confirmInEdition": false
+ }
+]

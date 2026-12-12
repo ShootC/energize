@@ -1,0 +1,1946 @@
+[
+  {
+    "id": "B1-num-01",
+    "topicId": "B1",
+    "type": "number",
+    "prompt": "Under the 2024 fire code, how much lithium-ion energy storage may sit in one fire area before a hazard mitigation analysis and large-scale fire testing are needed?",
+    "answer": {
+      "fields": [
+        {
+          "label": "kWh maximum in one fire area",
+          "value": 600
+        }
+      ],
+      "codeRef": "IFC-2024 Table 1207.5",
+      "codeRefAliases": [
+        "IFC Table 1207.5",
+        "IFC 1207.5",
+        "IFC-2024 1207.5",
+        "Table 1207.5",
+        "1207.5"
+      ],
+      "explanation": "The maximum quantity of lithium-ion in one fire area is 600 kWh. Going over it takes a hazard mitigation analysis plus large-scale fire testing, approved by the fire code official. The mistake is to apply the same cap to lead-acid or nickel-cadmium, which are unlimited."
+    },
+    "hook": "600 kWh of lithium-ion per fire area; lead-acid is unlimited.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-num-02",
+    "topicId": "B1",
+    "type": "number",
+    "prompt": "A flooded lead-acid system is rated by electrolyte volume, not kWh. What electrolyte volume does the fire code treat as equal to the lead-acid ESS threshold, and what is that threshold?",
+    "answer": {
+      "fields": [
+        {
+          "label": "gal of electrolyte",
+          "value": 50
+        },
+        {
+          "label": "kWh threshold (rules apply above)",
+          "value": 70
+        }
+      ],
+      "codeRef": "IFC-2024 Table 1207.1.3",
+      "codeRefAliases": [
+        "IFC Table 1207.1.3",
+        "IFC 1207.1.3",
+        "IFC-2024 1207.1.3",
+        "Table 1207.1.3",
+        "1207.1.3"
+      ],
+      "explanation": "50 gal of lead-acid electrolyte is treated as equal to 70 kWh, the capacity above which the ESS rules apply to lead-acid. Capacity is counted as nameplate energy, not usable energy. The mistake is to use the lithium-ion threshold for every chemistry."
+    },
+    "hook": "50 gal of acid counts as 70 kWh.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-mat-01",
+    "topicId": "B1",
+    "type": "matrix",
+    "prompt": "For each battery technology, pick the capacity above which the fire code's ESS rules apply.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "Lithium-ion",
+          "Lead-acid (all types)",
+          "Nickel-cadmium",
+          "Flow battery",
+          "Other battery technologies",
+          "Capacitor ESS"
+        ],
+        "outputs": [
+          "ESS rules apply above"
+        ],
+        "options": [
+          "3 kWh",
+          "10 kWh",
+          "20 kWh",
+          "70 kWh"
+        ],
+        "cells": [
+          [
+            "20 kWh"
+          ],
+          [
+            "70 kWh"
+          ],
+          [
+            "70 kWh"
+          ],
+          [
+            "20 kWh"
+          ],
+          [
+            "10 kWh"
+          ],
+          [
+            "3 kWh"
+          ]
+        ]
+      },
+      "explanation": "Lithium-ion and flow batteries come under the ESS rules above 20 kWh, lead-acid and the nickel chemistries above 70 kWh, other battery technologies above 10 kWh and capacitor ESS above 3 kWh. Capacity is nameplate energy. The mistake is to assume a small lithium-ion UPS is below the threshold because lead-acid of the same size would be.",
+      "codeRef": null
+    },
+    "hook": "Lithium 20, lead and nickel 70, other 10, capacitors 3.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › Key facts",
+    "par": 60,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-mat-02",
+    "topicId": "B1",
+    "type": "matrix",
+    "prompt": "UL 9540 or UL 9540A? Mark which one each statement describes.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "The listing standard for the complete system",
+          "A test method that produces data",
+          "The installed model and nameplate are checked against it",
+          "The large-scale fire test method named by the fire code",
+          "Has cell, module, unit and installation levels"
+        ],
+        "outputs": [
+          "UL 9540",
+          "UL 9540A"
+        ],
+        "options": [
+          "●",
+          "—"
+        ],
+        "cells": [
+          [
+            "●",
+            "—"
+          ],
+          [
+            "—",
+            "●"
+          ],
+          [
+            "●",
+            "—"
+          ],
+          [
+            "—",
+            "●"
+          ],
+          [
+            "—",
+            "●"
+          ]
+        ]
+      },
+      "explanation": "UL 9540 is the listing standard for the complete system, so the installed model and nameplate are checked against its certificate. UL 9540A is a test method that produces data at cell, module, unit and installation level. A system is not \"listed to\" UL 9540A, and a report can exist for a product that performed badly.",
+      "codeRef": null
+    },
+    "hook": "UL 9540 is a listing; UL 9540A is a test that produces data.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › UL 9540 and UL 9540A are different things",
+    "par": 60,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-ord-01",
+    "topicId": "B1",
+    "type": "order",
+    "prompt": "Put the four UL 9540A test levels in order, smallest specimen first.",
+    "answer": {
+      "steps": [
+        "Cell level",
+        "Module level",
+        "Unit level",
+        "Installation level"
+      ],
+      "explanation": "Cell, module, unit, installation. The cell and module levels give the vent gas and propagation data, the unit level tests spread between units at the manufacturer's stated clearances, and the installation level tests the arrangement with its intended fire protection. The mistake is to hear \"passed UL 9540A\" without asking which level was run.",
+      "codeRef": null
+    },
+    "hook": "Cell, module, unit, installation.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › UL 9540 and UL 9540A are different things",
+    "par": 45,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-scn-01",
+    "topicId": "B1",
+    "type": "scenario",
+    "prompt": "The battery submittal has no listing certificate. The contractor hands you a fire test report and says the system \"passed UL 9540A\". How do you respond?",
+    "fieldPhrasing": "It passed UL 9540A. What more do you want?",
+    "answer": {
+      "beats": [
+        "UL 9540A is a test method that produces data; a system is not \"listed to\" it",
+        "Ask for the UL 9540 listing certificate",
+        "Check the model and nameplate against the listing",
+        "Ask which edition, which test level, and what the performance results were"
+      ],
+      "requiresNumber": false,
+      "dontSay": "passed UL 9540A",
+      "explanation": "The fire code requires a UL 9540 listing; UL 9540A is only the test method behind the design. Ask for the listing certificate and check the model and nameplate against it, then ask which edition and test level the report covers and what the results were, because the answer decides spacing and protection. The mistake is to treat the existence of a report as a pass.",
+      "followUps": [
+        {
+          "id": "B1-scn-01-f1",
+          "kind": "why-not",
+          "prompt": "Why not accept the test report on its own as proof the product is safe?",
+          "beats": [
+            "A report can exist for a product that performed badly",
+            "UL 9540A is a test method that produces data, not a listing"
+          ],
+          "source": "Stationary energy storage: listing and large-scale fire testing › UL 9540 and UL 9540A are different things",
+          "par": 45
+        },
+        {
+          "id": "B1-scn-01-f2",
+          "kind": "what-if",
+          "prompt": "What if the report covers a different cell, module count, rack layout or enclosure than the one installed?",
+          "beats": [
+            "The report does not apply until the laboratory or listing agency says it does"
+          ],
+          "source": "Stationary energy storage: listing and large-scale fire testing › What goes wrong",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Report is not a listing: ask edition, level, results.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-scn-02",
+    "topicId": "B1",
+    "type": "scenario",
+    "prompt": "Reviewing the battery room layout against the fire test report, you find the racks drawn closer together than the tested arrangement, and the report mentions a ventilation feature that was deleted in value engineering. What do you raise?",
+    "answer": {
+      "beats": [
+        "The tested unit-to-unit and unit-to-wall distances are minimums",
+        "The test relied on a suppression or ventilation feature that the project deleted",
+        "The test report is the design basis for spacing, suppression and explosion control",
+        "Ask what clearances and protection the report used"
+      ],
+      "requiresNumber": false,
+      "explanation": "The listing and the fire test report are the design basis: the tested clearances are minimums, and a feature the test relied on cannot be value-engineered out without losing the basis. Raise both as deficiencies against the design basis before installation proceeds. The mistake is to check the layout only against the code minimum distances.",
+      "followUps": [
+        {
+          "id": "B1-scn-02-f1",
+          "kind": "what-if",
+          "prompt": "What if nobody on the project can say which code edition the design was checked against?",
+          "beats": [
+            "Ask which edition of the fire code and of NFPA 855 the AHJ adopted",
+            "Ask which UL 9540A report, edition and test level, is the design basis"
+          ],
+          "source": "Stationary energy storage: listing and large-scale fire testing › Ask on site",
+          "par": 45
+        },
+        {
+          "id": "B1-scn-02-f2",
+          "kind": "own-it",
+          "prompt": "The fire code's spacing section points you to a fire-test section number that no longer holds the fire test. What do you do?",
+          "beats": [
+            "The fire code text has stale cross-references of its own",
+            "The fire test is now IFC-2024 §1207.1.7",
+            "Read the intent and confirm it with the AHJ"
+          ],
+          "source": "Stationary energy storage: listing and large-scale fire testing › Judgment calls",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Tested clearances are minimums, not targets.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-scn-03",
+    "topicId": "B1",
+    "type": "scenario",
+    "prompt": "The owner asks whether this battery installation needs a hazard mitigation analysis. Under the 2024 fire code, when is one asked for?",
+    "fieldPhrasing": "Do we really need a hazard mitigation analysis for this?",
+    "answer": {
+      "beats": [
+        "A technology that is not in the threshold table",
+        "More than one technology in a fire area where they could interact badly",
+        "As the basis for going over the maximum allowable quantity",
+        "Whenever the fire code official asks for one to cover a hazard the code does not address"
+      ],
+      "requiresNumber": false,
+      "explanation": "The fire code asks for the analysis for an unlisted technology, mixed technologies that could interact, going over the maximum allowable quantity, or whenever the official asks. It matters to commissioning because any system the analysis credits must be installed, tested and maintained, so it lands on the commissioning list. The mistake is to file the analysis as a design document and never read it for credited systems.",
+      "followUps": [
+        {
+          "id": "B1-scn-03-f1",
+          "kind": "drill",
+          "prompt": "Which failures does the analysis look at?",
+          "beats": [
+            "Single failures only",
+            "Runaway in one unit",
+            "Failure of the management system",
+            "Failure of an external protection system such as ventilation, gas detection, fire detection or suppression"
+          ],
+          "source": "Stationary energy storage: listing and large-scale fire testing › Hazard mitigation analysis: when the fire code asks for one",
+          "par": 45
+        },
+        {
+          "id": "B1-scn-03-f2",
+          "kind": "what-if",
+          "prompt": "What if the analysis credits the room's gas detection and exhaust to make its case?",
+          "beats": [
+            "Any system the analysis credits must be installed, tested and maintained to a recognized standard and its design parameters",
+            "It lands on the commissioning list"
+          ],
+          "source": "Stationary energy storage: listing and large-scale fire testing › Hazard mitigation analysis: when the fire code asks for one",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Whatever the analysis credits lands on the commissioning list.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › Hazard mitigation analysis: when the fire code asks for one",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-scn-04",
+    "topicId": "B1",
+    "type": "scenario",
+    "prompt": "Some time after turnover, operations plans to swap failed battery modules for a newer model, and procurement proposes refurbished vehicle packs to save money. What do you tell them?",
+    "fieldPhrasing": "It is just a module swap. Why does that need a permit?",
+    "answer": {
+      "beats": [
+        "A repair with non-identical parts is a retrofit",
+        "A retrofit needs a permit, listed components and re-commissioning",
+        "Second-life batteries from vehicles are not allowed unless approved and refurbished under UL 1974",
+        "Check the model and nameplate against the listing"
+      ],
+      "requiresNumber": false,
+      "explanation": "A repair that uses non-identical parts is a retrofit, which needs a permit, listed components and re-commissioning. Second-life vehicle batteries are not allowed unless approved and refurbished under UL 1974. The mistake is to treat a module swap as maintenance and lose the listing and test basis without anyone noticing.",
+      "followUps": [
+        {
+          "id": "B1-scn-04-f1",
+          "kind": "why-not",
+          "prompt": "The newer module is from the same manufacturer. Why not rely on the existing fire test report?",
+          "beats": [
+            "The report covers a different cell, module count, rack layout or enclosure than the one installed",
+            "It does not apply until the laboratory or listing agency says it does"
+          ],
+          "source": "Stationary energy storage: listing and large-scale fire testing › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "B1-scn-04-f2",
+          "kind": "drill",
+          "prompt": "What must the energy storage management system do, whatever modules are fitted?",
+          "beats": [
+            "Monitor and balance cell voltage, current and temperature",
+            "Disconnect or make safe on a hazardous condition"
+          ],
+          "source": "Stationary energy storage: listing and large-scale fire testing › Key facts",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Non-identical parts make it a retrofit.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B1-def-01",
+    "topicId": "B1",
+    "type": "defect",
+    "prompt": "One line in this ESS listing review checklist is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "System listing required for ESS: UL 9540",
+        "Large-scale fire test method: UL 9540A, run or witnessed by an approved laboratory",
+        "Lithium-ion in one fire area without analysis and testing: 600 kWh maximum",
+        "Lead-acid UPS listed to UL 1778 and used for standby power: exempt from the UL 9540 listing",
+        "Capacity is counted as usable energy, not nameplate energy",
+        "Second-life vehicle batteries: only if approved and refurbished under UL 1974",
+        "Lead-acid or nickel-cadmium in one fire area: unlimited"
+      ],
+      "defectIndex": 4,
+      "explanation": "Capacity is counted as nameplate energy, not usable energy. Counting usable energy understates the system and can slip it under a threshold or the maximum quantity. Every other line matches the fire code.",
+      "codeRef": null
+    },
+    "hook": "Count the nameplate, not the usable energy.",
+    "source": "Stationary energy storage: listing and large-scale fire testing › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-num-01",
+    "topicId": "B2",
+    "type": "number",
+    "prompt": "With no large-scale fire test data, how large may one group of batteries be, and how far apart must groups be from each other and from walls?",
+    "answer": {
+      "fields": [
+        {
+          "label": "kWh per group",
+          "value": 50
+        },
+        {
+          "label": "ft separation",
+          "value": 3
+        }
+      ],
+      "codeRef": "IFC-2024 §1207.5.1",
+      "codeRefAliases": [
+        "IFC §1207.5.1",
+        "IFC 1207.5.1",
+        "IFC-2024 1207.5.1",
+        "§1207.5.1",
+        "1207.5.1"
+      ],
+      "explanation": "Groups are limited to 50 kWh and separated by 3 ft from each other and from walls. Larger groups or smaller spacing need large-scale fire testing approved by the fire code official. The mistake is to accept 3 ft on the drawing when site-built cable ladders and plinths bridge the gap."
+    },
+    "hook": "50 kWh groups, 3 ft apart.",
+    "source": "BESS fire, explosion and deflagration protection › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-num-02",
+    "topicId": "B2",
+    "type": "number",
+    "prompt": "What sprinkler density and maximum design area does the 2024 fire code set for an ESS room with battery groups up to 50 kWh?",
+    "answer": {
+      "fields": [
+        {
+          "label": "gpm/ft² density",
+          "value": 0.3
+        },
+        {
+          "label": "ft² design area (or the room area, if smaller)",
+          "value": 2500
+        }
+      ],
+      "codeRef": "IFC-2024 §1207.5.5",
+      "codeRefAliases": [
+        "IFC §1207.5.5",
+        "IFC 1207.5.5",
+        "IFC-2024 1207.5.5",
+        "§1207.5.5",
+        "1207.5.5"
+      ],
+      "explanation": "The density is 0.3 gpm/ft² over the room area or 2,500 ft², whichever is smaller. For groups over 50 kWh the density is set by large-scale fire testing. The mistake is to take the density from the room's general hazard classification."
+    },
+    "hook": "0.3 gpm/ft² over 2,500 ft², or the room if smaller.",
+    "source": "BESS fire, explosion and deflagration protection › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-num-03",
+    "topicId": "B2",
+    "type": "number",
+    "prompt": "How high in a building may an ESS be installed, measured above the lowest fire department vehicle access?",
+    "answer": {
+      "fields": [
+        {
+          "label": "ft above the lowest fire department vehicle access (not more than)",
+          "value": 75
+        }
+      ],
+      "codeRef": "IFC-2024 §1207.5.3",
+      "codeRefAliases": [
+        "IFC §1207.5.3",
+        "IFC 1207.5.3",
+        "IFC-2024 1207.5.3",
+        "§1207.5.3",
+        "1207.5.3"
+      ],
+      "explanation": "An ESS may be not more than 75 ft above the lowest fire department vehicle access, and not below the lowest level of exit discharge. The limits keep the batteries where firefighters can reach them. The mistake is to check only the upper limit and miss a basement installation."
+    },
+    "hook": "Not above 75 ft, not below exit discharge.",
+    "source": "BESS fire, explosion and deflagration protection › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-mat-01",
+    "topicId": "B2",
+    "type": "matrix",
+    "prompt": "Typical BESS cause and effect: for each input, mark the outputs it drives.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "Gas detection fault or power loss",
+          "Exhaust fan or airflow failure",
+          "Smoke or radiant-energy detection",
+          "Sprinkler waterflow",
+          "Manual emergency stop at the unit"
+        ],
+        "outputs": [
+          "Fire alarm",
+          "Trouble signal",
+          "Supervisory signal",
+          "ESS shut down or disconnected"
+        ],
+        "options": [
+          "●",
+          "—"
+        ],
+        "cells": [
+          [
+            "—",
+            "●",
+            "—",
+            "—"
+          ],
+          [
+            "—",
+            "—",
+            "●",
+            "—"
+          ],
+          [
+            "●",
+            "—",
+            "—",
+            "●"
+          ],
+          [
+            "●",
+            "—",
+            "—",
+            "●"
+          ],
+          [
+            "—",
+            "—",
+            "—",
+            "●"
+          ]
+        ]
+      },
+      "explanation": "A gas detection fault or power loss is a trouble signal and an exhaust fan or airflow failure is a supervisory signal. Smoke or radiant-energy detection and sprinkler waterflow are fire alarms and shut down the ESS. The manual emergency stop disconnects the ESS while exhaust and detection stay powered. The mistake is to let any of these stop the exhaust.",
+      "codeRef": null
+    },
+    "hook": "Fault is trouble, fan failure is supervisory, smoke and water are fire.",
+    "source": "BESS fire, explosion and deflagration protection › Cause and effect",
+    "par": 60,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-mat-02",
+    "topicId": "B2",
+    "type": "matrix",
+    "prompt": "Explosion control: mark whether each statement describes deflagration venting or deflagration prevention.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "Accepts that gas may ignite and gives the pressure a path out",
+          "Keeps gas from reaching a flammable mixture",
+          "Passive and needs no power",
+          "Depends on sensors, fans, dampers, power and controls",
+          "Relief panels must discharge to a safe area",
+          "Gas detection starts exhaust that holds the concentration at or below 25% LFL"
+        ],
+        "outputs": [
+          "Venting (NFPA 68)",
+          "Prevention (NFPA 69)"
+        ],
+        "options": [
+          "●",
+          "—"
+        ],
+        "cells": [
+          [
+            "●",
+            "—"
+          ],
+          [
+            "—",
+            "●"
+          ],
+          [
+            "●",
+            "—"
+          ],
+          [
+            "—",
+            "●"
+          ],
+          [
+            "●",
+            "—"
+          ],
+          [
+            "—",
+            "●"
+          ]
+        ]
+      },
+      "explanation": "Deflagration venting (NFPA 68) accepts that gas may ignite and relieves the pressure through panels; it is passive, but the panels must discharge to a safe area. Deflagration prevention (NFPA 69) holds gas at or below 25% LFL with detection and exhaust, so every sensor, fan, damper and power source must be tested and keep working during the event. The mistake is to commission a prevention system as if it were passive.",
+      "codeRef": null
+    },
+    "hook": "NFPA 68 lets it out; NFPA 69 keeps it from forming.",
+    "source": "BESS fire, explosion and deflagration protection › Venting or prevention",
+    "par": 60,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-def-01",
+    "topicId": "B2",
+    "type": "defect",
+    "prompt": "One line in this outdoor ESS siting checklist is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Clearance to buildings, lot lines and public ways: 10 ft",
+        "Reduced clearance with a 1 h free-standing barrier: 3 ft",
+        "Barrier extends 5 ft above and 5 ft beyond the ESS",
+        "Clearance to any means of egress: at least 10 ft",
+        "Remote installation: more than 50 ft from buildings and lot lines",
+        "Vegetation control: 10 ft on each side",
+        "Largest walk-in unit before it counts as indoor: 53 ft × 8 ft × 9.5 ft high"
+      ],
+      "defectIndex": 4,
+      "explanation": "A remote outdoor installation is more than 100 ft from buildings, lot lines and other exposures. The remote classification matters because remote units may omit suppression where the fire code official approves. The other distances match the fire code.",
+      "codeRef": null
+    },
+    "hook": "Remote means more than 100 ft from everything.",
+    "source": "BESS fire, explosion and deflagration protection › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-scn-01",
+    "topicId": "B2",
+    "type": "scenario",
+    "prompt": "During the fire alarm test for the battery room, the ESS exhaust fan stops along with the air handlers. The contractor says all fans shut down on alarm by design. What do you say?",
+    "fieldPhrasing": "All fans stop on a fire alarm. Why is this one different?",
+    "answer": {
+      "beats": [
+        "A generic fan-shutdown program is stopping the ESS exhaust",
+        "That removes explosion prevention exactly when it is needed",
+        "Exclude the ESS exhaust from general shutdown and prove it runs",
+        "Exhaust runs and stays on until gas is below 25% LFL",
+        "Prevention is active: sensors, fans, dampers, power and controls must keep working during the event"
+      ],
+      "requiresNumber": false,
+      "dontSay": "generic fan-shutdown program",
+      "explanation": "Where the design has an exhaust started by gas detection, it is the deflagration prevention system: it holds vent gas at or below 25% LFL, so shutting it down on a fire alarm removes explosion prevention exactly when it is needed. Exclude the ESS exhaust from the general shutdown and prove it runs through the alarm. The mistake is to accept a building-wide fan shutdown as correct everywhere.",
+      "followUps": [
+        {
+          "id": "B2-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if the design used deflagration venting panels instead of an exhaust system? What do you check?",
+          "beats": [
+            "Panels are sized for the enclosure strength and the gas properties",
+            "They must discharge to a safe area: not at an egress path, an air intake, a fire department connection or the next unit",
+            "Not blocked by a later-installed cable tray, a security cage or stacked material"
+          ],
+          "source": "BESS fire, explosion and deflagration protection › Venting or prevention",
+          "par": 45
+        },
+        {
+          "id": "B2-scn-01-f2",
+          "kind": "number",
+          "prompt": "What must the evidence show before explosion control can be waived altogether?",
+          "beats": [
+            "Gas cannot exceed 25% LFL anywhere in the space under runaway or fault conditions",
+            "For a cabinet: no debris, shrapnel or enclosure pieces ejected in large-scale fire testing"
+          ],
+          "source": "BESS fire, explosion and deflagration protection › Key facts",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Never let the fire alarm stop the ESS exhaust.",
+    "source": "BESS fire, explosion and deflagration protection › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-scn-02",
+    "topicId": "B2",
+    "type": "scenario",
+    "prompt": "A lithium-ion battery room is designed with a clean agent system as its only protection. The designer says agent is cleaner than water around electrical equipment. What is your position?",
+    "fieldPhrasing": "Why sprinklers in a battery room when clean agent is cleaner?",
+    "answer": {
+      "beats": [
+        "Clean agent in place of sprinklers only where approved on the basis of large-scale fire testing",
+        "Agent can knock down flame, but it does not cool cells",
+        "The hold time ends, and gas keeps venting into a closed room",
+        "Sprinklers keep cooling for as long as the water supply lasts",
+        "Suppression limits spread; it does not stop thermal runaway inside a cell"
+      ],
+      "requiresNumber": false,
+      "explanation": "The fire code allows clean agent, CO2, water mist, water spray or aerosol in place of sprinklers only where approved on the basis of large-scale fire testing. Agent knocks down flame but does not cool cells, the hold time ends and gas keeps venting into a closed room, while sprinklers keep cooling. The mistake is to carry data hall thinking into a battery room.",
+      "followUps": [
+        {
+          "id": "B2-scn-02-f1",
+          "kind": "what-if",
+          "prompt": "What if the battery groups are larger than 50 kWh? Where does the sprinkler density come from?",
+          "beats": [
+            "Set by large-scale fire testing",
+            "Larger groups need large-scale fire testing approved by the fire code official"
+          ],
+          "source": "BESS fire, explosion and deflagration protection › Key facts",
+          "par": 45
+        },
+        {
+          "id": "B2-scn-02-f2",
+          "kind": "own-it",
+          "prompt": "The contractor says explosion control was waived on this project. What do you do?",
+          "beats": [
+            "Ask for the test evidence and the approval letter",
+            "The waiver is the fire code official's to give, not the designer's"
+          ],
+          "source": "BESS fire, explosion and deflagration protection › Judgment calls",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Agent knocks down flame; only water keeps cooling.",
+    "source": "BESS fire, explosion and deflagration protection › Judgment calls",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B2-scn-03",
+    "topicId": "B2",
+    "type": "scenario",
+    "prompt": "Walking an indoor battery room before testing, you see cable ladders running rack group to rack group, equipment plinths filling the aisles between groups, and flattened cartons stacked in a corner. What do you write up?",
+    "answer": {
+      "beats": [
+        "Site-built cable ladders and plinths bridge the gap between groups",
+        "Groups must be separated by 3 ft from each other and from walls",
+        "No combustible storage in ESS rooms",
+        "Smaller spacing needs large-scale fire testing, approved by the fire code official"
+      ],
+      "requiresNumber": true,
+      "explanation": "Groups are separated by 3 ft from each other and from walls so a fire in one does not spread, and a cable ladder or plinth that bridges the gap defeats the separation even when the drawing shows it. Combustible storage is not allowed in ESS rooms at all. The mistake is to measure rack to rack and ignore what was built in between.",
+      "followUps": [
+        {
+          "id": "B2-scn-03-f1",
+          "kind": "number",
+          "prompt": "How large may each group be without test data?",
+          "beats": [
+            "50 kWh per group"
+          ],
+          "source": "BESS fire, explosion and deflagration protection › Key facts",
+          "par": 20
+        },
+        {
+          "id": "B2-scn-03-f2",
+          "kind": "what-if",
+          "prompt": "What if this were an outdoor walk-in unit instead of a room?",
+          "beats": [
+            "An outdoor walk-in unit needs no spacing between units and its own walls"
+          ],
+          "source": "BESS fire, explosion and deflagration protection › Venting or prevention",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "3 ft on paper is not 3 ft if a cable ladder bridges it.",
+    "source": "BESS fire, explosion and deflagration protection › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B3-num-01",
+    "topicId": "B3",
+    "type": "number",
+    "prompt": "Where a BESS design has an exhaust started by gas detection, at what flammable gas level must the exhaust start, and how long must standby power carry the gas detection?",
+    "answer": {
+      "fields": [
+        {
+          "label": "% LFL (exhaust starts above)",
+          "value": 25
+        },
+        {
+          "label": "h standby power",
+          "value": 2
+        }
+      ],
+      "codeRef": "IFC-2024 §1207.6.1.2.4",
+      "codeRefAliases": [
+        "IFC §1207.6.1.2.4",
+        "IFC 1207.6.1.2.4",
+        "IFC-2024 1207.6.1.2.4",
+        "§1207.6.1.2.4",
+        "1207.6.1.2.4"
+      ],
+      "explanation": "Exhaust starts when flammable gas exceeds 25% LFL and runs on until the gas is below 25% LFL; gas detection needs 2 h of standby power, and so does the mechanical exhaust. For lithium-ion the exhaust is design-dependent, so check the design basis first. The mistake is to leave the exhaust fan on normal power only."
+    },
+    "hook": "25% LFL starts the fan; 2 h of standby keeps it honest.",
+    "source": "BESS commissioning, detection and emergency response › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B3-num-02",
+    "topicId": "B3",
+    "type": "number",
+    "prompt": "After an event damages a BESS, where the fire code official requires fire mitigation personnel, how quickly must they be dispatched?",
+    "answer": {
+      "fields": [
+        {
+          "label": "minutes (dispatched within)",
+          "value": 15
+        }
+      ],
+      "codeRef": "IFC-2024 §1207.1.8.1",
+      "codeRefAliases": [
+        "IFC §1207.1.8.1",
+        "IFC 1207.1.8.1",
+        "IFC-2024 1207.1.8.1",
+        "§1207.1.8.1",
+        "1207.1.8.1"
+      ],
+      "explanation": "Fire mitigation personnel are dispatched within 15 minutes and stay until the damaged equipment is removed or the hazard is declared over. A damaged battery can reignite hours or days later. The mistake is to post the installer's number on the signs when the installer leaves at turnover."
+    },
+    "hook": "Dispatched within 15 minutes, and they stay.",
+    "source": "BESS commissioning, detection and emergency response › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B3-ord-01",
+    "topicId": "B3",
+    "type": "order",
+    "prompt": "The BESS design has an exhaust started by gas detection. Put the gas detection and exhaust part of the functional test in order.",
+    "answer": {
+      "steps": [
+        "Apply calibration gas to every gas sensor; record the reading, setpoint and time for exhaust to start",
+        "Measure exhaust airflow against the design rate and confirm make-up air opens",
+        "Remove gas and confirm the exhaust keeps running until below 25% LFL",
+        "Fail the gas detection controller and then a fan; confirm trouble and supervisory signals",
+        "Drop normal power; confirm gas detection and exhaust carry on"
+      ],
+      "explanation": "Gas on every sensor first, then airflow, then run-on after the gas is removed, then the supervision of the controller and fan, then loss of normal power with the standby source sized for 2 h. Each step depends on the one before working. The mistake is to prove the fan starts and never prove it keeps running or that its failure is seen.",
+      "codeRef": null
+    },
+    "hook": "Gas on, airflow, run-on, fail it, drop the power.",
+    "source": "BESS commissioning, detection and emergency response › How it's tested",
+    "par": 45,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B3-def-01",
+    "topicId": "B3",
+    "type": "defect",
+    "prompt": "One line in this commissioning record, for a BESS whose design has an exhaust started by gas detection, is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Commissioning plan approved before commissioning started",
+        "Exhaust starts when flammable gas exceeds 25% LFL",
+        "Exhaust run-on: until the gas is below 25% LFL",
+        "Standby power for gas detection: 1 h",
+        "Standby power for mechanical exhaust: 2 h",
+        "Gas detection inspection and test: at least annually",
+        "Commissioning report to the fire code official before final inspection, and kept on site"
+      ],
+      "defectIndex": 3,
+      "explanation": "Standby power for gas detection is 2 h, the same as for the mechanical exhaust. A detector that dies before the fan it controls leaves the exhaust with nothing to start it. The other lines match the fire code.",
+      "codeRef": null
+    },
+    "hook": "Detection and exhaust both get 2 h of standby.",
+    "source": "BESS commissioning, detection and emergency response › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B3-scn-01",
+    "topicId": "B3",
+    "type": "scenario",
+    "prompt": "Walk me through how you commission the safety systems of a battery energy storage system, from the first document to the day it may go into service.",
+    "fieldPhrasing": "Walk me through commissioning the battery system.",
+    "answer": {
+      "beats": [
+        "Start with paper: the listing, the fire test report, the hazard mitigation analysis and the approved commissioning plan",
+        "Walk the installation against the approved drawings",
+        "Confirm the fire alarm and suppression systems were accepted on their own; notify the supervising station, operations and the AHJ",
+        "First layer, the battery management system: simulated cell faults isolate the affected strings and report to the monitoring point",
+        "Second layer, gas detection: calibration gas on every sensor, and where the design has an exhaust, exhaust starting at or before 25% LFL and staying on until the gas clears",
+        "Prove the supervision and that standby power carries detection and exhaust",
+        "Third layer, fire detection, then the last layer, suppression, without discharging",
+        "Run the layers in order as one scenario, on normal and on standby power; then restore and close with the report"
+      ],
+      "requiresNumber": false,
+      "explanation": "Paper first, then the walk, then each layer alone in the order it acts: battery management, gas detection and any exhaust the design has, supervision and standby power, fire detection, suppression. Then the layers together as one scenario on normal and standby power, restore, and close with the report; the system does not go into service until the fire code official has it. The mistake is to jump to the integrated test before each layer has passed alone.",
+      "followUps": [
+        {
+          "id": "B3-scn-01-f1",
+          "kind": "why-not",
+          "prompt": "The contractor says the manufacturer already commissioned it. Why is that not enough?",
+          "beats": [
+            "That covers the product",
+            "The fire code plan also requires integrated testing of all fire and safety systems"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "B3-scn-01-f2",
+          "kind": "what-if",
+          "prompt": "What if a test fails again after a fix?",
+          "beats": [
+            "Stop the sequence and find the cause",
+            "A layered defense is only credited when every layer passes in the same run"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Judgment calls",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Prove each layer alone, then prove them together.",
+    "source": "BESS commissioning, detection and emergency response › Walk me through it",
+    "par": 120,
+    "confirmInEdition": false,
+    "walkthrough": true
+  },
+  {
+    "id": "B3-scn-02",
+    "topicId": "B3",
+    "type": "scenario",
+    "prompt": "The BESS commissioning plan sent for your review is the manufacturer's start-up checklist with a new cover sheet. What is missing, and what do you require before testing starts?",
+    "answer": {
+      "beats": [
+        "It covers none of the building-side safety systems",
+        "The plan must be approved before commissioning starts",
+        "Integrated testing of all fire and safety systems",
+        "Testing of required thermal management, ventilation and exhaust systems",
+        "The owner's project requirements and the basis of design",
+        "A decommissioning plan covering both an intact system and one damaged by fire or another event"
+      ],
+      "requiresNumber": false,
+      "dontSay": "the manufacturer's start-up checklist",
+      "explanation": "The fire code plan has twelve required parts, and a start-up checklist covers the product only. It must add integrated testing of all fire and safety systems, the ventilation and exhaust tests, the owner's project requirements and basis of design, training, and a decommissioning plan, and it must be approved before commissioning starts. The mistake is to start testing on an unapproved plan.",
+      "followUps": [
+        {
+          "id": "B3-scn-02-f1",
+          "kind": "what-if",
+          "prompt": "What if the AHJ wants to witness only the fire alarm portion?",
+          "beats": [
+            "Still run and record the full matrix",
+            "The report must cover the initial acceptance test"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "B3-scn-02-f2",
+          "kind": "drill",
+          "prompt": "Which ESS installations need commissioning?",
+          "beats": [
+            "New ESS",
+            "Existing ESS that was retrofitted, replaced or returned to service after decommissioning"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Key facts",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "A start-up checklist is not a commissioning plan.",
+    "source": "BESS commissioning, detection and emergency response › What the commissioning plan must contain",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B3-scn-03",
+    "topicId": "B3",
+    "type": "scenario",
+    "prompt": "You ask where a battery management alarm shows up at 3 a.m. The answer: the manufacturer's cloud portal. The door signs carry the installer's phone number. What is wrong, and what do you ask for?",
+    "fieldPhrasing": "The manufacturer monitors it remotely. Is that not enough?",
+    "answer": {
+      "beats": [
+        "Management system alarms reach only the manufacturer's cloud portal and nobody on site",
+        "Each alarm must arrive at the monitoring point with the right label",
+        "The contact numbers on the signs are the installer's, who leaves at turnover",
+        "Signs give current contact details for service and fire mitigation personnel"
+      ],
+      "requiresNumber": false,
+      "explanation": "An alarm that nobody on site sees is not a layer of protection: each management system alarm must arrive at the monitoring point with the right label. Signs must carry current contact details for service and fire mitigation personnel, not the installer who leaves at turnover. The mistake is to test that the alarm is generated and never ask who receives it.",
+      "followUps": [
+        {
+          "id": "B3-scn-03-f1",
+          "kind": "drill",
+          "prompt": "What else must the entry signs say?",
+          "beats": [
+            "Name the technology",
+            "Warn of energized circuits",
+            "A no-water warning where the technology is water-reactive"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Emergency response and decommissioning",
+          "par": 30
+        },
+        {
+          "id": "B3-scn-03-f2",
+          "kind": "what-if",
+          "prompt": "What if the owner later replaces the whole battery system?",
+          "beats": [
+            "Replacement is treated as a new installation",
+            "The old system is decommissioned to the plan",
+            "Notify the code official first"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Emergency response and decommissioning",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Where does the alarm land at 3 a.m.?",
+    "source": "BESS commissioning, detection and emergency response › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B3-scn-04",
+    "topicId": "B3",
+    "type": "scenario",
+    "prompt": "The contractor's BESS gas detection test sheet shows every sensor \"bump tested OK\" with no readings, and the single-line diagram shows the exhaust fan on a normal-power panel. What do you require?",
+    "answer": {
+      "beats": [
+        "Apply calibration gas to every gas sensor",
+        "Record the reading, the alarm setpoint, and the time for the exhaust to start",
+        "The exhaust fan on normal power only is a deficiency",
+        "Standby power for gas detection and mechanical exhaust is 2 h",
+        "Drop normal power and confirm gas detection and exhaust carry on"
+      ],
+      "requiresNumber": true,
+      "explanation": "A bump test with the wrong gas or with no record of the reading proves nothing: calibration gas goes on every sensor and the reading, setpoint and time to exhaust start are recorded. Where the design has the exhaust, gas detection and mechanical exhaust each need 2 h of standby power, proved by dropping normal power. The mistake is to accept a tick in a box as a test result.",
+      "followUps": [
+        {
+          "id": "B3-scn-04-f1",
+          "kind": "drill",
+          "prompt": "Where is exhaust ventilation supervised, and how often is gas detection inspected and tested afterward?",
+          "beats": [
+            "Supervising station, or audible and visible signal at a constantly attended location",
+            "At least annually"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Key facts",
+          "par": 30
+        },
+        {
+          "id": "B3-scn-04-f2",
+          "kind": "what-if",
+          "prompt": "What if the exhaust starts on gas but stops the moment the gas is removed?",
+          "beats": [
+            "The exhaust keeps running until the reading is below 25% LFL"
+          ],
+          "source": "BESS commissioning, detection and emergency response › How it's tested",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "No reading recorded, no test done.",
+    "source": "BESS commissioning, detection and emergency response › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B3-scn-05",
+    "topicId": "B3",
+    "type": "scenario",
+    "prompt": "BESS testing finished yesterday with everything passing. The owner wants the system in service tomorrow; the commissioning report is not written and the fire code official has seen nothing. Can it go into service?",
+    "fieldPhrasing": "It all passed. Why can we not switch it on?",
+    "answer": {
+      "beats": [
+        "No: the system does not go into service until the fire code official has the report",
+        "The commissioning report goes to the fire code official before final inspection, and is kept on site",
+        "The initial acceptance test comes before final approval",
+        "The operation and maintenance manual goes to the owner and the operator before the ESS operates, with a copy kept on site"
+      ],
+      "requiresNumber": false,
+      "explanation": "Passing the tests is not the finish line: the commissioning report goes to the fire code official before final inspection and is kept on site, and the system does not go into service until the official has it. The operation and maintenance manual must also reach the owner and the operator before the ESS operates. The mistake is to treat the report as paperwork to catch up on after energization.",
+      "followUps": [
+        {
+          "id": "B3-scn-05-f1",
+          "kind": "what-if",
+          "prompt": "What if, years later, the owner wants to take the system out of service?",
+          "beats": [
+            "Notify the code official first",
+            "Then follow the decommissioning plan"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Key facts",
+          "par": 30
+        },
+        {
+          "id": "B3-scn-05-f2",
+          "kind": "drill",
+          "prompt": "After turnover, what governs ongoing inspection and testing of the monitoring and protection systems, and where do the records live?",
+          "beats": [
+            "The manufacturer's instructions and the manual",
+            "Records kept in the manual"
+          ],
+          "source": "BESS commissioning, detection and emergency response › Key facts",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "No report with the official, no service.",
+    "source": "BESS commissioning, detection and emergency response › Key facts",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B4-num-01",
+    "topicId": "B4",
+    "type": "number",
+    "prompt": "The fire code separates a battery room from the rest of the building by 2 h. What minimum fire rating does FM Global ask for a lead-acid or nickel-cadmium battery room?",
+    "answer": {
+      "fields": [
+        {
+          "label": "h fire rating (at least)",
+          "value": 1
+        }
+      ],
+      "codeRef": "FM DS 5-28 (Oct 2025) §2.2.4",
+      "codeRefAliases": [
+        "FM DS 5-28 §2.2.4",
+        "FM DS 5-28 2.2.4",
+        "FM 5-28 2.2.4",
+        "DS 5-28 2.2.4",
+        "5-28 2.2.4"
+      ],
+      "explanation": "FM asks for a room of at least 1 h fire rating for lead-acid and nickel-cadmium batteries. The fire code's 2 h separation is the stricter value, though the code lets ESS share a room with the equipment it supports. The mistake is to quote one source's number as the other's."
+    },
+    "hook": "FM: at least 1 h. Fire code: 2 h.",
+    "source": "Battery rooms: ventilation, spill control and signage › FM Global",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B4-mat-01",
+    "topicId": "B4",
+    "type": "matrix",
+    "prompt": "Battery room protection by cell type: mark what the fire code requires for each.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "Vented (flooded) lead-acid",
+          "Valve-regulated lead-acid"
+        ],
+        "outputs": [
+          "Exhaust ventilation",
+          "Spill control",
+          "Thermal runaway protection"
+        ],
+        "options": [
+          "●",
+          "—"
+        ],
+        "cells": [
+          [
+            "●",
+            "●",
+            "—"
+          ],
+          [
+            "●",
+            "—",
+            "●"
+          ]
+        ]
+      },
+      "explanation": "Exhaust ventilation applies to all lead-acid. Spill control applies to vented (flooded) cells, which hold free electrolyte. Thermal runaway protection is required for valve-regulated lead-acid and not for vented types. The mistake is to ask for spill containment under sealed cells and forget it under flooded ones.",
+      "codeRef": null
+    },
+    "hook": "Flooded cells spill; sealed cells run away.",
+    "source": "Battery rooms: ventilation, spill control and signage › Key facts",
+    "par": 60,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B4-scn-01",
+    "topicId": "B4",
+    "type": "scenario",
+    "prompt": "In a lead-acid UPS battery room you find the exhaust grille at low level, a dropped beam across the ceiling, and a sequence that stops the exhaust fan on fire alarm. What are the problems, and how do you test the fix?",
+    "answer": {
+      "beats": [
+        "Hydrogen rises: the exhaust pickup belongs at the high point of the room",
+        "A dropped beam traps a hydrogen pocket; no ceiling pocket is left unswept",
+        "Stopping ventilation on fire alarm ignores hydrogen during the following recharge",
+        "Measure exhaust airflow and compare with the design rate or 1 cfm/ft²",
+        "Fail the fan; confirm the supervisory signal at the supervising station or attended location"
+      ],
+      "requiresNumber": true,
+      "explanation": "Hydrogen rises, so the pickup must be at the high point with no ceiling pocket left unswept, and the airflow must meet the design rate or 1 cfm/ft². An interlock that stops ventilation on fire alarm leaves hydrogen to build during the following recharge. The mistake is to treat the battery room exhaust like any other fan.",
+      "followUps": [
+        {
+          "id": "B4-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if the lead-acid cells are later swapped for lithium-ion in the same room?",
+          "beats": [
+            "That is a different technology with different rules",
+            "It needs a re-review"
+          ],
+          "source": "Battery rooms: ventilation, spill control and signage › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "B4-scn-01-f2",
+          "kind": "what-if",
+          "prompt": "What if the room has no exhaust at all, only its cooling units?",
+          "beats": [
+            "The room is ventilated only by recirculating cooling units with no outside-air exhaust",
+            "That does not remove hydrogen"
+          ],
+          "source": "Battery rooms: ventilation, spill control and signage › What goes wrong",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Hydrogen goes up; so does the exhaust pickup.",
+    "source": "Battery rooms: ventilation, spill control and signage › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B4-scn-02",
+    "topicId": "B4",
+    "type": "scenario",
+    "prompt": "The contractor says the lead-acid UPS is listed to UL 1778, so \"none of the energy storage rules apply\" to its battery room. What does the listing actually exempt, and what stays?",
+    "fieldPhrasing": "It is a listed UPS. Why are you asking about ventilation?",
+    "answer": {
+      "beats": [
+        "Listed to UL 1778 and used for standby power: no UL 9540 listing needed",
+        "No more than 10% of the floor area of its story: exempt from the 50 kWh grouping and 3 ft spacing",
+        "On the same 10% condition: exempt from the ESS-specific suppression requirement",
+        "In a single cabinet in a single fire area: exempt from explosion control",
+        "None of these removes ventilation, signage or the building's general sprinkler requirement"
+      ],
+      "requiresNumber": true,
+      "explanation": "A lead-acid UPS listed to UL 1778 and used for standby power needs no UL 9540 listing, and at no more than 10% of the floor area of its story it is exempt from the grouping, spacing and ESS-specific suppression rules. None of that removes ventilation, signage or the building's general sprinkler requirement. The mistake is to read the relief as exempting the room from everything.",
+      "followUps": [
+        {
+          "id": "B4-scn-02-f1",
+          "kind": "drill",
+          "prompt": "What do you ask on site to find out whether the relief applies?",
+          "beats": [
+            "Is the UPS listed to UL 1778",
+            "Does the room stay under 10% of the floor area",
+            "Are the cells vented or valve-regulated, and what is the total kWh"
+          ],
+          "source": "Battery rooms: ventilation, spill control and signage › Ask on site",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Under 10% of the floor: relief from spacing, never from ventilation.",
+    "source": "Battery rooms: ventilation, spill control and signage › Relief for listed lead-acid UPS",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B4-def-01",
+    "topicId": "B4",
+    "type": "defect",
+    "prompt": "One line in this battery room checklist is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Ventilation holds flammable gas to 25% LFL at worst-case simultaneous charging at the maximum rate",
+        "Mechanical exhaust: at least 1 cfm/ft² of floor area, continuous or started by gas detection",
+        "Exhaust pickup at the high point of the room",
+        "Spill control sized for a spill from the smallest battery or vessel",
+        "Neutralization able to bring the spill to pH 5.0 to 9.0",
+        "Safety caps on vented batteries: flame-arresting",
+        "Signs on every door; no stored combustibles"
+      ],
+      "defectIndex": 3,
+      "explanation": "Spill control is sized for a spill from the single largest battery or vessel, kept out of adjoining rooms. Containment sized for anything smaller overflows on the one failure it exists for. The other lines match the fire code.",
+      "codeRef": null
+    },
+    "hook": "Contain the largest cell, not the average one.",
+    "source": "Battery rooms: ventilation, spill control and signage › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B5-num-01",
+    "topicId": "B5",
+    "type": "number",
+    "prompt": "What is hydrogen's lower flammable limit, and what does the 25% LFL alarm level come to in ppm?",
+    "answer": {
+      "fields": [
+        {
+          "label": "% by volume (LFL)",
+          "value": 4
+        },
+        {
+          "label": "ppm at 25% LFL",
+          "value": 10000
+        }
+      ],
+      "codeRef": null,
+      "explanation": "Hydrogen's lower flammable limit is 4% by volume, so 25% LFL is 1%, or 10,000 ppm. A carbon monoxide sensor set for life safety in ppm is not measuring flammability at all. The mistake is to compare a ppm reading with a % LFL setpoint without converting."
+    },
+    "hook": "4% LFL; a quarter of it is 10,000 ppm.",
+    "source": "Gas detection: hydrogen, carbon monoxide and off-gas › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B5-ord-01",
+    "topicId": "B5",
+    "type": "order",
+    "prompt": "Put the steps of a gas detection functional test in order.",
+    "answer": {
+      "steps": [
+        "Check each sensor's gas type, range and location against the design and the hazard",
+        "Confirm the controller's setpoints and output programming",
+        "Apply certified calibration gas of the target gas; record the reading and response time",
+        "Confirm each stage's outputs",
+        "Remove gas; confirm latching or auto-reset behavior",
+        "Disconnect a sensor and drop controller power; confirm trouble signals",
+        "Record serial numbers, calibration gas lot and expiry, and next calibration due date"
+      ],
+      "explanation": "Check the sensor and the programming first, then gas on the sensor, then outputs, reset behavior, fault supervision and the record. Gas on the sensor is the test; everything before it makes sure the right sensor is being tested against the right setpoint. The mistake is to start with the controller's test button, which proves the relay and nothing about the sensor.",
+      "codeRef": null
+    },
+    "hook": "Right sensor, right setpoint, real gas, then break it.",
+    "source": "Gas detection: hydrogen, carbon monoxide and off-gas › How it's tested",
+    "par": 45,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B5-def-01",
+    "topicId": "B5",
+    "type": "defect",
+    "prompt": "One line in this gas detection test record is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Sensor gas type, range and location checked against the design and the hazard",
+        "Certified calibration gas of the target gas applied at a known concentration",
+        "Reading and response time recorded",
+        "Flammable gas alarm threshold: a concentration above 50% LFL",
+        "Gas alarm signals audible and visible, distinct from fire alarm signals",
+        "Sensor disconnected and controller power dropped: trouble signals received",
+        "Calibration confirmed at installation, then at the sensor manufacturer's frequency"
+      ],
+      "defectIndex": 3,
+      "explanation": "The flammable gas alarm threshold is a concentration above 25% LFL. A warning stage near 10% LFL is usual design practice, but only the 25% LFL action is the code value. The other lines match the fire code.",
+      "codeRef": null
+    },
+    "hook": "25% LFL is the code number, whatever the warning stage is.",
+    "source": "Gas detection: hydrogen, carbon monoxide and off-gas › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B5-scn-01",
+    "topicId": "B5",
+    "type": "scenario",
+    "prompt": "The contractor reports the battery room gas detection \"tested and passed\": the technician pressed the controller's test button and the horn sounded and the fan started. Do you accept it?",
+    "fieldPhrasing": "We pressed test and everything worked. Sign it off?",
+    "answer": {
+      "beats": [
+        "The test button proves the relay and nothing about the sensor",
+        "Gas on the sensor is the test",
+        "Apply certified calibration gas of the target gas at a known concentration",
+        "Record the reading and the response time",
+        "Check the calibration gas is in date and the cylinder concentration is not below the alarm setpoint"
+      ],
+      "requiresNumber": false,
+      "dontSay": "pressing the controller's test button",
+      "explanation": "It has not been tested: the test button proves the relay and nothing about the sensor. Apply certified calibration gas of the target gas at a known concentration, in date and above the alarm setpoint, and record the reading and response time. The mistake is to witness outputs and assume the sensor works.",
+      "followUps": [
+        {
+          "id": "B5-scn-01-f1",
+          "kind": "why-not",
+          "prompt": "The room is lead-acid. Why not use the general-purpose flammable gas sensor already on the shelf, or an infrared one?",
+          "beats": [
+            "A sensor calibrated on methane needs a correction factor for hydrogen",
+            "Infrared flammable-gas sensors do not see hydrogen at all"
+          ],
+          "source": "Gas detection: hydrogen, carbon monoxide and off-gas › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "B5-scn-01-f2",
+          "kind": "what-if",
+          "prompt": "What if a sensor fails calibration twice?",
+          "beats": [
+            "Replace it",
+            "Do not widen the acceptance band"
+          ],
+          "source": "Gas detection: hydrogen, carbon monoxide and off-gas › Judgment calls",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "The test button tests the button.",
+    "source": "Gas detection: hydrogen, carbon monoxide and off-gas › Judgment calls",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B5-scn-02",
+    "topicId": "B5",
+    "type": "scenario",
+    "prompt": "The battery room gas detection controller is wired to a spare fire alarm input, reports at the panel as a fire alarm, and its horn uses the fire alarm pattern. Nobody can show an approval. What do you raise?",
+    "answer": {
+      "beats": [
+        "Gas alarm signals are distinct from fire alarm and carbon monoxide alarm signals",
+        "Connection to the fire alarm system only where approved",
+        "And done to the fire alarm manufacturer's instructions",
+        "A gas alarm normally reports as a supervisory or dedicated gas signal, not as a fire alarm",
+        "Agree the signal type with the AHJ and the fire alarm designer before programming"
+      ],
+      "requiresNumber": false,
+      "explanation": "Gas alarm signals must be distinct from fire alarm and carbon monoxide alarm signals so occupants can tell them apart, and gas detection may connect to the fire alarm system only where approved and to the fire alarm manufacturer's instructions. It normally reports as a supervisory or dedicated gas signal. The mistake is to land it on any spare input and let it report as fire.",
+      "followUps": [
+        {
+          "id": "B5-scn-02-f1",
+          "kind": "drill",
+          "prompt": "The design adds off-gas detection. What does it do, and what does it not replace?",
+          "beats": [
+            "Senses solvent vapor at very low levels when a cell first vents, typically minutes before thermal runaway",
+            "Used to isolate the rack early",
+            "Not a substitute for the 25% LFL flammable gas detection that drives the exhaust"
+          ],
+          "source": "Gas detection: hydrogen, carbon monoxide and off-gas › Which gas, which sensor",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "A gas alarm must not sound like a fire alarm.",
+    "source": "Gas detection: hydrogen, carbon monoxide and off-gas › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B6-num-01",
+    "topicId": "B6",
+    "type": "number",
+    "prompt": "The largest chiller in a machinery room holds 1,600 lb of refrigerant. What emergency exhaust rate does the mechanical code formula give?",
+    "answer": {
+      "fields": [
+        {
+          "label": "cfm emergency exhaust",
+          "value": 4000
+        }
+      ],
+      "codeRef": "IMC-2024 §1105.6.3.2",
+      "codeRefAliases": [
+        "IMC §1105.6.3.2",
+        "IMC 1105.6.3.2",
+        "IMC-2024 1105.6.3.2",
+        "§1105.6.3.2",
+        "1105.6.3.2"
+      ],
+      "explanation": "Q = 100 × √G, with G the lb of refrigerant in the largest system: 100 × √1,600 = 100 × 40 = 4,000 cfm. The refrigerant detector triggers it. The mistake is to use the total charge of all chillers, or to find the normal ventilation fan has no second speed and cannot reach the emergency rate."
+    },
+    "hook": "Q = 100 × √G, largest system only.",
+    "source": "Refrigerant detection and machinery rooms › Worked example",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B6-num-02",
+    "topicId": "B6",
+    "type": "number",
+    "prompt": "What normal ventilation does the mechanical code require in a refrigerant machinery room when it is occupied? Give the area rate, the per-person alternative and the temperature rise limit.",
+    "answer": {
+      "fields": [
+        {
+          "label": "cfm/ft²",
+          "value": 0.5
+        },
+        {
+          "label": "cfm per person",
+          "value": 20
+        },
+        {
+          "label": "°F temperature rise limit",
+          "value": 18
+        }
+      ],
+      "codeRef": "IMC-2024 §1105.6.3.1",
+      "codeRefAliases": [
+        "IMC §1105.6.3.1",
+        "IMC 1105.6.3.1",
+        "IMC-2024 1105.6.3.1",
+        "§1105.6.3.1",
+        "1105.6.3.1"
+      ],
+      "explanation": "Normal ventilation is the larger of 0.5 cfm/ft² (or 20 cfm per person) and the flow that limits temperature rise to 18°F. Emergency ventilation is a separate, larger rate triggered by the refrigerant detector. The mistake is a single fan with no second speed that meets the normal rate and cannot reach the emergency one."
+    },
+    "hook": "Normal: 0.5 cfm/ft² or an 18°F rise, whichever needs more air.",
+    "source": "Refrigerant detection and machinery rooms › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B6-def-01",
+    "topicId": "B6",
+    "type": "defect",
+    "prompt": "One line in this refrigerant machinery room checklist is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Machinery room not required: listed equipment with not more than 6.6 lb of refrigerant",
+        "Alarm setpoint: the lesser of the TLV-TWA and 25% LFL",
+        "Alarm devices inside the room and outside each entrance",
+        "Exhaust discharge at least 20 ft from a property line or building opening",
+        "Two exits where the room is larger than 1,000 ft²",
+        "Flammable refrigerant groups, ventilation switch outside the door: break-glass or tamper-resistant, off-only",
+        "Flammable refrigerant groups, emergency shutoff outside the door: break-glass or tamper-resistant, off-only"
+      ],
+      "defectIndex": 5,
+      "explanation": "In rooms for flammable refrigerant groups, the ventilation switch outside the door is on-only; it is the emergency shutoff for compressors and refrigerant pumps that is off-only. A ventilation switch that can turn the fan off lets someone stop the emergency exhaust during a leak. The other lines match the codes.",
+      "codeRef": null
+    },
+    "hook": "Shutoff is off-only; ventilation is on-only.",
+    "source": "Refrigerant detection and machinery rooms › Key facts",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B6-scn-01",
+    "topicId": "B6",
+    "type": "scenario",
+    "prompt": "Late in design the chillers were changed to an A2L refrigerant. On site, the machinery room still has the original detector and settings. Under the 2024 mechanical code, what do you check and require?",
+    "answer": {
+      "beats": [
+        "The A1 detector, setpoints and non-classified ventilation no longer fit the refrigerant",
+        "Lower level: respond within 300 s; ventilation level 1; trouble alarm; automatic reset",
+        "Upper level: respond within 15 s; ventilation level 2; emergency alarm; manual reset",
+        "No hot surfaces or open flames above 1,290°F permanently installed",
+        "Time the response at each level and confirm the reset behavior"
+      ],
+      "requiresNumber": true,
+      "explanation": "A2L refrigerants are mildly flammable, so the table in the 2024 mechanical code asks for a two-level detector: within 300 s at the lower level with ventilation level 1, a trouble alarm and automatic reset, and within 15 s at the upper level with ventilation level 2, an emergency alarm and manual reset. Nothing above 1,290°F may be permanently installed. The mistake is to change the refrigerant on the chiller schedule and nothing else.",
+      "followUps": [
+        {
+          "id": "B6-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if, during the fire alarm test, the refrigerant exhaust fan stops with the other fans?",
+          "beats": [
+            "The fire alarm's general fan shutdown must not stop the refrigerant exhaust",
+            "Emergency ventilation is triggered by actuation of the refrigerant detector"
+          ],
+          "source": "Refrigerant detection and machinery rooms › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "B6-scn-01-f2",
+          "kind": "own-it",
+          "prompt": "The refrigerant alarm sounds. Is that a fire alarm, and what is the response?",
+          "beats": [
+            "A refrigerant alarm is not a fire alarm",
+            "It normally reports as a supervisory or separate signal",
+            "The response is to stay out, not to evacuate the building"
+          ],
+          "source": "Refrigerant detection and machinery rooms › Judgment calls",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "A2L: 300 s to warn, 15 s to act.",
+    "source": "Refrigerant detection and machinery rooms › Key facts",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B6-scn-02",
+    "topicId": "B6",
+    "type": "scenario",
+    "prompt": "In a chiller machinery room the refrigerant detector is mounted at the ceiling beside a supply diffuser, and the only horn and strobe are inside the room. What is wrong?",
+    "answer": {
+      "beats": [
+        "Detector goes where leaked refrigerant is expected to collect",
+        "Location low or high by the refrigerant's density relative to air and the room's air paths",
+        "Not beside the supply air diffuser",
+        "Alarm devices inside the room and outside each entrance, plus a signal to an approved location",
+        "With the alarm only inside the room, the first warning is after someone has opened the door"
+      ],
+      "requiresNumber": false,
+      "explanation": "The detector belongs where leaked refrigerant is expected to collect, low or high by its density relative to air, and never beside a supply diffuser that dilutes the sample. Alarm devices go inside the room and outside each entrance, with a signal to an approved location. The mistake is to place the detector where it is easy to reach.",
+      "followUps": [
+        {
+          "id": "B6-scn-02-f1",
+          "kind": "number",
+          "prompt": "The AHJ and the designer disagree on the alarm setpoint. What is the code answer for non-ammonia refrigerants?",
+          "beats": [
+            "The lower of the exposure limit and 25% LFL"
+          ],
+          "source": "Refrigerant detection and machinery rooms › Judgment calls",
+          "par": 30
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Warn people before they open the door.",
+    "source": "Refrigerant detection and machinery rooms › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B7-num-01",
+    "topicId": "B7",
+    "type": "number",
+    "prompt": "On a protected fuel tank, at what fill level must the overfill alarm sound to the person filling, and at what level must the fill shut off automatically?",
+    "answer": {
+      "fields": [
+        {
+          "label": "% of capacity (alarm)",
+          "value": 90
+        },
+        {
+          "label": "% of capacity (automatic shutoff)",
+          "value": 95
+        }
+      ],
+      "codeRef": "IFC-2024 §5704.2.9.7.5",
+      "codeRefAliases": [
+        "IFC §5704.2.9.7.5",
+        "IFC 5704.2.9.7.5",
+        "IFC-2024 5704.2.9.7.5",
+        "§5704.2.9.7.5",
+        "5704.2.9.7.5"
+      ],
+      "explanation": "The alarm sounds at 90% of capacity and the fill shuts off automatically at 95%, which is also the maximum fill. Check both with the fuel supplier during first fill. The mistake is an alarm that cannot be heard at the truck fill point."
+    },
+    "hook": "Alarm at 90%, shut off at 95%.",
+    "source": "Generator fuel storage and day tanks › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B7-num-02",
+    "topicId": "B7",
+    "type": "number",
+    "prompt": "How much fuel oil may be stored inside a building: unsprinklered, sprinklered with listed secondary containment tanks, and sprinklered with protected tanks?",
+    "answer": {
+      "fields": [
+        {
+          "label": "gal, unsprinklered building",
+          "value": 660
+        },
+        {
+          "label": "gal, sprinklered, listed secondary containment tanks (UL 142)",
+          "value": 1320
+        },
+        {
+          "label": "gal, sprinklered, protected tanks (UL 2085)",
+          "value": 3000
+        }
+      ],
+      "codeRef": "IFC-2024 §605.4.2.2",
+      "codeRefAliases": [
+        "IFC §605.4.2.2",
+        "IFC 605.4.2.2",
+        "IFC-2024 605.4.2.2",
+        "§605.4.2.2",
+        "605.4.2.2"
+      ],
+      "explanation": "The aggregate limits are 660 gal unsprinklered, 1,320 gal in listed secondary containment tanks and 3,000 gal in protected tanks, the last two in a sprinklered building with visual or automatic monitoring of the containment. When the fire code, another standard and the insurer differ, the strictest adopted requirement wins. The mistake is to settle it at turnover and not at design review."
+    },
+    "hook": "660, 1,320, 3,000 gal: more protection, more fuel.",
+    "source": "Generator fuel storage and day tanks › Key facts",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B7-mat-01",
+    "topicId": "B7",
+    "type": "matrix",
+    "prompt": "Typical day tank sequence: for each input, mark the outputs.",
+    "answer": {
+      "grid": {
+        "inputs": [
+          "Day tank high level",
+          "Day tank critical high level",
+          "Day tank low level",
+          "Leak in the day tank rupture basin"
+        ],
+        "outputs": [
+          "Alarm",
+          "Pump locked out",
+          "Supply valve closed",
+          "Standby pump starts"
+        ],
+        "options": [
+          "●",
+          "—"
+        ],
+        "cells": [
+          [
+            "●",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "●",
+            "●",
+            "●",
+            "—"
+          ],
+          [
+            "●",
+            "—",
+            "—",
+            "●"
+          ],
+          [
+            "●",
+            "●",
+            "●",
+            "—"
+          ]
+        ]
+      },
+      "explanation": "High level only alarms. Critical high level and a leak in the rupture basin both lock out the pump, close the supply valve and alarm. Low level alarms and starts the standby pump. The mistake found on site is a rupture basin leak switch that alarms but does not stop the pump.",
+      "codeRef": null
+    },
+    "hook": "Critical high or a leak: pump out, valve shut, alarm.",
+    "source": "Generator fuel storage and day tanks › Cause and effect",
+    "par": 60,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B7-def-01",
+    "topicId": "B7",
+    "type": "defect",
+    "prompt": "One line in this fuel system cause-and-effect test record is wrong. Tap it.",
+    "answer": {
+      "lines": [
+        "Day tank level at pump-start: lead transfer pump runs; supply valve opens",
+        "Day tank critical low level: alarm; generator low-fuel shutdown where the design calls for it",
+        "Leak in double-wall pipe: pump locked out; supply valve closed; alarm",
+        "Main tank interstitial leak: alarm",
+        "Main tank 90% during a delivery: audible and visible alarm at the fill point",
+        "Emergency fuel stop at the engine room: transfer pumps stop; supply valves open",
+        "Main tank 95% during a delivery: fill shut off automatically"
+      ],
+      "defectIndex": 5,
+      "explanation": "On the emergency fuel stop the transfer pumps stop and the supply valves close. A stop that leaves the valves open leaves fuel free to flow to the engine room. The other lines match the typical sequence.",
+      "codeRef": null
+    },
+    "hook": "Emergency fuel stop: pumps off, valves shut.",
+    "source": "Generator fuel storage and day tanks › Cause and effect",
+    "par": 40,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B7-scn-01",
+    "topicId": "B7",
+    "type": "scenario",
+    "prompt": "During the utility outage test the generators start and carry load, but some way into the run a day tank low-level alarm comes up and the level keeps falling. What do you suspect, and what should the fuel system test have proved?",
+    "answer": {
+      "beats": [
+        "Transfer pumps are fed from a panel that is not on generator power",
+        "Fail normal power; confirm the transfer pumps and controls run from the generator-backed source",
+        "Fail the lead pump; confirm the standby pump takes over",
+        "Simulate each level switch in turn and check every output in the matrix",
+        "Record fuel quantity against the required run time"
+      ],
+      "requiresNumber": false,
+      "explanation": "The classic cause is transfer pumps fed from a panel that is not on generator power, so day tanks run dry during the outage they exist for. The fuel test fails normal power and confirms pumps and controls run from the generator-backed source, fails the lead pump, and checks every level switch output. The mistake is to test the fuel system only with utility power on.",
+      "followUps": [
+        {
+          "id": "B7-scn-01-f1",
+          "kind": "why-not",
+          "prompt": "The contractor says the level switches were tested at the factory. Why test them again?",
+          "beats": [
+            "Test them again in place",
+            "The wiring and the outputs are site work"
+          ],
+          "source": "Generator fuel storage and day tanks › Judgment calls",
+          "par": 45
+        },
+        {
+          "id": "B7-scn-01-f2",
+          "kind": "what-if",
+          "prompt": "What if the main tank holds its nameplate volume but the run-time calculation still comes up short?",
+          "beats": [
+            "Usable fuel is less than the tank's nameplate volume",
+            "The pickup height and the low-fuel alarm level are taken out"
+          ],
+          "source": "Generator fuel storage and day tanks › What goes wrong",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Day tanks run dry in the outage they exist for.",
+    "source": "Generator fuel storage and day tanks › What goes wrong",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B8-num-01",
+    "topicId": "B8",
+    "type": "number",
+    "prompt": "FM Global: lithium-ion batteries should not be located where the ambient temperature is expected to exceed what value?",
+    "answer": {
+      "fields": [
+        {
+          "label": "°F (not where more than this is expected)",
+          "value": 158
+        }
+      ],
+      "codeRef": "FM DS 5-28 (Oct 2025) §2.3.2.1",
+      "codeRefAliases": [
+        "FM DS 5-28 §2.3.2.1",
+        "FM DS 5-28 2.3.2.1",
+        "FM 5-28 2.3.2.1",
+        "DS 5-28 2.3.2.1",
+        "5-28 2.3.2.1"
+      ],
+      "explanation": "Lithium-ion is not placed where more than 158°F is expected. The value comes from the DC battery systems data sheet, which otherwise sends lithium-ion detection, ventilation and fire protection to the lithium-ion data sheet. The mistake is to look for it in the lithium-ion data sheet only."
+    },
+    "hook": "No lithium-ion where more than 158°F is expected.",
+    "source": "Lithium-ion protection under FM Global › What FM asks for",
+    "par": 25,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B8-num-02",
+    "topicId": "B8",
+    "type": "number",
+    "prompt": "With no product-specific test data, what sprinkler design does FM Global look for over lithium-ion energy storage?",
+    "answer": {
+      "fields": [
+        {
+          "label": "gpm/ft² density",
+          "value": 0.3
+        },
+        {
+          "label": "ft² design area",
+          "value": 2500
+        }
+      ],
+      "codeRef": "FM DS 5-33",
+      "codeRefAliases": [
+        "FM 5-33",
+        "DS 5-33",
+        "5-33",
+        "FM Global DS 5-33"
+      ],
+      "explanation": "FM's base protection is automatic sprinklers, designed for 0.3 gpm/ft² over 2,500 ft² where there is no product-specific test data. The value is unconfirmed against the current revision, so check the data sheet the insurer's review is based on. The mistake is to assume the FM numbers stop at the fire code's."
+    },
+    "hook": "FM starts from sprinklers: 0.3 gpm/ft² over 2,500 ft².",
+    "source": "Lithium-ion protection under FM Global › What FM asks for",
+    "par": 25,
+    "confirmInEdition": true
+  },
+  {
+    "id": "B8-scn-01",
+    "topicId": "B8",
+    "type": "scenario",
+    "prompt": "On an FM-insured project the contractor says the lithium-ion battery system is \"FM compliant\", and the AHJ has already approved a layout to the fire code minimums. How do you handle it?",
+    "fieldPhrasing": "The AHJ signed off. Why does the insurer get a say?",
+    "answer": {
+      "beats": [
+        "Ask for the FM plan review letter for this project, not a product brochure",
+        "FM data sheets are not code; they bind through the insurance relationship and the owner's requirements",
+        "Where the owner's project requirements name FM, treat the data sheet as the acceptance standard",
+        "When FM and the AHJ differ, both must be satisfied; the stricter value normally meets both",
+        "The owner decides any exception with the insurer in writing"
+      ],
+      "requiresNumber": false,
+      "dontSay": "FM compliant",
+      "explanation": "FM data sheets bind through the insurance relationship and the owner's requirements, so AHJ approval does not settle the insurer's position. Ask for the FM plan review letter for this project, satisfy both FM and the AHJ with the stricter value, and leave any exception to the owner and insurer in writing. The mistake is to treat approval by the AHJ as the end of the review.",
+      "followUps": [
+        {
+          "id": "B8-scn-01-f1",
+          "kind": "what-if",
+          "prompt": "What if the FM plan review predates a battery change on the project?",
+          "beats": [
+            "The FM plan review was done on the lead-acid option",
+            "The batteries were later changed to lithium-ion",
+            "Ask which revision of each FM data sheet the review is based on"
+          ],
+          "source": "Lithium-ion protection under FM Global › What goes wrong",
+          "par": 45
+        },
+        {
+          "id": "B8-scn-01-f2",
+          "kind": "own-it",
+          "prompt": "The FM recommendations exist only in a review letter. What do you do with them?",
+          "beats": [
+            "Recommendations in a review letter that never reached the commissioning issues log get lost",
+            "Track open FM recommendations in the issues log"
+          ],
+          "source": "Lithium-ion protection under FM Global › What goes wrong",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Ask for the plan review letter, not the brochure.",
+    "source": "Lithium-ion protection under FM Global › Judgment calls",
+    "par": 90,
+    "confirmInEdition": false
+  },
+  {
+    "id": "B8-scn-02",
+    "topicId": "B8",
+    "type": "scenario",
+    "prompt": "A lithium-ion UPS room on a project the insurer reviews to FM data sheets is protected by clean agent only. What is FM's position, and how sure are you of it?",
+    "answer": {
+      "beats": [
+        "FM's base protection is automatic sprinklers",
+        "Gaseous and aerosol agents are not accepted as the only protection",
+        "They do not cool cells or stop runaway and reignition",
+        "For non-lithium batteries FM already treats clean agent as supplementary to sprinklers",
+        "Confirm every value in the current data sheet; revisions have been frequent"
+      ],
+      "requiresNumber": false,
+      "explanation": "FM starts from sprinklers and does not accept gaseous or aerosol agents as the only protection, because they do not cool cells or stop runaway and reignition. The fire code reaches a similar place: a gaseous system in place of sprinklers needs large-scale fire test support. These FM positions are unconfirmed against the current revision, so say so and check before quoting them.",
+      "followUps": [
+        {
+          "id": "B8-scn-02-f1",
+          "kind": "find-out",
+          "prompt": "Where do you confirm FM's current position before you write it into a deficiency?",
+          "beats": [
+            "The lithium-ion energy storage data sheet",
+            "A publicly confirmed revision is the April 2020 interim revision",
+            "Later revisions exist and may change the numbers",
+            "Ask which revision of each FM data sheet the insurer's review is based on"
+          ],
+          "source": "Lithium-ion protection under FM Global › Which data sheet",
+          "par": 45
+        }
+      ],
+      "codeRef": null
+    },
+    "hook": "Clean agent alone does not cool a lithium-ion cell.",
+    "source": "Lithium-ion protection under FM Global › What FM asks for",
+    "par": 90,
+    "confirmInEdition": true
+  }
+]

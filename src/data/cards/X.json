@@ -1,0 +1,3314 @@
+[
+ {
+  "id": "X1-num-01",
+  "topicId": "X1",
+  "type": "number",
+  "prompt": "BCxP exam blueprint: how many scored questions in all, and how many does each of the two largest domains (3 and 6) carry?",
+  "answer": {
+   "fields": [
+    {
+     "label": "scored questions",
+     "value": 120
+    },
+    {
+     "label": "questions in each of Domains 3 and 6",
+     "value": 28
+    }
+   ],
+   "codeRef": null,
+   "explanation": "The blueprint has 120 scored questions in seven domains. Domains 3 and 6 are the largest, at 28 questions each, so running the process and existing building commissioning deserve the most study time. People spread their time evenly and under-study these two."
+  },
+  "hook": "120 on the sheet; 28 each for running the process and for existing buildings.",
+  "source": "About the exam",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X1-ord-01",
+  "topicId": "X1",
+  "type": "order",
+  "prompt": "Put the steps for identifying the commissioning scope of a project in order.",
+  "answer": {
+   "steps": [
+    "Read the agreement and the OPR; list the phases and deliverables",
+    "Identify outside requirements: energy code, rating program, owner's standards",
+    "Confirm the systems in scope and the level of rigor",
+    "Identify what is not in scope and say so in writing",
+    "Write the scope into the Cx plan and have the owner accept it",
+    "When the scope changes, tell the owner before doing the work"
+   ],
+   "codeRef": null,
+   "explanation": "Scope starts from the agreement and the OPR, adds outside requirements, settles systems and rigor, states the exclusions, and is accepted by the owner in the Cx plan. A change is raised with the owner before the work is done, and confirmed in writing. The common mistake is to skip the written exclusions."
+  },
+  "hook": "Agreement and OPR first; exclusions in writing; owner accepts.",
+  "source": "1A. Identify the scope of the project › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X1-mat-01",
+  "topicId": "X1",
+  "type": "matrix",
+  "prompt": "For each project meeting, mark who leads it.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "OAC meeting",
+     "Preinstallation meeting",
+     "Cx kickoff (scoping) meeting",
+     "Cx progress meeting",
+     "Design review meeting"
+    ],
+    "outputs": [
+     "CxP leads",
+     "Someone else leads"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "—",
+      "●"
+     ],
+     [
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "—"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The OAC meeting is led by the contractor, construction manager or architect, and the preinstallation meeting by the contractor. The CxP leads the Cx kickoff, the Cx progress meetings and, with the design team, the design review meeting. The mistake is to act as if the OAC meeting were the CxP's meeting: the CxP informs and advises there."
+  },
+  "hook": "The OAC meeting is not the CxP's meeting.",
+  "source": "1F. Participate in applicable project meetings › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X1-scn-01",
+  "topicId": "X1",
+  "type": "scenario",
+  "prompt": "An owner wants to reuse the commissioning scope from its last office building for a new hospital that will be built by a construction manager at risk. What changes, and who settles the scope?",
+  "answer": {
+   "beats": [
+    "Building function and criticality: a hospital needs more systems and more rigor than an office",
+    "Delivery method changes who the CxP coordinates with and when",
+    "Depth: full witnessing against sampling; number of design reviews and site visits",
+    "The CxP does not set the scope alone; the owner decides, weighing budget against the assurance wanted"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Scope is driven by project type, building function and criticality, when commissioning starts, the number and complexity of systems, depth, delivery method and deliverables. The scope is the owner's decision; the CxP helps the owner make it and then plans to it. The mistake is to copy a scope from a different kind of building.",
+   "followUps": [
+    {
+     "id": "X1-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "You can see the hospital needs more systems commissioned. Why not simply add them to your work?",
+     "beats": [
+      "The CxP does not set the scope alone and does not expand it unasked",
+      "When the scope changes, tell the owner before doing the work, and get the change in writing"
+     ],
+     "source": "1A. Identify the scope of the project",
+     "par": 45
+    },
+    {
+     "id": "X1-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if you are only brought in once construction has started?",
+     "beats": [
+      "A CxP hired in construction cannot do pre-design or design tasks"
+     ],
+     "source": "1A. Identify the scope of the project › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Scope follows the building and the delivery method, and the owner decides.",
+  "source": "1A. Identify the scope of the project › Key facts",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Same scope as the office job, right? Just change the name on the cover."
+ },
+ {
+  "id": "X1-scn-02",
+  "topicId": "X1",
+  "type": "scenario",
+  "prompt": "You lead commissioning on a data center with mechanical, electrical, and fire and life safety systems in scope, and several firms still to be hired. How do you set up and run the team?",
+  "answer": {
+   "beats": [
+    "Build the roles and responsibilities matrix early and update it when each firm is contracted",
+    "Match skills to the work: fire and life safety and electrical systems need people who know them",
+    "These may be separate specialists working under a coordinated plan",
+    "Hold a Cx kickoff meeting in construction to walk every party through the plan, their duties, the schedule and the communication protocol",
+    "Keep communication moving along contract lines"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Two teams are meant: the project's Cx team and the CxP's own staff and specialist subconsultants. The CxP leads the process with a roles matrix, a communication protocol and a kickoff meeting, and brings in specialists for the systems that need them. The mistake is one generalist covering systems that need their own expertise.",
+   "followUps": [
+    {
+     "id": "X1-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "A subcontractor is ignoring a finding. Why not instruct the subcontractor yourself?",
+     "beats": [
+      "Subcontractors are directed by the contractor, not by the CxP",
+      "Findings go to the owner and to the party responsible through the agreed path",
+      "Non-performance is reported to the owner"
+     ],
+     "source": "1B. Manage a commissioning team",
+     "par": 45
+    },
+    {
+     "id": "X1-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if the operations and maintenance staff have not been named yet?",
+     "beats": [
+      "Bring them in early",
+      "They are the eventual users of everything the process produces"
+     ],
+     "source": "1B. Manage a commissioning team › Key facts",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Roles matrix early, right specialists, one coordinated plan.",
+  "source": "1B. Manage a commissioning team › How it's done",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Who's actually on this commissioning team, and how do we all talk to each other?"
+ },
+ {
+  "id": "X1-scn-03",
+  "topicId": "X1",
+  "type": "scenario",
+  "prompt": "You are commissioning the fire and life safety systems. The superintendent asks you to sign the building off for occupancy once your functional tests pass, so the authority's visit can be cut short. What do you tell him?",
+  "answer": {
+   "beats": [
+    "The CxP does not sign off the building for occupancy; that belongs to the authority having jurisdiction",
+    "The CxP recommends; the owner accepts",
+    "Substantial completion is a contract milestone; it does not mean commissioning is finished"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP verifies and reports, recommends acceptance system by system, and the owner accepts. Occupancy approval belongs to the authority having jurisdiction, and a commissioning test does not stand in for it. The mistake is to treat the CxP's signature as an approval.",
+   "followUps": [
+    {
+     "id": "X1-scn-03-f1",
+     "kind": "why-not",
+     "prompt": "Why can't your witnessed test stand in for the authority's acceptance test?",
+     "beats": [
+      "The authority having jurisdiction enforces the code and performs its own inspections and acceptance tests",
+      "It is not part of the owner's Cx team, and commissioning does not replace its approval"
+     ],
+     "source": "The Cx team and who does what",
+     "par": 45
+    },
+    {
+     "id": "X1-scn-03-f2",
+     "kind": "drill",
+     "prompt": "How does the CxP work with the code-required acceptance tests run for the authority?",
+     "beats": [
+      "The CxP coordinates with these and uses their results instead of duplicating them",
+      "Code acceptance testing and commissioning testing are coordinated but are not the same thing"
+     ],
+     "source": "3D. Manage commissioning activities for all phases",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "The CxP recommends, the owner accepts, the authority approves occupancy.",
+  "source": "1G. Verify the completion of scope › Watch for",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Your tests passed. Sign us off so we can get people in the building."
+ },
+ {
+  "id": "X1-def-01",
+  "topicId": "X1",
+  "type": "defect",
+  "prompt": "A CxP's completion check before closing the engagement. One line is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Checklists: returned by the installers and reviewed by the CxP",
+    "Tests: executed, passed against the acceptance criteria, and recorded with signatures",
+    "Issues: closed on the contractor's statement that the item is fixed",
+    "Training: delivered as specified, with attendance and materials on record",
+    "Systems manual: assembled, reviewed and handed to the owner",
+    "Deferred and seasonal tests: done, or listed with a date and a responsible party",
+    "Final Cx report: delivered to and accepted by the owner"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "Issues are complete when corrected and verified by the CxP, or accepted by the owner. \"Closed\" means the fix was verified, usually by retest; a contractor's statement that an item is fixed is not verification."
+  },
+  "hook": "Closed means verified, not promised.",
+  "source": "1G. Verify the completion of scope",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X1-scn-04",
+  "topicId": "X1",
+  "type": "scenario",
+  "prompt": "An owner asks for your commissioning fee before the design is finished and before the equipment counts are known. How do you build and structure the proposal?",
+  "answer": {
+   "beats": [
+    "Build the estimate from tasks",
+    "State the assumptions: number of reviews, meetings, site visits, sample rates, and how many retests are included",
+    "A sensible structure is a fee in two stages",
+    "Design-phase services priced first; construction and occupancy services priced when the design and the equipment counts are known",
+    "When a change outside the assumptions appears, notify the owner early and agree on the change before the cost is incurred"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP estimates its fee from the scope, task by task, and states the assumptions behind it. Pricing construction and occupancy services once the design and equipment counts are known keeps the number honest. The mistake is one lump sum with no stated assumptions.",
+   "followUps": [
+    {
+     "id": "X1-scn-04-f1",
+     "kind": "why-not",
+     "prompt": "Why not just absorb any extra retests in your fee?",
+     "beats": [
+      "Retests are the classic budget leak",
+      "The Cx plan and specifications should say how many retests the CxP's fee includes",
+      "Further retesting is charged to the party whose work failed"
+     ],
+     "source": "1C. Manage a commissioning budget › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X1-scn-04-f2",
+     "kind": "what-if",
+     "prompt": "What if the owner's budget cannot cover the scope?",
+     "beats": [
+      "The owner decides what to reduce, knowing the risk",
+      "Cutting Cx activities out of construction to save money or time is the wrong answer"
+     ],
+     "source": "1C. Manage a commissioning budget › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Estimate by task, state the assumptions, price in two stages.",
+  "source": "1C. Manage a commissioning budget",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Just give me one number for the whole job."
+ },
+ {
+  "id": "X1-def-02",
+  "topicId": "X1",
+  "type": "defect",
+  "prompt": "Notes on choosing which systems to commission. One line is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Start from what the energy code and any rating program require",
+    "Add systems by risk: how critical, how likely to fail, what failure costs",
+    "Prefer the systems that are easiest to test",
+    "Consider the whole building: enclosure, fire protection and life safety, electrical distribution and emergency power",
+    "Define each system's boundary and its interfaces to other systems",
+    "Record the result in the OPR and Cx plan and carry it into the Cx specifications"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "The measure for choosing systems is risk to the OPR, not what is easiest to test or what the CxP is most familiar with."
+  },
+  "hook": "Risk to the OPR picks the systems.",
+  "source": "1D. Define building systems in the commissioning scope",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X2-num-01",
+  "topicId": "X2",
+  "type": "number",
+  "prompt": "Which commissioning document is the only one a contractor is contractually bound by?",
+  "answer": {
+   "fields": [
+    {
+     "label": "document",
+     "value": "commissioning specifications",
+     "aliases": [
+      "the commissioning specifications",
+      "Cx specifications",
+      "the Cx specifications",
+      "commissioning specs",
+      "Cx specs",
+      "specifications",
+      "the specifications",
+      "commissioning specification",
+      "the commissioning specification",
+      "Cx specification",
+      "the Cx specification",
+      "commissioning spec",
+      "Cx spec",
+      "specs",
+      "the specs",
+      "specification",
+      "the specification",
+      "commissioning specification section",
+      "commissioning specifications section",
+      "Cx specification section",
+      "Cx spec section"
+     ]
+    }
+   ],
+   "codeRef": null,
+   "explanation": "The commissioning specifications are the sections of the project manual that make the contractors' Cx duties part of the construction contract. The Cx plan describes the process for the whole team and is the CxP's document. The mistake is to rely on the plan: a duty that appears only in the plan cannot be enforced on a contractor."
+  },
+  "hook": "The plan guides; the specifications bind.",
+  "source": "2A. Create commissioning specifications › What it is",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X2-ord-01",
+  "topicId": "X2",
+  "type": "order",
+  "prompt": "Put the life of the commissioning plan in order, from first draft to revisions.",
+  "answer": {
+   "steps": [
+    "Draft the plan from the OPR and the scope in pre-design",
+    "After the design reviews, update the team directory, systems, activities and schedule",
+    "Get the team's acceptance before construction starts",
+    "After award, add the contractors and fit the Cx activities to the construction schedule",
+    "Present the plan at the Cx kickoff meeting",
+    "Revise when the scope, team, schedule or systems change"
+   ],
+   "codeRef": null,
+   "explanation": "The plan is a living document: drafted in pre-design, updated after the design reviews, completed after award when the contractor's team and schedule are known, and revised whenever the project changes. It is updated, not replaced. The mistake is to write it once and file it."
+  },
+  "hook": "Started early, updated in every phase.",
+  "source": "2B. Develop the commissioning plan › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X2-ord-02",
+  "topicId": "X2",
+  "type": "order",
+  "prompt": "Put the steps for building the system and equipment list in order.",
+  "answer": {
+   "steps": [
+    "Take the commissioned systems from the Cx plan",
+    "Pull every piece of equipment from the drawings' schedules and the specifications",
+    "Assign the checklist and test procedure for each type",
+    "Decide, with the owner, where sampling is acceptable and at what rate",
+    "Reconcile against submittals, and re-issue when the design changes"
+   ],
+   "codeRef": null,
+   "explanation": "The list starts from the systems in the Cx plan, pulls every piece of equipment, assigns each its checklist and test, settles sampling with the owner and is then kept in step with submittals and design changes. It is the backbone for the other documents. The mistake is never updating it after design: it will not match what was installed."
+  },
+  "hook": "An item missing from the list is an item nobody tests.",
+  "source": "2D. Create system/equipment list › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X2-mat-01",
+  "topicId": "X2",
+  "type": "matrix",
+  "prompt": "System and equipment list: mark how each kind of equipment is verified.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Central equipment (air handlers, chillers, boilers)",
+     "Many identical terminal units",
+     "One-of-a-kind or critical equipment"
+    ],
+    "outputs": [
+     "Tested at 100%",
+     "Sampling acceptable"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●"
+     ],
+     [
+      "●",
+      "—"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Sampling applies to many identical items, such as terminal units, not to one-of-a-kind or critical equipment; central equipment is tested at 100%. The rate and the rule for failures (enlarge the sample or test all) are agreed with the owner in advance and stated in the Cx plan and specifications. The mistake is sampling without a failure rule."
+  },
+  "hook": "Sample the many and identical; test the critical in full.",
+  "source": "2D. Create system/equipment list",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X2-scn-01",
+  "topicId": "X2",
+  "type": "scenario",
+  "prompt": "You are drafting the commissioning content for the project manual. The mechanical engineer asks whether it all goes in one section, and whether your step-by-step test procedures should be bound into it. What do you answer?",
+  "answer": {
+   "beats": [
+    "General requirements go in a general Cx section",
+    "System-specific requirements go with, or are referenced from, the technical sections",
+    "Coordinate with the designers so the Cx sections and the technical sections do not contradict each other",
+    "The specifications say what the contractor must do and to what standard",
+    "Step-by-step test procedures are usually finalized later, after submittals, but the specification must say enough for a bidder to price them"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The design team is responsible for the project manual; the CxP supplies or drafts the Cx content and the two coordinate it with the technical sections. The specification states the duty and the standard, with test requirements by equipment type, and the detailed procedures follow after submittals. The mistake is a specification too thin for a bidder to price.",
+   "followUps": [
+    {
+     "id": "X2-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not leave the training hours to be agreed at turnover?",
+     "beats": [
+      "Training requirements (which systems, how many hours, who teaches) belong in the specifications in design",
+      "Not in a request made at turnover"
+     ],
+     "source": "2A. Create commissioning specifications › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X2-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if retest cost and the duty to return for seasonal tests are left out?",
+     "beats": [
+      "The owner pays or goes without"
+     ],
+     "source": "2A. Create commissioning specifications › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Say enough for a bidder to price it; the step-by-step comes later.",
+  "source": "2A. Create commissioning specifications",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Can't we just staple your test scripts into Division 01 and call it the Cx spec?"
+ },
+ {
+  "id": "X2-scn-02",
+  "topicId": "X2",
+  "type": "scenario",
+  "prompt": "The contractor has built your commissioning activities into the schedule, but the update shows the last functional test finishing the day before turnover, with training in the same week. What do you comment?",
+  "answer": {
+   "beats": [
+    "A schedule with no float between testing and turnover assumes every test passes the first time",
+    "Leave time for fixing and retesting",
+    "Training should come once systems work and the systems manual is available, and before turnover",
+    "Review the contractor's resulting schedule and comment where logic or durations are wrong"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP reviews the contractor's resulting schedule and comments where logic or durations are wrong. Time for correcting issues and retesting is one of the activities the CxP submits. The mistake is a schedule that only works if nothing fails.",
+   "followUps": [
+    {
+     "id": "X2-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not rework the schedule logic yourself and send it back?",
+     "beats": [
+      "The CxP submits activities for integration",
+      "It does not write or control the construction schedule"
+     ],
+     "source": "2C. Submit commissioning activities for schedule integration › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X2-scn-02-f2",
+     "kind": "drill",
+     "prompt": "Which project milestones does commissioning depend on, and so should be marked?",
+     "beats": [
+      "Permanent power",
+      "Building enclosed",
+      "Controls complete"
+     ],
+     "source": "2C. Submit commissioning activities for schedule integration › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "No float after testing means betting that every test passes.",
+  "source": "2C. Submit commissioning activities for schedule integration",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Your activities are all in there now. Any problem with the dates?"
+ },
+ {
+  "id": "X2-def-01",
+  "topicId": "X2",
+  "type": "defect",
+  "prompt": "A CxP's list of commissioning activities sent to the contractor for the schedule. One line has the wrong logic. Tap it.",
+  "answer": {
+   "lines": [
+    "Start-up, after the construction checklist is complete",
+    "Controls point-to-point checkout and programming, after controls installation",
+    "Testing, adjusting and balancing, after start-up",
+    "Functional performance test, after start-up and before balancing",
+    "Integrated systems tests, after the functional tests",
+    "Retest, after time for correcting issues",
+    "Training, once systems work and the systems manual is available"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "Order matters: checklists and start-up, then balancing and controls completion, then functional tests, then integrated tests. A schedule showing functional tests before balancing is wrong."
+  },
+  "hook": "Balancing and controls first, then the functional test.",
+  "source": "2C. Submit commissioning activities for schedule integration",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X3-mat-01",
+  "topicId": "X3",
+  "type": "matrix",
+  "prompt": "Construction checklist or test procedure? Mark what describes each.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Construction checklist",
+     "Test procedure"
+    ],
+    "outputs": [
+     "Static and component-based",
+     "Dynamic and system-based",
+     "Comes first, as a prerequisite for the other"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "●"
+     ],
+     [
+      "—",
+      "●",
+      "—"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The checklist is static and component-based: is it the right thing, installed and started right? The test procedure is dynamic and system-based: does it perform in every mode? Checklists come first and are a prerequisite for testing; the mistake is to treat a completed checklist as proof of performance."
+  },
+  "hook": "Checklist: installed right. Test: performs in every mode.",
+  "source": "2G. Create checklists › Watch for",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X3-ord-01",
+  "topicId": "X3",
+  "type": "order",
+  "prompt": "Put the steps for creating construction checklists in order.",
+  "answer": {
+   "steps": [
+    "Identify from the list which components and systems need checklists",
+    "Review the OPR for the criteria that matter most, and the specifications and submittals",
+    "Draft sample checklists and have the owner and contractor review them",
+    "Incorporate comments, finalize and distribute them before installation starts",
+    "Explain them at the kickoff and preinstallation meetings"
+   ],
+   "codeRef": null,
+   "explanation": "Checklists start from the system and equipment list, take their key items from the OPR, specifications and submittals, are reviewed in draft, and reach the installers before installation starts. A checklist written before submittals are approved may describe the wrong equipment, so it is updated. The mistake is issuing them after the equipment is already in."
+  },
+  "hook": "In the installer's hands before the first unit goes in.",
+  "source": "2G. Create checklists › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X3-ord-02",
+  "topicId": "X3",
+  "type": "order",
+  "prompt": "Put the steps for writing a functional test procedure in order.",
+  "answer": {
+   "steps": [
+    "From the sequence of operation, list every mode",
+    "Write steps that force each mode, and the expected response",
+    "Take the acceptance criteria from the OPR, BOD and contract documents, as numbers with tolerances",
+    "Add integrated tests where systems depend on each other",
+    "Send the draft to the designer and contractors for review; revise",
+    "Decide which tests need a season or a load and mark them seasonal"
+   ],
+   "codeRef": null,
+   "explanation": "A test procedure is built from the sequence of operation: every mode, a step that forces it, and a measurable expected response. The criteria come from the OPR, BOD and contract documents, and the draft is reviewed by the designer and contractors. The common gap is testing only normal operation and leaving out failure and emergency modes."
+  },
+  "hook": "Every mode, a step to force it, a number to pass.",
+  "source": "2H. Create commissioning test procedures › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X3-scn-01",
+  "topicId": "X3",
+  "type": "scenario",
+  "prompt": "You are writing a procedure to prove that a reset sequence stays stable over several days, on a system where one temperature you need has no point on the control system. Which verification methods do you write in?",
+  "answer": {
+   "beats": [
+    "Direct manual test, operating the system and observing it, is the main method",
+    "Trend data from the control system shows performance over time, stability, schedules and resets",
+    "Portable data loggers where the control system has no point",
+    "Write it so it is repeatable by someone else later"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A test procedure can draw on four methods: direct manual test, trend data from the control system, portable data loggers and simulated signals. Trends show performance over time, and loggers fill in where the control system has no point. The mistake is relying on a single observation for something that has to hold over days.",
+   "followUps": [
+    {
+     "id": "X3-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if a condition cannot be created safely or in season?",
+     "beats": [
+      "Simulated signals force a condition that cannot be created safely or in season",
+      "The procedure must say what was simulated"
+     ],
+     "source": "2H. Create commissioning test procedures",
+     "par": 45
+    },
+    {
+     "id": "X3-scn-01-f2",
+     "kind": "why-not",
+     "prompt": "Why not file only the signed copies and discard the blank procedures?",
+     "beats": [
+      "A blank procedure is a plan; the filled-in, signed copy is the test data record",
+      "The owner will reuse the procedures for re-commissioning"
+     ],
+     "source": "2H. Create commissioning test procedures › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Manual test for the modes, trends for stability, loggers where there is no point.",
+  "source": "2H. Create commissioning test procedures › Key facts",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "You can't stand there for a week watching it. How are you going to prove it works?"
+ },
+ {
+  "id": "X3-scn-02",
+  "topicId": "X3",
+  "type": "scenario",
+  "prompt": "In a design review you notice that an operating room's humidity range in the OPR is tighter than the design criteria in the BOD. How do you write the issues log entry, who gets it, and when does it close?",
+  "answer": {
+   "beats": [
+    "The entry records both values and the documents they came from",
+    "The design engineer is the responsible party",
+    "It stays open until the engineer revises the BOD and drawings",
+    "And the CxP confirms the change in the next submission",
+    "The entry describes the observed condition against a requirement; it does not assign blame"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The issues log starts with the first design review comments. Each entry says what was observed, against what requirement, and who must resolve it, and it stays open until the correction is verified. The mistake is to think the log is only for construction deficiencies.",
+   "followUps": [
+    {
+     "id": "X3-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not write the fix you would make into the entry as an instruction?",
+     "beats": [
+      "The CxP records and recommends; the responsible party chooses and makes the correction",
+      "A design-related issue goes to the design team for a decision"
+     ],
+     "source": "2E. Create issues log › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X3-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if the owner decides to leave the mismatch as it is?",
+     "beats": [
+      "Only the owner can accept an issue left unresolved",
+      "The log shows that acceptance; the item is not deleted"
+     ],
+     "source": "2E. Create issues log › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "What was observed, against which requirement, and who owns it.",
+  "source": "2E. Create issues log › Example",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "It's only a design comment. Does that really go on the issues log?"
+ },
+ {
+  "id": "X3-def-01",
+  "topicId": "X3",
+  "type": "defect",
+  "prompt": "A draft functional test procedure for an air handler. One element is not acceptable. Tap it.",
+  "answer": {
+   "lines": [
+    "Participants: the CxP operates the equipment while the contractor watches",
+    "Prerequisites: checklists complete, start-up done, balancing done, controls ready",
+    "Instruments and tools: listed, with calibration where measurements are taken",
+    "Initial conditions: how to set up the system before the test",
+    "Steps: numbered actions that exercise the system, one mode at a time",
+    "Return to normal: how to restore the system after the test",
+    "Sign-off: dated signatures of those who performed and witnessed it"
+   ],
+   "defectIndex": 0,
+   "codeRef": null,
+   "explanation": "The contractor performs the test; the CxP directs and witnesses. The CxP normally does not operate the contractor's equipment."
+  },
+  "hook": "The contractor performs; the CxP directs and witnesses.",
+  "source": "2H. Create commissioning test procedures",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X3-def-02",
+  "topicId": "X3",
+  "type": "defect",
+  "prompt": "A returned construction checklist for a rooftop unit. One line shows something done the wrong way. Tap it.",
+  "answer": {
+   "lines": [
+    "Nameplate matches the approved submittal",
+    "No damage; stored clean and dry",
+    "Access and clearances, piping, wiring, sensors and labels checked",
+    "Manufacturer's start-up steps done; rotation checked",
+    "Checklist filled in by the CxP on the contractor's behalf",
+    "One checklist for this piece of equipment, identified by tag",
+    "Sign-off: name of the installer who checked each item, and the date"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "The contractor fills in the checklist; the CxP does not complete it for the contractor. The CxP develops the checklists, reviews the returned ones and verifies, often by sampling."
+  },
+  "hook": "The installer completes it; the CxP verifies a sample.",
+  "source": "2G. Create checklists",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X4-mat-01",
+  "topicId": "X4",
+  "type": "matrix",
+  "prompt": "Match each commissioning report to when it is issued.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Design review report",
+     "Progress report",
+     "Preliminary Cx report",
+     "Final Cx report"
+    ],
+    "outputs": [
+     "When"
+    ],
+    "options": [
+     "After each design review",
+     "Regularly through construction",
+     "At turnover",
+     "After seasonal and deferred tests"
+    ],
+    "cells": [
+     [
+      "After each design review"
+     ],
+     [
+      "Regularly through construction"
+     ],
+     [
+      "At turnover"
+     ],
+     [
+      "After seasonal and deferred tests"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The design review report follows each design review; progress reports come regularly through construction, often monthly; the preliminary report is issued at turnover; the final report comes at the end of the occupancy and operations phase, after seasonal and deferred tests. The mistake is calling the turnover report final."
+  },
+  "hook": "Preliminary at turnover; final after the seasons.",
+  "source": "2I. Create commissioning reports › Who and when",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X4-num-01",
+  "topicId": "X4",
+  "type": "number",
+  "prompt": "In general practice from public owner guides, when is the end-of-warranty review usually held, and against what length of warranty?",
+  "answer": {
+   "fields": [
+    {
+     "label": "months into the warranty",
+     "value": 10
+    },
+    {
+     "label": "warranty length, months",
+     "value": 12
+    }
+   ],
+   "codeRef": null,
+   "explanation": "Usual timing is about ten months into a twelve-month warranty period: late enough to have operating history through the seasons, early enough to make claims before expiry. This is general practice from public owner guides; whether ASHRAE's documents set a timing was not checked, so confirm it before relying on it as an ASHRAE requirement. The mistake is holding the review after the warranty has run out."
+  },
+  "hook": "Month ten of twelve: history behind you, time left to claim.",
+  "source": "2J. Document end of warranty review process › Who and when",
+  "par": 25,
+  "confirmInEdition": true
+ },
+ {
+  "id": "X4-scn-01",
+  "topicId": "X4",
+  "type": "scenario",
+  "prompt": "The contractor proposes handing over the systems manual a few months after turnover, once all the closeout paperwork is in. Operator training is next month. What do you say, and how should the manual have been built?",
+  "answer": {
+   "beats": [
+    "It should be available for training, not delivered months after turnover",
+    "Collect material as it is produced, rather than at closeout",
+    "Its structure is defined in design; content is gathered throughout construction",
+    "Hand it over before training and update it after occupancy-phase work"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The systems manual should be complete enough to use for operator training, then updated after seasonal tests and the warranty review. Its requirement, format and responsibilities are stated in the OPR and the Cx specifications. The mistake is treating it as a closeout binder.",
+   "followUps": [
+    {
+     "id": "X4-scn-01-f1",
+     "kind": "drill",
+     "prompt": "What is the facility guide?",
+     "beats": [
+      "A short operating plan for the building, usually a part of the systems manual",
+      "A basic description of the systems with the confirmed operating conditions, setpoints, schedules and procedures"
+     ],
+     "source": "2K. Create facility operations documents › What it is",
+     "par": 45
+    },
+    {
+     "id": "X4-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if this were an existing building commissioning project with no systems manual at all?",
+     "beats": [
+      "The systems manual is updated or, if none exists, created",
+      "The facility guide is created or updated at hand-off"
+     ],
+     "source": "2K. Create facility operations documents › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Ready for training, updated after occupancy.",
+  "source": "2K. Create facility operations documents",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "We'll get you the systems manual after closeout. Nobody needs it before then, do they?"
+ },
+ {
+  "id": "X4-scn-02",
+  "topicId": "X4",
+  "type": "scenario",
+  "prompt": "Well into construction the owner complains of hearing nothing from commissioning unless something goes wrong. What do you send regularly, and what does it hold?",
+  "answer": {
+   "beats": [
+    "A progress report, regularly through construction, often monthly",
+    "Progress and look-ahead",
+    "Systems that do not perform to the OPR",
+    "The current issues log with importance and corrective measures",
+    "Tests done and their data; tests deferred and why"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Progress reports give status, look-ahead and problems regularly through construction. The CxP writes them, the owner receives them and the team is copied. The mistake is saving everything for the report at turnover.",
+   "followUps": [
+    {
+     "id": "X4-scn-02-f1",
+     "kind": "drill",
+     "prompt": "How do you keep the final report from being written from memory?",
+     "beats": [
+      "Set the report formats in the Cx plan",
+      "Build the final report from the Cx record as the project proceeds"
+     ],
+     "source": "2I. Create commissioning reports › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Status, look-ahead, problems: regularly, not at the end.",
+  "source": "2I. Create commissioning reports",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "I only hear from you people when there's a problem. What's actually going on?"
+ },
+ {
+  "id": "X4-def-01",
+  "topicId": "X4",
+  "type": "defect",
+  "prompt": "Notes on an end-of-warranty review. One line gives a job to the wrong party. Tap it.",
+  "answer": {
+   "lines": [
+    "The CxP leads the review with the owner's O&M staff",
+    "Warranty start and end dates recorded for each system",
+    "Trends, work orders and complaints collected before the visit",
+    "Operators interviewed and the systems walked",
+    "Retest where performance has drifted or a problem is reported",
+    "The CxP makes the warranty claim; the contractor makes the repair",
+    "Items followed to closure in the issues log"
+   ],
+   "defectIndex": 5,
+   "codeRef": null,
+   "explanation": "The CxP identifies and documents warranty items. The owner makes the claim; the contractor makes the repair."
+  },
+  "hook": "CxP documents, owner claims, contractor repairs.",
+  "source": "2J. Document end of warranty review process",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X5-num-01",
+  "topicId": "X5",
+  "type": "number",
+  "prompt": "On an existing building, which document takes the place of the OPR?",
+  "answer": {
+   "fields": [
+    {
+     "label": "document",
+     "value": "current facility requirements",
+     "aliases": [
+      "CFR",
+      "the CFR",
+      "the current facility requirements",
+      "current facility requirements (CFR)",
+      "current facility requirement",
+      "the current facility requirement",
+      "facility requirements",
+      "CFRs",
+      "owner's operating requirements",
+      "the owner's operating requirements",
+      "owners operating requirements",
+      "operating requirements",
+      "current facility requirements document"
+     ]
+    }
+   ],
+   "codeRef": null,
+   "explanation": "On an existing building the yardstick is the current facility requirements (CFR): what the owner and occupants need from the building as it is used now, which may differ from what it was designed for. It is developed at the start of an EBCx project, before the investigation. The mistake is to treat it as a copy of the original design intent."
+  },
+  "hook": "New building: OPR. Existing building: CFR.",
+  "source": "3A. Support the owner's project requirements or current facility requirements development › What it is",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X5-ord-01",
+  "topicId": "X5",
+  "type": "order",
+  "prompt": "Put the steps for developing the OPR in order.",
+  "answer": {
+   "steps": [
+    "Identify the stakeholders",
+    "Gather input in a facilitated OPR workshop, backed by interviews and surveys",
+    "Use a structured method so the group ranks its priorities",
+    "Turn each requirement into a measurable, verifiable criterion",
+    "Record conflicts between stakeholders and take them to the owner to decide",
+    "Issue the draft, obtain the owner's approval, and distribute the approved OPR"
+   ],
+   "codeRef": null,
+   "explanation": "The CxP facilitates: it plans the workshop, draws out and ranks the requirements, makes each measurable, takes conflicts to the owner, and distributes the OPR once the owner approves it. The OPR belongs to the owner. The mistake is the CxP deciding the requirements or settling a conflict itself."
+  },
+  "hook": "The CxP facilitates; the owner owns and approves.",
+  "source": "3A. Support the owner's project requirements or current facility requirements development › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X5-ord-02",
+  "topicId": "X5",
+  "type": "order",
+  "prompt": "Put the steps of a commissioning design review in order.",
+  "answer": {
+   "steps": [
+    "Review the BOD against the OPR",
+    "Review the drawings and specifications against the OPR and the BOD",
+    "Write each comment in a review log with a number and reference",
+    "Send the log to the owner and the design team, who respond to every comment in writing",
+    "Meet to resolve open comments; disagreements go to the owner",
+    "Back-check at the next design submission and close a comment only when it is verified"
+   ],
+   "codeRef": null,
+   "explanation": "The review runs from the BOD to the documents, into a numbered log, through the designer's written responses and a resolution meeting, and ends with a back-check. A comment is closed only when the agreed change is seen in the next submission. The mistake is to close on the written response."
+  },
+  "hook": "Comment, response, meeting, back-check.",
+  "source": "3C. Review project documents including feedback › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X5-mat-01",
+  "topicId": "X5",
+  "type": "matrix",
+  "prompt": "Document review: mark what each document is measured against.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "BOD",
+     "Design drawings and specifications",
+     "Contractor submittals"
+    ],
+    "outputs": [
+     "OPR",
+     "BOD",
+     "Contract documents"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "●",
+      "●",
+      "—"
+     ],
+     [
+      "●",
+      "●",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The BOD is reviewed against the OPR; the drawings and specifications against the OPR and the BOD; contractor submittals against the OPR, the BOD and the contract documents. Each step adds one yardstick. The mistake is to review submittals against the contract documents alone."
+  },
+  "hook": "Each later document adds one more yardstick.",
+  "source": "3C. Review project documents including feedback › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X5-scn-01",
+  "topicId": "X5",
+  "type": "scenario",
+  "prompt": "The owner's representative says: \"You know what buildings need. Write the OPR yourself and we will sign it.\" How do you respond, and how is the OPR actually produced?",
+  "answer": {
+   "beats": [
+    "The OPR belongs to the owner; the CxP does not decide the requirements",
+    "The CxP facilitates: plans the workshop, draws out the requirements, records and organizes them",
+    "The CxP often drafts the document for the owner's review",
+    "Use a structured method so that every participant is heard and the group ranks its priorities",
+    "The owner approves it and approves every change to it"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP facilitates the OPR; the owner owns and approves it. Input comes from a facilitated workshop with the people who will own, occupy and operate the building, backed by interviews and surveys. The mistake is an OPR that records the CxP's preferences instead of the owner's needs.",
+   "followUps": [
+    {
+     "id": "X5-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not accept \"comfortable offices\" as a requirement?",
+     "beats": [
+      "\"Comfortable offices\" is a wish",
+      "A temperature and humidity range during stated occupied hours is a requirement that can be tested"
+     ],
+     "source": "3A. Support the owner's project requirements or current facility requirements development › How it's done",
+     "par": 45
+    },
+    {
+     "id": "X5-scn-01-f2",
+     "kind": "drill",
+     "prompt": "Who are the stakeholders to bring in?",
+     "beats": [
+      "Owner's representatives",
+      "The people who will occupy the space",
+      "Operations and maintenance (O&M) staff",
+      "The design team if it is on board"
+     ],
+     "source": "3A. Support the owner's project requirements or current facility requirements development › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Draft it for them, never decide it for them.",
+  "source": "3A. Support the owner's project requirements or current facility requirements development",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "You're the commissioning expert. Just write our requirements for us."
+ },
+ {
+  "id": "X5-scn-02",
+  "topicId": "X5",
+  "type": "scenario",
+  "prompt": "At a design review meeting the mechanical engineer objects: \"Are you peer reviewing my design? My load calculations are not your business.\" What is a commissioning design review for, and what do you look for?",
+  "answer": {
+   "beats": [
+    "It is not a peer review of the engineering and not a code-compliance review",
+    "The CxP is not checking load calculations or taking over the design",
+    "It checks that the design meets the OPR and can be commissioned, operated and maintained",
+    "Look for unclear or incomplete sequences of operation",
+    "Missing test ports, isolation valves, sensors or trend points; poor access for maintenance"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP reviews the BOD against the OPR and the drawings and specifications against both. It looks for requirements not met and for things that make the systems hard to commission or operate. The mistake is drifting into checking the engineering or the code.",
+   "followUps": [
+    {
+     "id": "X5-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not simply tell the engineer what to change?",
+     "beats": [
+      "The CxP does not direct the designer to change the design",
+      "It states the concern and the requirement it relates to, and may suggest an option"
+     ],
+     "source": "3C. Review project documents including feedback › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X5-scn-02-f2",
+     "kind": "drill",
+     "prompt": "When does the last design review happen, and why does timing matter?",
+     "beats": [
+      "Before the documents are issued for bid",
+      "A comment resolved on paper costs far less than one found in the field"
+     ],
+     "source": "3C. Review project documents including feedback › Who and when",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Does it meet the OPR, and can it be commissioned, operated and maintained?",
+  "source": "3C. Review project documents including feedback",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Who asked you to check my engineering?"
+ },
+ {
+  "id": "X5-def-01",
+  "topicId": "X5",
+  "type": "defect",
+  "prompt": "A draft OPR for an office building. One line does not belong in an OPR. Tap it.",
+  "answer": {
+   "lines": [
+    "Functions the project must achieve",
+    "Occupancy and schedules",
+    "Environmental and energy goals",
+    "Design concepts, assumptions, calculations and system selections",
+    "O&M and training expectations",
+    "Budget and schedule limits",
+    "Measurable criteria for each requirement"
+   ],
+   "defectIndex": 3,
+   "codeRef": null,
+   "explanation": "Concepts, assumptions, calculations and system selections are how the design meets the OPR, so they belong in the BOD, which the design team owns. OPR states what, BOD states how."
+  },
+  "hook": "How the design does it lives in the BOD.",
+  "source": "3A. Support the owner's project requirements or current facility requirements development › Inputs and outputs",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X6-mat-01",
+  "topicId": "X6",
+  "type": "matrix",
+  "prompt": "Witnessing a test: for each situation, mark what the CxP does.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Contractor is not ready on the test date",
+     "A step fails and the fix takes a few minutes with the people present",
+     "A step fails and the fix is not quick",
+     "Failures so serious the test cannot continue in a meaningful way",
+     "Unsafe condition"
+    ],
+    "outputs": [
+     "Does not start the test",
+     "Pauses, then repeats the step",
+     "Carries on with the unaffected parts",
+     "Recommends stopping the test",
+     "Stops the test"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "—",
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Not ready: do not start, record the issue, report it and reschedule. A quick fix: pause, let the contractor correct it, record both, and repeat the step and anything the correction affects. A fix that is not quick: record it on the test record and the issues log and continue with the parts the failure does not affect. Serious failures: recommend stopping the test. An unsafe condition: stop the test."
+  },
+  "hook": "Quick fix: pause and repeat. Slow fix: record and carry on.",
+  "source": "3F. Witness commissioning test procedures › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X6-ord-01",
+  "topicId": "X6",
+  "type": "order",
+  "prompt": "Put the construction-phase commissioning sequence in order, from installation to the last tests.",
+  "answer": {
+   "steps": [
+    "Installation complete",
+    "Installation checklists complete",
+    "Start-up with its start-up checklist",
+    "Testing, adjusting and balancing (TAB) and controls checkout",
+    "Functional tests of equipment",
+    "System tests",
+    "Integrated tests between systems"
+   ],
+   "codeRef": null,
+   "explanation": "The sequence holds: installation, checklists, start-up, TAB and controls checkout, functional tests of equipment, system tests, and last the integrated tests between systems. Testing ahead of its prerequisites wastes the test. The mistake is agreeing to test early to save time."
+  },
+  "hook": "Hold the sequence; integrated tests come last.",
+  "source": "3D. Manage commissioning activities for all phases › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X6-ord-02",
+  "topicId": "X6",
+  "type": "order",
+  "prompt": "Put the life of an issue on the issues log in order.",
+  "answer": {
+   "steps": [
+    "Enter the issue when it is found",
+    "Assign a responsible party and a priority",
+    "Send the issue to the responsible party through the project's agreed channel",
+    "When the correction is reported, change the status to corrected and awaiting verification",
+    "Verify in proportion to the issue",
+    "Close the issue with the verification method, the name and the date"
+   ],
+   "codeRef": null,
+   "explanation": "An issue is entered when found, assigned, sent through the agreed channel, moved to corrected and awaiting verification when the fix is reported, verified, and only then closed with the method, name and date. If the verification fails, the issue stays open. The mistake is to close when the correction is reported."
+  },
+  "hook": "Reported is not closed; verified is.",
+  "source": "3G. Track issues and resolution log › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X6-scn-01",
+  "topicId": "X6",
+  "type": "scenario",
+  "prompt": "Construction checklists for a few dozen air handlers are starting to come back from three contractors. How do you manage them from here until testing?",
+  "answer": {
+   "beats": [
+    "Track completion on a matrix: one row for each piece of equipment, a column for each checklist stage",
+    "Review returned checklists for completeness: every line answered, signed and dated",
+    "With the manufacturer's start-up report attached where one is required",
+    "Verify in the field by sampling: compare a representative sample with the actual installation",
+    "File the completed checklists in the commissioning record"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The installing contractors complete the checklists as the work progresses; the CxP issues them, tracks them, reviews what comes back and verifies a sample in the field. Checklists are meant to be filled in at the equipment as each stage is finished. The mistake is collecting paper without comparing any of it with the installation.",
+   "followUps": [
+    {
+     "id": "X6-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "A few lines are blank. Why not fill them in yourself while you are at the unit?",
+     "beats": [
+      "The installer completes the checklist; the CxP verifies a sample",
+      "A CxP who fills in the contractor's checklists has taken over the contractor's quality control"
+     ],
+     "source": "3E. Facilitate the collection and documentation of checklists › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X6-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if every checklist passes your review?",
+     "beats": [
+      "The CxP's review does not mean the work is accepted and does not relieve the contractor of its contract obligations",
+      "A completed checklist is not proof of performance"
+     ],
+     "source": "3E. Facilitate the collection and documentation of checklists › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Track on a matrix, review for completeness, sample in the field.",
+  "source": "3E. Facilitate the collection and documentation of checklists › How it's done",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "We're sending the checklists back as we go. What do you do with them?"
+ },
+ {
+  "id": "X6-scn-02",
+  "topicId": "X6",
+  "type": "scenario",
+  "prompt": "Tomorrow you witness the first big test of a cooling plant. What do you confirm before the first step, and who should be there?",
+  "answer": {
+   "beats": [
+    "Prerequisites complete: construction checklists, start-up, TAB and controls checkout, sensors calibrated",
+    "The contractor's written statement that the system is ready",
+    "The procedure has been reviewed for anything that could damage equipment or endanger people",
+    "Test instruments are calibrated and the required people are on site",
+    "The owner's O&M staff are invited to attend"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Before a test the CxP confirms the prerequisites, the safety review of the procedure, the instruments and the people. The contractors execute the test while the CxP directs, witnesses and documents. Operators are invited because tests show the systems in conditions they may not see for years, which is valuable training.",
+   "followUps": [
+    {
+     "id": "X6-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the team has to depart from the written procedure during the test?",
+     "beats": [
+      "Record any departure from the written procedure on the test record"
+     ],
+     "source": "3F. Witness commissioning test procedures › How it's done",
+     "par": 45
+    },
+    {
+     "id": "X6-scn-02-f2",
+     "kind": "why-not",
+     "prompt": "The contractor ran its own pre-test yesterday and it passed. Why witness it again?",
+     "beats": [
+      "A contractor's own pre-test does not replace the witnessed test",
+      "A pre-test is good practice and may be required before the CxP is called"
+     ],
+     "source": "3F. Witness commissioning test procedures › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Prerequisites, safety review, instruments, people.",
+  "source": "3F. Witness commissioning test procedures › How it's done",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "We're ready to go in the morning. Anything you need from us first?"
+ },
+ {
+  "id": "X6-scn-03",
+  "topicId": "X6",
+  "type": "scenario",
+  "prompt": "On a data center project the TAB agency, the controls contractor, manufacturers' representatives and the acceptance tests for the authority having jurisdiction all fall in the same month. How do you manage commissioning around them?",
+  "answer": {
+   "beats": [
+    "Coordinate the specialists",
+    "Use their results instead of duplicating them",
+    "Code acceptance testing and commissioning testing are coordinated but are not the same thing",
+    "Get the commissioning milestones into the contractor's construction schedule, with durations and predecessors",
+    "Report progress to the owner at regular intervals"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP manages the commissioning process, not the contractors: it sequences and coordinates the work and reports to the owner. Passing the authority's acceptance test does not show that the system meets the OPR, and a commissioning test does not replace the authority's approval. The mistake is repeating every specialist's work or assuming their pass covers the OPR.",
+   "followUps": [
+    {
+     "id": "X6-scn-03-f1",
+     "kind": "why-not",
+     "prompt": "One subcontractor's work looks careless. Why not take over inspecting all of it?",
+     "beats": [
+      "Commissioning does not take over the contractor's quality control",
+      "The contractor remains responsible for the quality and completeness of its own work"
+     ],
+     "source": "3D. Manage commissioning activities for all phases › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X6-scn-03-f2",
+     "kind": "what-if",
+     "prompt": "What if you see an immediate safety hazard on site?",
+     "beats": [
+      "Anyone on site should speak up at once",
+      "It is the exception to the CxP having no authority to direct or stop work"
+     ],
+     "source": "3D. Manage commissioning activities for all phases › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Coordinate the specialists; use their results, don't repeat them.",
+  "source": "3D. Manage commissioning activities for all phases",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "There are five outfits testing things next month. Are you going to test it all again after them?"
+ },
+ {
+  "id": "X6-scn-04",
+  "topicId": "X6",
+  "type": "scenario",
+  "prompt": "A contractor has reported a failed alarm function as corrected. At your retest the alarm still does not annunciate, and the contractor insists it worked when he tried it. What happens to the issue?",
+  "answer": {
+   "beats": [
+    "If the verification fails, the issue stays open",
+    "A contractor's statement that the item is fixed is a reason to verify, not a reason to close",
+    "Record both positions",
+    "Take issues that are overdue or disputed to the owner"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP closes an issue only after verifying the resolution, in proportion to the issue: retest a failed function, look at a corrected installation, or read a corrected document. A disputed issue is not dropped; both positions are recorded and the matter goes to the owner. The mistake is closing because the argument is tiring.",
+   "followUps": [
+    {
+     "id": "X6-scn-04-f1",
+     "kind": "what-if",
+     "prompt": "What if the owner decides to live with the condition as it is?",
+     "beats": [
+      "The entry is closed as accepted by the owner, with the name and date",
+      "It is never deleted"
+     ],
+     "source": "3G. Track issues and resolution log › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X6-scn-04-f2",
+     "kind": "drill",
+     "prompt": "Which issues come first when you set priorities?",
+     "beats": [
+      "Safety and health issues",
+      "Issues that block testing or occupancy"
+     ],
+     "source": "3G. Track issues and resolution log › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Failed verification: still open. Disputed: to the owner.",
+  "source": "3G. Track issues and resolution log",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "It worked for me yesterday. Close it out and move on."
+ },
+ {
+  "id": "X6-scn-05",
+  "topicId": "X6",
+  "type": "scenario",
+  "prompt": "At a commissioning progress meeting the controls subcontractor and the mechanical subcontractor each say the other is responsible for a missing flow switch. How do you handle it?",
+  "answer": {
+   "beats": [
+    "Record both statements in the minutes",
+    "Enter the missing device on the issues log",
+    "Assign an action item to the general contractor, who holds both subcontracts",
+    "To resolve responsibility by a stated date",
+    "The CxP does not decide which subcontractor pays"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP facilitates: it keeps the discussion on the process and on resolution. The deficiency goes on the issues log, the action item goes to the party who can settle it, with a named person and a date. The mistake is the CxP ruling on who pays.",
+   "followUps": [
+    {
+     "id": "X6-scn-05-f1",
+     "kind": "what-if",
+     "prompt": "What if a major integrated test is coming up next?",
+     "beats": [
+      "Hold a pre-test coordination meeting",
+      "Confirm prerequisites, people, safety precautions and the sequence"
+     ],
+     "source": "3H. Facilitate commissioning meetings › Who and when",
+     "par": 45
+    },
+    {
+     "id": "X6-scn-05-f2",
+     "kind": "drill",
+     "prompt": "What goes out before a progress meeting, and how do you save time for people who attend both meetings?",
+     "beats": [
+      "Send a focused agenda and the current issues log before the meeting",
+      "Hold the progress meeting right after the regular construction meeting"
+     ],
+     "source": "3H. Facilitate commissioning meetings › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Minutes for the statements, the log for the device, the GC for the answer.",
+  "source": "3H. Facilitate commissioning meetings › Example",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "So who's paying for the flow switch? You tell us."
+ },
+ {
+  "id": "X6-scn-06",
+  "topicId": "X6",
+  "type": "scenario",
+  "prompt": "The owner decides to occupy the lower floors early, so turnover will now be phased. What does that do to the commissioning plan?",
+  "answer": {
+   "beats": [
+    "A change to phased turnover is a trigger to update the plan",
+    "Revise the affected sections",
+    "Record the revision in the plan's revision log with the date and the reason",
+    "Send the update to the owner for acceptance, then distribute it",
+    "Review the changes at the next commissioning meeting"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP maintains the plan and watches for triggers: an approved OPR change, a system added or removed, a schedule change, a new team member or firm, a change to phased turnover, or a change in the testing approach. Each update is logged, accepted by the owner and distributed to the whole team. The mistake is a plan written once and filed.",
+   "followUps": [
+    {
+     "id": "X6-scn-06-f1",
+     "kind": "what-if",
+     "prompt": "What must be true of each phase before it is handed over?",
+     "beats": [
+      "On phased projects, plan and complete the commissioning of each phase or area before it is turned over"
+     ],
+     "source": "3D. Manage commissioning activities for all phases › How it's done",
+     "par": 45
+    },
+    {
+     "id": "X6-scn-06-f2",
+     "kind": "why-not",
+     "prompt": "Why not leave the plan alone and just track the new dates in the schedule?",
+     "beats": [
+      "The plan is not the schedule alone",
+      "It also holds roles, scope, communication protocols and documentation requirements"
+     ],
+     "source": "3B. Maintain commissioning plan › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Trigger, revise, log, owner accepts, distribute.",
+  "source": "3B. Maintain commissioning plan › How it's done",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "We're moving people into the lower floors early. That's just a schedule thing, right?"
+ },
+ {
+  "id": "X6-def-01",
+  "topicId": "X6",
+  "type": "defect",
+  "prompt": "A CxP's record of a witnessed functional test. One line describes something done wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Prerequisites confirmed: checklists, start-up, TAB and controls checkout complete",
+    "Contractor's written statement that the system is ready: received",
+    "Test instruments calibrated; required people on site",
+    "Each step: expected response, actual response, pass or fail recorded",
+    "Acceptance criteria agreed after seeing the result",
+    "Overrides released, jumpers removed, setpoints and schedules restored",
+    "Signed and dated by the person who performed the test and by the witness",
+    "Record states whether it is a first test or a retest"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "Acceptance criteria are written before the test. Deciding what counts as a pass after seeing the result is not testing."
+  },
+  "hook": "Criteria first, result second.",
+  "source": "3F. Witness commissioning test procedures",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X7-ord-01",
+  "topicId": "X7",
+  "type": "order",
+  "prompt": "Training follows one line from the owner's requirement to the record. Put it in order.",
+  "answer": {
+   "steps": [
+    "Training requirements set in the OPR",
+    "Written into the specifications",
+    "Planned by the contractor",
+    "Reviewed by the CxP",
+    "Delivered by the contractor",
+    "Verified and documented by the CxP"
+   ],
+   "codeRef": null,
+   "explanation": "The owner's training requirements are set in the OPR, written into the specifications, planned by the contractor, reviewed by the CxP, delivered by the contractor, and verified and documented by the CxP. The CxP has a supporting role at closeout. The mistake is to make the CxP the trainer or the approver."
+  },
+  "hook": "Owner sets, contractor plans and delivers, CxP reviews and verifies.",
+  "source": "Domain 4 — Support Closeout Activities",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X7-mat-01",
+  "topicId": "X7",
+  "type": "matrix",
+  "prompt": "Turnover documents: mark what each one is about.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "O&M manuals",
+     "Systems manual",
+     "Record documents"
+    ],
+    "outputs": [
+     "Equipment-focused",
+     "System-focused",
+     "What was actually built"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The O&M manuals are equipment-focused and are one input to the systems manual. The systems manual is system-focused and explains how the building is meant to operate. Record documents show what was actually built; the mistake is accepting design drawings with a new title block."
+  },
+  "hook": "Equipment, system, as-built: three different documents.",
+  "source": "4E. Review the contractor's turnover package deliverables",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X7-scn-01",
+  "topicId": "X7",
+  "type": "scenario",
+  "prompt": "The contractor wants to hold operator training now, while the trainers are on site, although the systems are not yet tested and the manuals are not in. What do you advise?",
+  "answer": {
+   "beats": [
+    "Training delivered before the system is complete and tested teaches staff on a system that may still change",
+    "Most training takes place late in construction, once the systems are working and tested",
+    "And once the O&M manuals and the systems manual are available to teach from",
+    "Some training is planned for later: seasonal operation, or a follow-up session after a few months"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Training is timed for when the systems work and the manuals exist, before substantial completion and occupancy. The CxP verifies and documents training; the contractor, its subcontractors and manufacturers' representatives deliver it. The mistake is training early to tick the box.",
+   "followUps": [
+    {
+     "id": "X7-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not give the equipment training yourself, since you know the systems?",
+     "beats": [
+      "Verifying training is not delivering it",
+      "Equipment training is provided by the contractor and the manufacturers' representatives"
+     ],
+     "source": "4A. Document that the owner's training requirements are met › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X7-scn-01-f2",
+     "kind": "drill",
+     "prompt": "Why record the sessions?",
+     "beats": [
+      "Staff turn over and new operators need the same training"
+     ],
+     "source": "4A. Document that the owner's training requirements are met › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Train on the tested system, from the finished manuals.",
+  "source": "4A. Document that the owner's training requirements are met",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "The factory guy is here this week. Let's get the training done and out of the way."
+ },
+ {
+  "id": "X7-scn-02",
+  "topicId": "X7",
+  "type": "scenario",
+  "prompt": "An enclosure consultant's air-leakage report arrives marked draft and shows one zone above the OPR's leakage limit. How do you treat it in the commissioning report?",
+  "answer": {
+   "beats": [
+    "Do not include it as it stands",
+    "Ask for the final signed report",
+    "Log the failed zone as an issue",
+    "After the retest, summarize both the first result and the retest",
+    "Attach the final report"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP obtains the final report for each third-party test, signed and dated by the firm that performed it, and reviews it against the acceptance criteria in the contract documents and the OPR. A report with open deficiencies is not a passing report; the open items go on the issues log. The mistake is filing a draft with a failure in it.",
+   "followUps": [
+    {
+     "id": "X7-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not rerun the test or fix the report yourself?",
+     "beats": [
+      "Incorporate, do not redo",
+      "The CxP does not edit or correct another firm's report",
+      "Errors are returned to the firm that issued it"
+     ],
+     "source": "4D. Incorporate third party testing documentation into commissioning report › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X7-scn-02-f2",
+     "kind": "what-if",
+     "prompt": "What if the authority having jurisdiction has already approved the test?",
+     "beats": [
+      "An approval by the authority having jurisdiction shows code compliance",
+      "The CxP still compares the results with the OPR, which may ask for more than the code does"
+     ],
+     "source": "4D. Incorporate third party testing documentation into commissioning report › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Final, signed, and no open deficiencies.",
+  "source": "4D. Incorporate third party testing documentation into commissioning report",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "The leakage test is done and the report's in. Just drop it in your appendix."
+ },
+ {
+  "id": "X7-def-01",
+  "topicId": "X7",
+  "type": "defect",
+  "prompt": "A CxP's review of the contractor's turnover package. One line is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "O&M manuals: model and serial numbers match the approved submittals and the equipment in the field",
+    "O&M manuals: the options actually supplied are marked",
+    "Record drawings: field changes, RFI and change order revisions shown",
+    "Record drawings: final control sequences and setpoints as tested",
+    "Warranties: start date, duration, coverage and exclusions checked",
+    "Package compared with the list of required deliverables in the specifications",
+    "Package accepted by the CxP on the owner's behalf"
+   ],
+   "defectIndex": 6,
+   "codeRef": null,
+   "explanation": "The CxP reviews and comments. Acceptance of contract deliverables stays with the design team and the owner."
+  },
+  "hook": "Review and comment; acceptance is not the CxP's.",
+  "source": "4E. Review the contractor's turnover package deliverables",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X7-scn-03",
+  "topicId": "X7",
+  "type": "scenario",
+  "prompt": "The contractor asks you to write its training plan and approve it, since you know what the owner wants. What is your part, and what do you check the plan for?",
+  "answer": {
+   "beats": [
+    "The CxP gives feedback; it does not write the contractor's training plan and does not approve it on the owner's behalf",
+    "The contractor writes the plan and revises it; the owner accepts it",
+    "Check it session by session against the OPR and the specifications",
+    "Agenda and objectives, content on the installed system, hands-on time at the equipment",
+    "Trainer qualifications, the right staff on all shifts, timing after the system has been tested",
+    "Return the comments and report to the owner whether it meets the requirements"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The training plan is the contractor's proposal for meeting the specified requirements. The CxP reviews it during construction, well before the first session, and returns written comments. The mistake is commenting after the session, which leads to a repeat.",
+   "followUps": [
+    {
+     "id": "X7-scn-03-f1",
+     "kind": "why-not",
+     "prompt": "Why not judge the plan by how you would teach the course yourself?",
+     "beats": [
+      "The review standard is the OPR and the specifications",
+      "Not the reviewer's personal preference"
+     ],
+     "source": "4C. Provide feedback on the contractor's training plan › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Feedback, not authorship and not approval.",
+  "source": "4C. Provide feedback on the contractor's training plan",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "You know what they want. Write the training plan for us and sign it off."
+ },
+ {
+  "id": "X8-mat-01",
+  "topicId": "X8",
+  "type": "matrix",
+  "prompt": "Troubleshooting after occupancy: for each cause, pick who makes the correction or response.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Defective equipment or installation within the warranty",
+     "The design cannot meet the OPR",
+     "An override, a schedule or a missed maintenance task",
+     "The use of the space has changed, so the OPR or CFR needs updating"
+    ],
+    "outputs": [
+     "Who corrects or responds"
+    ],
+    "options": [
+     "Contractor",
+     "Design team",
+     "Facility staff",
+     "Owner"
+    ],
+    "cells": [
+     [
+      "Contractor"
+     ],
+     [
+      "Design team"
+     ],
+     [
+      "Facility staff"
+     ],
+     [
+      "Owner"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The cause decides who acts. The contractor corrects a warranty defect, on the owner's warranty claim. The design team responds where the design cannot meet the OPR, and the owner decides. The facility staff, with coaching, deal with operation or maintenance. When the use of the space has changed, the owner updates the OPR or CFR."
+  },
+  "hook": "Sort the cause; the cause decides who acts.",
+  "source": "5C. Support troubleshooting facility issues › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X8-ord-01",
+  "topicId": "X8",
+  "type": "order",
+  "prompt": "Put the troubleshooting steps for a facility problem in order.",
+  "answer": {
+   "steps": [
+    "Define the problem",
+    "Establish what should happen",
+    "Gather evidence",
+    "Ask what has changed",
+    "Check simple causes first",
+    "Test one hypothesis at a time and confirm the root cause",
+    "Sort the cause, because the cause decides who acts",
+    "Record the problem and its resolution on the issues log"
+   ],
+   "codeRef": null,
+   "explanation": "Troubleshooting starts from what the system is supposed to do, from the OPR, the sequences in the systems manual and the original test results. Simple causes come first: a schedule, a setpoint, a manual override, a sensor out of calibration, a closed valve. The mistake is to treat the symptom and skip the root cause."
+  },
+  "hook": "Know what should happen before asking why it doesn't.",
+  "source": "5C. Support troubleshooting facility issues › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X8-scn-01",
+  "topicId": "X8",
+  "type": "scenario",
+  "prompt": "You are evaluating an occupied building halfway through its first year. The utility bills are close to target. What else do you examine, and what do trends tend to reveal?",
+  "answer": {
+   "beats": [
+    "Trend data: equipment running outside its schedule, setpoints changed, points left in manual override",
+    "Simultaneous heating and cooling, economizers that do not work, control loops that hunt",
+    "Indoor environmental quality against the OPR criteria",
+    "Interview operators and occupants; review the complaint and work-order logs",
+    "Record findings on the issues log, with a recommendation and a responsible party"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The evaluation compares how the occupied building performs with what the OPR requires, using measured data: utilities, trend data, indoor environmental quality and people. It should cover occupied and unoccupied periods and more than one season. The mistake is to stop at the utility bills.",
+   "followUps": [
+    {
+     "id": "X8-scn-01-f1",
+     "kind": "what-if",
+     "prompt": "What if a finding turns out to be an override that was left in place?",
+     "beats": [
+      "Many post-occupancy findings are operational and are not warranty defects",
+      "Sorting out the cause decides who acts"
+     ],
+     "source": "5A. Evaluate building performance › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X8-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the owner's needs have changed since the OPR was written?",
+     "beats": [
+      "The OPR is updated by the owner",
+      "The evaluation uses the updated version"
+     ],
+     "source": "5A. Evaluate building performance › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Utilities, trends, indoor environment, people.",
+  "source": "5A. Evaluate building performance › How it's done",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "The bills look fine. So the building's performing, isn't it?"
+ },
+ {
+  "id": "X8-scn-02",
+  "topicId": "X8",
+  "type": "scenario",
+  "prompt": "It is midwinter and time to run the heating tests that were deferred at turnover, in a building that is now occupied. How do you run them?",
+  "answer": {
+   "beats": [
+    "Coordinate the date with the owner, the facility staff and the contractors so that building operations are not disrupted",
+    "Use the same written test procedures and acceptance criteria as for the original tests",
+    "The contractors return to carry them out; the facility staff take part",
+    "Record failures on the issues log and follow them to a retest",
+    "Overrides are released and the systems returned to normal afterward",
+    "Add the results to the commissioning report"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CxP schedules and witnesses the tests, the contractors return to carry them out, and the facility staff take part, since they now operate the systems. Results go into the commissioning report, and the systems manual is updated if setpoints or sequences changed. The mistake is treating an occupied building like a construction site.",
+   "followUps": [
+    {
+     "id": "X8-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "The heating logic was proven by simulation before occupancy. Why test again?",
+     "beats": [
+      "Simulating conditions can prove control logic before occupancy",
+      "Capacity and performance under real peak conditions need the season"
+     ],
+     "source": "5B. Facilitate seasonal or deferred testing › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Same procedures, same criteria, arranged with the people who now run it.",
+  "source": "5B. Facilitate seasonal or deferred testing",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "We're open for business now. How are you going to test the heating without upsetting everyone?"
+ },
+ {
+  "id": "X8-def-01",
+  "topicId": "X8",
+  "type": "defect",
+  "prompt": "Contents of an updated final commissioning report. One line is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Results of seasonal and deferred testing, with the test records",
+    "Issues resolved since turnover",
+    "Open issues left out until they are closed",
+    "Results of the building performance evaluation",
+    "End-of-warranty review: findings, warranty items and their status",
+    "Additional training delivered after occupancy",
+    "Changes to the OPR, and to sequences or setpoints, made during occupancy",
+    "Lessons learned and recommendations"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "Open issues are not left out to make the report look clean. They are listed with a recommendation for each so that the owner can decide."
+  },
+  "hook": "A clean-looking report is not an honest one.",
+  "source": "5F. Update final commissioning report",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X9-scn-01",
+  "topicId": "X9",
+  "type": "scenario",
+  "prompt": "Walk through an existing building commissioning project from start to finish: the Domain 6 tasks, A to K, grouped in the four steps public guides use.",
+  "answer": {
+   "beats": [
+    "Planning: analyze facility documents, then establish the scope of project",
+    "Planning: facilitate current facility requirements, then prepare EBCx plan",
+    "Investigation: conduct site investigation activities, then conduct system testing",
+    "Investigation: recommend corrective measures and improvements",
+    "Implementation: oversee implementation of corrective measures and improvements, then conduct performance verification",
+    "Hand-off: prepare EBCx reports and conduct training"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The Domain 6 tasks follow one project from start to finish: planning (tasks A to D), investigation (E, F, G), implementation (H, I) and hand-off (J, K). EBCx is measured against the current facility requirements, not against the original design. The mistake is to jump to testing before the scope, the CFR and the plan exist.",
+   "followUps": [
+    {
+     "id": "X9-scn-01-f1",
+     "kind": "drill",
+     "prompt": "What is an EBCx project measured against?",
+     "beats": [
+      "The current facility requirements (CFR)",
+      "Not the original design"
+     ],
+     "source": "Domain 6 — Conducting Existing Building Commissioning",
+     "par": 45
+    },
+    {
+     "id": "X9-scn-01-f2",
+     "kind": "drill",
+     "prompt": "Which kind of EBCx fits a building that was never commissioned, and which fits one commissioned before?",
+     "beats": [
+      "Retro-commissioning: never commissioned",
+      "Re-commissioning: commissioned before"
+     ],
+     "source": "Domain 6 — Conducting Existing Building Commissioning",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Plan, investigate, implement, hand off.",
+  "source": "Domain 6 — Conducting Existing Building Commissioning",
+  "par": 120,
+  "confirmInEdition": false,
+  "fieldPhrasing": "We've never commissioned this building. What does the whole job look like?",
+  "walkthrough": true
+ },
+ {
+  "id": "X9-num-01",
+  "topicId": "X9",
+  "type": "number",
+  "prompt": "To total a building's energy, every fuel is converted to kBtu. What are the factors for electricity and for gas?",
+  "answer": {
+   "fields": [
+    {
+     "label": "kBtu per kWh",
+     "value": 3.412
+    },
+    {
+     "label": "kBtu per therm",
+     "value": 100
+    }
+   ],
+   "codeRef": null,
+   "explanation": "1 kWh = 3.412 kBtu and 1 therm = 100 kBtu. Every fuel is converted to one unit and totalled before the energy use intensity is calculated. The mistake is adding kWh and therms as they come off the bills."
+  },
+  "hook": "3.412 for a kWh, 100 for a therm.",
+  "source": "6A. Analyze facility documents › How it's done",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X9-num-02",
+  "topicId": "X9",
+  "type": "number",
+  "prompt": "A 100,000 ft² office used 1,500,000 kWh and 20,000 therms last year. What is its site EUI, to the nearest whole number?",
+  "answer": {
+   "fields": [
+    {
+     "label": "site EUI, kBtu/ft²·yr",
+     "value": 71
+    }
+   ],
+   "codeRef": null,
+   "explanation": "Electricity is 1,500,000 × 3.412 = 5,118,000 kBtu; gas is 20,000 × 100 = 2,000,000 kBtu; the total is 7,118,000 kBtu, so the site EUI is about 71 kBtu/ft²·yr. EUI is annual energy divided by gross floor area. A wrong floor area gives a wrong EUI, so confirm the area before trusting the number."
+  },
+  "hook": "Convert, total, divide by the floor area.",
+  "source": "6A. Analyze facility documents › Example",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X9-num-03",
+  "topicId": "X9",
+  "type": "number",
+  "prompt": "ENERGY STAR score: what score is median performance, and what score may qualify a building for certification?",
+  "answer": {
+   "fields": [
+    {
+     "label": "median score",
+     "value": 50
+    },
+    {
+     "label": "score that may qualify for certification",
+     "value": 75
+    }
+   ],
+   "codeRef": null,
+   "explanation": "The score runs 1 to 100; 50 is median performance and 75 or higher may qualify for certification. It is based on source energy, adjusted for weather and use. Benchmarking tells you whether a building probably has opportunity, not where; that takes the investigation."
+  },
+  "hook": "50 is the middle; 75 or higher may certify.",
+  "source": "6A. Analyze facility documents › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X9-ord-01",
+  "topicId": "X9",
+  "type": "order",
+  "prompt": "Put the steps for analyzing an existing building's documents and energy data in order.",
+  "answer": {
+   "steps": [
+    "Send a document request list early; record what is missing",
+    "Gather at least 12 consecutive months of bills for every fuel",
+    "Convert every fuel to one unit and total it",
+    "Calculate the energy use intensity (EUI)",
+    "Benchmark the EUI against past years, the owner's portfolio and national peers",
+    "Plot monthly use against weather and look at the shape",
+    "If interval data exists, look at daily load profiles"
+   ],
+   "codeRef": null,
+   "explanation": "The paper review runs from the document request, through at least 12 consecutive months of bills, to a single-unit total, the EUI, a benchmark, the monthly shape against weather and, where there is interval data, the daily profile. 24 to 36 months of bills is better because it shows trends and odd years. The mistake is to benchmark before confirming the data."
+  },
+  "hook": "Bills, one unit, EUI, benchmark, shape.",
+  "source": "6A. Analyze facility documents › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X9-mat-01",
+  "topicId": "X9",
+  "type": "matrix",
+  "prompt": "Three EBCx planning items people confuse. Mark what each one answers.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Scope",
+     "Current facility requirements (CFR)",
+     "EBCx plan"
+    ],
+    "outputs": [
+     "What and how much",
+     "What the building must do",
+     "How the process will run"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "The scope is what and how much; the CFR is what the building must do; the EBCx plan is how the process will run. The owner defines the scope and budget and approves the CFR; the CxP writes the plan and the owner accepts it. The mistake is to look in the plan for what the building must achieve."
+  },
+  "hook": "Scope: how much. CFR: what for. Plan: how.",
+  "source": "6B. Establish the scope of project › Watch for",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X9-scn-02",
+  "topicId": "X9",
+  "type": "scenario",
+  "prompt": "An owner asks for retro-commissioning of a whole campus on a small budget. What scope do you recommend?",
+  "answer": {
+   "beats": [
+    "Start with the buildings that have the highest EUI and the most complaints",
+    "Limit the scope to the systems that use the most energy or cause the most complaints",
+    "Sample the terminal units",
+    "Include implementation oversight and verification so the findings are acted on",
+    "The owner decides"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The owner sets the objectives and the budget and decides the scope; the CxP advises, screens the building and writes the scope down. Good candidates have a working BAS, equipment with useful life left, high energy use or many complaints, and supportive operators. The mistake is spreading a small budget across everything.",
+   "followUps": [
+    {
+     "id": "X9-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Several chillers on the campus are worn out. Why not fold their replacement into the project?",
+     "beats": [
+      "EBCx is not a substitute for major repair or replacement",
+      "Worn-out equipment belongs in the capital plan"
+     ],
+     "source": "6B. Establish the scope of project › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X9-scn-02-f2",
+     "kind": "drill",
+     "prompt": "Who do you name on the project team?",
+     "beats": [
+      "Owner's representative, facility manager, building operators",
+      "CxP",
+      "The controls and service contractors"
+     ],
+     "source": "6B. Establish the scope of project › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Highest EUI and most complaints first; the owner decides.",
+  "source": "6B. Establish the scope of project",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "I've got a small budget and a whole campus. Where do we start?"
+ },
+ {
+  "id": "X9-scn-03",
+  "topicId": "X9",
+  "type": "scenario",
+  "prompt": "Midway through an EBCx project, the facility manager mentions in a progress meeting that one wing will switch to weekend use next month. Everyone nods and the meeting moves on. What still has to happen?",
+  "answer": {
+   "beats": [
+    "A change to the CFR during the project is the owner's decision",
+    "It is written into the document, not just agreed in a meeting",
+    "Get the owner's approval, then keep the CFR current when needs change",
+    "EBCx findings are judged against the CFR"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The CFR is the yardstick for every finding, so it has to say what the owner needs now. The owner owns and approves it, and changes go into the document itself. The mistake is leaving a changed requirement in the meeting notes.",
+   "followUps": [
+    {
+     "id": "X9-scn-03-f1",
+     "kind": "why-not",
+     "prompt": "Why doesn't the CxP simply set the operating hours it thinks are right?",
+     "beats": [
+      "The owner owns and approves the CFR",
+      "The CxP facilitates; it does not decide what the owner needs"
+     ],
+     "source": "6C. Facilitate current facility requirements › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X9-scn-03-f2",
+     "kind": "drill",
+     "prompt": "How do you turn a wish such as \"comfortable\" into a CFR requirement?",
+     "beats": [
+      "Turn general wishes into measurable criteria",
+      "A temperature range and schedule instead of \"comfortable\""
+     ],
+     "source": "6C. Facilitate current facility requirements › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "If it changed the requirement, it goes in the CFR.",
+  "source": "6C. Facilitate current facility requirements",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "We all agreed on the new hours in the meeting. Isn't that enough?"
+ },
+ {
+  "id": "X9-scn-04",
+  "topicId": "X9",
+  "type": "scenario",
+  "prompt": "A laboratory owner wants existing building testing to start next week. There is no EBCx plan yet. What do you do first, and why?",
+  "answer": {
+   "beats": [
+    "First issue the EBCx plan and hold the kick-off meeting",
+    "The plan sets who approves tests in occupied lab space",
+    "Who operates the equipment",
+    "How findings will be reported",
+    "Testing without it risks an unplanned disturbance to research"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The EBCx plan says how the project will be run: the process, the people, the schedule and the deliverables, including the rules for access, safety and working in an occupied building. The CxP writes it after the scope and CFR are set, and the owner accepts it. The mistake is to start work in a live building before those rules exist.",
+   "followUps": [
+    {
+     "id": "X9-scn-04-f1",
+     "kind": "why-not",
+     "prompt": "Why not let the operators and the CxP make small changes as they find them?",
+     "beats": [
+      "The plan should say how changes are approved",
+      "Operators and the CxP should not make changes to a live building without the agreed approval"
+     ],
+     "source": "6D. Prepare EBCx plan › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X9-scn-04-f2",
+     "kind": "what-if",
+     "prompt": "What if the owner asks to see the detailed monitoring and test plans inside the EBCx plan?",
+     "beats": [
+      "Diagnostic monitoring and test plans are detailed during the investigation",
+      "The EBCx plan sets out the approach"
+     ],
+     "source": "6D. Prepare EBCx plan › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Plan and kick-off before the first test.",
+  "source": "6D. Prepare EBCx plan",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Skip the paperwork. Can you start testing Monday?"
+ },
+ {
+  "id": "X10-ord-01",
+  "topicId": "X10",
+  "type": "order",
+  "prompt": "Put the site investigation steps of an EBCx project in order.",
+  "answer": {
+   "steps": [
+    "Interview the operators and the facility manager",
+    "Walk through the building and the mechanical rooms",
+    "Review the BAS: schedules, setpoints, overrides, alarms",
+    "Check the calibration of the sensors the conclusions will depend on",
+    "Write a diagnostic monitoring plan",
+    "Collect data with BAS trends and portable data loggers",
+    "Analyze the data against the CFR and the sequences, and log each finding"
+   ],
+   "codeRef": null,
+   "explanation": "The investigation goes from asking, to looking, to the BAS, to checking the sensors, and only then to a monitoring plan, data collection and analysis against the CFR. A BAS value is only as good as its sensor. The mistake is to trend first and discover afterwards that the sensors were wrong."
+  },
+  "hook": "Ask, walk, review, calibrate, then measure.",
+  "source": "6E. Conduct site investigation activities › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X10-ord-02",
+  "topicId": "X10",
+  "type": "order",
+  "prompt": "Put the steps of functional testing in an existing building in order.",
+  "answer": {
+   "steps": [
+    "Choose what to test from the monitoring results and the systems in scope",
+    "Write a procedure for each test",
+    "Check the sensors and actuators the test relies on",
+    "Agree the time with the owner and operators and tell the affected occupants",
+    "Run the test and watch the response at the BAS and at the equipment",
+    "Record what happened, including failures, exactly as found",
+    "Return everything to normal and confirm with the operator",
+    "Log each failure as a finding with its likely cause"
+   ],
+   "codeRef": null,
+   "explanation": "Testing in an existing building is chosen from the monitoring results, written down, checked for sensors, agreed with the owner and operators, run, recorded as found, returned to normal and logged. Every override is released afterwards. The mistake is a forgotten override: a new problem created by the CxP."
+  },
+  "hook": "Record as found, release every override.",
+  "source": "6F. Conduct system testing › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X10-mat-01",
+  "topicId": "X10",
+  "type": "matrix",
+  "prompt": "Existing building testing: pick the method best suited to each target.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Schedules, resets, behavior over days",
+     "Modes that seldom occur: safeties, staging, economizer changeover, power failure",
+     "Terminal units and other repeated equipment"
+    ],
+    "outputs": [
+     "Best method"
+    ],
+    "options": [
+     "Passive testing",
+     "Active testing",
+     "Sampling"
+    ],
+    "cells": [
+     [
+      "Passive testing"
+     ],
+     [
+      "Active testing"
+     ],
+     [
+      "Sampling"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Passive testing watches normal operation through trends and loggers, which suits schedules, resets and behavior over days. Active testing manipulates the system and suits modes that seldom occur. Sampling tests a share of identical units; the mistake is to wait for a rare mode to show up on a trend."
+  },
+  "hook": "Passive watches; active makes it respond.",
+  "source": "6F. Conduct system testing › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X10-scn-01",
+  "topicId": "X10",
+  "type": "scenario",
+  "prompt": "Trends in an office building show one air handler's supply fan at full speed at 2 a.m. The operator says the unit was put in hand two winters ago after a freeze alarm. What do you do with this?",
+  "answer": {
+   "beats": [
+    "Log the override as a finding",
+    "Log the freeze-protection problem as its likely root cause",
+    "Add a test of that sequence to the test plan",
+    "An override is usually a symptom of a problem that was never solved"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Operators are the best source of information: ask what they have overridden and why. The override is logged as a finding with the freeze-protection problem as its likely root cause, and that sequence is added to the test plan. The mistake is to release the override and call it fixed.",
+   "followUps": [
+    {
+     "id": "X10-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not put the unit back in auto on the spot?",
+     "beats": [
+      "Observe and record the as-found condition before changing anything",
+      "If savings will be verified later, the baseline data has to be collected before the fix"
+     ],
+     "source": "6E. Conduct site investigation activities › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X10-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if the walk-through turns up an obvious simple repair?",
+     "beats": [
+      "It may be made right away if the owner has agreed",
+      "It is still logged as a finding"
+     ],
+     "source": "6E. Conduct site investigation activities › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "An override is a symptom; find what it was hiding.",
+  "source": "6E. Conduct site investigation activities",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Yeah, that one's been in hand for a couple of years. Want me to flip it back to auto?"
+ },
+ {
+  "id": "X10-scn-02",
+  "topicId": "X10",
+  "type": "scenario",
+  "prompt": "A functional test of an existing air handler's reset sequence appears to fail. Before you log it as programmed wrong, what do you check, and once it is corrected, how do you know it stays that way?",
+  "answer": {
+   "beats": [
+    "Test the sensor before trusting the test",
+    "A sequence that \"fails\" because of a miscalibrated sensor has a different fix from one that is programmed wrong",
+    "Check the sensors and actuators the test relies on",
+    "A test confirms that a function works at one time",
+    "Trends after the test confirm it keeps working"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "A failed test is logged as a finding with its likely cause, so the cause has to be right. The sensors and actuators the test relies on are checked before the test, and trends afterwards show whether the function keeps working. The mistake is to blame the program for a sensor fault.",
+   "followUps": [
+    {
+     "id": "X10-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not wait for a hot day to test the cooling mode?",
+     "beats": [
+      "Simulating a condition lets a seasonal mode be tested out of season",
+      "Every simulated value must be released afterwards",
+      "A forgotten override is a new problem created by the CxP"
+     ],
+     "source": "6F. Conduct system testing › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X10-scn-02-f2",
+     "kind": "drill",
+     "prompt": "What does each written test procedure contain?",
+     "beats": [
+      "Purpose, prerequisites, the steps",
+      "The expected response and acceptance criteria",
+      "How to return the system to normal"
+     ],
+     "source": "6F. Conduct system testing › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Check the sensor before you blame the sequence.",
+  "source": "6F. Conduct system testing › Watch for",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "So the programming's bad. Want me to call the controls guy?"
+ },
+ {
+  "id": "X10-scn-03",
+  "topicId": "X10",
+  "type": "scenario",
+  "prompt": "You are writing the diagnostic monitoring plan for an existing building. What does it define, and where does the data come from?",
+  "answer": {
+   "beats": [
+    "The points and the sampling interval",
+    "A duration long enough to show occupied and unoccupied hours, weekdays and a weekend",
+    "Use BAS trends where the points exist and can be trusted",
+    "Use portable data loggers where there is no BAS point, or to check the BAS"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The monitoring plan names the points, the interval and a duration that covers occupied and unoccupied hours, weekdays and a weekend. Monitoring usually comes first and tells you what to test. The mistake is trusting BAS values without checking the sensors behind them.",
+   "followUps": [
+    {
+     "id": "X10-scn-03-f1",
+     "kind": "why-not",
+     "prompt": "Why not take spot measurements during the walk-through instead?",
+     "beats": [
+      "A short spot measurement shows one moment",
+      "A trend shows behavior over time and catches problems at night and on weekends"
+     ],
+     "source": "6E. Conduct site investigation activities › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X10-scn-03-f2",
+     "kind": "drill",
+     "prompt": "What does \"a BAS value is only as good as its sensor\" mean for your conclusions?",
+     "beats": [
+      "Calibrate or check before drawing conclusions"
+     ],
+     "source": "6E. Conduct site investigation activities › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Points, interval, and long enough to catch a weekend.",
+  "source": "6E. Conduct site investigation activities › How it's done",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "How long do you need the trends running, and on what?"
+ },
+ {
+  "id": "X10-def-01",
+  "topicId": "X10",
+  "type": "defect",
+  "prompt": "A CxP's log of a functional test in an existing, occupied building. One line describes something done wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Sensors and actuators the test relies on checked before the test",
+    "Time chosen by the CxP; the owner and operators told afterwards",
+    "Operator changed the input; CxP directed and documented",
+    "What happened recorded, including failures, exactly as found",
+    "Every override released; setpoints and schedules restored",
+    "Return to normal confirmed with the operator",
+    "Failure logged as a finding with its likely cause"
+   ],
+   "defectIndex": 1,
+   "codeRef": null,
+   "explanation": "Agree the time with the owner and operators and tell the affected occupants before the test. The owner approves the timing; testing is done in an occupied, working building."
+  },
+  "hook": "The owner approves the timing; occupants are told first.",
+  "source": "6F. Conduct system testing",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X11-num-01",
+  "topicId": "X11",
+  "type": "number",
+  "prompt": "Scheduling a school's air handlers would cost $2,000 and save $8,000 a year. Replacing its old boiler would cost $150,000 and save $10,000 a year. What is the simple payback of each?",
+  "answer": {
+   "fields": [
+    {
+     "label": "schedule change, years",
+     "value": 0.25
+    },
+    {
+     "label": "boiler replacement, years",
+     "value": 15
+    }
+   ],
+   "codeRef": null,
+   "explanation": "Simple payback is implementation cost divided by annual cost savings: $2,000 ÷ $8,000 = 0.25 year, and $150,000 ÷ $10,000 = 15 years. The schedule change is recommended for immediate implementation and the boiler is listed as a capital measure for the owner's long-term plan. The mistake is ranking on payback alone instead of against the CFR and the owner's objectives."
+  },
+  "hook": "Cost over annual savings: a quarter of a year against 15.",
+  "source": "6G. Recommend corrective measures and improvements › Example",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X11-num-02",
+  "topicId": "X11",
+  "type": "number",
+  "prompt": "What simple payback is typical for EBCx: the figure federal guidance usually gives, and the median in the published 2020 national study?",
+  "answer": {
+   "fields": [
+    {
+     "label": "federal guidance: usually under, years",
+     "value": 2
+    },
+    {
+     "label": "published 2020 study median, years",
+     "value": 1.7
+    }
+   ],
+   "codeRef": null,
+   "explanation": "Federal guidance reports typical EBCx payback as usually under 2 years, and the published 2020 national study found a median of about 1.7 years; an energy-department summary of the same research gives 2.2. The payback is short because typical EBCx measures are low-cost and no-cost operational fixes. The mistake is to expect capital-project paybacks from EBCx."
+  },
+  "hook": "Usually under 2 years; the published median is 1.7.",
+  "source": "6G. Recommend corrective measures and improvements › Key facts",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X11-mat-01",
+  "topicId": "X11",
+  "type": "matrix",
+  "prompt": "Measurement and verification options A to D: mark what describes each.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Option A",
+     "Option B",
+     "Option C",
+     "Option D"
+    ],
+    "outputs": [
+     "Retrofit isolation: one measure or system",
+     "Measure all parameters",
+     "Utility or whole-building meter data",
+     "Calibrated computer simulation"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "●",
+      "●",
+      "—",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "—",
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "Options A and B isolate one measure or system: A measures the key parameter and estimates the rest, B measures all parameters. Option C analyzes utility or whole-building meter data, and Option D uses a calibrated computer simulation. The mistake is choosing Option C for measures that save only a few percent each."
+  },
+  "hook": "A: key parameter. B: all of them. C: the meter. D: the model.",
+  "source": "6I. Conduct performance verification › Key facts",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X11-ord-01",
+  "topicId": "X11",
+  "type": "order",
+  "prompt": "Put the steps for turning EBCx findings into recommendations in order.",
+  "answer": {
+   "steps": [
+    "Diagnose the root cause, not the symptom",
+    "Sort findings into low-cost and no-cost operational measures and capital measures",
+    "Estimate savings with stated assumptions",
+    "Estimate costs with input from those who would do the work",
+    "Calculate simple payback",
+    "Rank the measures against the CFR and the owner's objectives",
+    "Present the list; the owner selects"
+   ],
+   "codeRef": null,
+   "explanation": "Recommendations start from the root cause, are sorted into operational and capital measures, given savings and costs, a simple payback and a rank against the CFR, and are then put to the owner. Savings account for measures that affect each other so they are not counted twice. The mistake is a CxP who implements changes before the owner selects them."
+  },
+  "hook": "The CxP recommends; the owner selects.",
+  "source": "6G. Recommend corrective measures and improvements › How it's done",
+  "par": 45,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X11-scn-01",
+  "topicId": "X11",
+  "type": "scenario",
+  "prompt": "The owner has selected a set of measures from your findings. What goes into the implementation plan, and what do you do before the contractors start work?",
+  "answer": {
+   "beats": [
+    "For each measure: the work described clearly enough to price and build",
+    "Who does it, the schedule, and the acceptance criteria",
+    "Write the implementation plan and scopes of work with the owner",
+    "Review what the contractors propose, especially changed control sequences, before the work is done",
+    "Coordinate timing with the operators and occupants"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "In-house staff and contractors do the work under the owner's direction and contracts; the CxP plans, coordinates, reviews and checks. Each measure gets a clear scope, an owner, a schedule and acceptance criteria before anyone starts. The mistake is letting changed sequences go in unreviewed.",
+   "followUps": [
+    {
+     "id": "X11-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why doesn't the CxP simply do the programming itself?",
+     "beats": [
+      "The CxP plans, coordinates, reviews and checks",
+      "It does not normally install or program"
+     ],
+     "source": "6H. Oversee implementation of corrective measures and improvements › Who and when",
+     "par": 45
+    },
+    {
+     "id": "X11-scn-01-f2",
+     "kind": "what-if",
+     "prompt": "What if a fix turns out not to be able to meet the CFR?",
+     "beats": [
+      "The choice between more work and changing the requirement is the owner's"
+     ],
+     "source": "6H. Oversee implementation of corrective measures and improvements › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Scope, who, when, and how you will know it worked.",
+  "source": "6H. Oversee implementation of corrective measures and improvements",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "We've picked the fixes. Can the controls contractor just get on with it?"
+ },
+ {
+  "id": "X11-scn-02",
+  "topicId": "X11",
+  "type": "scenario",
+  "prompt": "At the start of an EBCx project the owner says, \"We will work out how to prove the savings once the fixes are in.\" What do you insist on settling now, and why?",
+  "answer": {
+   "beats": [
+    "The method is chosen during planning",
+    "The baseline is collected before implementation",
+    "After implementation it cannot be recreated",
+    "Baseline data: bills, trends, logger data, as-found test results",
+    "Savings are the baseline energy minus the energy after implementation, adjusted so both are on the same conditions"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Savings cannot be metered directly, because they are energy that was not used. They are found by comparing against a baseline, so the baseline has to exist before anything is changed. The mistake is discovering after the fixes that there is nothing to compare with.",
+   "followUps": [
+    {
+     "id": "X11-scn-02-f1",
+     "kind": "why-not",
+     "prompt": "Why not verify every EBCx measure on the whole-building meter?",
+     "beats": [
+      "Many EBCx measures save only a few percent each",
+      "On a whole-building meter such savings are lost in normal variation",
+      "Measure-level methods, Options A and B or before-and-after trends, are usually a better fit"
+     ],
+     "source": "6I. Conduct performance verification › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X11-scn-02-f2",
+     "kind": "number",
+     "prompt": "How large must expected savings be before Option C is treated as workable?",
+     "beats": [
+      "More than about 10% to 15% of the energy on the meter being analyzed"
+     ],
+     "source": "6I. Conduct performance verification › Key facts",
+     "par": 20
+    }
+   ]
+  },
+  "hook": "No baseline before the fix, no savings after it.",
+  "source": "6I. Conduct performance verification",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Let's worry about proving savings at the end."
+ },
+ {
+  "id": "X11-scn-03",
+  "topicId": "X11",
+  "type": "scenario",
+  "prompt": "Three months after an EBCx project, follow-up trends show a supply-air temperature reset disabled on two air handlers. A night-shift operator who missed the training turned it off after a cold complaint. What is the right response?",
+  "answer": {
+   "beats": [
+    "Train the missed shift on why the reset exists and how to handle complaints",
+    "Restore the reset",
+    "Add the point to the indicators being tracked"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Savings from EBCx fade when operators do not know why a change was made and override it at the first complaint. Training only the day shift leaves the people who respond to night calls untrained. The mistake is to restore the setting without training the shift that changed it.",
+   "followUps": [
+    {
+     "id": "X11-scn-03-f1",
+     "kind": "why-not",
+     "prompt": "Why not just send the night shift a copy of the final report?",
+     "beats": [
+      "Handing over the report is not training",
+      "Explaining the reason matters as much as the procedure"
+     ],
+     "source": "6K. Conduct training › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X11-scn-03-f2",
+     "kind": "what-if",
+     "prompt": "What if the operators who were trained leave next year?",
+     "beats": [
+      "Staff change",
+      "Recorded sessions and written materials let new operators be trained later"
+     ],
+     "source": "6K. Conduct training › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Explain the reason, not just the procedure.",
+  "source": "6K. Conduct training",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "The night guy got a cold call and shut the reset off. Do we just turn it back on?"
+ },
+ {
+  "id": "X11-def-01",
+  "topicId": "X11",
+  "type": "defect",
+  "prompt": "Outline of the final EBCx report for an office retro-commissioning project, ready to hand to the owner. One line is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "Executive summary: results, cost, savings, what is left to do",
+    "The CFR as it was first written, before the investigation",
+    "Findings log: every finding with its final status and reasons",
+    "Before-and-after evidence for the implemented measures",
+    "Costs and estimated or verified savings",
+    "Open issues and recommended capital measures",
+    "A record of training",
+    "Recommendations for keeping the benefits, including a plan for ongoing commissioning"
+   ],
+   "defectIndex": 1,
+   "codeRef": null,
+   "explanation": "The CFR is updated to match what the owner approved during the project and is handed over with the report. The version first written no longer describes what the building is now meant to do."
+  },
+  "hook": "Hand over the CFR the owner approved, not the first draft.",
+  "source": "6J. Prepare EBCx reports",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X12-mat-01",
+  "topicId": "X12",
+  "type": "matrix",
+  "prompt": "Two monitoring tools people mix up. Mark what applies to each.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Energy information system (EIS)",
+     "Fault detection and diagnostics (FDD)"
+    ],
+    "outputs": [
+     "Works on meter data",
+     "Works on BAS data",
+     "Shows when and how much, not which component",
+     "Applies rules to detect faults and suggest causes"
+    ],
+    "options": [
+     "●",
+     "—"
+    ],
+    "cells": [
+     [
+      "●",
+      "—",
+      "●",
+      "—"
+     ],
+     [
+      "—",
+      "●",
+      "—",
+      "●"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "An EIS works on meter data and shows when and how much, not which component. FDD applies rules to BAS data automatically to detect faults and suggest causes. Both belong to the energy management and information system (EMIS) family; mixing them up is a common wrong answer."
+  },
+  "hook": "EIS reads meters; FDD reads the BAS.",
+  "source": "7B. Evaluate building performance",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X12-scn-01",
+  "topicId": "X12",
+  "type": "scenario",
+  "prompt": "A facility manager shows you a new dashboard full of performance indicators, with no targets set, and asks whether the building is doing well. What has to be in place before the numbers mean anything?",
+  "answer": {
+   "beats": [
+    "A KPI needs a target and a baseline to mean anything",
+    "Confirm the data can be trusted: calibrate critical sensors, check meters against utility bills",
+    "Look for gaps and mislabeled points",
+    "Set a baseline for each indicator",
+    "Compare with the baseline, the targets and the CFR, adjusting for weather where it matters"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Performance is tracked against a baseline, targets and the CFR, and only on data that has been checked. Bad data produces false faults, so the monitoring system itself is commissioned before it is trusted. The mistake is reading indicators that have nothing to be compared with.",
+   "followUps": [
+    {
+     "id": "X12-scn-01-f1",
+     "kind": "why-not",
+     "prompt": "Why not judge the building by benchmarking its energy use intensity alone?",
+     "beats": [
+      "Benchmarking shows that there is a problem, not where"
+     ],
+     "source": "7B. Evaluate building performance › Key facts",
+     "par": 45
+    },
+    {
+     "id": "X12-scn-01-f2",
+     "kind": "drill",
+     "prompt": "At what two levels do you track, and why both?",
+     "beats": [
+      "Track energy at the meter level and systems at the equipment level",
+      "The two answer different questions"
+     ],
+     "source": "7B. Evaluate building performance › How it's done",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "No target, no baseline, no meaning.",
+  "source": "7B. Evaluate building performance",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Look at all this data. So, are we doing well or not?"
+ },
+ {
+  "id": "X12-scn-02",
+  "topicId": "X12",
+  "type": "scenario",
+  "prompt": "An approved ongoing commissioning action deliberately cut a building's night energy use, and the fix was verified. Months later the indicator still compares against the old baseline and shows the building far under target every week. What is left to do?",
+  "answer": {
+   "beats": [
+    "After a fix that changes energy use on purpose, the baseline or target for the indicator may need resetting",
+    "So the tracking stays meaningful",
+    "Update the documentation: sequences of operation, setpoint lists, record drawings",
+    "And the CFR if a requirement changed"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Overseeing implementation does not end when the fix works: the tracking and the documentation are updated too. Changes that are not written into the building documentation are lost. The mistake is leaving an indicator measuring against a baseline that no longer describes the building.",
+   "followUps": [
+    {
+     "id": "X12-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if a service contractor's work on the action needs correcting?",
+     "beats": [
+      "The CxP oversees",
+      "Direction to contractors comes from the owner or facility manager"
+     ],
+     "source": "7D. Oversee implementation of corrective actions or improvements › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "After the fix, reset the yardstick and write it down.",
+  "source": "7D. Oversee implementation of corrective actions or improvements",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "The numbers look great every week now. Anything wrong with that?"
+ },
+ {
+  "id": "X12-def-01",
+  "topicId": "X12",
+  "type": "defect",
+  "prompt": "Steps for developing an ongoing commissioning plan. One step is the wrong way round. Tap it.",
+  "answer": {
+   "lines": [
+    "Collect the building documentation and create or update the CFR",
+    "Pick the high-priority systems",
+    "Buy the software tool, then decide what to track with it",
+    "Plan the training operators need to use the tools",
+    "Assign responsibilities, with a named owner on the facility side and a budget",
+    "Set the review and reporting cycle"
+   ],
+   "defectIndex": 2,
+   "codeRef": null,
+   "explanation": "Choose the indicators first, then the software: define what will be tracked, then specify or improve the tracking tools to suit it. Buying a tool and then deciding what to do with it is the wrong order."
+  },
+  "hook": "Indicators first, software second.",
+  "source": "7A. Develop ongoing commissioning plan",
+  "par": 40,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X12-scn-03",
+  "topicId": "X12",
+  "type": "scenario",
+  "prompt": "At the regular ongoing commissioning meeting you have a list of detected issues to turn into recommendations. How do you get from an alert to an approved action?",
+  "answer": {
+   "beats": [
+    "Screen the detected issues; set aside false alarms and tune the rule or threshold that caused them",
+    "Investigate the root cause of the real ones",
+    "Decide the kind of action: maintenance or repair, a setpoint change, a control sequence change, or a capital improvement",
+    "Estimate cost and benefit and rank by impact against the cost to correct",
+    "Route actions for approval; send approved ones into the work-order system"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Each issue ends up in the issues log with its root cause, the recommended action, cost and benefit, a priority and the person responsible. Most actions are operational and can be handled by staff under agreed cost limits; capital improvements are referred to the owner's capital planning. The mistake is recommending from the alert instead of the cause.",
+   "followUps": [
+    {
+     "id": "X12-scn-03-f1",
+     "kind": "why-not",
+     "prompt": "An alert already names a probable cause. Why not recommend straight from it?",
+     "beats": [
+      "Detection is not diagnosis",
+      "The recommendation has to rest on the cause"
+     ],
+     "source": "7C. Develop recommended corrective actions or improvements › Watch for",
+     "par": 45
+    },
+    {
+     "id": "X12-scn-03-f2",
+     "kind": "what-if",
+     "prompt": "What if the same fault keeps coming back?",
+     "beats": [
+      "A repeated fault is a sign that an earlier fix treated the symptom"
+     ],
+     "source": "7C. Develop recommended corrective actions or improvements › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Screen, diagnose, choose the action, rank, route.",
+  "source": "7C. Develop recommended corrective actions or improvements › How it's done",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "The software flagged a pile of things. What do we actually do about them?"
+ },
+ {
+  "id": "X12-scn-04",
+  "topicId": "X12",
+  "type": "scenario",
+  "prompt": "You are setting up reporting for an ongoing commissioning program. How often do reports go out, who reads them, and how are they written so they stay useful?",
+  "answer": {
+   "beats": [
+    "At the interval set in the OCx plan; quarterly is a common choice, with an annual summary",
+    "The audience is the owner and facility management, and the operating staff",
+    "Report against the targets in the plan, in the same format each time so that trends are visible",
+    "Put decisions needed from the owner near the front",
+    "Savings reported should say how they were worked out and what they are compared with"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "An OCx report is periodic and compares the building with its own targets over time, unlike a project's final commissioning report, which is issued once. It is also the record that shows persistence: that earlier measures are still in place and still working. The mistake is a report that only lists what the software produced.",
+   "followUps": [
+    {
+     "id": "X12-scn-04-f1",
+     "kind": "why-not",
+     "prompt": "Why not leave overdue issues out, so the report shows the savings clearly?",
+     "beats": [
+      "Open and overdue issues are reported, not left out",
+      "Showing only savings hides the items that need a decision"
+     ],
+     "source": "7E. Provide ongoing commissioning report(s) › Watch for",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Same format every period, decisions up front.",
+  "source": "7E. Provide ongoing commissioning report(s)",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "How often will we hear from you, and what will the report tell us?"
+ },
+ {
+  "id": "X13-mat-01",
+  "topicId": "X13",
+  "type": "matrix",
+  "prompt": "ASHRAE commissioning documents: pick the document for each cell.",
+  "answer": {
+   "grid": {
+    "inputs": [
+     "Standard (minimum requirements)",
+     "Process guideline",
+     "HVAC&R application"
+    ],
+    "outputs": [
+     "New construction",
+     "Existing buildings"
+    ],
+    "options": [
+     "Standard 202",
+     "Standard 230",
+     "Guideline 0",
+     "Guideline 0.2",
+     "Guideline 1.1",
+     "Guideline 1.2"
+    ],
+    "cells": [
+     [
+      "Standard 202",
+      "Standard 230"
+     ],
+     [
+      "Guideline 0",
+      "Guideline 0.2"
+     ],
+     [
+      "Guideline 1.1",
+      "Guideline 1.2"
+     ]
+    ]
+   },
+   "codeRef": null,
+   "explanation": "New construction: Standard 202, Guideline 0, Guideline 1.1. Existing buildings: Standard 230, Guideline 0.2, Guideline 1.2. Guideline 1.2 relates to Guideline 0.2 as Guideline 1.1 relates to Guideline 0; the mistake is to think only one existing-building document exists."
+  },
+  "hook": "202, 0, 1.1 for new; 230, 0.2, 1.2 for existing.",
+  "source": "Existing-building commissioning documents from ASHRAE",
+  "par": 60,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X13-num-01",
+  "topicId": "X13",
+  "type": "number",
+  "prompt": "Building enclosure commissioning: which NIBS guideline describes the process, and which ASTM standard practice sets its minimum requirements?",
+  "answer": {
+   "fields": [
+    {
+     "label": "NIBS Guideline number",
+     "value": 3
+    },
+    {
+     "label": "ASTM E number",
+     "value": 2813
+    }
+   ],
+   "codeRef": null,
+   "explanation": "NIBS Guideline 3-2012 is the guideline for the building enclosure commissioning process. ASTM E2813 is the standard practice for building enclosure commissioning: minimum requirements, at two levels. The mistake is to look for the enclosure in the ASHRAE Guideline 1 series, which applies the process to HVAC&R."
+  },
+  "hook": "Guideline 3 for the process; E2813 for the practice.",
+  "source": "What each commissioning document is for",
+  "par": 25,
+  "confirmInEdition": false
+ },
+ {
+  "id": "X13-scn-01",
+  "topicId": "X13",
+  "type": "scenario",
+  "prompt": "An owner asks how Standard 202, Guideline 0 and Guideline 1.1 differ, and why one is a standard and the others are guidelines. What do you tell them?",
+  "answer": {
+   "beats": [
+    "A standard is written in mandatory language so it can be adopted by a code, a contract or a rating system",
+    "A guideline describes recommended practice and gives more explanation and options",
+    "Standard 202 says what must be done",
+    "Guideline 0 explains how the process works",
+    "Guideline 1.1 says how to apply it to HVAC&R"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "Standard 202 sets the minimum acceptable commissioning process for new buildings and new systems. Guideline 0 is the general how-to, not tied to one kind of system, and the Guideline 1 series applies it to HVAC&R. The mistake is to treat a guideline as mandatory when no code or contract invokes it.",
+   "followUps": [
+    {
+     "id": "X13-scn-01-f1",
+     "kind": "drill",
+     "prompt": "Guideline 0 is not tied to one kind of system. What can it be applied to?",
+     "beats": [
+      "HVAC, the enclosure, lighting, plumbing, fire protection or anything else"
+     ],
+     "source": "How the ASHRAE commissioning documents fit together",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "202: what. Guideline 0: how. 1.1: how, for HVAC&R.",
+  "source": "How the ASHRAE commissioning documents fit together",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "What is each of these ASHRAE documents actually for?"
+ },
+ {
+  "id": "X13-scn-02",
+  "topicId": "X13",
+  "type": "scenario",
+  "prompt": "A contractor says the project only has to meet the energy code's commissioning requirements, so that defines your work as CxP. How do you sort out what governs?",
+  "answer": {
+   "beats": [
+    "Code commissioning is a minimum aimed at energy-related systems",
+    "It is narrower than the commissioning process in Standard 202",
+    "It does not by itself require an OPR-driven process from pre-design onward",
+    "Order of authority: the law and adopted code first, then the contract and the owner's requirements",
+    "Standards and guidelines apply as far as the code or contract invokes them"
+   ],
+   "requiresNumber": false,
+   "codeRef": null,
+   "explanation": "The adopted code comes first, but it is only a minimum aimed at energy-related systems. The contract and the owner's requirements come next and usually ask for more, with the standards and guidelines applying as far as they are invoked. The mistake is to treat the code minimum as the whole commissioning scope.",
+   "followUps": [
+    {
+     "id": "X13-scn-02-f1",
+     "kind": "what-if",
+     "prompt": "What if the owner also wants a green-building rating credit for commissioning?",
+     "beats": [
+      "A rating-system credit is a voluntary target chosen by the owner",
+      "It belongs in the OPR; it is not a code requirement"
+     ],
+     "source": "Commissioning credits in green-building rating systems",
+     "par": 45
+    }
+   ]
+  },
+  "hook": "Code first, then contract and owner; the code is only the floor.",
+  "source": "Commissioning requirements in energy codes",
+  "par": 90,
+  "confirmInEdition": false,
+  "fieldPhrasing": "Code says commission the energy systems. Isn't that all there is to it?"
+ },
+ {
+  "id": "X13-def-01",
+  "topicId": "X13",
+  "type": "defect",
+  "prompt": "A study sheet of commissioning documents and what each is for. One line is wrong. Tap it.",
+  "answer": {
+   "lines": [
+    "ASHRAE Standard 202: the commissioning process for new buildings and new systems",
+    "ASHRAE Guideline 0: the commissioning process in general, for any system",
+    "ASHRAE Guideline 1.1: applying the process to new HVAC&R systems",
+    "ASHRAE Guideline 0.2: the commissioning process for existing systems and assemblies",
+    "ASHRAE Guideline 1.2: the building enclosure commissioning process",
+    "ASHRAE Standard 230: minimum requirements for commissioning existing buildings and systems",
+    "ASHRAE/IES 90.1: an energy standard with verification, testing and commissioning requirements"
+   ],
+   "defectIndex": 4,
+   "codeRef": null,
+   "explanation": "Guideline 1.2 gives the technical requirements for applying the existing-building process to HVAC&R systems. The building enclosure commissioning process is NIBS Guideline 3."
+  },
+  "hook": "1.2 is existing HVAC&R; the enclosure is NIBS Guideline 3.",
+  "source": "What each commissioning document is for",
+  "par": 40,
+  "confirmInEdition": false
+ }
+]

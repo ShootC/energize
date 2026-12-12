@@ -1,0 +1,189 @@
+# ENERGIZE — PROGRESS
+
+Hand-off file for ENERGIZE 2 (field fire and life safety commissioning + the BCxP exam). Every session starts by reading this. Keep it current. The repository is public: **no company, client, site or personal information goes in any file**, only generic industry content.
+
+## Where it stands
+
+| Step | What | Status |
+| --- | --- | --- |
+| 1 | Retarget the app: areas, buildings, readiness slices, milestones, card files per area, two-guide Browse, practice exam, validator / audit / tests / smoke | **Done** (Dec 11, 2026) |
+| 2 | Field guide: `content/field-guide/01…09-*.md`, one writer per area, with evidence files and To verify lists | **Done** (Dec 11, 2026) |
+| 3 | BCxP guide (`content/bcxp/*.md`, joined into `content/bcxp-guide.md`) and 240 practice-exam questions (`src/data/exam.json`) | **Done** (Dec 11, 2026) |
+| 4 | Cards: `src/data/cards/<letter>.json`, one writer per area, reviewed, plus a guide pass that carries every ⚑ through | **Done** (Dec 11, 2026) |
+| 5 | Audit rework, every card and exam question against the guides; `VERIFY.md` | **Done** (Dec 11, 2026) |
+| 6 | Ship: QA on both phone sizes, fresh repository history under the same URL, deploy | In progress |
+
+Checks at the end of step 5: `npm run check` (130 tests, all pass; both guides current; lint clean; validate clean, 664 cards and 240 questions; audit 0 findings, 33 allowlisted; build 2,230 KB) · `node tools/smoke.js` 101/101.
+
+Checks at the end of step 4: `npm run check` (129 tests, all pass, the all-areas card test included; both guides current; lint clean on all 9 areas and all 10 BCxP parts; validate clean, 664 cards and 240 questions; audit 0 findings, 1 allowlisted; build 2,228 KB) · `node tools/smoke.js` 101/101 (the new card-bank shift: 15 planned + 15 added cards, all Clean).
+
+Checks at the end of step 3: `npm run check` (129 tests: 128 pass, 1 to-do; both guides current; lint clean on all 9 areas and all 10 BCxP parts; validate clean, 240 questions; audit 0 findings; build 1,385 KB) · `node tools/smoke.js` 99/99.
+
+Checks at the end of step 2: everything as below, plus `node scripts/lint-guide.js` clean on all nine areas.
+
+Checks at the end of step 1: `npm test` 128 tests (127 pass, 1 to-do: "all ten areas have a card file", which step 4 closes) · `node validate.js` clean · `node scripts/audit.js` 0 findings (no cards yet) · `node tools/smoke.js` 99/99 in headless Edge.
+
+## Step 1 · Retarget the app (Dec 11)
+
+**Removed.** The interview area and every story card, the mock interviews and rounds, the story scripts, the interview playbook and day-of material, the 14-day plan, the round specs and prompts, the original kit, and the old question bank. The old content is archived outside the repository.
+
+**Areas and topics.** `content/topics.json`: 96 topics, all Not Tested, every one eligible from day one.
+
+| Letter | Area (exact string) | Building (map id) | Topics | Core / Support / Light |
+| --- | --- | --- | --- | --- |
+| C | Cx process & integrated testing | Commissioning trailer (`hq`) | 10 | 8 / 2 / 0 |
+| A | Fire alarm & communications | Fire alarm and communications room (`field`) | 12 | 10 / 2 / 0 |
+| S | Sprinklers, underground & standpipes | Yard, underground main and riser room (`yard`) | 9 | 5 / 4 / 0 |
+| P | Pre-action & the data hall | Data Hall 1 (`hall1`) | 8 | 5 / 3 / 0 |
+| F | Fire pumps & water tanks | Pump house (`pump`) | 9 | 5 / 3 / 1 |
+| E | Emergency power & electrical interfaces | Generator block (`gen`) | 9 | 6 / 2 / 1 |
+| K | Smoke control, HVAC & passive protection | Office block and stair tower (`office`) | 9 | 4 / 4 / 1 |
+| G | Gaseous, mist & aspirating detection | Electrical rooms and Data Hall 2 (`hall2`) | 9 | 5 / 4 / 0 |
+| B | Energy storage & hazards | Energy yard (`energy`) | 8 | 3 / 5 / 0 |
+| X | BCxP exam | Exam room (`conf`) | 13 | 8 / 5 / 0 |
+
+Each building's quote is the opening sentence of its area in the guide (the BCxP exam room: the opening sentence of "About the exam"); `tests/markdown.test.js` checks it is verbatim. **A writer who rewrites an area's opening sentence updates `src/engine/campus.js` to match.**
+
+**Engine.**
+- `rating.js`: readiness has a `field` slice (every area but the BCxP exam) and an `exam` slice (`EXAM_AREA = 'BCxP exam'`), each with its target (85%, no Core topic below Minor Refresh).
+- `milestone.js` (was `round.js`): the next milestone `{ label, focus: 'field' | 'exam', date }`, default *Day 1*, field focus, no date. No date → rolling today + 7 review cap; date − 1 → the sweep (also the cap); date → day-of; after → set the next milestone. Interrupt mode defaults on in field focus, off in exam focus.
+- `scheduler.js`: field priority C, A, P, E, K, G, B, F, S. Shift profiles (15 cards): field focus = 12 field (redo cap 6) + 1 walkthrough + 2 BCxP; exam focus = 8 BCxP + 6 field (redo cap 3) + 1 walkthrough. BCxP slots take the exam queue in the normal order (rating → weight → plan day) and the same card order as field slots. Sweep: every topic in the focus not Locked In, up to 20. Day-of: field = six quick cards from Locked In / Minor Refresh field topics + a 90 s walkthrough warm-up; exam = six quick BCxP cards, then stop; with nothing to play, straight to the stop screen and its checklist. Keep going takes the focus's queue first.
+- `exam.js` (new): the practice exam. Quick 30 / full 120, apportioned to domains and then tasks by largest remainder (30 → 4 6 7 2 2 7 2); never-seen items first, then missed, then the rest; seeded shuffles (a seed always draws the same exam); options shuffled per item; scored by domain and task.
+- `state.js`: version 2 under `energize.state.v2`, with `examHistory` (last 50 results; never touches ratings). The interview-prep app's save (`energize.state.v1`) is never read in or changed; Settings → Earlier record downloads it. An import whose topic list differs from this one is refused.
+- `schema.js`: `validateExam` (ids `BX-<domain><task>-NN`, 4 options, answer index, rationale, a BCxP-guide source; the blueprint must add up). `interviewerPhrasing` → `fieldPhrasing`; `ladder` removed.
+
+**Data and tools.** Cards live one file per area in `src/data/cards/<letter>.json`, joined in topic order by `tools/bank.js` (empty for now; the app falls back to `src/data/sample.json`, 6 BCxP cards built only on blueprint facts). `src/data/exam.json` holds the blueprint and the practice items (8 seed items until step 3 replaced them). The field guide is written per area in `content/field-guide/` and joined by `scripts/join-guide.js` into `content/study-guide.md` (never edit the joined file; the build refuses a stale one).
+
+**UI.** Milestone banner and form; header slices *field* / *BCxP*; home nav Number Blitz · Practice exam · Browse; the practice exam screens (start with past results, one question at a time with flag and pause, review grid, result by domain with weakest domains and every miss with its rationale; the domain and task are shown only after submitting); Browse with *Field guide* and *BCxP* tabs and one search; card type names *Field scenario* and *Talk it through*, follow-up kind *Your call*, `dontSay` shown as *Common mistake*; the final screens *Go commission it.* (Day 1 checklist) and *Go pass it.* (exam-day checklist).
+
+**Audit.** Minimal step-1 changes only: it reads the card files and both guides, and writes `audit-report.md`; the follow-up-chain report is written only with `--r2`. The full rework (wording, coverage, auditing `sample.json` and `exam.json`, removing the interview-era checks) is step 5.
+
+**Tests.** The hand-computed scheduler and readiness tests run on `tests/fixtures/topics-fixture.json` (65 scrubbed topics with ratings, mapped to the new areas), and the grader tests on `tests/fixtures/cards-fixture.json` (one card per type), so they don't move when content changes. New: `tests/exam.test.js`. `tests/bank.test.js` checks each area as soon as its card file exists.
+
+## Step 2 · Field guide (Dec 11)
+
+Nine writers, one per area, in parallel, from one shared brief (structure, citation and evidence rules, baseline editions, every area's topics). About 82,000 words: every topic has Key facts with citations; most have a test sequence, what goes wrong, judgment calls, FM Global points, questions to ask on site and edition notes. Each area has one two-minute **Walk me through it** (C4 integrated test, A6 fire alarm acceptance, S3 wet-pipe acceptance, P3 pre-action trip test, F1 fire pump acceptance, E4 utility-failure test, K1 smoke control acceptance, G2 clean agent acceptance, B3 BESS safety systems).
+
+| Area | Words | Printed section citations | ⚑ | To verify items |
+| --- | --- | --- | --- | --- |
+| 01 Cx process | 10,120 | 84 | 47 | 26 |
+| 02 Fire alarm | 11,272 | 111 | 99 | 34 |
+| 03 Sprinklers | 12,279 | 114 | 175 | 51 |
+| 04 Pre-action | 6,941 | 48 | 46 | 25 |
+| 05 Fire pumps | 7,841 | 40 | 95 | 22 |
+| 06 Emergency power | 9,379 | 173 | 59 | 21 |
+| 07 Smoke control | 6,948 | 124 | 30 | 23 |
+| 08 Gaseous and ASD | 8,419 | 41 | 94 | 32 |
+| 09 Energy storage | 8,499 | 116 | 27 | 17 |
+
+**Where the section numbers came from.** NFPA's public committee reports on docinfofiles.nfpa.org (second-draft reports count as checked; 92 citations checked only against first drafts were marked ⚑ in review), the 2024 I-codes on the ICC reader and a public code viewer, FM Approvals examination standards, eCFR / osha.gov, and trade or AHJ documents that quote a section with its edition. FM data sheet sections are almost all ⚑ (fm.com blocks automated access); FM DS 5-28 is the exception (a publicly posted copy). Mid-review, the ICC reader began showing a bot challenge, and automated access to up.codes was not permitted, so no further I-code checking was possible from here.
+
+**Review.** Every area passes `scripts/lint-guide.js`; no company, site, person or product names. An independent spot-check of 63 randomly drawn printed citations: all 47 that could be reached showed the cited number for the cited edition (the other 16 were the ICC reader and one FM Approvals page); 5 lines had dropped a condition or overstated the source, and were fixed (construction standpipe trigger, NFPA 25 qualification wording, NFPA 291 pitot advice, jockey relief valve triggers, FM diesel overspeed exception). Expect the same kind of slip elsewhere at roughly that rate: the step 5 audit and the owner's To verify pass are where they get caught.
+
+**Known gaps.** IFC §907 beyond 907.2 and IBC §911 (fire alarm), NFPA 1225 Ch. 18 (ERRCS) values, NFPA 24 and most NFPA 14 numbers, FM DS 5-32 and 5-33 specifics: all chapter-level ⚑. Areas run longer than the brief's targets (mostly Key facts tables); left as is.
+
+## Step 3 · BCxP guide and practice exam (Dec 11)
+
+The BCxP guide is now written in parts, `content/bcxp/00-about.md` … `09-standards.md` and `99-sources.md`, joined by `scripts/join-guide.js` into `content/bcxp-guide.md` (the build refuses a stale one, as for the field guide). Three writers in parallel from one brief; each then wrote twice the blueprint's question count for every task in its domains, from its own guide text.
+
+| Part | Words | ⚑ | To verify items |
+| --- | --- | --- | --- |
+| 00 About the exam | (kept; how-to-use paragraph added) | 1 | 1 |
+| 01 The commissioning process at a glance | 1,963 | 3 | 4 |
+| 02 Domain 1 — Managing Commissioning Projects | 3,785 | 2 | 2 |
+| 03 Domain 2 — Preparing Commissioning Documentation | 5,448 | 2 | 2 |
+| 04 Domain 3 — Conducting Commissioning Activities | 5,038 | 2 | 2 |
+| 05 Domain 4 — Support Closeout Activities | 2,525 | 2 | 2 |
+| 06 Domain 5 — Post-Occupancy Operation Phase Activities | 2,585 | 1 | 2 |
+| 07 Domain 6 — Conducting Existing Building Commissioning | 5,217 | 1 | 1 |
+| 08 Domain 7 — Conducting Ongoing Commissioning | 2,001 | 1 | 1 |
+| 09 Commissioning standards and guidelines | 1,218 | 9 | 6 |
+
+Each domain has one `###` per blueprint task (`### 3F. Witness commissioning test procedures`), with **What it is**, **Who and when**, **Inputs and outputs**, **How it's done**, **Key facts**, **Watch for** and an **Example**. **Questions:** 240 (D1 36 · D2 48 · D3 56 · D4 14 · D5 14 · D6 56 · D7 16), exactly twice the blueprint count per task, so a full 120-question exam draws with nothing short; the source of each is its task heading.
+
+**Sources.** ASHRAE's standards are paywalled and ashrae.org refuses automated access, so the guide states the process as general practice from public owner guides (the federal commissioning guide of 2020, a federal agency's commissioning process manual, a state energy code compliance manual, the WBDG pages, DOE/FEMP O&M and M&V guides, the California Commissioning Collaborative's handbook, national-laboratory cost and monitoring-based commissioning reports). Only one section number is printed (`IECC-2024 §C408`, title only). Editions in the standards part were confirmed from publisher and ANSI store listings: Standard 202-2024, Guideline 0-2019, Guideline 0.2-2015, Guideline 1.1-2025 (supersedes 2007), Guideline 1.2-2019, Standard 230-2022, ASTM E2813-26, E2947-25, E2797-22.
+
+**Review.** Three independent reviewers checked every question against its guide section (key, one best answer, support in the guide, rationale, cueing, clarity) and searched 24 distinctive stems on the web: no close match to any published question. One wrong key was fixed (a postponed chiller test called deferred where the guide calls it seasonal; rewritten around a missing prerequisite); one question gained the condition its key relied on; about 35 were edited for cueing or clarity. Guide fixes: the systems manual compiler (the three parts disagreed; now one wording, ⚑), seasonal vs deferred tests, task 1G's reading (⚑), the EBCx step count, the mixed-air temperature check, issue ranking by impact against cost, the existing-building payback (1.7 years in the paper, 2.2 in a DOE summary), and unsupported rating-system statements (⚑). Repeated points left as they are: three Domain 6 items on recording the as-found condition, three on the owner deciding.
+
+**Tooling.** `scripts/join-guide.js` joins both guides; `scripts/lint-guide.js` now lints the BCxP parts too (title, the exam room's quote, task headings from the blueprint, To verify, citations and evidence in `content/evidence/bcxp-NN-*.md`). `tests/exam.test.js` checks the shipped bank holds twice the blueprint per task; the smoke test runs a Quick exam of 30.
+
+## Step 4 · Cards (Dec 11)
+
+**664 cards** in ten area files, every one of the 96 topics inside its range (Core 6–10 with ≥ 3 types, Support 4–6, Light 2–3), one walkthrough per area, 445 follow-ups. 206 cards are `confirmInEdition` (they rest on a ⚑ fact; their codeRef is the standard's name only, and Core scenarios among them carry a find-out follow-up).
+
+| Area | Cards | confirmInEdition | number / order / matrix / scenario / defect / story |
+| --- | --- | --- | --- |
+| C Cx process | 72 | 4 | 11 / 13 / 7 / 30 / 11 / 0 |
+| A Fire alarm | 85 | 38 | 30 / 12 / 6 / 25 / 12 / 0 |
+| S Sprinklers | 66 | 46 | 25 / 6 / 13 / 16 / 6 / 0 |
+| P Pre-action | 56 | 24 | 16 / 4 / 5 / 22 / 8 / 1 |
+| F Fire pumps | 60 | 32 | 19 / 5 / 7 / 21 / 8 / 0 |
+| E Emergency power | 64 | 15 | 16 / 5 / 8 / 26 / 9 / 0 |
+| K Smoke control, passive | 55 | 3 | 19 / 8 / 8 / 14 / 6 / 0 |
+| G Gaseous, ASD | 63 | 41 | 20 / 6 / 7 / 24 / 6 / 0 |
+| B Energy storage | 52 | 2 | 15 / 3 / 6 / 21 / 7 / 0 |
+| X BCxP exam | 91 | 1 | 10 / 15 / 13 / 39 / 14 / 0 |
+
+**How.** One writer per area from one brief, each checking its file against the schema, the grader (every card answered right grades Clean), the walkthrough and story rules, and `scripts/audit.js --cards <file>` (a new option: audit one file). Then an independent reviewer per area or pair of areas checked meaning, prompts, beats, defect lines, matrices, flags and usefulness, and listed gaps; writers applied every fix and most considerations, cut weak cards and added gap cards. The worst finds: two diesel cards that contradicted each other on a slow pump; matrices with two right answers in a row (about a dozen, rebuilt); "—" cells inferred from the guide's silence; two-section prompts graded on one section; about 40 cards teaching ⚑ facts as settled; BCxP scenario cards that reused a practice-exam item's situation (rule now: a card may teach an exam item's principle, never its situation).
+
+**Guide pass.** The reviews showed the guides flagged a fact ⚑ in Key facts but repeated it unflagged in How it's tested, the walkthrough, Cause and effect or Judgment calls, so the audit could not see the hedge. Five fixers carried every ⚑ through all nine areas and the BCxP guide (about 330 lines gained ⚑) and settled the contradictions reviewers found (door release live or bypassed in acceptance; release disconnect vs control valve for detector testing; the underground flush/hydrostatic order; lithium-ion exhaust, now design-dependent; the smoke-control duct detector; the CxP term; the EBCx step names; the payback figures). Twelve facts were confirmed and lost their ⚑ (eleven NFPA 13-2025 sections from a city plan-check correction sheet; the NFPA 110 generator-room rating from the second draft already cited in 06; NFPA 2001-2025 §4.3.4 from its TIA; FM Class 5600 §5.6.2/§5.6.3). Four cause-and-effect tables gained a citation column so their rows can carry ⚑. The audit was re-run on every area after the pass and each writer brought its cards in line.
+
+**Tooling.** `scripts/audit.js`: a ⚑ line (a table row: the whole row) now counts as hedged; the Core scenario follow-up checks run (a dead branch had skipped them); `--cards <file>`. `scripts/audit-allow.json` holds one entry (a hypothetical gauge reading in a pre-action scenario). `tools/smoke.js` now also runs the card bank itself: it loads whole without `?deck=sample`, and a first shift plays through with every card answered right grading Clean (a clean first answer adds a second card on that topic, so the shift grows).
+
+**Left for step 5:** see the audit rework items (v1 leftovers in `scripts/audit.js`; tables without a citation column; settling the rows behind "no hedge found" notes; second-draft-only citations and exam items resting on ⚑ facts for `VERIFY.md`).
+
+## Step 5 · Audit and VERIFY.md (Dec 11)
+
+**The audit, reworked.** `scripts/audit.js` lost the interview-prep machinery (mock decks, the story-script and debrief tracing, the round-2 report, three count nouns from the old campus) and now checks the practice exam as well as the cards. Coverage per topic and per exam task is part of the main report. The card and exam rules it enforces are now written down in `src/data/cards/README.md`.
+
+**The practice exam.** Every item's source resolves in the BCxP guide, and the numbers, references and identifiers in its stem, key and rationale are found in the guide, the key's in its own section. Nine items carry their own givens (three worked calculations, five scenario details, one wording); each is allowlisted with the arithmetic or the reason, and the three calculations were rechecked. The audit also looks for test-wise cues. Answer positions were already even (25% each), but **the key was the longest option in 143 of 240 items (60%)**, so always picking the longest answer would have scored about 60%. Three writers edited 84 items, mostly by lengthening one distractor with a detail the guide rules out, and in eight by trimming the key; the key is now the longest in 59 items (25%, chance). Each writer checked every key in its domains against the guide and found none questionable. The audit now fails if the key is the longest in more than 35% of items, or if one position holds more than 35% of keys.
+
+**Hedges.** The audit's "confirmInEdition but no hedge" note now fires only when none of a card's lines carries a hedge; all eight earlier notes were cards whose ⚑ row shares a value with a confirmed row nearby. One card was wrongly flagged: A4-num-03 (ohmic test, 30% / 40%) rests on NFPA 72-2025 Table 14.4.3.2, which is confirmed, so it now cites the table. The cause-and-effect tables without a citation column either rest on confirmed facts or open with a ⚑ sentence naming the unconfirmed sections; no column was added. In the BCxP guide the rating-system bullet on enhanced commissioning (review at about 10 months) now carries ⚑ like its neighbours, and a sampling bullet was split so its ⚑ covers only the unconfirmed sentence.
+
+**Exam overlap.** Three BCxP cards share many words with a practice item. Two are the same method with different numbers (EUI, simple payback), which the rule allows. X11-def-01 reused BX-6J-01's situation (a final report with implemented, deferred and declined findings) and its answer; its planted line is now a different rule from the same section (hand over the updated CFR, not the first one).
+
+**VERIFY.md** (written by the audit beside its report): 279 To verify items from the guides, by area, each a checkbox (ticks survive a rewrite); under each area the cards marked confirmInEdition (205), by topic, and the practice items whose key rests on a ⚑ line (2: BX-2J-01 and BX-5D-01, the ten-month warranty review); then 212 printed citations checked only against an NFPA draft report (NFPA 110 and 111 in emergency power, NFPA 72, 20, 25 and 2001 elsewhere). Its header says how to close an item. A test keeps it in step with the guides.
+
+## Rules for the content steps
+
+### Field guide — `content/field-guide/NN-<area>.md` (written in step 2; these rules hold for every edit)
+
+`node scripts/lint-guide.js` checks all of this (it runs in `npm run check`):
+
+- The file starts `## <Area name>` and the opening sentence, word for word the building quote in `src/engine/campus.js`. The `###` headings are exactly the area's topic names from `content/topics.json`, in order, then `### To verify: <Area name>`. Finer structure uses bold labels (**Key facts**, **How it's tested**, **Cause and effect**, **What goes wrong**, **Judgment calls**, **FM Global**, **Ask on site**, **Edition notes**, **Walk me through it**) or a `####` heading. Every heading is unique across both guides, because card sources resolve by heading text.
+- **Citations** name standard, edition and section, written in full before every section number: `NFPA 72-2025 §14.4.3`, `IFC-2024 §901.5`, `NEC-2026 §700.12`, `NFPA 25-2026 Table 8.1.1.2`, `FM DS 5-28 (Oct 2025) §2.2.4`, `FM Class 1311 (Aug 2023) §4.2.1`, `29 CFR §1910.252(a)(2)`.
+- **A section number is printed only once checked** against a public source showing it for that edition, and every printed citation has a row in `content/evidence/NN-<area>.md` (citation, what it supports, source URL, the edition the source shows). A source for an older edition means citing that older edition. A citation checked only against an NFPA *first-draft* report carries ⚑ right after it; second-draft reports (the committee's final text) count as checked, and the evidence file says so.
+- Otherwise the citation names the standard, edition and chapter with ⚑ (cards built on it set `confirmInEdition: true`), and the area's **To verify** list says what to check.
+- **Editions.** The baseline editions are in the table below; an **Edition notes** line says where a commonly adopted older edition differs.
+- **Paraphrase only.** Never copy a standard's text; no quotation over a few words.
+
+**Baseline editions (Dec 2026).** NFPA 3, 4, 90A, 241, 750: 2027 · NFPA 13, 20, 24, 72, 80, 105, 110, 111, 291, 2001, 2010, 12: 2025 · NFPA 25, 855, NEC: 2026 · NFPA 14, 30, 37, 51B, 69, 75, 76, 92, 101: 2024 · NFPA 22, 68: 2023 · NFPA 1225: 2022 · IBC / IFC / IMC: 2024 (the 2027 I-codes are finished but their publication was not confirmed) · UL 9540: 2023 · UL 9540A: 2026 (6th ed.) · ASME A17.1: 2025 · ASHRAE 15: 2024 · FM data sheets: revision dates mostly unconfirmed.
+
+### BCxP guide — `content/bcxp/NN-*.md` (written in step 3)
+
+- `node scripts/lint-guide.js bcxp` checks it. `00-about.md` keeps `# ENERGIZE BCxP guide`, `## About the exam` opening with the exam room's quote and `### Exam day checklist`; each domain file is `## Domain N — <name>` with its weight line and task list, then one `### NX. <task>` per blueprint task (the task text up to ", e.g."), in order; every part ends `### To verify: …`. Citations and evidence follow the field-guide rules, in `content/evidence/bcxp-NN-*.md`. Exam length, time limit and the reading list stay ⚑ until checked against ASHRAE.
+- Practice items in `src/data/exam.json`: `{ id: 'BX-3F-01', domain: 3, task: 'F', stem, options: [4], answer: 0–3, rationale, source }`. Original questions only (never copied from real or vendor exams); four real options (no "all of the above"); the source is a BCxP-guide heading. Exactly two per scored question per task (240; `tests/exam.test.js` checks it). Every fact a question needs is in its task's section.
+
+### Cards (step 4) — `src/data/cards/<letter>.json`
+
+- Schema: `src/engine/schema.js` (`node validate.js` checks it; `node validate.js --headings` lists valid sources). Ids `<topic>-<num|ord|mat|scn|sty|def>-NN`; every card has a hook, a guide source and a par.
+- Per topic: Core 6–10 cards with ≥ 3 types, Support 4–6, Light 2–3. Field scenarios carry follow-up chains (`why-not`, `what-if`, `number`, `own-it` shown as *Your call*, `find-out` on `confirmInEdition` cards only); about one walkthrough per area (`walkthrough: true`, par 120).
+- Every number, section, step and beat must be found in the guide (`npm run audit`); a deliberate exception goes in `scripts/audit-allow.json` with a reason.
+- A card on a ⚑ fact sets `confirmInEdition: true` and names the standard only (or null) in codeRef. A matrix has one defensible answer per cell, and a "—" only where the guide says so. A number card grades the section its prompt asks about. A BCxP card may teach a practice-exam item's principle but never reuse its situation.
+- In the guides, ⚑ goes at the end of a sentence or in a table's citation cell, never inside a value cell (cards quote cells and lines).
+
+## How to check
+
+```bash
+npm run check          # tests, guide join current, validate, audit, build
+node tools/smoke.js    # headless Edge/Chrome, ~3 minutes
+```
+
+## Decisions
+
+1. Facts: written now and reviewed by the owner; every fact carries its standard, section and edition; unverifiable items get ⚑ and go into `VERIFY.md`.
+2. Editions: current, with older editions noted where they differ.
+3. History: a clean start under the same URL (fresh repository history in step 6, confirmed with the owner again before anything is deleted or force-pushed).
+4. Scope: fire and life safety systems plus their interfaces (generators and ATS, EPO, BMS / EPMS, HVAC shutdown and dampers, BESS, refrigerant detection, elevators, ERRCS).
+5. The practice exam is the only place multiple choice is allowed, because the real exam is multiple choice.
+6. The earlier interview-prep save is kept untouched in the browser and offered for download, never migrated.

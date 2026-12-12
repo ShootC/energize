@@ -1,0 +1,10 @@
+# Evidence: BCxP Domain 7, Conducting Ongoing Commissioning
+
+Checked 2026-12-11. This part prints no section citations. The ASHRAE text on ongoing commissioning was not available (paid documents; ashrae.org refused automated access), so the domain is written from free national-laboratory and federal guidance, paraphrased, and ASHRAE's own definition and required contents are marked ⚑ in the guide.
+
+| Citation | What it supports | Public source | Edition the source shows |
+| --- | --- | --- | --- |
+| (no section) LBNL, MBCx Plan Template | MBCx definition; EMIS, EIS and FDD definitions and their relation; planning, configuration and implementation phases; monitoring action plan; sensor calibration and data quality checks; baseline commonly the previous 12 months; issues log prioritized by severity and cost; cost thresholds for approval; work orders; verify then update FDD rules; documents updated quarterly; kinds of corrective action; capital items may be outside the process | https://bies.lbl.gov/sites/default/files/MBCx%20Plan%20Template_June%202017_Final.pdf | June 2017 |
+| (no section) California Commissioning Collaborative, Building Performance Tracking Handbook | four-step loop (track, detect, diagnose, fix and verify); energy tracking and system tracking; benchmarking, utility bill analysis, BAS, EIS, advanced EIS, BAS metrics and FDD, with their limits; false alarms and tuning; persistence | https://bies.lbl.gov/sites/default/files/bldg_performance_tracking_handbook.pdf | April 2011 |
+| (no section) FEMP, Commissioning in Federal Buildings | ongoing commissioning described; suited to large, complex buildings with automation and metering | https://www.energy.gov/femp/commissioning-federal-buildings | web page, read 2026-12-11 |
+| (no section) FEMP O&M Best Practices Guide, chapter 7 | hand-off step includes a plan for future commissioning: procedures, frequency of testing, analysis, periodic reporting, key players, budget | https://www1.eere.energy.gov/femp/pdfs/OM_7.pdf | Release 3.0 |
