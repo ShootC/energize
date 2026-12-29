@@ -1,12 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNumber, gradeAnswer, shownOrder, normalizeCite, citeMatches, citePlan } from '../src/engine/qgrade.js';
+import { readNumber, gradeAnswer, shownOrder, normalizeCite, citeMatches, citePlan } from '../src/engine/qgrade.js';
 import { bookInfo } from '../build.js';
-import { sampleQuestions } from './helpers.js';
+import { ROOT, sampleQuestions } from './helpers.js';
+import { loadQuestionBank } from '../tools/bank.js';
 
 const bank = sampleQuestions();
 const byId = (id) => bank.find((q) => q.id === id);
 const books = bookInfo();
+const parseNumber = (text, unit) => readNumber(text, unit).value ?? null;
 
 test('numbers: spaces, thousands commas, a trailing unit and a leading + parse; anything else is null', () => {
   const cases = [
@@ -75,6 +77,34 @@ test('num: right within the tolerance; unreadable text asks again instead of gra
   assert.equal(gradeAnswer(tol, { text: '1.41' }).ok, false);
   const big = { ...byId('6.1-01'), a: 1500, tol: 0, unit: 'gpm' };
   assert.equal(gradeAnswer(big, { text: '1,500 gpm' }).ok, true);
+});
+
+test('num: a different unit asks again instead of grading the bare number', () => {
+  const num = (a, unit) => ({ type: 'num', a, unit, tol: 0 });
+  const wrong = [
+    [90, 's', '90 minutes'], [60, 'min', '60 seconds'], [60, 'min', '1 hours'], [90, 's', '90 ms'], [13.26, 'V', '13.26 mV'],
+    [30, 'ft', '30 in.'], [225, 'psi', '225 psf'], [0.433, 'psi/ft', '0.433 psi'], [10, 'years', '10 months'], [20, '°F', '20 °C'],
+    [1500, 'gpm', '1500 gal'], [130, 'ft²', '130 ft'], [0.7, '×', '0.7%'], [30, '%', '30 bananas'], [1, 'min', '1/2 hour'],
+  ];
+  for (const [a, unit, text] of wrong) assert.deepEqual(gradeAnswer(num(a, unit), { text }), { invalid: 'unit', unit }, `${text} for ${unit}`);
+  const right = [
+    [90, 's', '90 seconds'], [90, 's', '90 sec.'], [60, 'min', '60 minutes'], [24, 'h', '24 hrs'], [10, 'years', '10 yr'], [1, 'year', '1 year'],
+    [30, 'ft', '30 feet'], [30, 'ft', "30'"], [4, 'in.', '4 inches'], [4, 'in.', '4"'], [130, 'ft²', '130 sq ft'], [125, 'sq ft', '125 ft2'],
+    [50000, 'sq ft', '50,000 square feet'], [225, 'psi', '225 PSI'], [0.433, 'psi/ft', '0.433 psi per foot'], [0.3, 'gpm/ft²', '0.3 gpm/sq ft'],
+    [0.3, 'gpm/ft²', '0.3 gpm per ft2'], [20, '°F', '20 degrees F'], [20, '°F', '20 deg'], [27, '°C', '27 C'], [30, '%', '30 percent'], [0.7, '×', '0.7 times'],
+    [13.26, 'V', '13.26 volts'], [43.2, 'Ah', '43.2 amp-hours'], [40, 'to 1', '40 to 1'], [40, 'to 1', '40:1'], [0.05, 'in. w.g.', '0.05 in wg'],
+    [0.05, 'in. w.g.', '0.05 inches of water'], [0.5, 'in. per 10 ft', '1/2 in. per 10 ft'], [30, 'lbf', '30 pounds'], [2, 'stories', '2 floors'], [50, 'devices', '50 device'],
+  ];
+  for (const [a, unit, text] of right) assert.equal(gradeAnswer(num(a, unit), { text }).ok, true, `${text} for ${unit}`);
+  // A question with no unit takes whatever it counts; text that isn't a number is still 'nan'.
+  assert.equal(gradeAnswer(num(4, ''), { text: '4 phases' }).ok, true);
+  assert.deepEqual(gradeAnswer(num(30, 's'), { text: '30 to 40 s' }), { invalid: 'nan' });
+});
+
+test('num: every number question in the bank takes its own answer bare and with its unit', () => {
+  const nums = loadQuestionBank(ROOT).items.filter((q) => q.type === 'num');
+  assert.ok(nums.length > 300, String(nums.length));
+  for (const q of nums) for (const text of [String(q.a), `${q.a} ${q.unit || ''}`, `${q.a}${q.unit || ''}`]) assert.equal(gradeAnswer(q, { text }).ok, true, `${q.id}: ${text}`);
 });
 
 test('order: seeded shuffle, never the answer itself; right only in full; steps in place counted', () => {

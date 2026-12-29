@@ -1,7 +1,19 @@
 // Card and practice-exam schema. Used by validate.js, build.js and tests.
 // Errors break the build; warnings are content-quality nudges.
 
-import { CARD_TYPES, CHAIN_TYPES, DEFAULT_MATRIX_OPTIONS, FOLLOW_UP_KINDS, normalizeCell } from './grader.js';
+const CARD_TYPES = ['number', 'order', 'matrix', 'scenario', 'story', 'defect'];
+const CHAIN_TYPES = ['scenario', 'story']; // the types that may carry follow-ups
+const FOLLOW_UP_KINDS = ['why-not', 'what-if', 'number', 'own-it', 'find-out', 'drill'];
+const DEFAULT_MATRIX_OPTIONS = ['●', '—', 'per BOD'];
+
+// The spellings a matrix cell may use for the same mark.
+function normalizeCell(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (s === '●' || s === '•' || s === 'x' || s === 'yes') return '●';
+  if (s === '—' || s === '-' || s === '–' || s === 'no') return '—';
+  if (s.replace(/\s+/g, ' ') === 'per bod' || s === 'bod') return 'per BOD';
+  return String(v ?? '').trim();
+}
 
 export const TYPE_ABBR = { number: 'num', order: 'ord', matrix: 'mat', scenario: 'scn', story: 'sty', defect: 'def' };
 // An optional -r<n> suffix marks a card added in a later content round (P5-scn-04-r2).

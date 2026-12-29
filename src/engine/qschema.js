@@ -64,7 +64,6 @@ export const BOOKS = {
 // ---------- the outline ----------
 // { domains: [ { id, name, weight, depth, tasks: [ { id: '<d>.<n>', name, size?, codeDriven,
 //   topics: [...], adds? } ] } ], exams: [ { id, name, status, file?, topics } ] }
-export const TASK_ID_RE = /^(\d{1,2})\.(\d{1,2})$/;
 
 export function validateOutline(outline, { topics = null } = {}) {
   const errors = [];

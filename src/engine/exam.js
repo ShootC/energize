@@ -10,6 +10,29 @@ export const EXAM_SIZES = { quick: 30, full: 120 };
 // exam (the tests depend on it, and a resumed exam keeps its order).
 export { shuffle };
 
+// The clock's pace: a minute a question. A practice pace, not ASHRAE's limit (which the guide
+// marks ⚑ until it is confirmed); running over is shown, and never ends the exam.
+export const EXAM_PACE = 60;
+export const examSeconds = (questions) => questions * EXAM_PACE;
+
+// 65 → "1:05", 7200 → "2:00:00".
+export function duration(seconds) {
+  const s = Math.max(0, Math.floor(seconds));
+  const pad = (n) => String(n).padStart(2, '0');
+  const m = Math.floor(s / 60);
+  return m < 60 ? `${m}:${pad(s % 60)}` : `${Math.floor(m / 60)}:${pad(m % 60)}:${pad(s % 60)}`;
+}
+
+// The clock after `seconds` on an exam of `questions`: { left, over, text }.
+export function examClock(seconds, questions) {
+  const left = examSeconds(questions) - Math.floor(seconds || 0);
+  return { left, over: left < 0, text: left < 0 ? `${duration(-left)} over` : `${duration(left)} left` };
+}
+
+// The results of one exam track (an id from outline.exams). Results saved before tracks were
+// recorded are all BCxP, the only track there was.
+export const trackHistory = (history = [], track) => history.filter((r) => (r.track || 'bcxp') === track);
+
 // Split `size` across parts in proportion to each part's `questions`, by largest remainder
 // (ties go to the earlier part). At the blueprint's own total, every part gets its own count.
 export function apportion(parts, size) {

@@ -1,5 +1,5 @@
 {
- "note": "The job-task outline for ENERGIZE 3 (PLAN_V3 step 1). Domains and tasks are the job of commissioning fire and life safety systems in a data center. weight: % of Today and of your level. depth: process, deep (fire and life safety) or working (other disciplines). size (deep tasks): core or small. codeDriven: at least a third of the task's questions are look-it-up. topics: the guide topics whose content feeds the task. adds: new guide content the task needs. Exam tracks are separate from the job outline; a BCxP topic can feed both a task (its Cx process content) and the BCxP track.",
+ "note": "The job-task outline for ENERGIZE 3 (PLAN_V3 step 1). Domains and tasks are the job of commissioning fire and life safety systems in a data center. weight: % of the new questions in Today, shared equally among the domain's tasks (levels come from XP alone). depth: process, deep (fire and life safety) or working (other disciplines). size (deep tasks): core or small. codeDriven: at least a third of the task's questions are look-it-up. topics: the guide topics whose content feeds the task. adds: new guide content the task needs. Exam tracks are separate from the job outline; a BCxP topic can feed both a task (its Cx process content) and the BCxP track.",
  "domains": [
   {
    "id": 1,

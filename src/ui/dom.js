@@ -114,8 +114,3 @@ export function toast(text, kind = '') {
   setTimeout(() => t.remove(), 2800);
   return t;
 }
-
-export function mmss(seconds) {
-  const s = Math.max(0, Math.round(seconds));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}

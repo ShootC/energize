@@ -4,7 +4,7 @@ ENERGIZE 3 converted these cards into the questions in `src/data/questions/`; ea
 
 One file per area, named by the area letter: `C.json`, `A.json`, `S.json`, `P.json`, `F.json`, `E.json`, `K.json`, `G.json`, `B.json`, `X.json`. Each is a JSON array of cards for that area's topics (topic ids start with the letter). The build joins them in topic order. Check with `node validate.js`.
 
-Every card is checked against the guides by `node scripts/audit.js` (`npm run audit`); an intended exception, such as a hypothetical gauge reading in a scenario, goes in `scripts/audit-allow.json` with a reason. The six-card `src/data/sample.json` is used only with `?deck=sample` (the smoke test pins itself to it) or if this folder is ever empty.
+In ENERGIZE 2 every card was checked against the guides by `node scripts/audit.js`; an intended exception, such as a hypothetical gauge reading in a scenario, goes in `scripts/audit-allow.json` with a reason. The six-card `src/data/sample.json` is used only with `?deck=sample` (the smoke test pins itself to it) or if this folder is ever empty.
 
 ## Rules the validator and the audit enforce
 

@@ -111,6 +111,8 @@ test('BCxP ready: 70% or more on a full-length (120) practice exam only', () => 
   assert.ok(!met(s).has('bcxp-70'), 'a quick exam does not count');
   s = recordExam(s, { date: D, size: 120, correct: 83, total: 120, byDomain: {}, answers: [] }).state;
   assert.ok(!met(s).has('bcxp-70'), '69%');
+  s = recordExam(s, { track: 'cxa', date: D, size: 120, correct: 120, total: 120, byDomain: {}, answers: [] }).state;
+  assert.ok(!met(s).has('bcxp-70'), 'another track does not earn the BCxP badge');
   s = recordExam(s, { date: D, size: 120, correct: 84, total: 120, byDomain: {}, answers: [] }).state;
   assert.ok(met(s).has('bcxp-70'), '70%');
 });

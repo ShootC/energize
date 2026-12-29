@@ -4,7 +4,7 @@
 
 import { outlineMastery, streakOf } from './progress.js';
 import { bookCleared } from './select.js';
-import { EXAM_SIZES } from './exam.js';
+import { EXAM_SIZES, trackHistory } from './exam.js';
 
 export const PASS_SHARE = 0.7;
 
@@ -59,7 +59,7 @@ export function metBadges(state, ctx) {
   if (outline.some((d) => d.total > 0 && d.right === d.total)) met.add('domain-mastered');
   const books = [...new Set((ctx.lookups || []).map((e) => e.book))];
   if (books.some((b) => bookCleared(ctx.lookups, b, state.drills || {}))) met.add('book-cleared');
-  if ((state.examHistory || []).some((e) => e.size === EXAM_SIZES.full && e.total > 0 && e.correct / e.total >= PASS_SHARE)) met.add('bcxp-70');
+  if (trackHistory(state.examHistory, 'bcxp').some((e) => e.size === EXAM_SIZES.full && e.total > 0 && e.correct / e.total >= PASS_SHARE)) met.add('bcxp-70');
   if (state.reviewCleared) met.add('review-cleared');
   return met;
 }

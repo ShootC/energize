@@ -257,9 +257,13 @@ export function settingsScreen({ settings, sizes, earlier, onSetting, onImport, 
     msg.textContent = t;
     msg.classList.toggle('bad', !!bad);
   };
+  const controls = {}; // the setting switches, to show an imported save's settings
   const tryImport = (text) => {
     try {
-      say(onImport(text));
+      const done = onImport(text);
+      sel.value = String(done.settings.todaySize);
+      for (const [key, box] of Object.entries(controls)) box.checked = !!done.settings[key];
+      say(done.message);
     } catch (e) {
       say(e.message, true);
     }
@@ -274,6 +278,7 @@ export function settingsScreen({ settings, sizes, earlier, onSetting, onImport, 
   const toggle = (key, label, sub) => {
     const box = h('input', { type: 'checkbox', checked: !!settings[key], id: `set-${key}` });
     box.addEventListener('change', () => onSetting(key, box.checked));
+    controls[key] = box;
     return h('label', { class: 'row-check toggle', for: `set-${key}` }, box, h('span', {}, label, sub ? h('small', { class: 'block' }, sub) : null));
   };
   return h(

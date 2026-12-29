@@ -562,6 +562,9 @@ mark.hit { color: var(--amber-ink); background: var(--amber); border-radius: 3px
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; color: var(--faint); font-size: var(--fs-tiny); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.x-clock { color: var(--muted); font-size: var(--fs-small); }
+.x-clock.over { color: var(--amber); }
+.x-review-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .x-progress { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 6px; }
 .x-progress i { display: block; height: 100%; background: var(--amber); transition: width 200ms var(--ease); }
 .x-stem { margin-top: 4px; }

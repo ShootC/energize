@@ -28,15 +28,6 @@ export function addDays(iso, n) {
   return fromUtc(toUtc(iso) + n * 86400000);
 }
 
-// b − a in whole days.
-export function daysBetween(a, b) {
-  return Math.round((toUtc(b) - toUtc(a)) / 86400000);
-}
-
-export function minDate(a, b) {
-  return a <= b ? a : b;
-}
-
 // The device's local calendar day (not UTC — a 9 pm shift is still today).
 export function localToday(now = new Date()) {
   const y = now.getFullYear();

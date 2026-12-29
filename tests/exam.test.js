@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  EXAM_SIZES, apportion, domainCounts, buildExam, presentItem, scoreExam, weakestDomains, itemRecord, shuffle,
+  EXAM_SIZES, apportion, domainCounts, buildExam, presentItem, scoreExam, weakestDomains, itemRecord, shuffle, examSeconds, examClock, trackHistory,
 } from '../src/engine/exam.js';
 import { examBank } from './helpers.js';
 
@@ -32,6 +32,24 @@ const countBy = (ids, exam, key) => {
 
 test('sizes: a 30-question quick exam and the full 120', () => {
   assert.deepEqual(EXAM_SIZES, { quick: 30, full: 120 });
+});
+
+test('the clock: a minute a question, counting down, then saying how far over', () => {
+  assert.equal(examSeconds(30), 1800);
+  assert.equal(examSeconds(120), 7200);
+  assert.deepEqual(examClock(0, 30), { left: 1800, over: false, text: '30:00 left' });
+  assert.deepEqual(examClock(15.4, 30), { left: 1785, over: false, text: '29:45 left' });
+  assert.deepEqual(examClock(0, 120), { left: 7200, over: false, text: '2:00:00 left' });
+  assert.deepEqual(examClock(3601, 120), { left: 3599, over: false, text: '59:59 left' });
+  assert.deepEqual(examClock(1800, 30), { left: 0, over: false, text: '0:00 left' });
+  assert.deepEqual(examClock(1865, 30), { left: -65, over: true, text: '1:05 over' });
+});
+
+test('results belong to a track; one saved before tracks were recorded is a BCxP result', () => {
+  const history = [{ date: 'a' }, { date: 'b', track: 'cxa' }, { date: 'c', track: 'bcxp' }];
+  assert.deepEqual(trackHistory(history, 'bcxp').map((r) => r.date), ['a', 'c']);
+  assert.deepEqual(trackHistory(history, 'cxa').map((r) => r.date), ['b']);
+  assert.deepEqual(trackHistory(undefined, 'bcxp'), []);
 });
 
 // 30 of 120 is a quarter: 4.5, 6, 7, 1.75, 1.75, 7, 2 → floors 4 6 7 1 1 7 2 (28); the two

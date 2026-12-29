@@ -3,13 +3,19 @@
 // scores; these only draw. Practice only: a finished exam earns XP (2 per correct answer) and
 // never changes the job questions' progress.
 
-import { h, mmss } from './dom.js';
-import { presentItem, weakestDomains, EXAM_SIZES } from '../engine/exam.js';
+import { h } from './dom.js';
+import { presentItem, weakestDomains, examClock, examSeconds, duration, EXAM_SIZES } from '../engine/exam.js';
 import { formatDay } from '../engine/dates.js';
 import { XP } from '../engine/progress.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const share = (c, t) => (t ? Math.round((c / t) * 100) : 0);
+
+// The time left on a run; the app redraws it every second (drawExamClock in app.js).
+export function examClockEl(run) {
+  const c = examClock(run.seconds, run.ids.length);
+  return h('span', { class: `x-clock num${c.over ? ' over' : ''}`, id: 'x-clock', role: 'timer' }, c.text);
+}
 
 function domainOf(exam, id) {
   return exam.blueprint.domains.find((d) => d.id === id);
@@ -61,10 +67,11 @@ export function examStartScreen({ exam, history = [], resume = null, onStart, on
     h('button', { class: 'btn back', type: 'button', id: 'x-back', onclick: onBack }, '← Exams'),
     h('h1', {}, 'BCxP practice exam'),
     h('p', { class: 'hint' }, "Original multiple-choice questions written from the BCxP guide and drawn to the ASHRAE blueprint's domain weights. No answers until you submit, like the real thing. Practice only: 2 XP per correct answer when you finish; your question progress doesn't change."),
+    h('p', { class: 'hint', id: 'x-pace' }, "The clock allows a minute a question. That is a practice pace, not ASHRAE's limit: check ASHRAE's candidate materials for that. The clock stops when you pause or leave the app, and running over doesn't end the exam."),
     h('p', { class: 'hint', id: 'x-bank' }, n ? `${n} question${n === 1 ? '' : 's'} in the bank. Questions you haven't seen come first, then the ones you missed.${n < EXAM_SIZES.full ? ' Until the bank is bigger, an exam draws what it can and says which domains ran short.' : ''}` : 'No practice questions in this build yet.'),
     resume
-      ? h('button', { class: 'btn primary huge', type: 'button', id: 'x-resume', onclick: onResume }, `Resume exam · ${Object.keys(resume.picks || {}).length} of ${resume.ids.length} answered`)
-      : h('div', { class: 'actions stack' }, sizeBtn('quick', `Quick · ${EXAM_SIZES.quick} questions`, 'About 30 minutes'), sizeBtn('full', `Full · ${EXAM_SIZES.full} questions`, 'The blueprint’s 120, domain for domain')),
+      ? h('button', { class: 'btn primary huge', type: 'button', id: 'x-resume', onclick: onResume }, `Resume exam · ${Object.keys(resume.picks || {}).length} of ${resume.ids.length} answered · ${examClock(resume.seconds, resume.ids.length).text}`)
+      : h('div', { class: 'actions stack' }, sizeBtn('quick', `Quick · ${EXAM_SIZES.quick} questions`, '30 minutes'), sizeBtn('full', `Full · ${EXAM_SIZES.full} questions`, '2 hours · the blueprint’s 120, domain for domain')),
     history.length
       ? h(
           'section',
@@ -108,7 +115,7 @@ export function examQuestionScreen({ exam, run, item, onPick, onFlag, onMove, on
     h(
       'div',
       { class: 'progress' },
-      h('div', { class: 'progress-top' }, h('div', { class: 'progress-label num', id: 'x-count' }, `Question ${i + 1} of ${total}`), h('button', { class: 'btn ghost small', type: 'button', id: 'x-pause', onclick: onPause }, 'Pause')),
+      h('div', { class: 'progress-top' }, h('div', { class: 'progress-label num', id: 'x-count' }, `Question ${i + 1} of ${total}`), examClockEl(run), h('button', { class: 'btn ghost small', type: 'button', id: 'x-pause', onclick: onPause }, 'Pause')),
       h('div', { class: 'x-progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(answered) }, h('i', { style: { width: `${(answered / total) * 100}%` } })),
     ),
     h('h2', { class: 'prompt x-stem' }, item.stem),
@@ -143,7 +150,7 @@ export function examReviewScreen({ run, onJump, onSubmit, onBack }) {
     'main',
     { class: 'exam exam-review' },
     h('button', { class: 'btn back', type: 'button', onclick: onBack }, '← Back to the question'),
-    h('h1', {}, 'Review'),
+    h('div', { class: 'x-review-top' }, h('h1', {}, 'Review'), examClockEl(run)),
     h('p', { class: 'hint', id: 'x-open' }, `${run.ids.length - open} of ${run.ids.length} answered${open ? ` · ${open} open` : ''}${flagged.size ? ` · ${flagged.size} flagged` : ''}. Tap a number to go back to it.`),
     h('div', { class: 'x-grid' }, grid),
     h('div', { class: 'legend' }, h('span', {}, h('i', { class: 'sw x-done' }), 'answered'), h('span', {}, h('i', { class: 'sw x-flag' }), 'flagged'), h('span', {}, h('i', { class: 'sw x-open' }), 'open')),
@@ -163,7 +170,7 @@ export function examResultScreen({ exam, result, run, onSource, onAgain, onHome 
     { class: 'exam exam-result' },
     h('h1', {}, 'Practice exam result'),
     h('p', { class: 'x-score num', id: 'x-score' }, `${share(result.correct, result.total)}%`),
-    h('p', { class: 'center' }, `${result.correct} of ${result.total} correct${run.seconds ? ` · ${mmss(Math.round(run.seconds))}` : ''}`),
+    h('p', { class: 'center' }, `${result.correct} of ${result.total} correct${run.seconds ? ` · ${duration(run.seconds)} of ${duration(examSeconds(run.ids.length))}` : ''}`),
     shortNote.length ? h('p', { class: 'hint center' }, `The bank ran short in ${shortNote.map(([d, n]) => `Domain ${d} (${n})`).join(', ')}, so this exam had ${run.ids.length} questions.`) : null,
     h('p', { class: 'hint center', id: 'x-xp' }, `Practice only: +${result.correct * XP.examItem} XP (${XP.examItem} per correct answer); your question progress doesn't change.`),
     h('section', { class: 'panel' }, h('h2', { class: 'section-title' }, 'By domain'), domainTable(exam, result.byDomain)),

@@ -25,6 +25,17 @@ Checks at the end of v3 step 4: `npm run check` (138 tests, all pass; validate c
 
 Checks at the end of v3 step 3: `npm run check` (137 tests, all pass; validate clean; lookups 807 entries, 0 errors, 0 blank fields; audit 0 findings; build: 15 modules, 1,669 KB, sample questions, real lookups) · `node tools/smoke.js` 106/106 (the upgrade-from-v1.1 check skips without its tag).
 
+### Review fixes (Dec 28)
+
+- **The day follows the clock.** `app.today` was read once at launch, so an app left open saved later days' answers, streak and reviews under the first day. It is now read each time, and the home screen redraws when the app comes back on a new day.
+- **Today follows the domain weights.** Each task used to carry its domain's whole weight, so domains with many tasks were drawn too often (domains 1 and 2 about 25% each instead of 15%). The weight is now shared among the domain's tasks.
+- **Reviews climb only when due.** A right answer before the due date keeps the box and the date.
+- **Units are checked.** "90 minutes" for a 90-second answer asks again; other spellings of the right unit are accepted (`UNIT_WORDS` in `qgrade.js`: add a new unit's spellings there).
+- **The practice exam has a clock**, a minute a question (`EXAM_PACE` in `exam.js`). It is a practice pace: ASHRAE's limit is still ⚑. Running over is shown and never ends the exam.
+- **Exam results carry a `track`** (`bcxp`); older ones without one count as BCxP. Use `trackHistory` for every read of `examHistory` when the CxA track is added.
+- **Levels come from XP alone.** The step 1 notes said domain weights counted toward the level; the wording now matches the app.
+- **Removed:** the v2 card graders (`grader.js` and its tests; what the card schema and the audit still need moved into `schema.js` and `scripts/audit.js`) and a few unused helpers. An import now also updates the switches on the Settings screen.
+
 ### v3 step 6 · The audit, VERIFY.md and the ship (Dec 12)
 
 **The audit checks the questions now.** `scripts/audit.js` was rebuilt around the question bank. The v2 cards are no longer audited; they stay only as the source of the questions' `from` ids. For every question:
@@ -230,9 +241,9 @@ By status: 467 confirmed and 156 draft section entries (drilled at section level
 **What the app is now.** The home screen shows your level, title, XP bar and streak, then **Today** (due count), a row for Review, Drills, Exams, Browse and Progress, and the outline: each domain with its weight and mastery bar, opening to its tasks (tap one to practise it; a task with no questions yet shows *coming*). While the bank is the sample, a notice says so.
 
 **Engine** (pure, tested):
-- `qgrade.js`: grading for mc (exact index), multi (exact set; says which picks were wrong and which were missed), num (parses commas, spaces, a unit and a sign; unreadable text asks again rather than counting as a miss), order (exact order; says how many are in place). Cite-it normalization: case, §, and the words section / chapter / article / data sheet / FM / part dropped; "Table" optional where the section has it.
-- `progress.js`: a record per question `{attempts, right, wrong, box, last, due, ok}`. Boxes 0–5, intervals 1, 2, 4, 8, 16, 32 days; a first answer right starts at box 3, a miss drops to 0. Mastery = questions right on their latest attempt. Streak from study days. XP: right 10 (5 if answered before), wrong 2, Cite-it chapter 5 and section 10, drill 3 / 6, BCxP 2 per correct item, a finished Today set 20 (once a day). Level n needs 50·n·(n−1) XP; titles Trainee (1), Cx Technician (5), Cx Engineer (10), Senior (20), Lead (30), Principal Cx Engineer (40).
-- `select.js`: Today (due first up to half the set, then unseen by a seeded weighted draw of tasks, weight = domain weight × (1 − task mastery), then the lowest boxes; chains never split), task practice, Review (20 a round), drills (`ch:<id>` and `sec:<id>` records; flag entries only in chapter mode).
+- `qgrade.js`: grading for mc (exact index), multi (exact set; says which picks were wrong and which were missed), num (parses commas, spaces, a unit and a sign; unreadable text or a different unit asks again rather than counting as a miss), order (exact order; says how many are in place). Cite-it normalization: case, §, and the words section / chapter / article / data sheet / FM / part dropped; "Table" optional where the section has it.
+- `progress.js`: a record per question `{attempts, right, wrong, box, last, due, ok}`. Boxes 0–5, intervals 1, 2, 4, 8, 16, 32 days; a first answer right starts at box 3, a miss drops to 0, and a right answer climbs a box only when the question is due (since Dec 28; before, repeats on the same day climbed too). Mastery = questions right on their latest attempt. Streak from study days. XP: right 10 (5 if answered before), wrong 2, Cite-it chapter 5 and section 10, drill 3 / 6, BCxP 2 per correct item, a finished Today set 20 (once a day). Level n needs 50·n·(n−1) XP; titles Trainee (1), Cx Technician (5), Cx Engineer (10), Senior (20), Lead (30), Principal Cx Engineer (40).
+- `select.js`: Today (due first up to half the set, then unseen by a seeded weighted draw of tasks, weight = the domain's weight shared among its tasks × (1 − task mastery), then the lowest boxes; chains never split), task practice, Review (20 a round), drills (`ch:<id>` and `sec:<id>` records; flag entries only in chapter mode).
 - `badges.js`: 14 badges. **Their ids are stored in saves: never rename one.**
 - `rng.js`: the seeded shuffle and weighted pick (the practice exam uses it too).
 
@@ -255,7 +266,7 @@ By status: 467 confirmed and 156 draft section entries (drilled at section level
 
 ### v3 step 1 · Outline and schema (Dec 11)
 
-**The outline** (`content/outline.json`). It has 10 domains and 49 tasks. Each domain has a weight (its share of Today and of your level) and a depth:
+**The outline** (`content/outline.json`). It has 10 domains and 49 tasks. Each domain has a weight (its share of the new questions in Today; levels come from XP alone) and a depth:
 - process: domain 1, the Cx process and project delivery;
 - deep: domains 2–9, fire and life safety;
 - working: domain 10, other disciplines.

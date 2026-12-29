@@ -88,8 +88,8 @@ export function nextDue(questions, recs, today) {
 // ---------- Today ----------
 
 // Today: due questions first (lowest box, then oldest due), up to half the set; then unseen
-// questions, task by task by a weighted draw (weight = domain weight × (1 − task mastery),
-// only among tasks that still have unseen questions; a task's unseen units come in bank
+// questions, task by task by a weighted draw (weight = the domain's weight shared equally
+// among its tasks that have questions × (1 − task mastery), only among tasks that still have unseen questions; a task's unseen units come in bank
 // order); then, if still short, seen questions not due, lowest box first; last, if still short,
 // the due questions past the half. Returns { ids, due, parts }.
 export function buildToday({ questions, outline, recs = {}, today, size = 10, seed = today }) {
@@ -100,17 +100,20 @@ export function buildToday({ questions, outline, recs = {}, today, size = 10, se
   const dueTaken = picked.length;
 
   // Unseen, by weighted draw of tasks.
-  const domainWeight = new Map();
-  for (const d of outline.domains) for (const t of d.tasks) domainWeight.set(t.id, d.weight);
   const byTask = new Map();
   for (const q of questions) byTask.set(q.task, [...(byTask.get(q.task) || []), q.id]);
+  const taskWeight = new Map();
+  for (const d of outline.domains) {
+    const tasks = d.tasks.filter((t) => byTask.has(t.id));
+    for (const t of tasks) taskWeight.set(t.id, d.weight / tasks.length);
+  }
   const unseen = new Map();
   for (const x of all) if (x.info.unseen) unseen.set(x.u.task, [...(unseen.get(x.u.task) || []), x]);
   const rand = rng(`today:${seed}`);
   let count = picked.reduce((s, x) => s + x.u.ids.length, 0);
-  const open = [...unseen.keys()].filter((t) => domainWeight.has(t));
+  const open = [...unseen.keys()].filter((t) => taskWeight.has(t));
   while (count < size && open.length) {
-    const weights = open.map((t) => domainWeight.get(t) * (1 - mastery(byTask.get(t) || [], recs).share));
+    const weights = open.map((t) => taskWeight.get(t) * (1 - mastery(byTask.get(t), recs).share));
     const k = weightedIndex(weights, rand);
     const task = open[k];
     const pool = unseen.get(task);
@@ -167,7 +170,6 @@ export function reviewSet({ questions, recs = {}, today, size = REVIEW_SET_SIZE 
 
 // Modes: 'ch' — which chapter (article, data sheet)? every entry; 'sec' — the exact section,
 // on confirmed and draft entries only (a flag entry is never drilled at section level).
-export const DRILL_MODES = ['ch', 'sec'];
 export const drillable = (entry, mode) => mode === 'ch' || entry.status !== 'flag';
 export const drillKey = (entry, mode) => `${mode}:${entry.id}`;
 

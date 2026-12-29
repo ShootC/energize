@@ -29,6 +29,20 @@ test('box and due: first right → box 3 (8 days), first wrong → box 0 (1 day)
   assert.equal(w2.box, 1);
 });
 
+test('a right answer before the review is due keeps the box and the due date; only a miss moves it', () => {
+  // A miss, then right five times the same day: still due tomorrow, not in 32 days.
+  let r = nextRecord(null, false, D);
+  for (let i = 0; i < 5; i++) r = nextRecord(r, true, D);
+  assert.deepEqual(r, { attempts: 6, right: 5, wrong: 1, box: 0, last: D, due: '2026-12-12', ok: true });
+  // First right (due Dec 19), right again the next day: still Dec 19.
+  const early = nextRecord(nextRecord(null, true, D), true, '2026-12-12');
+  assert.deepEqual([early.box, early.last, early.due], [3, '2026-12-12', '2026-12-19']);
+  // On the due day it climbs; an early miss still drops it.
+  assert.equal(nextRecord(early, true, '2026-12-19').box, 4);
+  const miss = nextRecord(early, false, '2026-12-13');
+  assert.deepEqual([miss.box, miss.due, miss.ok], [0, '2026-12-14', false]);
+});
+
 test('due and seen', () => {
   const r = nextRecord(null, false, D);
   assert.ok(isSeen(r) && !isSeen(null) && !isSeen({ attempts: 0 }));

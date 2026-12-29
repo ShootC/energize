@@ -285,8 +285,8 @@ export function questionScreen({ q, k, n, kind, chain, task, books, answer, cite
   function submit() {
     if (answer) return;
     const r = onCheck(read());
-    if (r && r.invalid === 'nan') {
-      msg.textContent = 'That doesn’t read as a number. Type digits, like 30 or 1,500.';
+    if (r && (r.invalid === 'nan' || r.invalid === 'unit')) {
+      msg.textContent = r.invalid === 'unit' ? `The answer is in ${r.unit}. Type it in ${r.unit}, or just the number.` : 'That doesn’t read as a number. Type digits, like 30 or 1,500.';
       msg.classList.add('bad');
       const f = input.querySelector('input');
       if (f) f.focus();

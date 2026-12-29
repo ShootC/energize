@@ -4,8 +4,10 @@
 //
 // A record: { attempts, right, wrong, box, last, due, ok }
 //   box 0–5 sets the next interval: [1, 2, 4, 8, 16, 32] days. A first answer right goes
-//   straight to box 3, a first answer wrong to box 0; after that right moves up one box (at
-//   most 5) and wrong drops to box 0. due = last + interval[box]. `ok` is the latest attempt.
+//   straight to box 3, a first answer wrong to box 0. After that a right answer on or after the
+//   due date moves up one box (at most 5); a right answer before it changes neither the box nor
+//   the due date (repeats the same day prove nothing about next month); wrong always drops to
+//   box 0. When the box is set, due = that day + interval[box]. `ok` is the latest attempt.
 // A chain step is a question like any other.
 
 import { addDays } from './dates.js';
@@ -16,14 +18,15 @@ export const FIRST_RIGHT_BOX = 3;
 
 export function nextRecord(rec, ok, date) {
   const first = !rec || !rec.attempts;
-  const box = ok ? (first ? FIRST_RIGHT_BOX : Math.min(MAX_BOX, (rec.box || 0) + 1)) : 0;
+  const early = ok && !first && date < rec.due;
+  const box = !ok ? 0 : first ? FIRST_RIGHT_BOX : early ? rec.box : Math.min(MAX_BOX, rec.box + 1);
   return {
     attempts: (rec ? rec.attempts || 0 : 0) + 1,
     right: (rec ? rec.right || 0 : 0) + (ok ? 1 : 0),
     wrong: (rec ? rec.wrong || 0 : 0) + (ok ? 0 : 1),
     box,
     last: date,
-    due: addDays(date, INTERVALS[box]),
+    due: early ? rec.due : addDays(date, INTERVALS[box]),
     ok: !!ok,
   };
 }

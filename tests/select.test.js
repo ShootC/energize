@@ -11,11 +11,11 @@ const bank = sampleQuestions();
 const books = bookInfo();
 
 const mk = (id, task, extra = {}) => ({ id, task, kind: 'know', type: 'mc', q: id, opts: ['a', 'b'], a: 0, ...extra });
-// A record answered on `last`, `rights` right answers in a row (0 = one miss), due as computed.
+// A record last answered on `last`, right `rights` times in a row, each on its due day (0 = one miss).
 function rec(last, rights) {
-  let r = null;
   if (!rights) return nextRecord(null, false, last);
-  for (let i = 0; i < rights; i++) r = nextRecord(r, true, last);
+  let r = nextRecord(null, true, last);
+  for (let i = 1; i < rights; i++) r = nextRecord({ ...r, due: last }, true, last);
   return r;
 }
 const withDue = (r, due) => ({ ...r, due });
@@ -118,6 +118,24 @@ test('Today: the unseen draw is weighted by domain weight × (1 − task mastery
     if (t.ids[0] === 'a9') pickA++;
   }
   assert.ok(pickA > 5 && pickA < 45, `mastery lowers a task's weight: a9 first ${pickA}/80`);
+});
+
+test('Today: over many days each domain gets its weight of the new questions, however many tasks it has', () => {
+  // Every task of the outline with 12 single questions: only the weights decide.
+  const qs = outline.domains.flatMap((d) => d.tasks.flatMap((t) => Array.from({ length: 12 }, (_, i) => mk(`${t.id}-${i}`, t.id))));
+  const drawn = {};
+  let total = 0;
+  for (let s = 0; s < 1500; s++) {
+    for (const id of buildToday({ questions: qs, outline, recs: {}, today: D, size: 10, seed: `d${s}` }).ids) {
+      const d = id.split('.')[0];
+      drawn[d] = (drawn[d] || 0) + 1;
+      total++;
+    }
+  }
+  for (const d of outline.domains) {
+    const pct = (100 * (drawn[d.id] || 0)) / total;
+    assert.ok(Math.abs(pct - d.weight) < 1.5, `domain ${d.id}: ${pct.toFixed(1)}% drawn, weight ${d.weight}%`);
+  }
 });
 
 test('task practice: unseen first, then due, then the lowest box; up to 10', () => {

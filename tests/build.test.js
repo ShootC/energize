@@ -33,7 +33,7 @@ test('build produces one self-contained page with the v3 data inlined', () => {
   // Embedded JSON survives the script-tag escaping.
   const json = html.match(/<script type="application\/json" id="energize-data">([\s\S]*?)<\/script>/)[1];
   assert.deepEqual(JSON.parse(json).questions, data.questions);
-  // The engine and the screens; the v2 modules are gone, and the v2 grader and schema stay out.
+  // The engine and the screens; the v2 modules are gone, and the card schema stays out.
   for (const m of ['src/engine/select.js', 'src/engine/qgrade.js', 'src/engine/progress.js', 'src/engine/badges.js', 'src/engine/state.js', 'src/engine/exam.js', 'src/ui/question.js', 'src/ui/drills.js', 'src/ui/exam.js', 'src/ui/screens.js']) assert.ok(modules.includes(m), m);
   for (const m of ['src/engine/grader.js', 'src/engine/schema.js', 'src/engine/qschema.js', 'src/engine/campus.js', 'src/engine/rating.js', 'src/engine/scheduler.js', 'src/engine/milestone.js', 'src/ui/map.js', 'src/ui/cards.js', 'src/ui/audio.js']) assert.ok(!modules.includes(m), m);
 });

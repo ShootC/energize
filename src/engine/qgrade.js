@@ -5,7 +5,8 @@
 //   multi  right only if the chosen set is exactly `a`; says which picks were wrong and
 //          which right options were missed
 //   num    the typed text is parsed (spaces, thousands commas, a trailing unit, a leading +);
-//          right if |x − a| ≤ tol. Text that doesn't read as a number is not a miss: ask again.
+//          right if |x − a| ≤ tol. Text that doesn't read as a number, or a number in another unit
+//          ("90 minutes" for seconds), is not a miss: ask again.
 //   order  `steps` are shown shuffled (seeded); right only if the whole order matches; says
 //          how many steps are in the right place
 //
@@ -19,29 +20,82 @@ import { shuffle } from './rng.js';
 
 const NUMBER_RE = /^([+\-−]?)\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?: \d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\d*\.\d+)\s*(.*)$/;
 
-// "1,500 gpm" → 1500, "+30 %" → 30, "1.35×" → 1.35, " 60 s " → 60. A number with a unit or a
-// word after it is fine; anything else ("30 to 40", "1,50", "abc", "") is null. Fractions
-// too, as the guide writes clearances: "1/8 in." → 0.125, "1 1/2" → 1.5 ("1/0" is null).
-// unit: the question's unit, taken off the end first, so a unit with a digit in it ("to 1",
-// "ft²") can be typed with the number.
+// Fractions too, as the guide writes clearances: "1/8 in." → 0.125, "1 1/2" → 1.5.
 const FRACTION_RE = /^([+\-−]?)\s*(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)\s*(.*)$/;
-export function parseNumber(text, unit = '') {
-  let s = String(text ?? '').replace(/[   ]/g, ' ').trim();
-  if (!s) return null;
-  const u = String(unit || '').trim();
-  if (u && s.length > u.length && s.toLowerCase().endsWith(u.toLowerCase())) s = s.slice(0, -u.length).trim();
+
+// Ways of writing a unit, each mapped to one spelling. Words not listed only lose a plural s.
+const UNIT_WORDS = Object.entries({
+  s: 'sec secs second seconds',
+  min: 'mins minute minutes',
+  h: 'hr hrs hour hours',
+  d: 'day days',
+  mo: 'mos month months',
+  y: 'yr yrs year years',
+  in: 'inch inches',
+  ft: 'foot feet',
+  psi: 'psig',
+  gal: 'gals gallon gallons',
+  v: 'volt volts vdc vac',
+  a: 'amp amps ampere amperes',
+  kw: 'kilowatt kilowatts',
+  lbf: 'lb lbs pound pounds',
+  '%': 'percent pct',
+  x: '× time times',
+  f: 'fahrenheit',
+  c: 'celsius',
+  db: 'decibel decibels',
+  story: 'stories storey storeys floor floors',
+  wg: 'wc water',
+  '': 'of lfl lel gauge gage column',
+}).reduce((map, [unit, words]) => words.split(' ').reduce((m, w) => m.set(w, unit), map), new Map());
+
+// "Sq. Ft" → "ft2", "gpm per ft²" → "gpm/ft2", "amp-hours" → "ah", "degrees F" → "f".
+function normalizeUnit(text) {
+  return String(text ?? '')
+    .toLowerCase()
+    .replace(/²/g, '2')
+    .replace(/³/g, '3')
+    .replace(/["″”]/g, ' in ')
+    .replace(/['′’]/g, ' ft ')
+    .replace(/[.,]/g, '')
+    .replace(/°|\bdeg(?:rees?)?\b/g, ' ')
+    .replace(/-/g, ' ')
+    .replace(/:/g, ' to ')
+    .replace(/\bparts per million\b/g, 'ppm')
+    .replace(/\bfoot ?candles?\b/g, 'fc')
+    .replace(/\bper\b|·/g, '/')
+    .replace(/\b(?:sq|square) ?(?:ft|foot|feet)\b|\bsf\b/g, 'ft2')
+    .replace(/\b(?:cu|cubic) ?(?:ft|foot|feet)\b/g, 'ft3')
+    .replace(/[a-zµ×%]+(?!\d)/g, (w) => (UNIT_WORDS.has(w) ? UNIT_WORDS.get(w) : w.length > 3 ? w.replace(/s$/, '') : w))
+    .replace(/\s+/g, '')
+    .replace(/^gal\/min/, 'gpm')
+    .replace(/^ft3\/min/, 'cfm')
+    .replace(/^fps$/, 'ft/s');
+}
+
+// The number typed, for a question asked in `unit`: { value } or { invalid: 'empty' | 'nan' |
+// 'unit' }. "1,500 gpm" → 1500, "+30 %" → 30, " 60 s " → 60. The unit may be left out or written
+// another way ("60 seconds"); a different one is 'unit', since the number alone would be graded
+// wrongly. With no unit to check, any word may follow. "30 to 40", "1,50", "abc", "1/0" are 'nan'.
+export function readNumber(text, unit = '') {
+  const s = String(text ?? '').replace(/[\u00a0\u202f\u2009]/g, ' ').trim();
+  if (!s) return { invalid: 'empty' };
+  let sign, n, rest;
   const fr = s.match(FRACTION_RE);
   if (fr) {
-    const [, sign, whole, num, den, rest] = fr;
-    if (Number(den) === 0 || /\d/.test(rest)) return null;
-    const n = (whole ? Number(whole) : 0) + Number(num) / Number(den);
-    return sign && sign !== '+' ? -n : n;
+    if (Number(fr[4]) === 0) return { invalid: 'nan' };
+    [sign, n, rest] = [fr[1], Number(fr[2] || 0) + Number(fr[3]) / Number(fr[4]), fr[5]];
+  } else {
+    const m = s.match(NUMBER_RE);
+    if (!m) return { invalid: 'nan' };
+    [sign, n, rest] = [m[1], Number(m[2].replace(/[ ,]/g, '')), m[3]];
   }
-  const m = s.match(NUMBER_RE);
-  if (!m || /\d/.test(m[3])) return null;
-  const n = Number(m[2].replace(/[ ,]/g, ''));
-  if (!Number.isFinite(n)) return null;
-  return m[1] && m[1] !== '+' ? -n : n;
+  const typed = normalizeUnit(rest);
+  if (typed !== normalizeUnit(unit)) {
+    if (/\d/.test(rest)) return { invalid: 'nan' };
+    if (unit && typed) return { invalid: 'unit' };
+  }
+  return { value: sign && sign !== '+' ? -n : n };
 }
 
 // ---------- order ----------
@@ -60,8 +114,8 @@ export function shownOrder(q, seed) {
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 
 // response: mc { choice }, multi { chosen: [...] }, num { text }, order { order: [step indices
-// in the player's order] }. Returns { ok, … } or { invalid: 'nan' | 'empty' } when there is
-// nothing to grade yet (no pick, unreadable number, steps not all placed).
+// in the player's order] }. Returns { ok, … } or { invalid: 'empty' | 'nan' | 'unit' } when there
+// is nothing to grade yet (no pick, unreadable number, another unit, steps not all placed).
 export function gradeAnswer(q, response = {}) {
   if (q.type === 'mc') {
     if (!Number.isInteger(response.choice)) return { invalid: 'empty' };
@@ -79,8 +133,8 @@ export function gradeAnswer(q, response = {}) {
     };
   }
   if (q.type === 'num') {
-    const value = parseNumber(response.text, q.unit);
-    if (value === null) return { invalid: String(response.text ?? '').trim() ? 'nan' : 'empty' };
+    const { value, invalid } = readNumber(response.text, q.unit);
+    if (invalid) return invalid === 'unit' ? { invalid, unit: q.unit } : { invalid };
     return { ok: Math.abs(value - q.a) <= q.tol + 1e-9, value, answer: q.a, tol: q.tol, unit: q.unit };
   }
   if (q.type === 'order') {

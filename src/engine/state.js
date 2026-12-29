@@ -15,7 +15,7 @@
 //   badges: { '<badge id>': 'YYYY-MM-DD' }                                          (badges.js)
 //   todaySets: Today sets finished, ever; todayDone: the date the last one was finished (its
 //   +20 XP is paid once a day); reviewCleared: the first date a Review round ended with nothing due,
-//   examHistory: [ { date, size, seconds, correct, total, byDomain, answers } ] (last 50),
+//   examHistory: [ { track, date, size, seconds, correct, total, byDomain, answers } ] (last 50),
 //   currentExam: the practice exam in progress, or null (src/engine/exam.js),
 //   current: the question set in progress, or null:
 //     { kind: 'today' | 'task' | 'review' | 'one', task, date, ids: [...], index,
@@ -30,7 +30,7 @@
 
 import { isIsoDate } from './dates.js';
 import { nextRecord, answerXp, addStudyDay, XP, MAX_BOX } from './progress.js';
-import { TODAY_SIZES } from './select.js';
+import { TODAY_SIZES, drillKey } from './select.js';
 
 export const STATE_VERSION = 3;
 export const APP_ID = 'energize';
@@ -139,7 +139,7 @@ export function closeCite(state, qid) {
 // One lookup-drill answer, in mode 'ch' or 'sec'. Returns { state, xp }.
 export function recordDrill(state, { entry, mode, ok, date }) {
   const next = clone(state);
-  const key = `${mode}:${entry.id}`;
+  const key = drillKey(entry, mode);
   next.drills[key] = nextRecord(next.drills[key], ok, date);
   const xp = ok ? (mode === 'sec' ? XP.drillSec : XP.drillCh) : 0;
   next.xp += xp;
@@ -147,7 +147,7 @@ export function recordDrill(state, { entry, mode, ok, date }) {
   return { state: next, xp };
 }
 
-// A finished practice exam: { date, size, seconds, correct, total, byDomain, answers }.
+// A finished practice exam: { track, date, size, seconds, correct, total, byDomain, answers }.
 // 2 XP per correct item. Returns { state, xp }.
 export function recordExam(state, result) {
   const next = clone(state);

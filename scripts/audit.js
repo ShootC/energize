@@ -38,7 +38,16 @@ import { fileURLToPath } from 'node:url';
 import { plainText } from '../tools/markdown.js';
 import { SOURCE_SEP, BOOKS, lookupId, taskTarget, validateOutline, validateQuestions } from '../src/engine/qschema.js';
 import { EXAM_FILE } from '../tools/bank.js';
-import { normalizeText } from '../src/engine/grader.js';
+
+// Lower case, "&" and "+" as "and", other punctuation but . % / as spaces: for matching wording.
+function normalizeText(s) {
+  return String(s ?? '')
+    .toLowerCase()
+    .replace(/[&+]/g, ' and ')
+    .replace(/[^a-z0-9.%/ ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -125,9 +134,7 @@ function loadDoc(file) {
 const DOCS = [loadDoc('content/study-guide.md'), loadDoc('content/bcxp-guide.md')];
 const SECTION_BY_HEADING = new Map();
 for (const d of DOCS) for (const s of d.sections) if (!SECTION_BY_HEADING.has(s.text)) SECTION_BY_HEADING.set(s.text, s);
-// No sources beyond the two guides: every fact on a card, follow-ups included, is a guide fact.
-const EXTRA_DOCS = [];
-const docOf = (file) => DOCS.find((d) => d.file === file) || EXTRA_DOCS.find((d) => d.file === file);
+const docOf = (file) => DOCS.find((d) => d.file === file);
 
 const isTableRow = (raw) => /^\s*\|/.test(raw);
 const isSeparatorRow = (raw) => /^\s*\|?\s*:?-{3,}/.test(raw) && /^[\s|:\-]+$/.test(raw);
@@ -754,21 +761,17 @@ function report(f) {
 const stripNumbering = (s) => String(s).replace(/^\s*\d{1,2}[.)]\s+/, '');
 
 // Check every token in a piece of text against the scope chain [sub?, section, file].
-//   mnemonic: hooks — hyphens and slashes split, only numbers and acronym identifiers are checked, in both files
 //   outsideHard: a fact found only outside its own section is a finding (graded facts); otherwise a review note
 //   givens: a situation's hypothetical readings — a number need only exist somewhere in the guides, unit or not
 //   skip: number values to leave alone (an explanation quoting an option's wrong value)
-function checkText(card, where, text, chain, { mnemonic = false, outsideHard = false, givens = false, skip = null } = {}) {
-  const fileOnly = mnemonic;
-  // Hooks: "200-for-2", "buck-50", "13/24" split at letters and slashes; "5-32" and "29.2.2" stay references;
-  // number words are mnemonic wording, not facts ("a quarter-thousand gallons a minute" = 250 gpm).
-  const src = mnemonic ? String(text).replace(/(?<=[A-Za-z])[-–—/]|[-–—/](?=[A-Za-z])|(?<=\d)\/(?=\d)/g, ' ') : stripNumbering(text);
-  const toks = extractTokens(src, { words: !mnemonic });
-  const phrases = mnemonic ? [] : extractRefPhrases(src);
+function checkText(card, where, text, chain, { outsideHard = false, givens = false, skip = null } = {}) {
+  const src = stripNumbering(text);
+  const toks = extractTokens(src);
+  const phrases = extractRefPhrases(src);
   const covered = new Set();
   const outside = (f) => (outsideHard ? report(f) : review.push(f));
   for (const p of phrases) {
-    const res = locateRef(p.tokens, chain, fileOnly);
+    const res = locateRef(p.tokens, chain);
     trace.push({ card: card.id, where, token: p.text, result: res.level, at: res.at });
     if (res.level === 'none') report({ kind: 'facts', card: card.id, where, token: p.text, detail: `reference not found in ${chain[chain.length - 1].label}` });
     else if (res.level === 'file') outside({ kind: 'outside', card: card.id, where, token: p.text, detail: `reference found only outside its own section (${res.at})` });
@@ -784,7 +787,7 @@ function checkText(card, where, text, chain, { mnemonic = false, outsideHard = f
       continue;
     }
     if (t.kind === 'num') {
-      const res = locateNumber(t.value, t.unit, chain, fileOnly);
+      const res = locateNumber(t.value, t.unit, chain);
       trace.push({ card: card.id, where, token: `${t.text}${t.unit ? ` [${t.unit}]` : ''}`, result: res.level, at: res.at });
       const label = `${t.text}${t.unit && !t.text.toLowerCase().includes(t.unit.toLowerCase()) ? ` ${t.unit}` : ''}`;
       if (res.level === 'none') report({ kind: 'facts', card: card.id, where, token: label, detail: `number not found in ${chain[chain.length - 1].label}` });
@@ -793,15 +796,9 @@ function checkText(card, where, text, chain, { mnemonic = false, outsideHard = f
         else review.push({ kind: 'unit', card: card.id, where, token: label, detail: `${t.value} is in ${res.at}, the count noun "${t.unit}" is not on the same line` });
       } else if (res.level === 'file') outside({ kind: 'outside', card: card.id, where, token: label, detail: `found only outside its own section (${res.at})` });
     } else if (t.kind === 'ref' || t.kind === 'ident') {
-      if (mnemonic && t.kind === 'ident' && !/^[A-Z]{2,}\d|^\d+[A-Z]$/.test(t.text)) continue;
       // Single-letter identifiers (L4, Q11, I3) are checked in the whole file.
       const single = /^[A-Za-z]\d/.test(t.text);
-      let res = locateVerbatim(t.text, chain, fileOnly || single);
-      // A hook's "20-14" (NFPA 20 Chapter 14) is two numbers if it is not a reference the guide writes.
-      if (res.level === 'none' && mnemonic && t.kind === 'ref') {
-        const parts = t.text.split(/[-–—.]/).filter(Boolean);
-        if (parts.every((p) => locateNumber(canon(p), null, chain, true).level !== 'none')) res = { level: 'ok', at: 'as separate numbers' };
-      }
+      const res = locateVerbatim(t.text, chain, single);
       trace.push({ card: card.id, where, token: t.text, result: res.level, at: res.at });
       if (res.level === 'none') {
         if (t.kind === 'ident' && single) review.push({ kind: 'ident', card: card.id, where, token: t.text, detail: 'identifier not in either source file' });

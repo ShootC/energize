@@ -407,6 +407,9 @@ async function main() {
       const msg = await text(`#num-msg-${cur.id.replace(/\./g, '\\.')}`);
       check('number: text that is not a number asks again (no grade, no miss)', bad.enabled && !bad.recorded && !bad.head && /doesn’t read as a number/.test(msg || ''), msg);
       await shot('10-q-num-ask-again');
+      const other = await answer({ text: '30 ft' });
+      const unitMsg = await text(`#num-msg-${cur.id.replace(/\./g, '\\.')}`);
+      check('number: another unit asks again (no grade, no miss)', other.enabled && !other.recorded && !other.head && /The answer is in %/.test(unitMsg || ''), unitMsg);
     }
     const r = await answer(p.how || 'right');
     played.push(`${cur.id}=${r.head}`);
@@ -598,6 +601,20 @@ async function main() {
   await settle();
   const xQ = await evaluate('({ count: document.getElementById("x-count")?.textContent, options: document.querySelectorAll(".x-option").length, ids: energize.state.currentExam?.ids.length })');
   await screenCheck('exam question: four options, "Question 1 of N"', xQ.options === 4 && xQ.count === `Question 1 of ${quickN}` && xQ.ids === quickN, JSON.stringify(xQ), '20-exam-question');
+  // The clock: a minute a question; it runs on the question and the review, not while hidden.
+  const clock = () => evaluate('({ text: document.getElementById("x-clock")?.textContent, s: energize.state.currentExam?.seconds, track: energize.state.currentExam?.track })');
+  const c0 = await clock();
+  await settle(2200);
+  const c1 = await clock();
+  const visible = (v) => evaluate(`(Object.defineProperty(document, 'visibilityState', { value: '${v}', configurable: true }), document.dispatchEvent(new Event('visibilitychange')))`);
+  await visible('hidden');
+  const c2 = await clock();
+  await settle(1500);
+  const c3 = await clock();
+  await visible('visible');
+  await settle(1200);
+  const c4 = await clock();
+  check('exam clock: counts down from a minute a question, stops while the app is hidden, then goes on', new RegExp(`^(${quickN}:00|${quickN - 1}:5\\d) left$`).test(c0.text) && c1.s - c0.s > 1.5 && c1.text < c0.text && c3.s === c2.s && c4.s > c3.s + 0.8 && c0.track === 'bcxp', JSON.stringify([c0, c1, c2, c3, c4]));
   const xAnswer = (right) =>
     evaluate(`(() => {
       const ex = energize.state.currentExam; const id = ex.ids[ex.index]; const item = energize.data.exam.items.find((q) => q.id === id);
@@ -613,10 +630,17 @@ async function main() {
   const xpBefore = await evaluate('energize.state.xp');
   await click('#x-review-link');
   await settle();
+  const r0 = await clock();
+  await settle(1200);
+  const r1 = await clock();
+  await evaluate('(energize.state.currentExam.seconds = 60 * energize.state.currentExam.ids.length + 64)');
+  await settle(1200);
+  const r2 = await clock();
+  await screenCheck('exam clock: runs on the review too, and past the time says how far over', r1.s > r0.s && /^1:0\d over$/.test(r2.text), `${r0.text} → ${r2.text}`, '20-exam-review-over');
   await click('#x-submit'); // open questions → a confirm(), accepted by the dialog handler
   await settle(200);
   const xr = await evaluate(`({ score: document.getElementById('x-score')?.textContent, xp: document.getElementById('x-xp')?.textContent, history: energize.state.examHistory.length, last: energize.state.examHistory.at(-1), current: energize.state.currentExam, gained: energize.state.xp - ${xpBefore} })`);
-  await screenCheck('exam result: the score, XP for the correct answers, kept in the v3 history', xr.score === `${Math.round((4 / quickN) * 100)}%` && /\+8 XP \(2 per correct answer\)/.test(xr.xp || '') && xr.gained === 8 && xr.history === 1 && xr.last.correct === 4 && xr.last.total === quickN && !xr.current, JSON.stringify({ ...xr, last: xr.last && { correct: xr.last.correct, total: xr.last.total } }), '21-exam-result');
+  await screenCheck('exam result: the score, XP for the correct answers, kept in the v3 history', xr.score === `${Math.round((4 / quickN) * 100)}%` && /\+8 XP \(2 per correct answer\)/.test(xr.xp || '') && xr.gained === 8 && xr.history === 1 && xr.last.correct === 4 && xr.last.total === quickN && xr.last.track === 'bcxp' && !xr.current, JSON.stringify({ ...xr, last: xr.last && { correct: xr.last.correct, total: xr.last.total } }), '21-exam-result');
   check('exam: saved under the v3 key with the rest of the progress', (await evaluate('JSON.parse(localStorage.getItem("energize.state.v3")).examHistory.length')) === 1);
   await evaluate('document.querySelector("#x-weak a")?.click()');
   await settle(300);
@@ -692,6 +716,34 @@ async function main() {
   await settle(300);
   const fileMsg = await text('#settings-msg');
   check('import: the save through the file picker', /^Loaded: 12 answers/.test(fileMsg || '') && (await evaluate('energize.state.examHistory.length')) === 1, fileMsg);
+
+  // The imported save's settings show at once.
+  const other = JSON.parse(exported);
+  other.settings = { ...other.settings, todaySize: 30, sound: !other.settings.sound };
+  await paste(JSON.stringify(other));
+  const shown = await evaluate('({ size: document.getElementById("today-size").value, sound: document.getElementById("set-sound").checked })');
+  check('import: the Settings screen shows the imported settings', shown.size === '30' && shown.sound === other.settings.sound, JSON.stringify(shown));
+
+  // ---- the app left open overnight: no reload, the next day ----
+  await open('');
+  const overnight = await evaluate(`(async () => {
+    const e = energize; const day1 = e.today;
+    e.state.days = [day1]; e.state.todayDone = day1; e.state.current = null; e.go('home');
+    const before = document.getElementById('start-today').textContent;
+    const Real = Date;
+    window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + 86400000); } };
+    document.dispatchEvent(new Event('visibilitychange'));
+    const after = document.getElementById('start-today').textContent;
+    const q = e.questions.find((x) => x.type === 'mc' && !x.chain);
+    e.state.current = { kind: 'one', task: null, date: e.today, ids: [q.id], index: 0, answers: {}, start: { xp: 0, badges: [] } };
+    e.go('set');
+    document.getElementById('q-' + q.id + '-' + q.a).click();
+    document.getElementById('q-check').click();
+    const out = { day1, day2: e.today, before, after, days: e.state.days, last: e.state.q[q.id].last };
+    window.Date = Real;
+    return out;
+  })()`);
+  check('left open overnight: home moves to the new day, and an answer is saved under it', /^Another set/.test(overnight.before) && /^Today/.test(overnight.after) && overnight.day2 > overnight.day1 && overnight.days.join() === `${overnight.day1},${overnight.day2}` && overnight.last === overnight.day2, JSON.stringify(overnight));
 
   // ---- a save that can't be read is set aside, never lost ----
   await evaluate("localStorage.setItem('energize.state.v3', '{\"app\":\"energize\",\"version\":3,\"q\":')");

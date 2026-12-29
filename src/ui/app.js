@@ -12,12 +12,18 @@ import { gradeAnswer, citeMatches, citePlan } from '../engine/qgrade.js';
 import { levelInfo, levelFor, titleFor, streakOf, outlineMastery } from '../engine/progress.js';
 import { buildToday, taskSet, reviewSet, dueIds, nextDue, drillBooks, drillRound, bookCleared, drillKey, drillable, TODAY_SIZES } from '../engine/select.js';
 import { BADGES, newBadges, totals, badgeById } from '../engine/badges.js';
-import { buildExam, scoreExam } from '../engine/exam.js';
+import { buildExam, scoreExam, examClock, trackHistory } from '../engine/exam.js';
 import {
   createState, load, save, clear, recordAnswer, recordCite, citeSection, closeCite, recordDrill, recordExam, finishToday, markReviewCleared, awardBadges, exportState, importJson, earlierRecords,
 } from '../engine/state.js';
 
-const app = {};
+// today is read from the clock every time: the installed app can stay open for days.
+const app = {
+  fixedDate: null,
+  get today() {
+    return this.fixedDate || localToday();
+  },
+};
 const SET_NAME = { today: 'Today', task: 'task practice', review: 'Review', one: 'practice' };
 
 function memoryStorage() {
@@ -45,7 +51,7 @@ function readData() {
 function params() {
   const p = new URLSearchParams(location.search);
   const d = p.get('date');
-  return { today: d && isIsoDate(d) ? d : localToday(), devDate: !!(d && isIsoDate(d)), examSeed: p.get('seed') || null, devQuestion: p.get('q') || null };
+  return { fixedDate: d && isIsoDate(d) ? d : null, examSeed: p.get('seed') || null, devQuestion: p.get('q') || null };
 }
 
 function persist() {
@@ -109,6 +115,9 @@ function boot() {
   persist();
   window.energize = app; // debugging / headless checks
   app.go = go;
+  document.addEventListener('visibilitychange', redrawOnNewDay);
+  document.addEventListener('visibilitychange', examClockOnVisibility);
+  window.addEventListener('focus', redrawOnNewDay);
   app.updateReady = false;
   app.pwa = setupPwa({
     onUpdateReady: () => {
@@ -126,11 +135,19 @@ function boot() {
   app.bootMs = Math.round(performance.now());
 }
 
+// Back on screen on a later day: redraw the screens that show what is due and the streak.
+function redrawOnNewDay() {
+  if (document.visibilityState !== 'visible' || app.shownOn === app.today) return;
+  app.shownOn = app.today;
+  if (['home', 'review-empty', 'progress'].includes(app.route)) go(app.route);
+}
+
 // ---------- routing ----------
 
 function go(route, arg) {
-  if (app.route === 'exam') leaveExamQuestion();
+  stopExamClock();
   app.route = route;
+  app.shownOn = app.today;
   window.scrollTo(0, 0);
   const screens = { home, set: showSet, summary, review: () => startSet('review'), 'review-empty': reviewEmpty, drills, exams, exam, browse, progress, settings };
   (screens[route] || home)(arg);
@@ -184,7 +201,7 @@ function home() {
       level: levelInfo(st.xp),
       streak: streakOf(st.days, app.today),
       today: app.today,
-      devDate: app.devDate,
+      devDate: !!app.fixedDate,
       sampleNote: notes.join(' '),
       primary,
       nav: { reviewDue: due, examResume: !!st.currentExam },
@@ -477,11 +494,13 @@ function drillDone() {
 
 // ---------- exams ----------
 
+// The track the build's exam (data.exam) belongs to; every result is saved under its track.
+const EXAM_TRACK = 'bcxp';
+
 function exams() {
-  const hist = app.state.examHistory || [];
-  const last = hist[hist.length - 1];
   const tracks = (app.data.outline.exams || []).map((x) => {
-    const ready = x.status === 'ready' && x.id === 'bcxp' && !!app.data.exam;
+    const ready = x.status === 'ready' && x.id === EXAM_TRACK && !!app.data.exam;
+    const last = trackHistory(app.state.examHistory, x.id).at(-1);
     return {
       id: x.id,
       name: x.name,
@@ -494,20 +513,53 @@ function exams() {
   mount(app.root, examsScreen({ tracks, onTrack: () => go('exam'), onBack: () => go('home') }));
 }
 
-// Time on a question counts while it is on screen, up to 5 minutes a visit (a phone left on
-// the table does not run the clock).
-function leaveExamQuestion() {
+// The exam clock runs while a question or the review is on screen; pausing, leaving the exam or
+// hiding the app stops it. Time is added every second, a few seconds at most each time, so a
+// computer that slept with the exam open doesn't lose the night.
+const EXAM_TICK_MAX = 5;
+
+function addExamTime() {
   const run = app.state.currentExam;
-  if (!run || app.examT0 == null) return;
-  run.seconds = (run.seconds || 0) + Math.min(300, (performance.now() - app.examT0) / 1000);
-  app.examT0 = null;
+  const now = performance.now();
+  if (run) run.seconds = (run.seconds || 0) + Math.min(EXAM_TICK_MAX, (now - app.examT0) / 1000);
+  app.examT0 = now;
+}
+
+function startExamClock() {
+  app.examT0 = performance.now();
+  app.examTimer = setInterval(() => {
+    addExamTime();
+    const run = app.state.currentExam;
+    const el = document.getElementById('x-clock');
+    if (!run || !el) return;
+    const c = examClock(run.seconds, run.ids.length);
+    el.textContent = c.text;
+    el.classList.toggle('over', c.over);
+  }, 1000);
+}
+
+function stopExamClock() {
+  if (!app.examTimer) return false;
+  clearInterval(app.examTimer);
+  app.examTimer = null;
+  addExamTime();
   persist();
+  return true;
+}
+
+function examClockOnVisibility() {
+  if (document.visibilityState === 'hidden') app.examClockHeld = stopExamClock();
+  else if (app.examClockHeld) {
+    app.examClockHeld = false;
+    startExamClock();
+  }
 }
 
 function exam(arg = {}) {
   const ex = app.data.exam;
   const run = app.state.currentExam;
   const view = arg.view || (run ? 'question' : 'start');
+  const history = trackHistory(app.state.examHistory, EXAM_TRACK);
   if (!ex) return mount(app.root, examStartScreen({ exam: null, onBack: () => go('exams') }));
   if (view === 'result' && app.examResult) return examResult();
   if (view === 'start' || !run) {
@@ -515,12 +567,12 @@ function exam(arg = {}) {
       app.root,
       examStartScreen({
         exam: ex,
-        history: app.state.examHistory || [],
+        history,
         resume: run,
         onStart: (size) => {
-          const seed = app.examSeed || `${app.today}:${(app.state.examHistory || []).length}`;
-          const drawn = buildExam(ex, { size, seed, history: app.state.examHistory || [] });
-          app.state.currentExam = { ...drawn, picks: {}, flagged: [], index: 0, seconds: 0, startedOn: app.today };
+          const seed = app.examSeed || `${app.today}:${history.length}`;
+          const drawn = buildExam(ex, { size, seed, history });
+          app.state.currentExam = { track: EXAM_TRACK, ...drawn, picks: {}, flagged: [], index: 0, seconds: 0, startedOn: app.today };
           persist();
           go('exam', { view: 'question' });
         },
@@ -530,7 +582,7 @@ function exam(arg = {}) {
     );
   }
   if (view === 'review') {
-    return mount(
+    mount(
       app.root,
       examReviewScreen({
         run,
@@ -543,6 +595,7 @@ function exam(arg = {}) {
         onBack: () => go('exam', { view: 'question' }),
       }),
     );
+    return startExamClock();
   }
   const item = ex.items.find((q) => q.id === run.ids[run.index]);
   if (!item) {
@@ -551,10 +604,7 @@ function exam(arg = {}) {
     persist();
     return go('exam', { view: 'start' });
   }
-  const redraw = () => {
-    leaveExamQuestion();
-    go('exam', { view: 'question' });
-  };
+  const redraw = () => go('exam', { view: 'question' });
   mount(
     app.root,
     examQuestionScreen({
@@ -583,15 +633,16 @@ function exam(arg = {}) {
       onPause: () => go('home'),
     }),
   );
-  app.examT0 = performance.now();
+  startExamClock();
 }
 
 function submitExam() {
+  stopExamClock();
   const ex = app.data.exam;
   const run = app.state.currentExam;
   const result = scoreExam(ex, run.ids, run.picks);
   const prev = app.state.xp;
-  const r = recordExam(app.state, { date: app.today, size: run.size, seconds: Math.round(run.seconds || 0), correct: result.correct, total: result.total, byDomain: result.byDomain, answers: result.answers });
+  const r = recordExam(app.state, { track: run.track || EXAM_TRACK, date: app.today, size: run.size, seconds: Math.round(run.seconds || 0), correct: result.correct, total: result.total, byDomain: result.byDomain, answers: result.answers });
   app.state = r.state;
   app.state.currentExam = null;
   gained(prev, r.xp);
@@ -688,7 +739,7 @@ function settings() {
         app.state = importJson(text);
         persist();
         const t = totals(app.state);
-        return `Loaded: ${t.answered} answers, ${app.state.xp} XP, ${Object.keys(app.state.badges).length} badges.`;
+        return { message: `Loaded: ${t.answered} answers, ${app.state.xp} XP, ${Object.keys(app.state.badges).length} badges.`, settings: app.state.settings };
       },
       onDownloadEarlier: (r) => {
         download(`${r.file}-${app.today}.json`, r.raw);
